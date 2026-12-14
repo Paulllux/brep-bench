@@ -5,9 +5,7 @@
 //!
 //! The thread is the one of the short tapered thread turned once in mesh, built the same way (a
 //! loft along the conical spirals of its section's corners); its sweep under the two turns is
-//! springrep's sweep of a solid (`sweep::solid`), which refuses it as it does the short thread's:
-//! the thread's sides are splines, and under a motion whose velocity on the body changes as it
-//! runs springrep sweeps only planes, cylinders, cones, extrusions and tori.
+//! springrep's sweep of a solid (`sweep::solid`).
 use std::f64::consts::PI;
 
 use springrep::boolean::difference;

@@ -1,24 +1,19 @@
 //! The solid a ring fills as it turns a whole turn about the z axis: the torus about the upright
 //! line through (8, 0), its tube's centers on the circle of radius 3 in the plane z = 0, its tube
 //! of radius 1.
-//!
-//! springrep's sweep of a solid declines this one (it cannot tell whether a face piece is inside).
-//! A circle about the z axis that crosses the ring's hole meets the ring on both sides of it, so a
-//! whole turn sweeps the hole, filled, too; the ring with its hole filled meets every circle about
-//! the z axis in one arc, across the plane y = 0. So the sweep is that section, the stadium from ρ
-//! = 4 to 12 of height 2, turned a whole turn (`shared::swept`, a turn).
-use std::f64::consts::{PI, TAU};
+use std::f64::consts::TAU;
 
+use springrep::math::{Frame, Vec3};
+use springrep::primitive::torus;
+use springrep::sweep::solid;
 use springrep::topo::Brep;
 
-use crate::shared::swept::{arc, line, outline, swing};
+use crate::shared::e;
+use crate::shared::swept::{turning, v3};
 
 pub fn build() -> Result<Brep, String> {
-    let section = outline(vec![
-        line((5.0, -1.0), (11.0, -1.0), "floor"),
-        arc((11.0, 0.0), 1.0, -PI / 2.0, PI, "outer"),
-        line((11.0, 1.0), (5.0, 1.0), "roof"),
-        arc((5.0, 0.0), 1.0, PI / 2.0, PI, "inner"),
-    ]);
-    swing(&section, 0.0, TAU, "swept")
+    // Place the torus seam along +y, away from the radial extremes of the sweep.
+    let axis = Frame::new(v3(8.0, 0.0, 0.0), Vec3::Z, Vec3::Y).map_err(e)?;
+    let ring = torus(&axis, 3.0, 1.0, "ring").map_err(e)?;
+    solid(&ring, &turning(0.0, TAU), "swept").map_err(e)
 }

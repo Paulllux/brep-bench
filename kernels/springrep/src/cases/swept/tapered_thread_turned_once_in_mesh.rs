@@ -9,9 +9,6 @@
 //! corners (`Helix::spiral`), each side ruled between two spirals, exactly as its flanks, tips and
 //! roots are; long enough to cover the stretch and cut there by a slab. What it passes through is
 //! springrep's sweep of a solid (`sweep::solid`) under the two turns one after the other.
-//!
-//! springrep refuses that sweep: under a motion whose velocity on the body changes as it runs it
-//! sweeps only planes, cylinders, cones, extrusions and tori, and the thread's sides are splines.
 use std::f64::consts::{PI, TAU};
 
 use springrep::boolean::intersection;

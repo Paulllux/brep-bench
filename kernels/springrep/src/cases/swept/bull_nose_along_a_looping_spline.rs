@@ -5,10 +5,7 @@
 //!
 //! The mill is swept by springrep's sweep of a solid carried by a frame riding the curve, its z
 //! up: the mill is drawn upright at the curve's first point, where the frame starts, and as a solid
-//! of revolution about the frame's z it is the same however the frame turns. springrep refuses it
-//! ("a sweep along a motion whose velocity changes on the body, of a torus that grazes along a
-//! whole meridian": the corner round's lowest circle, where it meets the flat end, grazes the level
-//! motion all round), over the whole curve or any part of it.
+//! of revolution about the frame's z it is the same however the frame turns.
 use std::f64::consts::FRAC_PI_2;
 
 use springrep::boolean::difference;

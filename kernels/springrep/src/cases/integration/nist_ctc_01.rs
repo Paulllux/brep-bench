@@ -215,7 +215,7 @@ pub fn build() -> Result<Brep, String> {
             p(r * a.cos(), r * a.sin())
         })
         .collect();
-    let hex = Profile::polygon(&hex, &["side"; 6]);
+    let hex = Profile::polygon(&hex, &["a", "b", "a", "b", "a", "b"]);
     let boss = extrude(&hex, &at([0., 0., 0.]), 50., "hex").map_err(e)?;
     body = union(&body, &boss).map_err(e)?;
     // the obround slot and the window, through the ends
@@ -257,15 +257,18 @@ pub fn build() -> Result<Brep, String> {
         let drill = union(&drill, &cone(&tip, 10., 0., point, "drill").map_err(e)?).map_err(e)?;
         body = difference(&body, &drill).map_err(e)?;
     }
-    body = chamfer(&body, &[("hex.end", "hex.side")], 5., "hex_top").map_err(e)?;
-    body = fillet(&body, &[("hex.side", "plate.end")], 5., "hex_foot").map_err(e)?;
+    let rim = [("hex.end", "hex.a"), ("hex.end", "hex.b")];
+    body = chamfer(&body, &rim, 5., "hex_top").map_err(e)?;
+    // Round alternate flats first so the foot rounds meet in mitres instead of the
+    // ball swinging around each corner. The lug roots meet the same way.
+    for side in ["hex.a", "hex.b"] {
+        body = fillet(&body, &[(side, "plate.end")], 5., "hex_foot").map_err(e)?;
+    }
     // the lug roots: only where the lugs' own faces meet the underside, not the plate's back and
     // front edges on the same planes
-    let roots = ["lug.cut", "lug.inner"].map(|a| EdgeName {
-        a,
-        b: "plate.start",
-        exact: true,
-    });
-    body = fillet_named(&body, &roots, 10., "lug_root").map_err(e)?;
+    for a in ["lug.inner", "lug.cut"] {
+        let root = EdgeName { a, b: "plate.start", exact: true };
+        body = fillet_named(&body, &[root], 10., "lug_root").map_err(e)?;
+    }
     Ok(body)
 }
