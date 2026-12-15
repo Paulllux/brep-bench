@@ -91,105 +91,29 @@ fn flange_hub_and_bar() -> Result<Brep, String> {
         ],
         "turn",
     )?;
-    // Workaround: springrep refuses the hub's round to the crown beside its round to the walls,
-    // in any order: in one fillet with them or with the round to the flat ("a rolling-ball fillet
-    // along a chain that turns a sharp corner, other than between plane walls meeting at a convex
-    // edge"), after the walls' ("a rolling-ball fillet whose contact ends past more of its end
-    // face than a run"), after the walls' and the flat's ("a rolling-ball fillet over a round made
-    // earlier, whose chain ends on a face that is no plane"), and before the walls' ("a blend
-    // whose edge ends where more than one other face, or a face other than a plane, cylinder or
-    // cone, meets it"). So the bar is drawn as a slab standing up past its crown, the rounds it
-    // takes are made by fillet (its walls to the hub, then the hub and walls to the flange, which
-    // close in a ball at each corner), and the slab is cut down by two tools that carry the other
-    // two rounds: all above the flat but the hub and its round to the flat, turned; then all above
-    // the crown but the hub and its round to the crown, the round made by fillet on a hub and a
-    // bar wider than this one. Each round is so carried on past where it meets the next and
-    // trimmed by it, as the reference has them.
+    // The bar in (y, z): the R8 crown meets its walls at z and its flat at ±u.
     let (w, rc, zc, flat) = (2.75 * IN, 8. * IN, -5.75 * IN, 2.15 * IN);
-    let slab = Profile::outline(polygon(
-        &[p(-w, 12.), p(w, 12.), p(w, 100.), p(-w, 100.)],
-        "wall",
-    ));
-    body = union(&body, &along_x(&slab, -12. * IN, 12. * IN, "bar")?).map_err(e)?;
+    let z = zc + (rc * rc - w * w).sqrt();
+    let u = (rc * rc - (flat - zc).powi(2)).sqrt();
+    let bar = Profile::outline(vec![
+        NamedSegment::line(p(-w, 12.), p(w, 12.), "base"),
+        NamedSegment::line(p(w, 12.), p(w, z), "wall"),
+        arc_to(p(0., zc), p(w, z), p(u, flat), true, "crown"),
+        NamedSegment::line(p(u, flat), p(-u, flat), "flat"),
+        arc_to(p(0., zc), p(-u, flat), p(-w, z), true, "crown"),
+        NamedSegment::line(p(-w, z), p(-w, 12.), "wall"),
+    ]);
+    body = union(&body, &along_x(&bar, -12. * IN, 12. * IN, "bar")?).map_err(e)?;
     for sx in [1., -1.] {
         let past = half_space(&body, Vec3::new(sx * 10.375 * IN, 0., 0.), Vec3::new(sx, 0., 0.))
             .map_err(e)?;
         body = difference(&body, &past).map_err(e)?;
     }
-    body = fillet(&body, &[("turn.hub", "bar.wall")], R, "web").map_err(e)?;
+    // Round the whole joint with the hub before rounding both parts into the flange.
+    let web = [("turn.hub", "bar.wall"), ("turn.hub", "bar.crown"), ("turn.hub", "bar.flat")];
+    body = fillet(&body, &web, R, "web").map_err(e)?;
     let roots = [("turn.hub", "turn.top"), ("bar.wall", "turn.top")];
-    body = fillet(&body, &roots, R, "root").map_err(e)?;
-    // above the flat
-    let keep = turned(
-        vec![
-            NamedSegment::line(p(0., 50.), p(170., 50.), "keep"),
-            NamedSegment::line(p(170., 50.), p(170., flat), "keep"),
-            NamedSegment::line(p(170., flat), p(HUB + R, flat), "keep"),
-            arc_to(p(HUB + R, flat + R), p(HUB + R, flat), p(HUB, flat + R), false, "round"),
-            NamedSegment::line(p(HUB, flat + R), p(HUB, 115.), "keep"),
-            NamedSegment::line(p(HUB, 115.), p(0., 115.), "keep"),
-            NamedSegment::line(p(0., 115.), p(0., 50.), "keep"),
-        ],
-        "keep",
-    )?;
-    let lid = block(&at([-300., -100., flat]), Vec3::new(600., 200., 110. - flat), "lid").map_err(e)?;
-    body = difference(&body, &difference(&lid, &keep).map_err(e)?).map_err(e)?;
-    // above the crown
-    let wide = 100.;
-    let z_wide = zc + (rc * rc - wide * wide).sqrt();
-    let crown = Profile::outline(vec![
-        NamedSegment::line(p(-wide, 12.), p(wide, 12.), "base"),
-        NamedSegment::line(p(wide, 12.), p(wide, z_wide), "wall"),
-        arc_to(p(0., zc), p(wide, z_wide), p(-wide, z_wide), true, "crown"),
-        NamedSegment::line(p(-wide, z_wide), p(-wide, 12.), "wall"),
-    ]);
-    let hub = cylinder(&at([0., 0., 0.]), HUB, 115., "hub").map_err(e)?;
-    let keep = union(&hub, &along_x(&crown, -12. * IN, 12. * IN, "wide")?).map_err(e)?;
-    let keep = fillet(&keep, &[("hub.side", "wide.crown")], R, "round").map_err(e)?;
-    let lid = block(&at([-300., -80., 40.]), Vec3::new(600., 160., 70.), "lid").map_err(e)?;
-    difference(&body, &difference(&lid, &keep).map_err(e)?).map_err(e)
-}
-
-/// The section, in (u, z) across a wall standing on the hub's top, of the material behind that
-/// wall's foot round: u runs into the material, the wall leaves the hub's top at u = `u0` and
-/// leans `k` (du/dz) into the material, and the section reaches `reach` past `u0`, from 7 below
-/// the hub's top to 18 above it. It follows the wall from the round up to where the steepest
-/// round on the block meets its wall, then stands 1 back inside. Drawn with x = `sign`·u.
-fn foot_section(u0: f64, k: f64, reach: f64, sign: f64) -> Profile {
-    let z0 = HUB_TOP;
-    let (lo, hi, inset) = (z0 - 7., z0 + 18., 1.);
-    let s = (1. + k * k).sqrt();
-    let uc = u0 + k * R - R * s;
-    let centre = p(uc, z0 + R);
-    let on_wall = p(uc + R / s, z0 + R - R * k / s);
-    let on_top = p(uc, z0);
-    let m = |v: Vec2| p(sign * v.x, v.y);
-    let mut pts: Vec<Vec2> = [
-        on_top,
-        p(uc, lo),
-        p(u0 + reach, lo),
-        p(u0 + reach, hi),
-        p(u0 + k * (hi - z0) + inset, hi),
-        p(u0 + k * 2. * R + inset, z0 + 2. * R),
-        p(u0 + k * 2. * R, z0 + 2. * R),
-        on_wall,
-    ]
-    .iter()
-    .map(|&v| m(v))
-    .collect();
-    let round = if sign > 0. {
-        arc_to(m(centre), m(on_wall), m(on_top), false, "round")
-    } else {
-        // mirrored, the outline runs the other way round
-        pts.reverse();
-        arc_to(m(centre), m(on_top), m(on_wall), false, "round")
-    };
-    let mut segs: Vec<NamedSegment> = pts
-        .windows(2)
-        .map(|ab| NamedSegment::line(ab[0], ab[1], "wall"))
-        .collect();
-    segs.push(round);
-    Profile::outline(segs)
+    fillet(&body, &roots, R, "root").map_err(e)
 }
 
 /// The block on the hub, its foot rounded, and the shaft on it.
@@ -210,49 +134,37 @@ fn block_and_shaft(body: Brep) -> Result<Brep, String> {
         "face",
     ));
     let wing = along_x(&wing, -xw, xw, "wing")?;
-    let (xc, yc, ra) = (2.5 * IN, -2. * IN, 5. * IN);
-    let ya = yc + (ra * ra - xc * xc).sqrt();
-    let core = Profile::outline(vec![
-        NamedSegment::line(p(-xc, -45.), p(xc, -45.), "inner"),
-        NamedSegment::line(p(xc, -45.), p(xc, ya), "side"),
-        arc_to(p(0., yc), p(xc, ya), p(-xc, ya), true, "arc"),
-        NamedSegment::line(p(-xc, ya), p(-xc, -45.), "side"),
-    ]);
-    let core = extrude(&core, &at([0., 0., 108.]), 210., "core").map_err(e)?;
     let above = block(&at([-150., -150., top]), Vec3::new(300., 300., 100.), "top").map_err(e)?;
-    let blk = difference(&union(&wing, &core).map_err(e)?, &above).map_err(e)?;
-    let mut body = union(&body, &blk).map_err(e)?;
+    let wing = difference(&wing, &above).map_err(e)?;
+    // The core is the common part of a straight strip and a wider post with the R5 back.
+    // Round each on the hub before intersecting them so the rounds run past the corners
+    // and trim one another there. The front at y = −45 is inside the wing.
+    let (xc, yc, ra) = (2.5 * IN, -2. * IN, 5. * IN);
+    let rounded = |w: f64, y: f64, end: NamedSegment, face: &str| -> Result<Brep, String> {
+        let outline = Profile::outline(vec![
+            NamedSegment::line(p(-w, -45.), p(w, -45.), "inner"),
+            NamedSegment::line(p(w, -45.), p(w, y), "side"),
+            end,
+            NamedSegment::line(p(-w, y), p(-w, -45.), "side"),
+        ]);
+        let post = extrude(&outline, &at([0., 0., 108.]), 210., "core").map_err(e)?;
+        let post = difference(&post, &above).map_err(e)?;
+        let joined = union(&body, &post).map_err(e)?;
+        fillet(&joined, &[("turn.hub_top", face)], R, "foot").map_err(e)
+    };
+    let end = NamedSegment::line(p(xc, 90.), p(-xc, 90.), "end");
+    let sides = rounded(xc, 90., end, "core.side")?;
+    let ya = yc + (ra * ra - xw * xw).sqrt();
+    let arc = arc_to(p(0., yc), p(xw, ya), p(-xw, ya), true, "arc");
+    let rear = rounded(xw, ya, arc, "core.arc")?;
+    let core = intersection(&sides, &rear).map_err(e)?;
+    let mut body = union(&body, &wing).map_err(e)?;
     // the wing's foot rounds, its front and back, then its ends, each carried on past the wing's
     // corners and trimmed where it meets the next
     body = fillet(&body, &[("turn.hub_top", "wing.face")], R, "foot").map_err(e)?;
     let ends = [("turn.hub_top", "wing.start"), ("turn.hub_top", "wing.end")];
     body = fillet(&body, &ends, R, "foot").map_err(e)?;
-    // Workaround: springrep refuses the core's foot rounds as fillets ("fillets that meet at a
-    // vertex other than as mirror images on one plane" where its side meets its arc, in one
-    // fillet; "a blend whose edge meets the face it ends on at a glancing angle" for the arc after
-    // the sides, and "a blend whose edge ends where more than one other face, or a face other than
-    // a plane, cylinder or cone, meets it" for the sides after the arc). So their material is
-    // built from their sections: behind each wall the section of its round, swept along the wall
-    // (turned, for the arc), and taken in common: so each round is carried on past a convex corner
-    // and trimmed where it meets the next, and at the wing's concave corners with the core the
-    // wing's back round and the core's sides run on into each other.
-    let (t0, t1) = (-150., 150.);
-    // behind the wall x = `x`, the material on the axis' side
-    let behind_side = |x: f64| -> Result<Brep, String> {
-        let sx = x.signum();
-        let f = frame([0., -sx * t1, 0.], [0., sx, 0.], [-sx, 0., 0.])?;
-        extrude(&foot_section(-sx * x, 0., 200., 1.), &f, t1 - t0, "foot").map_err(e)
-    };
-    let behind_arc = foot_section(-ra, 0., ra, -1.);
-    let plane = frame([0., yc, 0.], [0., -1., 0.], [1., 0., 0.])?;
-    let behind_arc = revolve(&behind_arc, &plane, Vec3::new(0., yc, 0.), Vec3::Z, TAU, "foot")
-        .map_err(e)?;
-    let inside_wing = block(&at([-150., -45., 100.]), Vec3::new(300., 200., 60.), "foot").map_err(e)?;
-    let mut core_foot = intersection(&behind_arc, &inside_wing).map_err(e)?;
-    for x in [-xc, xc] {
-        core_foot = intersection(&core_foot, &behind_side(x)?).map_err(e)?;
-    }
-    body = union(&body, &core_foot).map_err(e)?;
+    body = union(&body, &core).map_err(e)?;
     // the shaft, its foot rounded
     let (rs, end, c) = (1.25 * IN, 19. * IN, 0.25 * IN);
     let shaft = turned(

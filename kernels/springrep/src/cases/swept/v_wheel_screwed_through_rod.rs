@@ -9,7 +9,7 @@ use springrep::sweep::solid;
 use springrep::topo::Brep;
 
 use crate::shared::e;
-use crate::shared::swept::{deg, polygon, revolved, rod, screwing, v3, within};
+use crate::shared::swept::{deg, polygon, revolved, rod, screwing, v3};
 
 /// The V wheel's rim in (distance from its axis, along it): its tip 10 out, the V 2.5 deep with
 /// flanks at 30° to the wheel's plane.
@@ -28,9 +28,6 @@ pub fn build() -> Result<Brep, String> {
         v3(-1.0, 0.0, 0.0),
         "wheel",
     )?;
-    // No sweep of the whole tool: a screw keeps each point's distance from the z axis, so only the
-    // tool within 5.5 of it reaches the rod, and only that part is swept.
-    let rim = within(&wheel, 5.5)?;
-    let swept = solid(&rim, &screwing(30.0, deg(-144.0), deg(384.0)), "screw").map_err(e)?;
+    let swept = solid(&wheel, &screwing(30.0, deg(-144.0), deg(384.0)), "screw").map_err(e)?;
     difference(&rod()?, &swept).map_err(e)
 }

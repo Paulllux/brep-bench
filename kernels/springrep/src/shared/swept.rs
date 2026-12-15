@@ -31,7 +31,6 @@
 use std::f64::consts::PI;
 
 use springrep::boolean::{intersection, union_all};
-use springrep::edit::{Affine, affine};
 use springrep::geom::{BSpline, Curve};
 use springrep::math::{Frame, Point3, Transform, Vec2, Vec3};
 use springrep::primitive::{cylinder, torus};
@@ -120,33 +119,6 @@ pub fn sector_block() -> Result<Brep, String> {
 /// The rod of the screw cases: the cylinder of radius 5 about the z axis from z = 0 to z = 20.
 pub fn rod() -> Result<Brep, String> {
     cylinder(&Frame::WORLD, 5.0, 20.0, "rod").map_err(e)
-}
-
-/// `profile`, drawn on `frame`, carried along `v` (which must not lie in its plane): the oblique
-/// prism a flat section of a tool sweeps as the tool slides along `v`. It is the right prism of the
-/// profile, extruded along the frame's normal, sheared so its far cap lands at `v`; the shear keeps
-/// the profile's plane where it is, and maps every surface exactly.
-pub fn slid(profile: &Profile, frame: &Frame, v: Vec3, feature: &str) -> Result<Brep, String> {
-    let n = frame.z;
-    let d = v.dot(n);
-    if d.abs() < 1e-9 * v.norm() {
-        return Err("a section slid along its own plane sweeps no volume".into());
-    }
-    let prism = extrude(profile, frame, d, feature).map_err(e)?;
-    if (v - n * d).norm() < 1e-12 * v.norm() {
-        return Ok(prism);
-    }
-    // x ↦ x + ((x − o)·n / d)(v − d n): the plane through o square to n stays, o + d n goes to o + v
-    let w = (v - n * d) * (1.0 / d);
-    let (wa, na) = (w.to_array(), n.to_array());
-    let mut m = [[0.0; 3]; 3];
-    for (i, row) in m.iter_mut().enumerate() {
-        for (j, cell) in row.iter_mut().enumerate() {
-            *cell = if i == j { 1.0 } else { 0.0 } + wa[i] * na[j];
-        }
-    }
-    let t = w * -(frame.origin.dot(n));
-    affine(&prism, &Affine { m, t }).map_err(e)
 }
 
 /// A screw about the z axis rising `lead` for every whole turn.
@@ -264,78 +236,6 @@ pub fn cuboid(
     let base = Frame::new(center - axes[2] * half[2], axes[2], axes[0]).map_err(e)?;
     let face = Profile::rect(Vec2::ZERO, 2.0 * half[0], 2.0 * half[1]);
     extrude(&face, &base, 2.0 * half[2], feature).map_err(e)
-}
-
-/// The stadium of the points within `r` of the segment from `(a, 0)` to `(b, 0)` (a < b), in
-/// sketch coordinates.
-pub fn stadium(a: f64, b: f64, r: f64, name: &str) -> Profile {
-    let half = PI / 2.0;
-    outline(vec![
-        line((a, -r), (b, -r), name),
-        arc((b, 0.0), r, -half, PI, name),
-        line((b, r), (a, r), name),
-        arc((a, 0.0), r, half, PI, name),
-    ])
-}
-
-/// The ring (torus) about the line through `center` along `axis`, its tube's centers `major`
-/// from it and its tube of radius `minor`, with its hole filled, cut in half by the plane through
-/// its axis square to `across` and kept on the side `across` points to: `minor` round the rim of
-/// a disc of radius `major`, half of it. A ring slid square to its axis farther than its hole is
-/// wide ends in these.
-pub fn half_filled_ring(
-    center: Vec3,
-    axis: Vec3,
-    across: Vec3,
-    major: f64,
-    minor: f64,
-    feature: &str,
-) -> Result<Brep, String> {
-    let half = PI / 2.0;
-    // sketch x out from the axis (along `out`, square to `across`), y along it
-    let out = axis.cross(across);
-    let sketch = Frame::new(center, out.cross(axis), out).map_err(e)?;
-    let meridian = outline(vec![
-        line((0.0, -minor), (major, -minor), feature),
-        arc((major, 0.0), minor, -half, PI, feature),
-        line((major, minor), (0.0, minor), feature),
-        line((0.0, minor), (0.0, -minor), feature),
-    ]);
-    // the half turn about the axis that carries `out` through `across`
-    let dir = if out.cross(across).dot(axis) > 0.0 {
-        axis
-    } else {
-        -axis
-    };
-    revolve(&meridian, &sketch, center, dir, PI, feature).map_err(e)
-}
-
-/// The solid a ring fills as it slides square to its own axis, by `d` along the unit `along`,
-/// farther than its hole is wide (`d` ≥ 2·`major`): the points within `minor` of the stadium its
-/// tube's center circle sweeps, a disc of radius `major` slid along. That is the stadium section
-/// square to the slide (the tube's two sides and the band between them) carried the length of the
-/// slide, and half the ring with its hole filled at each end.
-pub fn slid_ring(
-    center: Vec3,
-    axis: Vec3,
-    along: Vec3,
-    major: f64,
-    minor: f64,
-    d: f64,
-    feature: &str,
-) -> Result<Brep, String> {
-    let across = along.cross(axis);
-    // the section square to the slide through the center: sketch x across, y along the axis
-    let sketch = Frame::new(center, along, across).map_err(e)?;
-    let band = slid(
-        &stadium(-major, major, minor, feature),
-        &sketch,
-        along * d,
-        feature,
-    )?;
-    let back = half_filled_ring(center, axis, -along, major, minor, feature)?;
-    let front = half_filled_ring(center + along * d, axis, along, major, minor, feature)?;
-    unite(&[&back, &band, &front])
 }
 
 /// What a bar pointing at the z axis covers in a level plane as it turns about the axis through

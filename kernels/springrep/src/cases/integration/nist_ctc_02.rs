@@ -335,18 +335,6 @@ fn edges_between(b: &Brep, a: &str, f: &str) -> Vec<EdgeId> {
         .collect()
 }
 
-/// `whole` but inside each of `windows` (a corner and a size), where `local` is taken instead.
-fn patched(whole: Brep, local: &Brep, windows: &[([f64; 3], [f64; 3])]) -> Result<Brep, String> {
-    let mut out = whole;
-    for &(lo, size) in windows {
-        let window = block(&at(lo), Vec3::from_array(size), "window").map_err(e)?;
-        let piece = intersection(local, &window).map_err(|x| format!("patch: {}", e(x)))?;
-        out = difference(&out, &window).map_err(|x| format!("patch: {}", e(x)))?;
-        out = union(&out, &piece).map_err(|x| format!("patch: {}", e(x)))?;
-    }
-    Ok(out)
-}
-
 /// The tub's outline on its top, z = 0, anticlockwise.
 fn housing_outline() -> Vec<Vec2> {
     vec![
@@ -429,14 +417,6 @@ fn ear_outline(notch: bool, sx: f64) -> (Vec<Vec2>, Vec<&'static str>) {
 /// An ear or a lug: its outline extruded up to its top at z = 40, its sides drafted 3° about the
 /// top, and cut underneath by its floor, the plane through its end 40 down, rising 5° outward;
 /// its upright corners and its floor's rim rounded R10.
-///
-/// Workaround: springrep rounds a side ear's corners and rim at once, the notch's concave
-/// corners among them, but the ball then rolls the whole rim, and the ear's root on the wall is
-/// refused across that round ("a rolling-ball fillet whose ball leaves the edge"); the notch's
-/// rim rolled on after the rest is rounded is refused where it meets the convex corners' rounds
-/// ("a rolling-ball fillet whose faces become tangent where its chain ends"). So the convex
-/// corners and the rim but along the notch's bottom are rounded at once, closing in spheres, and
-/// an ear with all of it rounded at once is taken about the notch.
 fn ear(notch: bool, sx: f64, f: &str) -> Result<Brep, String> {
     let (pts, names) = ear_outline(notch, sx);
     let solid = extrude(
@@ -472,8 +452,7 @@ fn ear(notch: bool, sx: f64, f: &str) -> Result<Brep, String> {
     .map_err(e)?;
     let solid = difference(&solid, &cut).map_err(e)?;
     let bottom = format!("{floor}.start");
-    // the upright corners from side to side and the floor's rim; those on the notch's bottom
-    // left to the second ear
+    // Round the upright corners and the floor's rim together, including the notch.
     let mut edges: Vec<(String, String)> = sides
         .windows(2)
         .map(|s| (s[0].to_string(), s[1].to_string()))
@@ -483,21 +462,8 @@ fn ear(notch: bool, sx: f64, f: &str) -> Result<Brep, String> {
         .iter()
         .map(|(a, b)| (a.as_str(), b.as_str()))
         .collect();
-    let notch_bottom = n("notch");
-    let outside: Vec<(&str, &str)> = pairs
-        .iter()
-        .copied()
-        .filter(|&(a, b)| a != notch_bottom && b != notch_bottom)
-        .collect();
-    let whole = fillet(&solid, &outside, 10., &format!("{f}_round"))
-        .map_err(|x| format!("{f}'s rounds: {}", e(x)))?;
-    if !notch {
-        return Ok(whole);
-    }
-    let local = fillet(&solid, &pairs, 10., &format!("{f}_notch"))
-        .map_err(|x| format!("{f}'s rounds by its notch: {}", e(x)))?;
-    let x0 = if sx > 0. { 288. } else { -322. };
-    patched(whole, &local, &[([x0, 110., -80.], [34., 180., 130.])])
+    fillet(&solid, &pairs, 10., &format!("{f}_round"))
+        .map_err(|x| format!("{f}'s rounds: {}", e(x)))
 }
 
 /// The foot's outline on its face, z = −360, anticlockwise.

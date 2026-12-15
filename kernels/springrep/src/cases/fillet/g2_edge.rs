@@ -1,32 +1,23 @@
-//! The block from the origin to (20, 10, 10), the edge where its top z = 10 meets its end x = 20
-//! blended curvature-continuously by the quartic Bézier with control points (17, 10), (18.5, 10),
-//! (20, 10), (20, 8.5), (20, 7) in each plane y = c.
+//! The block's top edge at x = 20 blended by a quartic Bézier with zero curvature at both ends.
+use springrep::blend::{EdgeName, fillet_section};
 use springrep::math::Vec2;
-use springrep::profile::{NamedSegment, Profile, Segment};
-use springrep::sweep::extrude;
+use springrep::pick::edges_named;
 use springrep::topo::Brep;
 
-use crate::shared::{e, frame};
+use crate::shared::boolean::between;
+use crate::shared::e;
 
 pub fn build() -> Result<Brep, String> {
-    // Workaround: springrep's curvature-continuous blend, fillet_g2, has a section of its own (a
-    // rational quintic set by the ball's contacts and the radius at its middle), not this quartic:
-    // it takes 6.23 from the block where the quartic takes 9. The blend is the same section in
-    // every plane y = c, so the blended block is its section, the quartic in place of the corner,
-    // extruded along y.
-    let xz = frame([0., 0., 0.], [0., 1., 0.], [1., 0., 0.])?;
-    let p = |x: f64, z: f64| Vec2::new(x, -z); // the frame's y is −z
-    let line = |a: Vec2, b: Vec2, name: &str| NamedSegment::new(Segment::Line { a, b }, name);
-    let quartic = Segment::Bezier {
-        ctrl: vec![p(20., 7.), p(20., 8.5), p(20., 10.), p(18.5, 10.), p(17., 10.)],
-        weights: vec![1.; 5],
-    };
-    let section = Profile::outline(vec![
-        line(p(0., 0.), p(20., 0.), "bottom"),
-        line(p(20., 0.), p(20., 7.), "end"),
-        NamedSegment::new(quartic, "blend"),
-        line(p(17., 10.), p(0., 10.), "top"),
-        line(p(0., 10.), p(0., 0.), "back"),
-    ]);
-    extrude(&section, &xz, 10., "block").map_err(e)
+    let body = between([0., 0., 0.], [20., 10., 10.], "block")?;
+    let edge = EdgeName { a: "block.end", b: "block.u_max", exact: true };
+    let edges = edges_named(&body, &edge).map_err(e)?;
+    // Coordinates along the two legs from the sharp corner to the contacts, each 3 long.
+    let ctrl = [
+        Vec2::new(1., 0.),
+        Vec2::new(0.5, 0.),
+        Vec2::ZERO,
+        Vec2::new(0., 0.5),
+        Vec2::new(0., 1.),
+    ];
+    fillet_section(&body, &edges, 3., &ctrl, &[1.; 5], "blend").map_err(e)
 }

@@ -3,9 +3,10 @@
 //! filling, with a radius of 6 at the middle of each side falling linearly to the corners' own 4 at
 //! each end of the side, and 4 round each corner.
 //!
-//! springrep has no round whose radius varies along a tangent chain: its variable round
-//! (`fillet_variable_section`) takes one edge and refuses one ending on a curved face ("a section
-//! blend whose edge ends on a face that is not flat"), as each side's edge does on the corners'
+//! `fillet_variable` rolls a ball with a single linear law along a chain, constant on a closed
+//! chain. This case needs circular sections with a separate law on each half side.
+//! `fillet_variable_section` takes one edge and refuses a straight edge ending on a curved face
+//! ("a section blend whose edge ends on a face that is not flat"), as each side does on the corners'
 //! quarter cylinders; and the side's two halves, drawn as two segments, are one edge once the
 //! pocket is cut. So the whole rim is rounded to the corners' 4 first, which gives each corner its
 //! eighth of a ball, and each half side's wider round is then added on: an L-shaped bar standing
