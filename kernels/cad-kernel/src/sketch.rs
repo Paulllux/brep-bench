@@ -56,19 +56,6 @@ pub fn faces_through(b: &Brep, on: &[V]) -> Result<Vec<usize>, String> {
     }).collect()
 }
 
-/// The edges of `b` through which the points `on` pass, one each: an edge picked by a point on it,
-/// as a description names an edge by where it is.
-pub fn edges_through(b: &Brep, on: &[V]) -> Result<Vec<usize>, String> {
-    let tol = tolerance(b.size());
-    let located = Located::new(b, tol);
-    on.iter().map(|&p| {
-        (0..b.edges().len() as u32)
-            .find(|&e| located.edge_gap(e, p) <= tol && located.nearest(e, p).1 <= tol)
-            .map(|e| e as usize)
-            .ok_or_else(|| format!("no edge through {p:?}"))
-    }).collect()
-}
-
 /// The ball of radius `r` about `c` kept below the plane `z = h` (its axis along z, so the plane
 /// cuts it along one of its parallels).
 pub fn ball_below(c: V, r: f64, h: f64) -> Result<Brep, String> {
