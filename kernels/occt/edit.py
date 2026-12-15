@@ -51,6 +51,8 @@ def moved(solid, moves):
     offset.MakeOffsetShape()
     if not offset.IsDone():
         raise Refused(f"BRepOffset_MakeOffset could not move the faces ({offset.Error().name})")
+    if offset.Shape().IsNull():
+        raise Refused("BRepOffset_MakeOffset said it was done, and made no shape")
     return offset.Shape()
 
 
