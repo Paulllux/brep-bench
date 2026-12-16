@@ -864,11 +864,16 @@ fn contour(lift: f64, d0: f64, r0: f64, c1: [f64; 2], r1: f64, d1: f64) -> Vec<C
          (right, None)]
 }
 
-/// Everything above an open contour, across y = ±20.
-fn above(c: &[Corner]) -> Result<Brep, String> {
-    let mut all = c.to_vec();
-    all.extend([([40., 60.], None), ([-40., 60.], None)]);
-    across(&all)
+
+/// What stands above the band's underside: the band's own spline of it (`band`'s `side`), closed
+/// above at z = 60, so the hull cut by it and the band meet in one surface.
+fn above_band() -> Result<Brep, String> {
+    let (spline, _) = smooth([0., 0., 0.], [1., 0., 0.], [0., 0., 1.], &reversed(&underside()))?;
+    let [a, z] = [spline.point(spline.domain()[0]), spline.point(spline.domain()[1])];
+    let line = |a: V, b: V| ProfileEdge::Line { a, b };
+    let loop_ = vec![ProfileEdge::Spline(Arc::new(spline)), line(z, [z[0], 0., 60.]),
+                     line([z[0], 0., 60.], [a[0], 0., 60.]), line([a[0], 0., 60.], a)];
+    Ok(prism(&Profile { origin: [0.; 3], normal: [0., -1., 0.], loops: vec![loop_], names: Vec::new() }, -20., 20.)?)
 }
 
 fn stage(s: &str) -> bool { std::env::var("BENCHY_STAGE").is_ok_and(|v| v == s) }
@@ -879,12 +884,15 @@ pub fn build() -> Result<Brep, String> {
     let corners = [hull_edge(HULL.len() - 1, 0.4, 1.), hull_edge(0, 0.4, 1.),
                    hull_edge(0, 0.4, -1.)];
     let hull = rolled(&hull()?, &corners, 2.)?;
-    let hull = op(hull, &[above(&underside())?], Op::Cut)?;
+    let hull = op(hull, &[above_band()?], Op::Cut)?;
     if stage("hull") { return Ok(hull); }
     let rail = band()?;
     if std::env::var("BENCHY_STAGE").is_ok_and(|v| v.starts_with("band")) { return Ok(rail); }
-    let well = op(well()?, &[deck], Op::Common)?;
-    let boat = op(op(hull, &[rail], Op::Union)?, &[well], Op::Cut)?;
+    let well = op(well().map_err(|e| format!("well: {e}"))?, &[deck], Op::Common).map_err(|e| format!("well kept above the deck: {e}"))?;
+    let joined = op(hull, &[rail], Op::Union).map_err(|e| format!("hull with the band: {e}"))?;
+    if stage("joined") { return Ok(joined); }
+    let boat = op(joined, &[well], Op::Cut).map_err(|e| format!("the well cut: {e}"))?;
+    if stage("boat") { return Ok(boat); }
     // the wheelhouse: its walls, their upright corners rounded to 0.5; the roof, its rims rounded
     // to 0.4; where the walls meet the roof's underside, rounded to 0.75, each round rolled along
     // its wall against the underside run on past the roof
