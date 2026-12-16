@@ -17,7 +17,7 @@
 //! own; the shapes engraved 0.3 deep in the keel are its own cubics. Not built: the round of 1
 //! between the well's floor and its walls, the rounds of 0.2 and 0.6 along the gunwale and the
 //! well, the lettering on the transom and inside the wheelhouse's back wall.
-use crate::sketch::{block, named, rolled};
+use crate::sketch::{block, named, rolled, rolled_within};
 use cad_kernel::boolean::{combined, split, Op};
 use cad_kernel::fillet::roll;
 use cad_kernel::props::volume;
@@ -26,9 +26,11 @@ use cad_kernel::geom::{tolerance, Frame, BSpline, V};
 use cad_kernel::nurbs::Net;
 use cad_kernel::sew::sewn;
 use cad_kernel::topo::Brep;
-use cad_kernel::util::space::{add, cross, scale, sub, unit};
+use cad_kernel::util::space::{add, cross, distance as dist, dot, norm, scale, sub, unit};
 use std::f64::consts::{PI, TAU};
 use std::sync::Arc;
+#[path = "benchy/data.rs"]
+mod data;
 
 /// The hull's side, its net from the stern to the stem (y ≥ 0; the other side its mirror image).
 const HULL_U: [f64; 16] = [0.0, 0.0, 0.0, 0.0, 0.505209458052, 0.505209458052, 0.628907093539,
@@ -160,13 +162,23 @@ const BOW_LOW: [[f64; 2]; 14] = [
     [19.5945, -11.9015], [17.609, -12.9037], [15.5221, -13.787], [13.3864, -14.5259],
     [11.9304, -14.9229], [11.1962, -15.0969]];
 const STEM: f64 = 31.723;
+/// The sheer's arc: its centre (x, z) and radius; the ramp's normal (x, z).
+const SHEER_C: [f64; 2] = [-23.0812226811, 113.72480466156];
+const SHEER_R: f64 = 103.08213815102;
+const RAMP: [f64; 2] = [-0.8167244002192078, 0.5770279491381468];
+fn sheer() -> Vec<Corner> {
+    contour(0., 4.4026905107586485, 2., [10.797214604128387, 19.446266249520868], 2., 17.52593293781024)
+}
+fn underside() -> Vec<Corner> {
+    contour(1.7, 2.7026905107585595, 3., [11.538404141692, 18.415722719741], 1.5, 15.8259329378074)
+}
 /// The transom's inside, aft in the deck well: its section (x, z), a cubic over the knots 0, 0.934
 /// (twice) and 1.
 const TRANSOM: [[f64; 2]; 6] = [[-26.7026, 9.20651], [-26.8341, 9.63482], [-26.9536, 10.0611],
                                 [-27.0673, 10.5155], [-27.0748, 10.5456], [-27.0822, 10.5757]];
 /// The bow's plane: its unit normal (x, z) and its distance from the origin.
-const BOW_N: [f64; 2] = [-0.2872069, 0.9578686];
-const BOW_D: f64 = 17.5259;
+const BOW_N: [f64; 2] = [-0.28720688576101716, 0.9578685738510573];
+const BOW_D: f64 = 17.52593293781024;
 /// What is engraved 0.3 deep in the keel: shapes each bounded by loops (an outline and its holes)
 /// of two cubics over uniform knots, (x, y) pole after pole; and a dot of radius 1.
 const ENGRAVED: [&[[&[f64]; 2]]; 7] = [
@@ -389,49 +401,323 @@ fn across(corners: &[Corner]) -> Result<Brep, String> {
     Ok(prism(&outline([0.; 3], [1., 0., 0.], [0., 0., 1.], corners), -20., 20.)?)
 }
 
-/// The gunwale's band: aft, its outline in plan stood upright and kept between the sheer and the
-/// underside; at the bow, its outline square to the bow's plane, each side's wall ruled between its
-/// outline in that plane and 1.7 below, lofted between the two planes.
-fn band() -> Result<Brep, String> {
-    let mut half = vec![([PLAN[0].0[0], 0.], None)];
-    half.extend(PLAN);
-    half.push(([PLAN[3].0[0], 0.], None));
-    let plan = Profile { origin: [0.; 3], normal: [0., 0., 1.], names: Vec::new(),
-                         loops: vec![edges([0.; 3], [1., 0., 0.], [0., 1., 0.], &half, true)] };
-    let mut slab: Vec<_> = SHEER.to_vec();
-    slab.extend(UNDER);
-    let aft = op(prism(&plan, 0., 40.)?, &[across(&slab)?], Op::Common)?;
-    // the bow: points (s, t) at a height h over the bow's plane
-    let [nx, nz] = BOW_N;
-    let n = [nx, 0., nz];
-    let o = [0., 0., BOW_D / nz];
-    let at = |[s, t]: [f64; 2], h: f64| add(o, add([nz * s, t, -nx * s], scale(n, h)));
-    let uniform: Vec<f64> = (0..18).map(|k| ((k as f64 - 3.) / 11.).clamp(0., 1.)).collect();
-    let lin = vec![0., 0., 1., 1.];
-    let side = |m: f64| -> Vec<Vec<V>> {
-        BOW_LOW.iter().zip(BOW_TOP)
-            .map(|(&[s, t], [u, w])| vec![at([s, m * t], -1.7), at([u, m * w], 0.)]).collect()
+/// A net of the reference's (`data`): its degrees, knots, poles flat row after row, and weights.
+fn net_of(du: usize, dv: usize, uk: &[f64], vk: &[f64], p: &[f64], w: Option<&[f64]>) -> Net {
+    let n = vk.len() - dv - 1;
+    let poles = p.chunks(3 * n).map(|r| r.chunks(3).map(|c| [c[0], c[1], c[2]]).collect()).collect();
+    Net::of(du, dv, uk.to_vec(), vk.to_vec(), poles, w.map(|w| w.chunks(n).map(<[f64]>::to_vec).collect()))
+}
+
+/// A net with its rows in the other order, its `u` knots reflected.
+fn u_reversed(n: &Net) -> Net {
+    let [a, b] = n.domain()[0];
+    let mut poles = n.poles.clone();
+    poles.reverse();
+    let uk = n.uknots.iter().rev().map(|k| a + b - k).collect();
+    Net::of(n.du, n.dv, uk, n.vknots.clone(), poles, None)
+}
+
+/// A ruled net (degree 1 across) stretched along its rulings to the planes at ordinates `h` along
+/// `n`, each row's poles low first.
+fn stretched(net: &Net, n: V, h: [f64; 2]) -> Net {
+    let poles = net.poles.iter().map(|r| {
+        let (a, b) = if dot(n, r[0]) < dot(n, r[1]) { (r[0], r[1]) } else { (r[1], r[0]) };
+        let (da, db) = (dot(n, a), dot(n, b));
+        h.iter().map(|&h| add(a, scale(sub(b, a), (h - da) / (db - da)))).collect()
+    }).collect();
+    Net::of(net.du, 1, net.uknots.clone(), vec![0., 0., 1., 1.], poles, None)
+}
+
+/// The bilinear net from the row of poles `a` to the row `b`.
+fn bilinear(a: Vec<V>, b: Vec<V>) -> Net {
+    Net::of(1, 1, vec![0., 0., 1., 1.], vec![0., 0., 1., 1.], vec![a, b], None)
+}
+
+/// Nets of one degree along `u`, each starting on the row the one before ends on, as one net: its
+/// `u` knots run on through each join, there as many as its degree, so it is the same surface.
+fn joined(nets: &[Net]) -> Net {
+    let d = nets[0].du;
+    let (mut poles, mut knots) = (nets[0].poles.clone(), nets[0].uknots[..nets[0].uknots.len() - 1].to_vec());
+    for n in &nets[1..] {
+        let shift = knots[knots.len() - 1] - n.uknots[0];
+        knots.truncate(knots.len() - d);
+        knots.extend(n.uknots[1..n.uknots.len() - 1].iter().map(|k| k + shift));
+        poles.extend(n.poles[1..].iter().cloned());
+    }
+    knots.push(knots[knots.len() - 1]);
+    Net::of(d, nets[0].dv, knots, nets[0].vknots.clone(), poles, None)
+}
+
+/// Ruled nets, each starting on the ruling the one before ends on, as one ruled net with no seam:
+/// its rails `fitted` to each's rails, each ruling where it was, the parameter along the first rail's
+/// length.
+fn refitted(nets: &[Net]) -> Result<Net, String> {
+    let (mut rails, mut t, mut joints) = ([Vec::new(), Vec::new()], vec![], vec![0.]);
+    for n in nets {
+        let [a, b] = n.domain()[0];
+        let [c0, c1] = [n.column(0), n.column(1)];
+        for i in 0..=400 {
+            if i == 0 && !t.is_empty() { continue; }
+            let u = a + (b - a) * (0.5 - 0.5 * (PI * i as f64 / 400.).cos());
+            let p = c0.point(u);
+            t.push(rails[0].last().map_or(0., |&q| t[t.len() - 1] + dist(p, q)));
+            rails[0].push(p);
+            rails[1].push(c1.point(u));
+        }
+        joints.push(t[t.len() - 1]);
+    }
+    let [r0, r1] = [fitted(&rails[0], &t, &joints)?, fitted(&rails[1], &t, &joints)?];
+    let poles = r0.poles.iter().zip(&r1.poles).map(|(&a, &b)| vec![a, b]).collect();
+    Ok(Net::of(3, 1, r0.knots.clone(), vec![0., 0., 1., 1.], poles, None))
+}
+
+/// The bow's support: the solid within the reference's walls of the band at the bow (each side's,
+/// ruled, and the nose's), lofted between planes parallel to the bow's beyond the band; aft, each
+/// side carried on straight along its curves' ends to x = 4 and closed across.
+fn bow_support() -> Result<Brep, String> {
+    let [bx, bz] = BOW_N;
+    let n = [bx, 0., bz];
+    let h = [10., 22.];
+    let ruled = |uk, vk, p| stretched(&net_of(3, 1, uk, vk, p, None), n, h);
+    let s = ruled(data::BOW_S_U, data::BOW_S_V, data::BOW_S);
+    let p = ruled(data::BOW_P_U, data::BOW_P_V, data::BOW_P);
+    let nose = ruled(data::NOSE_U, data::NOSE_V, data::NOSE);
+    let on = |net: &Net| {
+        let k = net.poles.len();
+        (0..2).map(|j| {
+            let (e, f) = (net.poles[k - 1][j], net.poles[k - 2][j]);
+            let d = unit(sub(e, f));
+            add(e, scale(d, (4. - e[0]) / d[0]))
+        }).collect::<Vec<V>>()
     };
-    let mut starboard = side(1.);
-    starboard.reverse();
-    let port = side(-1.);
-    // the stem: an arc through the tip, as a rational quadratic
-    let [s, t] = BOW_TOP[0];
-    let c = (STEM * STEM - s * s - t * t) / (2. * (STEM - s));
-    let r = STEM - c;
-    let half = (t.abs() / r).asin();
-    let mid = c + r / half.cos();
-    let stem = Net::of(2, 1, vec![0., 0., 0., 1., 1., 1.], lin.clone(),
-                     [t, 0., -t].iter().zip([s, mid, s])
-                         .map(|(&t, s)| vec![at([s, t], -1.7), at([s, t], 0.)]).collect(),
-                     Some(vec![vec![1., 1.], vec![half.cos(); 2], vec![1., 1.]]));
-    let back = vec![port[13].clone(), starboard[0].clone()];
-    let ruled = |poles: Vec<Vec<V>>, du: usize, knots: &Vec<f64>| Net::of(
-        du, 1, knots.clone(), lin.clone(), poles, None);
-    let ring = vec![ruled(starboard, 3, &uniform), stem, ruled(port, 3, &uniform),
-                    ruled(back, 1, &lin)];
-    let bow = lofted(o, n, [-1.7, 0.], vec![ring])?;
-    op(aft, &[bow], Op::Union)
+    let (es, ep) = (on(&s), on(&p));
+    let ring =
+        vec![bilinear(es.clone(), s.poles[s.poles.len() - 1].clone()),
+             refitted(&[u_reversed(&s), nose, p.clone()])?,
+             bilinear(p.poles[p.poles.len() - 1].clone(), ep.clone()), bilinear(ep, es)];
+    Ok(lofted([0.; 3], n, h, vec![ring])?)
+}
+
+/// An open outline the other way round, each arc's centre given at its new first corner.
+fn reversed(c: &[Corner]) -> Vec<Corner> {
+    let n = c.len();
+    (0..n).map(|k| (c[n - 1 - k].0, if k + 1 < n { c[n - 2 - k].1 } else { None })).collect()
+}
+
+/// The points of `b`'s edges between faces whose outward normals `pick` takes, at their middles.
+fn picks(b: &Brep, pick: impl Fn(V, V, V) -> bool) -> Vec<V> {
+    let normal = |f: &cad_kernel::topo::Face, p: V| {
+        let n = f.surface.normal(f.surface.inverse(p)).unwrap_or([0.; 3]);
+        if f.reversed { scale(n, -1.) } else { n }
+    };
+    b.edges().iter().zip(b.uses()).filter_map(|(e, uses)| {
+        if uses.len() != 2 { return None; }
+        let p = e.point(0.5 * (e.t[0] + e.t[1]), b.vertices());
+        let [m, n] = [0, 1].map(|k| normal(b.face(uses[k].face), p));
+        pick(p, m, n).then_some(p)
+    }).collect()
+}
+
+/// An open outline (`edges`'s corners) as one rational quadratic in the plane through `o` spanned
+/// by `x` and `y`: each line and each arc a span of it, so that an outline running on tangent
+/// through its corners is one curve.
+fn spline_of(o: V, x: V, y: V, corners: &[Corner]) -> Result<BSpline, String> {
+    let at = |[u, v]: [f64; 2]| add(o, add(scale(x, u), scale(y, v)));
+    let (mut poles, mut weights, mut knots) = (vec![at(corners[0].0)], vec![1.], vec![0.; 3]);
+    let mut p = corners[0].0;
+    for k in 0..corners.len() - 1 {
+        let q = corners[k + 1].0;
+        match corners[k].1 {
+            None => { poles.extend([at([0.5 * (p[0] + q[0]), 0.5 * (p[1] + q[1])]), at(q)]);
+                      weights.extend([1., 1.]); p = q; }
+            Some(c) => {
+                let r = (p[0] - c[0]).hypot(p[1] - c[1]);
+                let angle = |p: [f64; 2]| (p[1] - c[1]).atan2(p[0] - c[0]);
+                let (ta, mut tb) = (angle(p), angle(q));
+                if tb - ta > PI { tb -= TAU } else if ta - tb > PI { tb += TAU }
+                let (h, m) = (0.5 * (tb - ta), 0.5 * (ta + tb));
+                let e = [c[0] + r * tb.cos(), c[1] + r * tb.sin()];
+                let mid = [c[0] + r / h.cos() * m.cos(), c[1] + r / h.cos() * m.sin()];
+                poles.extend([at(mid), at(e)]);
+                weights.extend([h.cos(), 1.]);
+                p = e;
+            }
+        }
+        knots.extend([(k + 1) as f64; 2]);
+    }
+    knots.push((corners.len() - 1) as f64);
+    Ok(BSpline::rational(2, knots, poles, weights)?)
+}
+
+/// `spline_of`'s outline as one smooth cubic through points of it, gathered towards each
+/// corner, where its curvature jumps; the farthest it strays printed.
+/// The cubic, C2 throughout, nearest the points `pts` at the parameters `t` by least squares, its
+/// ends on theirs: its knots graded from 0.01 apart at each of the `joints` (where what it fits
+/// may turn sharper at once) to 2 apart.
+fn fitted(pts: &[V], t: &[f64], joints: &[f64]) -> Result<BSpline, String> {
+    let mut knots = Vec::new();
+    for w in joints.windows(2) {
+        let (a, b) = (w[0], w[1]);
+        let mut from = vec![0.];
+        while from[from.len() - 1] < 0.5 * (b - a) {
+            let l = from[from.len() - 1];
+            from.push(l + (0.01 + 0.4 * l).min(2.));
+        }
+        let k = 0.5 * (b - a) / from[from.len() - 1];
+        knots.extend(from.iter().map(|l| a + k * l));
+        knots.extend(from.iter().rev().skip(1).map(|l| b - k * l));
+    }
+    knots.push(joints[joints.len() - 1]);
+    knots.dedup_by(|p, q| (*p - *q).abs() < 1e-9);
+    let end = joints[joints.len() - 1];
+    let knots: Vec<f64> = [vec![0.; 3], knots, vec![end; 3]].concat();
+    let m = knots.len() - 4;
+    let basis = |t: f64| -> (usize, [f64; 4]) {
+        let mut s = 3;
+        while s + 1 < m && knots[s + 1] <= t { s += 1; }
+        let mut b = [1., 0., 0., 0.];
+        for d in 1..=3 {
+            let mut next = [0.; 4];
+            for j in 0..=d {
+                let i = s + j - d;
+                let mut v = 0.;
+                if j > 0 && knots[i + d] > knots[i] { v += (t - knots[i]) / (knots[i + d] - knots[i]) * b[j - 1]; }
+                if j < d && knots[i + d + 1] > knots[i + 1] { v += (knots[i + d + 1] - t) / (knots[i + d + 1] - knots[i + 1]) * b[j]; }
+                next[j] = v;
+            }
+            b = next;
+        }
+        (s - 3, b)
+    };
+    // the normal equations, the ends held by their poles
+    let mut a = vec![vec![0.; m]; m];
+    let mut r = vec![[0.; 3]; m];
+    for (&t, &p) in t.iter().zip(pts) {
+        let (i, b) = basis(t);
+        for j in 0..4 {
+            for k in 0..4 { a[i + j][i + k] += b[j] * b[k]; }
+            r[i + j] = add(r[i + j], scale(p, b[j]));
+        }
+    }
+    for (row, p) in [(0, pts[0]), (m - 1, pts[pts.len() - 1])] {
+        a[row] = vec![0.; m];
+        a[row][row] = 1.;
+        r[row] = p;
+    }
+    for c in 0..m {
+        for row in c + 1..(c + 4).min(m) {
+            let f = a[row][c] / a[c][c];
+            if f == 0. { continue; }
+            for k in c..(c + 4).min(m) { a[row][k] -= f * a[c][k]; }
+            r[row] = sub(r[row], scale(r[c], f));
+        }
+    }
+    let mut poles = vec![[0.; 3]; m];
+    for c in (0..m).rev() {
+        let mut v = r[c];
+        for k in c + 1..(c + 4).min(m) { v = sub(v, scale(poles[k], a[c][k])); }
+        poles[c] = scale(v, 1. / a[c][c]);
+    }
+    Ok(BSpline::new(3, knots, poles)?)
+}
+
+/// `spline_of`'s outline as one cubic, C2 throughout: fitted by least squares to points of it
+/// gathered towards its corners, its knots by arc length, graded from 0.05 apart at each corner,
+/// where its curvature jumps, to 2 apart; and the parameters of its corners.
+fn smooth(o: V, x: V, y: V, corners: &[Corner]) -> Result<(BSpline, Vec<f64>), String> {
+    let exact = spline_of(o, x, y, corners)?;
+    let (mut u, mut pts, mut t, mut joints) = (vec![0.], vec![exact.point(0.)], vec![0.], vec![0.]);
+    for k in 0..corners.len() - 1 {
+        for i in 1..=400 {
+            let v = k as f64 + 0.5 - 0.5 * (PI * i as f64 / 400.).cos();
+            let p = exact.point(v);
+            t.push(t[t.len() - 1] + dist(p, pts[pts.len() - 1]));
+            u.push(v);
+            pts.push(p);
+        }
+        joints.push(t[t.len() - 1]);
+    }
+    let fit = fitted(&pts, &t, &joints)?;
+    Ok((fit, joints))
+}
+
+/// The band along the gunwale, 1.7 deep under the sheer, standing out of the hull: within its
+/// outline in plan (arcs of 2.12, 320.93 and 41.01), at the bow within the reference's walls and
+/// within each side's cylinder of radius 79.2 about the bow's normal (each side its own: the
+/// reference is not quite symmetric), the rims of its outer wall rounded to 0.2. Also the band
+/// with no rounds.
+fn band() -> Result<Brep, String> {
+    let (big, mid, stern): ([f64; 2], [f64; 2], [f64; 2]) = ([-57.94942370201, -330.6868313859], [6.268561066884, 25.512539121029],
+                             [-27.05649931161, -9.120436814916]);
+    let (rb, rm): (f64, f64) = (320.92692986437, 41.01497309429);
+    let toward = |a: [f64; 2], r: f64, b: [f64; 2]| {
+        let l = (b[0] - a[0]).hypot(b[1] - a[1]);
+        [a[0] + (b[0] - a[0]) * r / l, a[1] + (b[1] - a[1]) * r / l]
+    };
+    let front = [34., mid[1] - (rm * rm - (34. - mid[0]).powi(2)).sqrt()];
+    let half = vec![([-29.17649931161, stern[1]], Some(stern)), (toward(big, rb, stern), Some(big)),
+                    (toward(big, rb, mid), Some(mid)), (front, None)];
+    let m = |c: &Corner| ([c.0[0], -c.0[1]], c.1.map(|[x, y]| [x, -y]));
+    let mut half = half;
+    half.insert(0, ([half[0].0[0], 0.], None));
+    let (x, y, z) = ([1., 0., 0.], [0., 1., 0.], [0., 0., 1.]);
+    let port: Vec<Corner> = reversed(&half).iter().map(m).collect();
+    // closed round the front by an arc of 3 tangent to both sides, past where the bow is cut
+    let nose = [mid[0] + ((rm - 3.).powi(2) - mid[1] * mid[1]).sqrt(), 0.];
+    let tip = toward(mid, rm, nose);
+    let mut to_tip = half.clone();
+    to_tip.pop();
+    to_tip.extend([(tip, Some(nose)), ([nose[0] + 3., 0.], None)]);
+    let (top, under) = (sheer(), underside());
+    let side = |c: &[Corner]| smooth([0., 0., 0.], x, z, c).map(|s| ProfileEdge::Spline(Arc::new(s.0)));
+    let ends = |a: &[Corner], b: &[Corner], k: usize| ProfileEdge::Line {
+        a: [a[k].0[0], 0., a[k].0[1]], b: [b[k].0[0], 0., b[k].0[1]] };
+    let n = top.len() - 1;
+    let section = vec![side(&top)?, ends(&top, &under, n), side(&reversed(&under))?, ends(&under, &top, 0)];
+    let section = prism(&Profile { origin: [0.; 3], normal: [0., -1., 0.], loops: vec![section],
+                                   names: Vec::new() }, -20., 20.)?;
+    let rims = |b: &Brep, s: f64| picks(b, |p, m, n| {
+        let (a, c) = (m[2] * s, n[2] * s);
+        p[1].abs() > 1e-6 && ((a > 0.4 && c.abs() < 0.4) || (c > 0.4 && a.abs() < 0.4))
+    });
+    // the outline in plan as one curve from the bow's tip round, past where the bow is cut
+    let mut round = reversed(&to_tip);
+    round.pop();
+    round.extend(to_tip.iter().map(m));
+    let (plan, _) = smooth([0., 0., 8.], x, y, &round)?;
+    let within = prism(&Profile { origin: [0., 0., 8.], normal: z, names: Vec::new(),
+                                  loops: vec![vec![ProfileEdge::Spline(Arc::new(plan))]] }, 0., 24.)?;
+    let aft = block([-40., -40., 0.], [6., 40., 40.])?;
+    let [bx, bz] = BOW_N;
+    let axis = [bx, 0., bz];
+    let centres = [[0.5250219254374002, 63.32482544083301, 18.245162074951487],
+                   [-1.604318518721385, -63.00761345551, 17.662476605839352]];
+    let carriers = centres.iter().map(|&c| op(aft.clone(), &[cylinder(add(c, scale(axis, -50.)), axis, 79.2, 100.)?],
+                                             Op::Union)).collect::<Result<Vec<_>, String>>()?;
+    let support = op(aft.clone(), &[bow_support()?], Op::Union).map_err(|e| format!("support: {e}"))?;
+    let band = op(section, &[within], Op::Common)?;
+    let band = op(band, &[support], Op::Common).map_err(|e| format!("support cut: {e}"))?;
+    let band = op(band, &carriers, Op::Common).map_err(|e| format!("carriers cut: {e}"))?;
+    if stage("band0") { return Ok(band); }
+    // each side's half, its rims rounded but along the carriers, the two sewn along y = 0
+    let on_carrier = |p: V| centres.iter().any(|&c| {
+        let d = sub(p, c);
+        (norm(sub(d, scale(axis, dot(d, axis)))) - 79.2).abs() < 1e-3
+    });
+    let mut halves = Vec::new();
+    for y in [[-50., 0.], [0., 50.]] {
+        let mut half = op(band.clone(), &[block([-50., y[0], -10.], [50., y[1], 50.])?], Op::Common)?;
+        for s in [1., -1.] {
+            let at: Vec<V> = rims(&half, s).into_iter().filter(|&p| !on_carrier(p)).collect();
+            for p in at.into_iter().rev() {
+                half = rolled(&half, &[p], 0.2)?;
+            }
+        }
+        if stage("bandhalf") { return Ok(half); }
+        halves.push(half.filter_faces(|_, f| !matches!(f.surface, cad_kernel::geom::Surface::Plane(..))));
+    }
+    let band = sewn(&halves, tolerance(60.))?;
+    Ok(band)
 }
 
 /// The side net (its mirror image for `s` = −1) as poles.
@@ -557,17 +843,48 @@ fn well() -> Result<Brep, String> {
     op(sewn(&faces, tolerance(60.))?, &[prism(&stern, 0., 18.)?], Op::Union)
 }
 
+/// The sheer seen from the side (x, z): the arc of radius 103.08 about `SHEER_C` aft, rounded to
+/// `r0` into the ramp (the plane of normal `RAMP` at `d0`), rounded to `r1` about `c1` into the bow's
+/// plane at `d1`; `lift` the offset of the arc's radius (the band's underside is 1.7 lower).
+fn contour(lift: f64, d0: f64, r0: f64, c1: [f64; 2], r1: f64, d1: f64) -> Vec<Corner> {
+    let [cx, cz] = SHEER_C;
+    let r = SHEER_R + lift;
+    let [nx, nz] = RAMP;
+    let [bx, bz] = BOW_N;
+    let gap = nx * cx + nz * cz - (d0 + r0);
+    let foot = [cx - nx * gap, cz - nz * gap];
+    let along = ((r - r0).powi(2) - gap * gap).sqrt();
+    let f = [foot[0] - nz * along, foot[1] + nx * along];
+    let k = r / (r - r0);
+    let join = [cx + (f[0] - cx) * k, cz + (f[1] - cz) * k];
+    let left = [-40., cz - (r * r - (-40. - cx).powi(2)).sqrt()];
+    let right = [40., (d1 - bx * 40.) / bz];
+    vec![(left, Some(SHEER_C)), (join, Some(f)), ([f[0] - nx * r0, f[1] - nz * r0], None),
+         ([c1[0] + nx * r1, c1[1] + nz * r1], Some(c1)), ([c1[0] + bx * r1, c1[1] + bz * r1], None),
+         (right, None)]
+}
+
+/// Everything above an open contour, across y = ±20.
+fn above(c: &[Corner]) -> Result<Brep, String> {
+    let mut all = c.to_vec();
+    all.extend([([40., 60.], None), ([-40., 60.], None)]);
+    across(&all)
+}
+
+fn stage(s: &str) -> bool { std::env::var("BENCHY_STAGE").is_ok_and(|v| v == s) }
+
 pub fn build() -> Result<Brep, String> {
-    // the hull under the band, its stem and its transom's corners rounded to 2
+    // the hull, its stem and its transom's corners rounded to 2, under the band's underside
     let deck = across(&DECK.iter().map(|&p| (p, None)).collect::<Vec<_>>())?;
-    let mut below: Vec<_> = UNDER.to_vec();
-    below.extend([([-40., -1.], None), ([40., -1.], None)]);
-    let hull = op(hull()?, &[across(&below)?], Op::Common)?;
     let corners = [hull_edge(HULL.len() - 1, 0.4, 1.), hull_edge(0, 0.4, 1.),
                    hull_edge(0, 0.4, -1.)];
-    let hull = rolled(&hull, &corners, 2.)?;
+    let hull = rolled(&hull()?, &corners, 2.)?;
+    let hull = op(hull, &[above(&underside())?], Op::Cut)?;
+    if stage("hull") { return Ok(hull); }
+    let rail = band()?;
+    if std::env::var("BENCHY_STAGE").is_ok_and(|v| v.starts_with("band")) { return Ok(rail); }
     let well = op(well()?, &[deck], Op::Common)?;
-    let boat = op(op(hull, &[band()?], Op::Union)?, &[well], Op::Cut)?;
+    let boat = op(op(hull, &[rail], Op::Union)?, &[well], Op::Cut)?;
     // the wheelhouse: its walls, their upright corners rounded to 0.5; the roof, its rims rounded
     // to 0.4; where the walls meet the roof's underside, rounded to 0.75, each round rolled along
     // its wall against the underside run on past the roof
