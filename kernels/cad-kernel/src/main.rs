@@ -23,6 +23,7 @@ mod gears;
 mod cnc;
 mod patches;
 mod params;
+mod l_outline;
 
 /// Every case file, found by `build.rs`.
 mod cases {
