@@ -707,14 +707,32 @@ fn band() -> Result<Brep, String> {
     let mut halves = Vec::new();
     for y in [[-50., 0.], [0., 50.]] {
         let mut half = op(band.clone(), &[block([-50., y[0], -10.], [50., y[1], 50.])?], Op::Common)?;
+        // each rim one run from the stern to the bow, turning across the creases at the bow: rolled
+        // once, through the first of its edges
+        let whole = named(half.clone());
+        let mut runs: Vec<V> = Vec::new();
+        let mut taken: Vec<usize> = Vec::new();
         for s in [1., -1.] {
-            let at: Vec<V> = rims(&half, s).into_iter().filter(|&p| !on_carrier(p)).collect();
-            for p in at.into_iter().rev() {
-                half = rolled(&half, &[p], 0.2)?;
+            for p in rims(&half, s).into_iter().filter(|&p| !on_carrier(p)) {
+                let e = (0..whole.edges().len()).find(|&e| {
+                    let ed = &whole.edges()[e];
+                    dist(ed.point(0.5 * (ed.t[0] + ed.t[1]), whole.vertices()), p) < 1e-9
+                });
+                if e.is_some_and(|e| taken.contains(&e)) { continue; }
+                let round = roll(&whole, p, 0.2, tolerance(whole.size()))
+                    .map_err(|e| format!("the edge at {p:?}: {e}"))?;
+                taken.extend(round.chain);
+                runs.push(p);
             }
         }
+        for p in runs.into_iter().rev() {
+            half = rolled(&half, &[p], 0.2)?;
+        }
         if stage("bandhalf") { return Ok(half); }
-        halves.push(half.filter_faces(|_, f| !matches!(f.surface, cad_kernel::geom::Surface::Plane(..))));
+        // (sewn at y = 0: each half's cut there taken off, its rounds' facets and other planes kept)
+        halves.push(half.filter_faces(|_, f| {
+            !matches!(f.surface, cad_kernel::geom::Surface::Plane(fr) if fr.z[1].abs() > 1. - 1e-12)
+        }));
     }
     let band = sewn(&halves, tolerance(60.))?;
     Ok(band)
