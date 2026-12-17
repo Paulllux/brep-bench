@@ -1,0 +1,14 @@
+import cases.util
+open LeanKernel Solid Bench
+
+namespace Bench.edit.rounded_block_top_moved_up
+
+-- All its faces but the floor go up with the top: the round with it, and the upright ones along themselves.
+def solid (_ : Unit) : Res Solid := do
+  (← (block o (vec 40 30 10)).filleted (fun p => p.y = 30 && p.z = 10) 3).edited fun (s : Surf) =>
+    .ok (some (match s with
+      | .plane n d => if ((Surf.plane zAxis 0).same s).isSome then s else .plane n (d + 6 * n.z)
+      | .cyl c a r2 => .cyl (c + vec 0 0 6) a r2
+      | _ => s))
+
+end Bench.edit.rounded_block_top_moved_up

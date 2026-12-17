@@ -1,0 +1,16 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/netrondev/leancad",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "3aececf27ece0a5e380800607c4184067236f6f5",
+   "name": "leancad",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "3aececf27ece0a5e380800607c4184067236f6f5",
+   "inherited": false,
+   "configFile": "lakefile.toml"}],
+ "name": "brep_bench_leancad",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
