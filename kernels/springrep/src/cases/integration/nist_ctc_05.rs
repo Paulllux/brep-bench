@@ -24,7 +24,7 @@
 use std::f64::consts::{FRAC_PI_2, PI, TAU};
 
 use springrep::blend::fillet;
-use springrep::boolean::{difference, half_space, intersection, union};
+use springrep::boolean::{difference, half_space, union};
 use springrep::math::{Frame, Vec2, Vec3};
 use springrep::primitive::{block, cone, cylinder};
 use springrep::profile::{NamedSegment, Profile};
@@ -136,28 +136,20 @@ fn block_and_shaft(body: Brep) -> Result<Brep, String> {
     let wing = along_x(&wing, -xw, xw, "wing")?;
     let above = block(&at([-150., -150., top]), Vec3::new(300., 300., 100.), "top").map_err(e)?;
     let wing = difference(&wing, &above).map_err(e)?;
-    // The core is the common part of a straight strip and a wider post with the R5 back.
-    // Round each on the hub before intersecting them so the rounds run past the corners
-    // and trim one another there. The front at y = −45 is inside the wing.
+    // The core's straight sides meet its R5 back. Its front at y = −45 is inside the wing.
     let (xc, yc, ra) = (2.5 * IN, -2. * IN, 5. * IN);
-    let rounded = |w: f64, y: f64, end: NamedSegment, face: &str| -> Result<Brep, String> {
-        let outline = Profile::outline(vec![
-            NamedSegment::line(p(-w, -45.), p(w, -45.), "inner"),
-            NamedSegment::line(p(w, -45.), p(w, y), "side"),
-            end,
-            NamedSegment::line(p(-w, y), p(-w, -45.), "side"),
-        ]);
-        let post = extrude(&outline, &at([0., 0., 108.]), 210., "core").map_err(e)?;
-        let post = difference(&post, &above).map_err(e)?;
-        let joined = union(&body, &post).map_err(e)?;
-        fillet(&joined, &[("turn.hub_top", face)], R, "foot").map_err(e)
-    };
-    let end = NamedSegment::line(p(xc, 90.), p(-xc, 90.), "end");
-    let sides = rounded(xc, 90., end, "core.side")?;
-    let ya = yc + (ra * ra - xw * xw).sqrt();
-    let arc = arc_to(p(0., yc), p(xw, ya), p(-xw, ya), true, "arc");
-    let rear = rounded(xw, ya, arc, "core.arc")?;
-    let core = intersection(&sides, &rear).map_err(e)?;
+    let ya = yc + (ra * ra - xc * xc).sqrt();
+    let outline = Profile::outline(vec![
+        NamedSegment::line(p(-xc, -45.), p(xc, -45.), "inner"),
+        NamedSegment::line(p(xc, -45.), p(xc, ya), "side"),
+        arc_to(p(0., yc), p(xc, ya), p(-xc, ya), true, "arc"),
+        NamedSegment::line(p(-xc, ya), p(-xc, -45.), "side"),
+    ]);
+    let core = extrude(&outline, &at([0., 0., 108.]), 210., "core").map_err(e)?;
+    let core = difference(&core, &above).map_err(e)?;
+    let core = union(&body, &core).map_err(e)?;
+    let core = fillet(&core, &[("turn.hub_top", "core.arc")], R, "back").map_err(e)?;
+    let core = fillet(&core, &[("turn.hub_top", "core.side")], R, "sides").map_err(e)?;
     let mut body = union(&body, &wing).map_err(e)?;
     // the wing's foot rounds, its front and back, then its ends, each carried on past the wing's
     // corners and trimmed where it meets the next
