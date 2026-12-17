@@ -1,0 +1,13 @@
+# The cases built by working around a feature the kernel lacks, and what that is (SPEC.md, "A
+# workaround is flagged").
+"integration/nist-ctc-01" = "no round ended on a curved wall within the time: its rounds are made before its outline is cut"
+"swept/ring-lying-flat-turned-whole" = "no sweep of a tool with a hole: its hole, which it passes over, is filled"
+"swept/ring-slid-flat-past-its-hole" = "no sweep of a tool with a hole: its hole, which it passes over, is filled"
+"swept/torus-slid-through-rod" = "no sweep of a tool with a hole: its hole, which it passes over, is filled"
+"boolean/elbow-tighter-than-its-tube" = "no turn of a region across its axis: what is past the axis is turned on its own side"
+"fillet/l-block-end-mixed-corner" = "no concave round where convex ones meet it: the concave round is drawn in the outline"
+"swept/core-drill-pushed-aslant-through-plate" = "no slide of a solid with a curved side: the tube run on along its axis through the plate"
+"swept/half-drum-swung-partway-into-ring-sector" = "no turn of a solid with a curved side: the ring its section turns in, to where its flat face stops"
+"swept/pin-swung-through-ring-sector" = "no turn of a solid with a curved side: the slab of its thickness within the ball its far corners reach"
+"swept/rounded-block-slid-aslant" = "no slide of a rounded solid: the box within it slid, then grown"
+"swept/two-beads-slid-through-rod" = "no sweep of a tool with a hole: each bead's section carried along the slide, its hole, which it passes over, filled"
