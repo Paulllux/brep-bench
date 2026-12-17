@@ -1,0 +1,20 @@
+# A curved block, the sector of the ring between radii 8 and 12 about the z axis, z from -1 to 1,
+# polar angle 0 to 60 degrees, with a notch cut by a drill turned about the z axis from -140 to
+# +30 degrees. The drill stands about the vertical through (10, 0): a cylinder of radius 1 from
+# z = -0.8 + 1/tan 59 deg up to z = 3, ended below in a cone of 118 degrees pointed at (10, 0, -0.8).
+# Sculta has no sweep of a solid. The drill is a solid of revolution about an upright axis, so every
+# circle about the z axis meets it in one arc, centred on the plane y = 0 through its axis: its
+# sweep is its section in that plane turned about the z axis from -140 to 30 degrees, with the
+# drill where it starts and where it stops (of each, only the half beyond those half-planes adds
+# anything).
+units("mm")
+zk = -0.8 + 1 / tan(59 * pi / 180)
+def _wedge(a, b, h) = box(100, 50, h, at=(0, 25, 0)) | rot(0, 0, a)
+  | intersect(box(100, 50, h, at=(0, -25, 0)) | rot(0, 0, b))
+_block = pipe(12, 8, 2, segs=128) | intersect(_wedge(0, 60, 4))
+_drill = revolve([(0, -0.8), (1, zk), (1, 3), (0, 3)], segs=128) | move(10, 0, 0)
+_section = revolve([(9, zk), (10, -0.8), (11, zk), (11, 3), (9, 3), (9, zk)], segs=128)
+part = _block
+  | cut(_section | intersect(_wedge(-140, 30, 10)))
+  | cut(_drill | rot(0, 0, -140) | intersect(_wedge(-230, -140, 10)))
+  | cut(_drill | rot(0, 0, 30) | intersect(_wedge(30, 120, 10)))

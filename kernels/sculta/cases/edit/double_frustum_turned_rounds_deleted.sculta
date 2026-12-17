@@ -1,0 +1,11 @@
+# Two cone frustums base to base, the upper made turned two radians about the axis, their rounded
+# ridge deleted: the two cones meet again. Two cone frustums on the z axis made as one solid: the
+# first widening from radius 3 at z = 0 to radius 5 at z = 4, the second narrowing from radius 5
+# at z = 4 to radius 2 at z = 8. Their ridge, the circle of radius 5 at z = 4 where the two cones
+# meet, is rounded to radius 1: the round is a piece of a torus tangent to both cones.
+#
+# Refused: Sculta has no face deletion. It cannot take faces out of a solid and close the gap they
+# leave by running the faces round them on along their own surfaces until they meet; its only face
+# edits are extrude and inset, which push selected faces out or in and wall their boundary with
+# new flat faces. Building the edited result from scratch instead would skip the edit the case is
+# about.

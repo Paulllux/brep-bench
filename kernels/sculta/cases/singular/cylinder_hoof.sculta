@@ -1,0 +1,7 @@
+# A cylinder of radius 5 on the z axis from z = -1 to 10, keeping the part above z = 0 and below
+# the plane z = x tan 30 degrees: a block cuts away what is below z = 0, and another, tilted 30
+# degrees about y so its face lies on the slanting plane, what is above it.
+units("mm")
+part = cyl(5, 11, segs=128, z0=-1)
+  | cut(box(20, 20, 10, at=(0, 0, -5)))
+  | cut(box(40, 40, 40, at=(-20 * sin(30 * pi / 180), 0, 20 * cos(30 * pi / 180)), rot=(0, -30, 0)))

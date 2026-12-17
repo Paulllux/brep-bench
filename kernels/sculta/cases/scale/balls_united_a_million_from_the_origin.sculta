@@ -1,0 +1,5 @@
+# A ball of radius 5 about (600000, -800000, 0) and a ball of radius 4 about (600002, -799997, 6),
+# united.
+units("mm")
+part = sphere(5, segs=96, at=(600000, -800000, 0))
+  | add(sphere(4, segs=96, at=(600002, -799997, 6)))

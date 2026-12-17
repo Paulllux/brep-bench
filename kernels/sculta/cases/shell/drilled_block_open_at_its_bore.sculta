@@ -1,0 +1,9 @@
+# The block from the origin to (20, 20, 10) with a hole of radius 3 bored through it along the
+# line x = 10, y = 10, shelled inward to a wall 1 thick, open at the bore. Sculta's shell() opens
+# only the top, so the cavity is cut as the shell describes it: the six faces moved 1 inward bound
+# the box from (1, 1, 1) to (19, 19, 9), which runs out into the bore.
+units("mm")
+t = 1
+part = box(20, 20, 10, at=(10, 10, 5))
+  | cut(cyl(3, 12, segs=128, at=(10, 10, 5)))
+  | cut(box(20 - 2 * t, 20 - 2 * t, 10 - 2 * t, at=(10, 10, 5)))

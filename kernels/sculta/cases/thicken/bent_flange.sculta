@@ -1,0 +1,8 @@
+# The sheet-metal profile (-10, 0) to (0, 0), the quarter circle of radius 2 about (0, 2) to
+# (2, 2), and up to (2, 12) in the xz plane, swept from y = 0 to 8, thickened by 1 outside its
+# bend: the floor's slab from z = -1 to 0, the quarter annulus between radii 2 and 3 about the
+# bend's axis, and the wall's slab from x = 2 to 3.
+units("mm")
+part = box(10, 8, 1, at=(-5, 4, -0.5))
+  | add(pipe(3, 2, 8, segs=128, axis=y, at=(0, 4, 2)) | intersect(box(3, 10, 3, at=(1.5, 4, 0.5))))
+  | add(box(1, 8, 10, at=(2.5, 4, 7)))

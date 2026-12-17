@@ -1,0 +1,10 @@
+# Two solid cylinders of radius 7.5 and length 30, united: the first on the z axis from z = -15
+# to 15; the second's axis from (-10, -8, 5), 30 along the direction (6, 3, -1). The second is
+# a cylinder along z turned so its axis points along (6, 3, -1) and centred 15 along it.
+units("mm")
+_n = sqrt(46)
+_tilt = acos(-1 / _n) * 180 / pi
+_turn = atan2(3, 6) * 180 / pi
+part = cyl(7.5, 30, segs=128)
+  | add(cyl(7.5, 30, segs=128, rot=(0, _tilt, _turn),
+            at=(-10 + 15 * 6 / _n, -8 + 15 * 3 / _n, 5 - 15 / _n)))

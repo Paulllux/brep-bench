@@ -1,0 +1,7 @@
+# A cube of side 10 from the origin, the edge where x = 10 meets y = 10 chamfered with a distance
+# growing along it on the face x = 10, from 1 to 3, and 2 on the face y = 10: the chamfer is the
+# hyperbolic paraboloid ruled by the horizontal lines between two skew lines.
+
+# Refused: Sculta's bevel has one width along an edge, and Sculta has no warped ruled surface: a
+# loft between the cube's top and bottom sections splits the chamfer's skew quadrilateral into two
+# flat triangles, not the hyperbolic paraboloid through it.

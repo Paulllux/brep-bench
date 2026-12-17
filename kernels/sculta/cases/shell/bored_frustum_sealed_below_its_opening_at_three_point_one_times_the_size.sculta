@@ -1,0 +1,17 @@
+# The bored frustum of shell/bored-frustum-sealed-below-its-opening with every length 3.1 times
+# as long: from the disk of radius 18.6 at z = 0 to the disk of radius 9.3 at z = 12.4 (sin a =
+# 3/5), bored through by a hole of radius 3.1, shelled inward to a wall 3.1 thick, open at its
+# top; the moved faces close on one another below the top. Sculta's shell() on a curved solid
+# offsets its facets' vertices, so the cavity is made as the shell describes it: the region inside
+# the side moved 3.1 inward (its apex 3.1/sin a lower), above the base moved up to z = 3.1 and
+# outside the bore moved 3.1 outward, the cylinder of radius 6.2.
+units("mm")
+s = 3.1
+t = s
+apex = 8 * s - t * 5 / 3
+_inside = cone(0.75 * apex, 0, apex, segs=128, z0=0)
+  | intersect(cyl(10 * s, 10 * s, segs=128, z0=t))
+  | cut(cyl(s + t, 12 * s, segs=128, z0=-s))
+part = cone(6 * s, 3 * s, 4 * s, segs=128, z0=0)
+  | cut(cyl(s, 6 * s, segs=128, z0=-s))
+  | cut(_inside)

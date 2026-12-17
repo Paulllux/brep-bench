@@ -1,0 +1,11 @@
+# A plate from the origin to (40, 30, 6), all twelve edges rounded to radius 3 in one operation:
+# every ball of radius 3 inside the plate, the 34 x 24 rectangle at z = 3 grown by 3: the block
+# over it, a cylinder of radius 3 along each of its four sides and a ball on each corner.
+units("mm")
+r = 3
+a = 40 - 2 * r
+b = 30 - 2 * r
+part = union([box(a, b, 2 * r, at=(20, 15, r)),
+  cyl(r, a, segs=128, axis=x, at=(20, r, r)), cyl(r, a, segs=128, axis=x, at=(20, 30 - r, r)),
+  cyl(r, b, segs=128, axis=y, at=(r, 15, r)), cyl(r, b, segs=128, axis=y, at=(40 - r, 15, r)),
+  sphere(r, at=(r, r, r)), sphere(r, at=(40 - r, r, r)), sphere(r, at=(r, 30 - r, r)), sphere(r, at=(40 - r, 30 - r, r))])

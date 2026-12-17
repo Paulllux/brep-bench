@@ -1,0 +1,11 @@
+# A cube of side 10 between the origin and (10, 10, 10), all twelve of its edges chamfered with
+# the same distance 2 on both of their faces, the three chamfers at each corner mitered, meeting in
+# a point: the cube cut by the twelve chamfer planes, x + y <= 18 for the edge from (10, 10, 0) to
+# (10, 10, 10) and the others likewise, each set of four the sides of a square prism about the
+# cube's center turned 45 degrees about an axis.
+units("mm")
+s = 8 * sqrt(2)
+part = box(10, 10, 10, at=(5, 5, 5))
+  | intersect(box(s, s, 30, at=(5, 5, 5), rot=(0, 0, 45)))
+  | intersect(box(30, s, s, at=(5, 5, 5), rot=(45, 0, 0)))
+  | intersect(box(s, 30, s, at=(5, 5, 5), rot=(0, 45, 0)))

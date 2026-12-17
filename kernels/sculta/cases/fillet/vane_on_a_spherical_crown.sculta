@@ -1,0 +1,6 @@
+# A disc with a spherical crown and an obround vane standing on it, the loop where the vane meets
+# the crown rounded to radius 2.
+#
+# Refused: Sculta has no rolling-ball fillet between a curved face and another; the blend between
+# the vane and the sphere (its sections leaning, no torus or cylinder) has no primitive to compose
+# it from.

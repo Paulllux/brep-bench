@@ -1,0 +1,6 @@
+# The solid prolate spheroid (x^2 + y^2)/9 + z^2/36 <= 1, hollowed to a closed wall 1 thick.
+#
+# Refused: Sculta has no ellipsoid: a sphere scaled unequally along its axes is a polyhedron of
+# planar facets (its STEP writer lifts only spheres, cylinders, cones, tori and planes), and
+# neither the spheroid's surface nor its inward offset, which is not an ellipsoid, can be made
+# exactly; its shell() on a curved solid moves the facets' vertices along their normals.

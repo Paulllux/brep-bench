@@ -1,0 +1,7 @@
+# A cylinder of radius 3 about the z axis from z = -10 up to the plane z = x tan 45 deg, grown by
+# 2.5: every point within 2.5 of it.
+#
+# Refused: Sculta has no offset of a solid. The grown solid's face about the elliptic edge, where
+# the slanted top meets the side, is a canal surface, the envelope of balls of radius 2.5 along an
+# ellipse; Sculta has no ellipse, and sweeps a ball only along a polyline (tube, sweep), as
+# facets, so it cannot make that face.

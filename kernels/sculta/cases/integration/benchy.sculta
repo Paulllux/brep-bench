@@ -1,0 +1,7 @@
+# #3DBenchy, the reference solid of benchy.step.gz: 1385 faces, among them 361 B-spline surfaces
+# and 506 surfaces of extrusion.
+#
+# Refused: Sculta has no free-form surface: no B-spline or NURBS surface and no surface of
+# extrusion of a curve (its loft and sweep join polygons with flat facets, and extrude2d takes
+# polygons only). Its exact surfaces are only planes, cylinders, cones, spheres and tori, so the
+# hull's 867 free-form faces cannot be made; nor can it import the STEP file (load reads meshes).

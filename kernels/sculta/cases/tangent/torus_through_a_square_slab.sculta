@@ -1,0 +1,5 @@
+# A solid torus about z, tube middle radius 10 and tube radius 3 (turned 45 degrees about z),
+# united with the slab from (-13, -13, -1) to (13, 13, 1).
+units("mm")
+part = torus(10, 3, segs=128, rot=(0, 0, 45))
+  | add(box(26, 26, 2))

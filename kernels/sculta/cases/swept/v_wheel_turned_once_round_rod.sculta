@@ -1,0 +1,8 @@
+# A rod, the cylinder of radius 5 about the z axis from z = 0 to 20, grooved all round by a wheel
+# with a sharp 60-degree V rim, its axis through (14, 0, 10) leaning 20 degrees across the turn,
+# turned once about the z axis.
+#
+# Refused: the groove is the solid of revolution of the leaning wheel's shadow on a half-plane
+# through the z axis, whose outline is made of envelope curves of its conical flanks, none of its
+# circles. Sculta has no sweep of a solid, and its revolve takes only a polyline profile: a
+# sampled outline, computed outside it, would turn into a ring of cones.

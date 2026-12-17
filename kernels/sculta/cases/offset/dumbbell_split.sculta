@@ -1,0 +1,22 @@
+# A dumbbell-shaped plate, its outline the polygon through (0, 0), (10, 0), (10, 4), (14, 4),
+# (14, 0), (24, 0), (24, 10), (14, 10), (14, 6), (10, 6), (10, 10) and (0, 10), extruded 6 along
+# +z, shrunk by 1.5: every point at least 1.5 from its boundary. The neck disappears, leaving two
+# bodies, both kept, each with a small bulge toward the lost neck bounded by arcs of radius 1.5
+# about the neck's corners.
+#
+# Sculta has no offset of a solid. A point of a solid is at least d from its outside exactly when
+# it is more than d from every face, edge and corner of it, so the shrunk solid is the solid less
+# the slab of each face moved d inward and, at each concave edge (whose two faces' slabs leave a
+# gap there), the cylinder of radius d about it, built here.
+units("mm")
+d = 1.5
+h = 6
+_outline = [(0, 0), (10, 0), (10, 4), (14, 4), (14, 0), (24, 0), (24, 10), (14, 10), (14, 6), (10, 6), (10, 10), (0, 10)]
+# the sides along x, (x0, x1, y), and along y, (x, y0, y1); each side's slab straddles it
+_xsides = [(0, 10, 0), (10, 14, 4), (14, 24, 0), (14, 24, 10), (10, 14, 6), (0, 10, 10)]
+_ysides = [(10, 0, 4), (14, 0, 4), (24, 0, 10), (14, 6, 10), (10, 6, 10), (0, 0, 10)]
+_concave = [(10, 4), (14, 4), (14, 6), (10, 6)]
+part = extrude2d(_outline, d, h - d)
+  | cut([box(x1 - x0, 2*d, h, at=((x0 + x1)/2, y, h/2)) for (x0, x1, y) in _xsides])
+  | cut([box(2*d, y1 - y0, h, at=(x, (y0 + y1)/2, h/2)) for (x, y0, y1) in _ysides])
+  | cut([cyl(d, h, segs=64, at=(x, y, h/2)) for (x, y) in _concave])

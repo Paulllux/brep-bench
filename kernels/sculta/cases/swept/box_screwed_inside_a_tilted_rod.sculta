@@ -1,0 +1,8 @@
+# The rod and sealed helical tunnel of swept/box-screwed-inside-a-rod turned rigidly so that the
+# rod's axis is along (1, 2, 2)/3: a rod of radius 5 from the origin to 20w, hollowed by a unit
+# cube screwed two turns about its axis, rising 4 a turn.
+#
+# Refused: Sculta has no helical sweep: it has no helix curve, no screw motion and no sweep of a
+# solid, so it cannot carry the box along a screw. Its thread() is a faceted shaft of its own
+# trapezoidal profile, and sweep() or tube() along a sampled helix give flat facets, not the
+# helicoidal and screw-swept surfaces the tunnel is bounded by.

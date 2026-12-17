@@ -1,0 +1,8 @@
+# The plate from (-30, -30, 0) to (30, 30, 4) with a hole of radius 20 drilled through it along
+# the z axis, grown by 20, the hole's radius: every point within 20 of it.
+#
+# Refused: Sculta has no offset of a solid, and the grown solid's surface dimpling over each end
+# of the hole is the horn torus of tube radius 20 about a circle of radius 20: points within 20 of
+# that circle, a tube as wide as its circle. Sculta's torus needs its tube radius less than its
+# circle's (r < R), and turning an arc about the axis gives only a ring of cones, facets; so
+# Sculta cannot make that face.

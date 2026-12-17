@@ -1,0 +1,35 @@
+# A block, the box from (-10, -10, -10) to (40, 40, 0), with a groove cut into its top by a
+# bull-nose mill whose upright axis runs from (0, 0) along x to (20, 0), turns a quarter turn
+# about the vertical through (20, 10) to (30, 10), and runs along y to (30, 30). The mill is a
+# cylinder of radius 2 from z = -1 up to 5, a flat bottom of radius 1.5 at z = -1.5, and between
+# them a quarter of the torus of tube radius 0.5 about the circle of radius 1.5 at z = -1.
+# Sculta has no sweep of a solid. The mill is a solid of revolution about an upright axis, so slid
+# level it sweeps its section through its axis square to the slide carried along (boxes, and
+# quarter cylinders for the round), and turned about a parallel axis it sweeps that section
+# turned (rings, and quarter tori for the round) between the half-planes where the turn starts
+# and stops. The path is tangent at its joins, where the mill lies within those pieces; at the
+# path's two ends the half of the mill beyond the last piece is added. The pieces abut.
+units("mm")
+def _wedge(a, b, h) = box(100, 50, h, at=(0, 25, 0)) | rot(0, 0, a)
+  | intersect(box(100, 50, h, at=(0, -25, 0)) | rot(0, 0, b))
+_mill = cyl(2, 6, segs=96, z0=-1)
+  | add(cyl(1.5, 0.5, segs=96, z0=-1.5))
+  | add(torus(1.5, 0.5, segs=96, rings=48, at=(0, 0, -1)) | intersect(pipe(2.5, 1.5, 0.5, segs=96, z0=-1.5)))
+# the mill slid along x from x = 0 to x = 20
+_slide = box(20, 4, 6, at=(10, 0, 2))
+  | add(box(20, 3, 0.5, at=(10, 0, -1.25)))
+  | add(cyl(0.5, 20, segs=96, axis=x, at=(10, 1.5, -1)) | intersect(box(20, 0.5, 0.5, at=(10, 1.75, -1.25))))
+  | add(cyl(0.5, 20, segs=96, axis=x, at=(10, -1.5, -1)) | intersect(box(20, 0.5, 0.5, at=(10, -1.75, -1.25))))
+# the mill turned a quarter turn about the vertical through (20, 10), from (20, 0) to (30, 10)
+_turn = pipe(12, 8, 6, segs=96, z0=-1)
+  | add(pipe(11.5, 8.5, 0.5, segs=96, z0=-1.5))
+  | add(torus(11.5, 0.5, segs=96, rings=48, at=(0, 0, -1)) | intersect(pipe(12.5, 11.5, 0.5, segs=96, z0=-1.5)))
+  | add(torus(8.5, 0.5, segs=96, rings=48, at=(0, 0, -1)) | intersect(pipe(8.5, 7.5, 0.5, segs=96, z0=-1.5)))
+  | intersect(_wedge(-90, 0, 20))
+  | move(20, 10, 0)
+part = box(50, 50, 10, at=(15, 15, -5))
+  | cut(_slide)
+  | cut(_turn)
+  | cut(_slide | rot(0, 0, 90) | move(30, 10, 0))
+  | cut(_mill | intersect(box(10, 10, 10, at=(-5, 0, 0))))
+  | cut(_mill | intersect(box(10, 10, 10, at=(0, 5, 0))) | move(30, 30, 0))

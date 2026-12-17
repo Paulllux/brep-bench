@@ -1,0 +1,6 @@
+# A prism from z = 0 to 10 on a closed uniform periodic cubic B-spline of twelve control points,
+# a peanut with a waist 0.5 wide.
+
+# Refused: Sculta's `extrude2d` takes only polygons; `nurbs()` samples the B-spline into points,
+# so the prism's side would be flat facets, not the spline's single smooth face (Sculta has no
+# spline surface: only planes, cylinders, cones, spheres and tori).

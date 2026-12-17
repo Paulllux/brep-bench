@@ -1,0 +1,5 @@
+# A ball of radius 50000 about the origin and a ball of radius 40000 about (20000, 30000, 60000),
+# united.
+units("mm")
+part = sphere(50000, segs=96)
+  | add(sphere(40000, segs=96, at=(20000, 30000, 60000)))

@@ -1,0 +1,8 @@
+# A solid torus about the z axis, its tube of radius 3 about a middle circle of radius 10,
+# shrunk by 1.5: every point at least 1.5 from its outside.
+#
+# Sculta has no offset of a solid. The torus's surface moved d inward along its normals is the
+# tube of radius 3 - d about the same middle circle, so the shrunk solid is that torus.
+units("mm")
+d = 1.5
+part = torus(10, 3 - d, segs=96, rings=48)

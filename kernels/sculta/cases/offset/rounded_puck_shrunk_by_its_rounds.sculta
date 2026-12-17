@@ -1,0 +1,10 @@
+# A puck, the cylinder of radius 6 on the z axis from z = 0 to z = 10 with both its circular
+# edges rounded to radius 2, shrunk by 2: every point at least 2 from its outside.
+#
+# Sculta has no offset of a solid. As the case shows, the puck is the cylinder of radius 4 from
+# z = 2 to z = 8 grown by 2 (its rounds are that cylinder's rims grown), and shrinking by 2,
+# exactly the rounds' radius, leaves no round: the result is the plain cylinder with its side
+# moved 2 in from radius 6 and its ends 2 in from z = 0 and z = 10, its edges sharp.
+units("mm")
+d = 2
+part = cyl(6 - d, 10 - 2*d, segs=96, z0=d)

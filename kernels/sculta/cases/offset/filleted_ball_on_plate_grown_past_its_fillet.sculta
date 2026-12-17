@@ -1,0 +1,14 @@
+# A plate, the cylinder of radius 8 on the z axis from z = -2 to z = 0, joined to the ball of
+# radius 3 about (0, 0, 1), the concave edge where they meet filleted to radius 1; grown by 2:
+# every point within 2 of it.
+#
+# Sculta has no offset of a solid. As the case shows, the fillet grown by more than its radius
+# leaves nothing of its own: the filleted solid lies between the sharp plate and ball and those
+# closed by the fillet's radius, which grow alike, so the result is the sharp plate and ball
+# grown by 2. Growing distributes over a union: the plate grown (its side and ends moved out
+# 2, tori of tube radius 2 about its rims) joined to the ball grown to radius 3 + 2.
+units("mm")
+d = 2
+def grown_cyl(r, z0, z1, d) = [cyl(r + d, z1 - z0, segs=96, z0=z0), cyl(r, z1 - z0 + 2*d, segs=96, z0=z0 - d),
+    torus(r, d, segs=96, rings=48, at=(0, 0, z0)), torus(r, d, segs=96, rings=48, at=(0, 0, z1))]
+part = union(grown_cyl(8, -2, 0, d) + [sphere(3 + d, segs=96, at=(0, 0, 1))])

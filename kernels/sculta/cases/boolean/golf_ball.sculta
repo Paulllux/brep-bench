@@ -1,0 +1,17 @@
+# A ball of radius 10 centred on the origin with 62 dimples, each cut by a ball of radius 1.2
+# whose centre is 10.6 from the origin toward a vertex, an edge's midpoint or a face's centre of
+# the icosahedron with vertices (0, +-1, +-phi), (+-1, +-phi, 0) and (+-phi, 0, +-1). Up to
+# length, those directions are: the 12 vertices; the 30 edge midpoints, (+-1, 0, 0) and its
+# cyclic turns and (+-phi^2, +-phi, +-1) and its cyclic turns; the 20 face centres,
+# (+-1, +-1, +-1) and (+-phi^2, +-1, 0) and its cyclic turns. The small balls keep their poles on
+# the vertical through their centres; all 62 are cut in one batched cut.
+units("mm")
+_f = (1 + sqrt(5)) / 2
+def _p(x, y, z) = (10.6 * x / sqrt(x*x + y*y + z*z), 10.6 * y / sqrt(x*x + y*y + z*z), 10.6 * z / sqrt(x*x + y*y + z*z))
+_s2 = [(1, 1), (1, -1), (-1, 1), (-1, -1)]
+_s3 = [(1, 1, 1), (1, 1, -1), (1, -1, 1), (1, -1, -1), (-1, 1, 1), (-1, 1, -1), (-1, -1, 1), (-1, -1, -1)]
+_vertices = [_p(0, a, b * _f) for (a, b) in _s2] + [_p(a, b * _f, 0) for (a, b) in _s2] + [_p(b * _f, 0, a) for (a, b) in _s2]
+_edges = [_p(1, 0, 0), _p(-1, 0, 0), _p(0, 1, 0), _p(0, -1, 0), _p(0, 0, 1), _p(0, 0, -1)] + [_p(a * _f * _f, b * _f, c) for (a, b, c) in _s3] + [_p(c, a * _f * _f, b * _f) for (a, b, c) in _s3] + [_p(b * _f, c, a * _f * _f) for (a, b, c) in _s3]
+_faces = [_p(a, b, c) for (a, b, c) in _s3] + [_p(a * _f * _f, b, 0) for (a, b) in _s2] + [_p(0, a * _f * _f, b) for (a, b) in _s2] + [_p(b, 0, a * _f * _f) for (a, b) in _s2]
+part = sphere(10, segs=96)
+  | cut(sphere(1.2, segs=32), at=_vertices + _edges + _faces)

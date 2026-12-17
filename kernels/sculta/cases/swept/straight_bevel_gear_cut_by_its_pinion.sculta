@@ -1,0 +1,8 @@
+# A bevel gear blank with one tooth space cut by a straight-sided pinion tooth turning in mesh
+# with it, shafts square and meeting at the origin: the tooth turns by t about the x axis and the
+# blank by -t/2 about the z axis.
+#
+# Refused: the space's flanks are cones with apex at the origin over a spherical envelope curve
+# (the envelope of a great-circle arc under the two turns), none of Sculta's surfaces: Sculta's
+# exact surfaces are only planes, cylinders, cones, spheres and tori (its cones are circular).
+# Sculta has no sweep of a solid.

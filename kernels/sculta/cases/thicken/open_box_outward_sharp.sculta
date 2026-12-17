@@ -1,0 +1,5 @@
+# The floor and four walls of the cube from the origin to (10, 10, 10), with no top, thickened
+# by 1 out of the cube, the edges kept sharp: the cube with its top face opened, solidified 1
+# outward.
+units("mm")
+part = box(10, 10, 10, at=(5, 5, 5)) | solidify(1, offset=1, open_top=true)

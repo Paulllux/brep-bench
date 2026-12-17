@@ -1,0 +1,27 @@
+# The plate from (0, 0, -15) to (120, 90, 0), less everything a flat end mill of radius 3 (a
+# cylinder 20 long from its tip, held upright) passes through as its tip runs round the cross
+# through (45, 10), (75, 10), (75, 30), (100, 30), (100, 60), (75, 60), (75, 80), (45, 80),
+# (45, 60), (20, 60), (20, 30), (45, 30), its corners rounded to radius 6, in laps at z = -3, -6
+# and -9.
+#
+# Sculta has no sweep of a solid, so the mill's sweep is built from its pieces: the cylinder slid
+# along a straight side is the box 6 wide over the side (with the cylinder at each end); turned
+# a quarter round a corner's centre it is a quarter of the ring from 3 to 9 about that centre
+# (with the cylinder at each end). The ends' cylinders lie within the neighbouring pieces, the
+# path being smooth, and the laps at z = -3 and -6 and the plunges and the rise within the lap at
+# z = -9, so the cut is the deepest lap's pieces, from the tip at z = -9 to 20 above it.
+units("mm")
+r = 3
+z = -9
+L = 20
+def hslide(x0, x1, y) = box(x1 - x0, 2 * r, L, at=((x0 + x1) / 2, y, z + L / 2))
+def vslide(x, y0, y1) = box(2 * r, y1 - y0, L, at=(x, (y0 + y1) / 2, z + L / 2))
+def turn(cx, cy, sx, sy) = pipe(6 + r, 6 - r, L, segs=128, at=(cx, cy, z + L / 2))
+  | intersect(box(10, 10, L + 2, at=(cx + 5 * sx, cy + 5 * sy, z + L / 2)))
+_sides = [hslide(51, 69, 10), vslide(75, 16, 24), hslide(81, 94, 30), vslide(100, 36, 54),
+    hslide(81, 94, 60), vslide(75, 66, 74), hslide(51, 69, 80), vslide(45, 66, 74),
+    hslide(26, 39, 60), vslide(20, 36, 54), hslide(26, 39, 30), vslide(45, 16, 24)]
+_corners = [turn(51, 16, -1, -1), turn(69, 16, 1, -1), turn(81, 24, -1, 1), turn(94, 36, 1, -1),
+    turn(94, 54, 1, 1), turn(81, 66, -1, -1), turn(69, 74, 1, 1), turn(51, 74, -1, 1),
+    turn(39, 66, 1, -1), turn(26, 54, -1, 1), turn(26, 36, -1, -1), turn(39, 24, 1, 1)]
+part = box(120, 90, 15, at=(60, 45, -7.5)) | cut(_sides + _corners)

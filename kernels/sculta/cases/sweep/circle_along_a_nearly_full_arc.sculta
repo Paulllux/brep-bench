@@ -1,0 +1,9 @@
+# A circle of radius 2 swept square to 350 degrees of the arc of radius 10 about the z axis, from
+# (10, 0, 0) anticlockwise, its ends flat: the solid torus (tube radius 2 about the circle of radius
+# 10) less the 10-degree wedge between the half-planes through the z axis at 350 and 0 degrees,
+# the wedge the common part of the half-spaces y <= 0 and above the plane at 350 degrees. (72
+# segments round the torus put both cut planes on its rings.)
+units("mm")
+_wedge = box(40, 40, 10, at=(0, -20, 0))
+  | intersect(box(40, 40, 10, at=(0, 20, 0)) | rot(0, 0, -10))
+part = torus(10, 2, segs=72, rings=48) | cut(_wedge)

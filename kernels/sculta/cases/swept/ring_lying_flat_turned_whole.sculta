@@ -1,0 +1,14 @@
+# The solid a ring fills as it is turned a whole turn about an upright line beside it: a torus
+# about the vertical line through (8, 0), the circle through its tube's centers of radius 3 and its
+# tube of radius 1, centered on z = 0, turned once about the z axis.
+#
+# Sculta has no sweep of a solid, so the sweep is built by elementary geometry. A whole turn sweeps
+# the solid of revolution of the ring's shadow on a half-plane through the z axis. The ring's slice
+# at height z is an annulus about (8, 0) of radii 3 -+ w (w = sqrt(1 - z^2)), whose points lie from
+# 5 - w to 11 + w from the axis: the shadow is the band |z| <= 1 between 5 and 11 out, ended by half
+# discs of radius 1, and turned it is the flat ring between radii 5 and 11 with a torus of tube
+# radius 1 along each of its walls.
+units("mm")
+part = pipe(11, 5, 2, segs=96, z0=-1)
+  | add(torus(5, 1, segs=96, rings=48))
+  | add(torus(11, 1, segs=96, rings=48))

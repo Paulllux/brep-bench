@@ -1,0 +1,12 @@
+# A heat sink milled from the block from the origin to (60, 40, 14) by channels cut down to
+# z = 4: first those along y, clearing x from 0 to 1, from 4i + 3 to 4i + 5 (i = 0..13) and from
+# 59 to 60; then those along x, clearing y from 0 to 1, from 4j + 3 to 4j + 5 (j = 0..8) and from
+# 39 to 40. The channel tools run past the block's sides and top.
+units("mm")
+part = box(60, 40, 14, at=(30, 20, 7))
+  | cut(box(1, 42, 11), at=[(0.5, 20, 9.5)])
+  | cut(box(2, 42, 11), at=[(x, 20, 9.5) for x in [4 * i + 4 for i in range(14)]])
+  | cut(box(1, 42, 11), at=[(59.5, 20, 9.5)])
+  | cut(box(62, 1, 11), at=[(30, 0.5, 9.5)])
+  | cut(box(62, 2, 11), at=[(30, y, 9.5) for y in [4 * j + 4 for j in range(9)]])
+  | cut(box(62, 1, 11), at=[(30, 39.5, 9.5)])

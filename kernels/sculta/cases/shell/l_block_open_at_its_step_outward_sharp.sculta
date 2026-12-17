@@ -1,0 +1,10 @@
+# An L-shaped block, its outline the polygon through (0, 0), (20, 0), (20, 20), (15, 20), (15, 5)
+# and (0, 5), extruded 20 along +z, shelled outward to a wall 1 thick, open at the face y = 5, its
+# edges kept sharp. Sculta's shell() works inward only, so the wall is made as the shell
+# describes it: the faces other than the opening moved 1 outward bound the polygon through
+# (-1, -1), (21, -1), (21, 21), (14, 21), (14, 5) and (-1, 5), from z = -1 to z = 21, cut off by
+# the opening's plane where the opening is, and the block is taken out of it.
+units("mm")
+t = 1
+part = extrude2d([(-1, -1), (21, -1), (21, 21), (14, 21), (14, 5), (-1, 5)], -t, 20 + t)
+  | cut(extrude2d([(0, 0), (20, 0), (20, 20), (15, 20), (15, 5), (0, 5)], 0, 20))

@@ -1,0 +1,6 @@
+# The side of the cone frustum about the z axis from radius 6 at z = 0 to 3 at z = 4, thickened
+# by 1 along its normal away from the axis: its section through the axis, the rectangle with
+# corners (6, 0), (6.8, 0.6), (3.8, 4.6), (3, 4) as (distance from the axis, z), turned about the
+# axis as a closed loop.
+units("mm")
+part = revolve([(6, 0), (6.8, 0.6), (3.8, 4.6), (3, 4), (6, 0)], segs=128)

@@ -1,0 +1,46 @@
+# The solid a rounded block fills as it slides along a straight line without turning: everything
+# within 1 of the box from (1, 1, 1) to (9, 5, 3) (the box from the origin to (10, 6, 4) with every
+# edge and corner rounded to radius 1), slid along (8, 5, 3).
+#
+# Sculta has no sweep of a solid and no offset by a ball, so the sweep is built by elementary
+# geometry: it is everything within 1 of the core box slid, a convex polyhedron P (the core at each
+# end and each of its faces slid along the line). Within 1 of P is P with: the rounded block at each
+# end (the slabs on its end faces, the cylinders on its edges and the balls on its corners); the
+# slab of half-thickness 1 on each of the six parallelograms the core's silhouette edges sweep (the
+# edges between a face the slide leaves and a face it meets); and the cylinder of radius 1 each of
+# the six silhouette corners sweeps along the line. The parallelepipeds are unit cubes carried by
+# Sculta's lattice deform onto their eight corners (an affine map, so their faces stay flat).
+units("mm")
+dx = 8
+dy = 5
+dz = 3
+dl = sqrt(dx * dx + dy * dy + dz * dz)
+# the rounded block: everything within 1 of the box [1,9]x[1,5]x[1,3]
+_rounded = box(10, 4, 2, at=(5, 3, 2))
+  | add(box(8, 6, 2, at=(5, 3, 2)))
+  | add(box(8, 4, 4, at=(5, 3, 2)))
+  | add([cyl(1, 8, segs=64, axis=x, at=(5, y, z)) for (y, z) in [(1, 1), (5, 1), (1, 3), (5, 3)]])
+  | add([cyl(1, 4, segs=64, axis=y, at=(x, 3, z)) for (x, z) in [(1, 1), (9, 1), (1, 3), (9, 3)]])
+  | add([cyl(1, 2, segs=64, at=(x, y, 2)) for (x, y) in [(1, 1), (9, 1), (1, 5), (9, 5)]])
+  | add([sphere(1, segs=64, rings=32, at=(x, y, z)) for (x, y, z) in [(1, 1, 1), (9, 1, 1), (1, 5, 1), (9, 5, 1), (1, 1, 3), (9, 1, 3), (1, 5, 3), (9, 5, 3)]])
+# the parallelepiped on the corner o with edges u, v, w
+def _ppd(ox, oy, oz, ux, uy, uz, vx, vy, vz, wx, wy, wz) = box(1, 1, 1) | deform("lattice", corners=[(ox, oy, oz), (ox + ux, oy + uy, oz + uz), (ox + vx, oy + vy, oz + vz), (ox + ux + vx, oy + uy + vy, oz + uz + vz), (ox + wx, oy + wy, oz + wz), (ox + ux + wx, oy + uy + wy, oz + uz + wz), (ox + vx + wx, oy + vy + wy, oz + vz + wz), (ox + ux + vx + wx, oy + uy + vy + wy, oz + uz + vz + wz)])
+# the core box's faces slid along the line
+_core = _ppd(1, 1, 1, 0, 4, 0, 0, 0, 2, dx, dy, dz) | add(_ppd(9, 1, 1, 0, 4, 0, 0, 0, 2, dx, dy, dz))
+  | add(_ppd(1, 1, 1, 8, 0, 0, 0, 0, 2, dx, dy, dz)) | add(_ppd(1, 5, 1, 8, 0, 0, 0, 0, 2, dx, dy, dz))
+  | add(_ppd(1, 1, 1, 8, 0, 0, 0, 4, 0, dx, dy, dz)) | add(_ppd(1, 1, 3, 8, 0, 0, 0, 4, 0, dx, dy, dz))
+# the slab within 1 of the parallelogram an edge (from o along u) sweeps, m its unit normal
+def _slab(ox, oy, oz, ux, uy, uz, mx, my, mz) = _ppd(ox - mx, oy - my, oz - mz, ux, uy, uz, dx, dy, dz, 2 * mx, 2 * my, 2 * mz)
+# unit normals of the planes through an edge along x, y, z and the slide (edge x slide)
+nx = sqrt(dz * dz + dy * dy)
+ny = sqrt(dz * dz + dx * dx)
+nz = sqrt(dy * dy + dx * dx)
+_slabs = _slab(1, 5, 1, 8, 0, 0, 0, -dz / nx, dy / nx) | add(_slab(1, 1, 3, 8, 0, 0, 0, -dz / nx, dy / nx))
+  | add(_slab(9, 1, 1, 0, 4, 0, dz / ny, 0, -dx / ny)) | add(_slab(1, 1, 3, 0, 4, 0, dz / ny, 0, -dx / ny))
+  | add(_slab(9, 1, 1, 0, 0, 2, -dy / nz, dx / nz, 0)) | add(_slab(1, 5, 1, 0, 0, 2, -dy / nz, dx / nz, 0))
+# the cylinder of radius 1 a corner's ball sweeps along the line
+b = acos(dz / dl) * 180 / pi
+g = atan2(dy, dx) * 180 / pi
+def _rod(x, y, z) = cyl(1, dl, segs=64, rot=(0, b, g), at=(x + dx / 2, y + dy / 2, z + dz / 2))
+_rods = [_rod(x, y, z) for (x, y, z) in [(9, 1, 1), (9, 5, 1), (1, 5, 1), (1, 5, 3), (1, 1, 3), (9, 1, 3)]]
+part = _core | add(_slabs) | add(_rods) | add(_rounded) | add(_rounded | move(dx, dy, dz))

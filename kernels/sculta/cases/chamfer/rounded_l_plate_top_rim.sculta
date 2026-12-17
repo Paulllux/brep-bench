@@ -1,0 +1,22 @@
+# A plate from z = 0 to 12, an L seen from above, the hexagon (0, 0), (60, 0), (60, 20), (20, 20),
+# (20, 40), (0, 40) with all six corners rounded to radius 5, its top rim chamfered by 2 on both
+# faces. The plate is built as what it is, the L's core moved out by the chamfered disk of radius
+# 5 (a cylinder 10 high under a cone from radius 5 to 3), plus the inside corner's round:
+# - each of the core's two rectangles, [5, 55] x [5, 15] and [5, 15] x [5, 35], carried out 5 to
+#   either side in x and in y, each block with its two long top edges chamfered 2 by 2;
+# - the chamfered disk, as a revolve, at each of the five outside corners;
+# - at the inside corner, the square [15, 25] x [15, 25] less the round's cylinder of radius 5
+#   about (25, 25) and above z = 10 the cone widening from it to radius 7 at the top.
+units("mm")
+def xslab(x0, x1, y0, y1) = box(x1 - x0 + 10, y1 - y0, 12, at=((x0 + x1) / 2, (y0 + y1) / 2, 6)) | bevel(between(top, left), 2) | bevel(between(top, right), 2)
+def yslab(x0, x1, y0, y1) = box(x1 - x0, y1 - y0 + 10, 12, at=((x0 + x1) / 2, (y0 + y1) / 2, 6)) | bevel(between(top, front), 2) | bevel(between(top, back), 2)
+_corners = [revolve([(0, 0), (5, 0), (5, 10), (3, 12), (0, 12)], segs=128, at=(x, y, 0)) for (x, y) in [(5, 5), (55, 5), (55, 15), (15, 35), (5, 35)]]
+_round = box(10, 10, 12, at=(20, 20, 6))
+  | cut(cyl(5, 11.5, segs=128, at=(25, 25, 0), z0=-1))
+  | cut(cone(4, 7.5, 3.5, segs=128, at=(25, 25, 0), z0=9))
+part = xslab(5, 55, 5, 15)
+  | add(yslab(5, 55, 5, 15))
+  | add(xslab(5, 15, 5, 35))
+  | add(yslab(5, 15, 5, 35))
+  | add(_corners)
+  | add(_round)

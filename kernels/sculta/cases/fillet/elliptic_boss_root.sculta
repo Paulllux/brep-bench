@@ -1,0 +1,6 @@
+# A plate from (-20, -15, 0) to (20, 15, 4) and an elliptic boss on x^2/10^2 + y^2/6^2 = 1 from
+# z = 4 to 10, joined, the boss's root rounded to radius 2: a pipe whose center runs round the
+# ellipse's outer parallel curve.
+#
+# Refused: Sculta has no elliptic cylinder (a cylinder scaled unequally is faceted) and no fillet
+# that rolls a ball along a non-circular curved edge; the pipe surface could only be facets.

@@ -1,0 +1,8 @@
+# A rod, the cylinder of radius 5 about the z axis from z = 0 to 20, threaded by a bar whose
+# section is a closed periodic cubic B-spline, carried along a screw of lead 6.
+#
+# Refused: the bar's side is a surface of extrusion of a B-spline, which Sculta cannot make
+# (extrude2d takes polygons; bezier() and nurbs() give sampled paths), and the groove's walls are
+# its envelope under the screw. Sculta has no sweep of a solid along a screw and no helicoidal
+# surface: Sculta's exact surfaces are only planes, cylinders, cones, spheres and tori, and its
+# thread(), sweep() and tube() carry a section along a sampled helix as flat facets.

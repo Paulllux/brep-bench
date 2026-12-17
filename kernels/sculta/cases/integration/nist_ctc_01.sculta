@@ -1,0 +1,75 @@
+# NIST CTC-01, the machined plate, rebuilt from the numbers of NIST's part (read off the reference
+# STEP while writing, as other kernels' files have them; nothing is read at run time):
+#
+# - The plate's outline, extruded from z = -100 to 0: a dog-bone 800 by 450 whose ends (|x| > 250)
+#   have their corners rounded to 50, but for the one at (400, 225), chamfered 50 at 45 degrees; its
+#   waist 250 wide (|y| <= 125), the waist's corners rounded inside to 25. Its lower edge has two V
+#   notches 50 deep at x = +-110, their sides at 60 degrees and their root rounded to 10; its upper
+#   edge two notches 85 wide and 25 deep, from x = +-107.5 to +-192.5, their inner corners rounded
+#   to 10. Sculta's extrude2d takes polygons only, so the outline is made of blocks, prisms and
+#   cylinders: the rounds added as cylinders, the inside rounds as blocks less cylinders.
+# - Pockets cut from below to z = -50: the waist (|x| < 250) and the band |y| < 125, leaving four
+#   lugs 50 deep under the ends' corners. The lugs' roots, where their inner walls meet the plate's
+#   underside, are rounded to 10, the two rounds of a lug mitred round its corner and running out on
+#   the waist's curved walls: the L-shaped band 10 wide beside the lug's walls under the plate, less
+#   the cylinders the rounds' centres trace (each carried on past the corner), cut to the outline.
+# - A hexagonal boss 100 across its flats on top, 50 high, its corners on the y axis, its top edges
+#   chamfered 5 and its root rounded to 5, the rounds mitred at its corners: the hexagonal ring 5
+#   wide and 5 high round it, less the six cylinders the rounds' centres trace.
+# - Holes right through: four of radius 12.5 at (+-160, +-45), four of radius 17.5 at
+#   (+-325, +-175) through the lugs, a slot 40 wide from x = -325 to -245 with round ends, and a
+#   slot 100 by 50 from x = 235 to 335 with its corners rounded to 10.
+# - Two drills into the waist's lower wall at x = +-30, z = -25: radius 10, from y = -135 to -80,
+#   then a 118-degree point.
+units("mm")
+def slab_box(xa, xz, ya, yz) = box(xz - xa, yz - ya, 100, at=((xa + xz) / 2, (ya + yz) / 2, -50))
+def slab_cyl(r, px, py) = cyl(r, 100, segs=128, at=(px, py, -50))
+def cut_box(xa, xz, ya, yz) = box(xz - xa, yz - ya, 102, at=((xa + xz) / 2, (ya + yz) / 2, -50))
+def cut_cyl(r, px, py) = cyl(r, 102, segs=128, at=(px, py, -50))
+def inside_round(px, py, sx, sy) = slab_box(min(px, px + 25 * sx), max(px, px + 25 * sx), min(py, py + 25 * sy), max(py, py + 25 * sy)) | cut(cut_cyl(25, px + 25 * sx, py + 25 * sy))
+t30 = 1 / sqrt(3)
+def v_notch(px) = extrude2d([(px - 28.8675134595 - t30, -126), (px + 28.8675134595 + t30, -126), (px + 5 * sqrt(3), -90), (px - 5 * sqrt(3), -90)], -101, 1) | add(cut_cyl(10, px, -95))
+def top_notch(xa, xz) = cut_box(xa, xz, 110, 126) | add(cut_box(xa + 10, xz - 10, 100, 110)) | add(cut_cyl(10, xa + 10, 110)) | add(cut_cyl(10, xz - 10, 110))
+
+# The outline's prism.
+_waist = slab_box(-250, 250, -125, 125)
+  | add([inside_round(250, 125, -1, 1), inside_round(-250, 125, 1, 1), inside_round(250, -125, -1, -1), inside_round(-250, -125, 1, -1)])
+_end_r = slab_box(250, 400, -175, 175)
+  | add(slab_box(300, 350, -225, 225))
+  | add([slab_cyl(50, 300, 175), slab_cyl(50, 300, -175), slab_cyl(50, 350, -175)])
+  | add(extrude2d([(350, 175), (400, 175), (350, 225)], -100, 0))
+_end_l = slab_box(-400, -250, -175, 175)
+  | add(slab_box(-350, -300, -225, 225))
+  | add([slab_cyl(50, -300, 175), slab_cyl(50, -300, -175), slab_cyl(50, -350, 175), slab_cyl(50, -350, -175)])
+_slab = _waist | add(_end_r) | add(_end_l)
+  | cut([v_notch(-110), v_notch(110), top_notch(107.5, 192.5), top_notch(-192.5, -107.5)])
+
+# The pockets from below, and the lugs' root rounds.
+_plate = _slab
+  | cut(box(900, 250, 60, at=(0, 0, -80)))
+  | cut(box(500, 500, 60, at=(0, 0, -80)))
+def lug_round(sx, sy) = box(160, 10, 10, at=(sx * 320, sy * 120, -55)) | add(box(10, 85, 10, at=(sx * 245, sy * 157.5, -55))) | cut(cyl(10, 300, segs=128, axis=x, at=(sx * 300, sy * 115, -60))) | cut(cyl(10, 150, segs=128, axis=y, at=(sx * 240, sy * 175, -60))) | intersect(_slab)
+_plate = _plate | add([lug_round(1, 1), lug_round(-1, 1), lug_round(1, -1), lug_round(-1, -1)])
+
+# The hexagonal boss, its top chamfered, and its root's mitred rounds.
+def hexagon(ap) = [(ap / cos(pi / 6) * cos((90 + 60 * k) * pi / 180), ap / cos(pi / 6) * sin((90 + 60 * k) * pi / 180)) for k in range(6)]
+_root = extrude2d(hexagon(55), 0, 5)
+  | cut([cyl(5, 200, segs=128, axis=x, at=(0, 55, 5)) | rot(0, 0, 60 * k - 90) for k in range(6)])
+_boss = extrude2d(hexagon(50), 0, 50) | bevel(top_rim, 5) | add(_root)
+part = _plate | add(_boss)
+
+# Everything cut right through, and the drills.
+_holes = [cyl(12.5, 80, segs=128, at=(sx * 160, sy * 45, -20)) for (sx, sy) in [(1, 1), (-1, 1), (1, -1), (-1, -1)]]
+_lug_holes = [cyl(17.5, 130, segs=128, at=(sx * 325, sy * 175, -45)) for (sx, sy) in [(1, 1), (-1, 1), (1, -1), (-1, -1)]]
+_round_slot = box(80, 40, 70, at=(-285, 0, -25)) | add(cyl(20, 70, segs=128, at=(-325, 0, -25))) | add(cyl(20, 70, segs=128, at=(-245, 0, -25)))
+_square_slot = box(100, 30, 70, at=(285, 0, -25)) | add(box(80, 50, 70, at=(285, 0, -25)))
+  | add([cyl(10, 70, segs=128, at=(px, py, -25)) for (px, py) in [(245, -15), (325, -15), (325, 15), (245, 15)]])
+_tip = -80 + 10 / tan(59 * pi / 180)
+_drill = revolve([(0, -135), (10, -135), (10, -80), (0, _tip)], segs=128) | rot(-90, 0, 0)
+part = part
+  | cut(_holes)
+  | cut(_lug_holes)
+  | cut(_round_slot)
+  | cut(_square_slot)
+  | cut(_drill | move(30, 0, -25))
+  | cut(_drill | move(-30, 0, -25))

@@ -1,0 +1,8 @@
+# The plate from (-100, -100, 0) to (100, 100, 40) drilled along the z axis by a hole of radius 30,
+# grown by 30: every point within 30 of it, the hole filled and a horn-torus dimple over each of its
+# ends.
+#
+# Refused: Sculta has no offset of a solid (solidify offsets a mesh's vertices along their normals,
+# which does not round the edges and corners into cylinders and spheres), and the dimple is part of
+# a horn torus, its tube's radius equal to its middle circle's (30), which Sculta's torus() refuses:
+# it requires the minor radius to be less than the major.

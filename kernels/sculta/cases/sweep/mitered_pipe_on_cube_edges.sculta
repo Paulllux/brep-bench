@@ -1,0 +1,13 @@
+# A disk of radius 2 swept along three edges of the cube of side 30, from (0, 0, 0) to (30, 0, 0),
+# (30, 30, 0) and (30, 30, 30), mitered at each corner in the bisecting plane (x + y = 30, then
+# y + z = 30), its ends flat and square to the path. Each run is the cylinder about its edge,
+# carried past its corner and cut back by the miter planes there.
+units("mm")
+def beyond_xy(c) = box(100, 100, 100, rot=(0, 0, 45), at=((c / sqrt(2) + 50) / sqrt(2), (c / sqrt(2) + 50) / sqrt(2), 0))
+def beyond_yz(c) = box(100, 100, 100, rot=(45, 0, 0), at=(0, (c / sqrt(2) + 50) / sqrt(2), (c / sqrt(2) + 50) / sqrt(2)))
+def below_xy(c) = box(100, 100, 100, rot=(0, 0, 45), at=((c / sqrt(2) - 50) / sqrt(2), (c / sqrt(2) - 50) / sqrt(2), 0))
+def below_yz(c) = box(100, 100, 100, rot=(45, 0, 0), at=(0, (c / sqrt(2) - 50) / sqrt(2), (c / sqrt(2) - 50) / sqrt(2)))
+_run1 = cyl(2, 34, segs=128, axis=x, at=(17, 0, 0)) | cut(beyond_xy(30))
+_run2 = cyl(2, 38, segs=128, axis=y, at=(30, 15, 0)) | cut(below_xy(30)) | cut(beyond_yz(30))
+_run3 = cyl(2, 34, segs=128, at=(30, 30, -4), z0=-4) | cut(below_yz(30))
+part = _run1 | add(_run2) | add(_run3)

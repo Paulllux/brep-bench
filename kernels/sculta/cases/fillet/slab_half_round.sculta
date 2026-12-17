@@ -1,0 +1,7 @@
+# A block from the origin to (10, 4, 6), the two edges of its top face that run along x rounded
+# to radius 2, half the top's width: the rounds are the two halves of the cylinder of radius 2
+# on the line y = 2, z = 4, so the block below z = 4 with that half-cylinder on top.
+units("mm")
+r = 2
+part = box(10, 4, 6 - r, at=(5, 2, (6 - r) / 2))
+  | add(cyl(r, 10, segs=128, axis=x, at=(5, 2, 6 - r)))

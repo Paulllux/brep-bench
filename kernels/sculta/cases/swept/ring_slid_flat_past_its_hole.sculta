@@ -1,0 +1,17 @@
+# The solid a ring fills as it slides across, square to its own axis, farther than the width of
+# its hole: a torus about the z axis centered on the origin, the circle through its tube's centers
+# of radius 6 and its tube of radius 2, slid without turning along x by 15.
+#
+# Sculta has no sweep of a solid, so the sweep is built by elementary geometry. Each slice z = c of
+# the torus is an annulus of radii 6 -+ w (w = sqrt(4 - c^2)) slid in its own plane by 15, more
+# than its hole is wide: it sweeps the stadium of radius 6 + w. So the sweep is the torus with its
+# hole filled (the torus and the disk of radius 6, |z| <= 2) at each end, and between them the
+# ring's outline seen along x, the band |y| <= 6, |z| <= 2 with a half disc of radius 2 at each
+# side, carried from x = 0 to 15.
+units("mm")
+def _filled(xc) = torus(6, 2, segs=96, rings=48, at=(xc, 0, 0))
+  | add(cyl(6, 4, segs=128, at=(xc, 0, 0)))
+_band = box(15, 12, 4, at=(7.5, 0, 0))
+  | add(cyl(2, 15, segs=128, axis=x, at=(7.5, 6, 0)))
+  | add(cyl(2, 15, segs=128, axis=x, at=(7.5, -6, 0)))
+part = _band | add(_filled(0)) | add(_filled(15))

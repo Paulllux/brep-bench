@@ -1,0 +1,8 @@
+# A plate from the origin to (100, 20, 10), drilled through along z by nine holes of radius 2
+# at y = 10 and x = 10, 20, ... 90, one after another, each hole its own cut.
+units("mm")
+_d = cyl(2, 12, segs=64)
+part = box(100, 20, 10, at=(50, 10, 5))
+  | cut(_d, at=(10, 10, 5)) | cut(_d, at=(20, 10, 5)) | cut(_d, at=(30, 10, 5))
+  | cut(_d, at=(40, 10, 5)) | cut(_d, at=(50, 10, 5)) | cut(_d, at=(60, 10, 5))
+  | cut(_d, at=(70, 10, 5)) | cut(_d, at=(80, 10, 5)) | cut(_d, at=(90, 10, 5))

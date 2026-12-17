@@ -1,0 +1,6 @@
+# A cylinder of radius 5 from z = 0 to z = 10 whose side is one rational B-spline surface, its top
+# rim rounded to radius 1.
+#
+# Refused: Sculta has no NURBS surfaces: a solid's side cannot be a rational B-spline (only its
+# own cylinder primitive, which the case forbids), and it has no fillet between a NURBS face and a
+# plane.

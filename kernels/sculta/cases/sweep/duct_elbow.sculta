@@ -1,0 +1,8 @@
+# A hollow square duct bent a quarter turn: the section, the square 18 x 18 centred on the arc of
+# radius 30 (21 to 39 from the z axis, z from -9 to 9) with a square hole 14 x 14 at its centre,
+# turned about the z axis from the xz plane to the yz plane. Made as the ring between radii 21 and
+# 39 less the ring between 23 and 37, cut down to the quadrant x >= 0, y >= 0 by a block.
+units("mm")
+part = pipe(39, 21, 18, segs=128, z0=-9)
+  | cut(pipe(37, 23, 14, segs=128, z0=-7))
+  | intersect(box(50, 50, 30, at=(25, 25, 0)))

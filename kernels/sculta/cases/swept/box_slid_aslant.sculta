@@ -1,0 +1,33 @@
+# The solid the box from (0, 0, 0) to (10, 6, 4) fills as it slides without turning along
+# v = (8, 5, 3), to the box from (8, 5, 3) to (18, 11, 7).
+# Sculta has no sweep of a solid. The box slid along a line is the box at each end and each face
+# slid along it: a convex polyhedron (a zonotope) bounded by six pairs of parallel planes, square
+# to each two of the box's edges a, b, c and the slide v (the normals a x b, b x c, c x a, a x v,
+# b x v, c x v), each pair at the farthest the box reaches across them at either end. Each pair
+# is a slab, a box turned to its normal; the solid is their common part.
+units("mm")
+# the box's middle where it starts, its edges a, b, c, and the slide v
+mx = 5
+my = 3
+mz = 2
+ax = 10
+by = 6
+cz = 4
+vx = 8
+vy = 5
+vz = 3
+def _len(x, y, z) = sqrt(x * x + y * y + z * z)
+# the slab of points p with |n.p - n.m| <= h, m the middle of the swept solid
+def _slab(nx, ny, nz, h) = box(200, 200, 2 * h / _len(nx, ny, nz),
+    at=(0, 0, (nx * (mx + vx / 2) + ny * (my + vy / 2) + nz * (mz + vz / 2)) / _len(nx, ny, nz)))
+  | rot(0, atan2(sqrt(nx * nx + ny * ny), nz) * 180 / pi, 0)
+  | rot(0, 0, atan2(ny, nx) * 180 / pi)
+# half the reach across normal n: half the sum of |n.g| over the generators a, b, c, v
+def _half(nx, ny, nz) = (abs(nx * ax) + abs(ny * by) + abs(nz * cz) + abs(nx * vx + ny * vy + nz * vz)) / 2
+def _pair(nx, ny, nz) = _slab(nx, ny, nz, _half(nx, ny, nz))
+part = _pair(1, 0, 0)
+  | intersect(_pair(0, 1, 0))
+  | intersect(_pair(0, 0, 1))
+  | intersect(_pair(0, -vz, vy))
+  | intersect(_pair(vz, 0, -vx))
+  | intersect(_pair(-vy, vx, 0))

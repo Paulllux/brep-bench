@@ -1,0 +1,5 @@
+# A solid cone on the z axis, base radius 5 on the xy plane, apex at (0, 0, 10), with everything
+# on the side x < 0 cut away by a block.
+units("mm")
+part = cone(5, 0, 10, segs=128, z0=0)
+  | cut(box(10, 20, 20, at=(-5, 0, 5)))

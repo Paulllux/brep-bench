@@ -1,0 +1,11 @@
+# A hole's countersink deleted: the hole runs straight up to the top. A block, the box from the
+# origin to (20, 10, 10), drilled right through along z by a hole of radius 2 whose axis is the
+# vertical line through (10, 5), and countersunk at the top: the cone about the same axis from
+# radius 2 at z = 8 to radius 4 at z = 10 is cut away, so the hole's mouth in the top is a circle
+# of radius 4 and the hole's wall stops at z = 8.
+#
+# Refused: Sculta has no face deletion. It cannot take faces out of a solid and close the gap they
+# leave by running the faces round them on along their own surfaces until they meet; its only face
+# edits are extrude and inset, which push selected faces out or in and wall their boundary with
+# new flat faces. Building the edited result from scratch instead would skip the edit the case is
+# about.

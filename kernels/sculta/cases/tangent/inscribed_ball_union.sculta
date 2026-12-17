@@ -1,0 +1,4 @@
+# A cube of side 10 from the origin united with the ball of radius 5 about its center (5, 5, 5).
+units("mm")
+part = box(10, 10, 10, at=(5, 5, 5))
+  | add(sphere(5, segs=64, at=(5, 5, 5)))

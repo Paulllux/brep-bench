@@ -1,0 +1,8 @@
+# A block, the box from (-8, -8, -8) to (8, 8, 0), with a hole bored by a bull-nose mill (radius
+# 2, its end corner rounded to 0.5) whose axis leans 30 degrees toward +x, pushed straight down by
+# 8 from its end's middle at (0, 0, 4) to (0, 0, -4).
+#
+# Refused: Sculta has no sweep of a solid, and the slide is oblique to the mill's axis, so its
+# side sweeps an elliptic cylinder and its round a cylinder over an offset ellipse (the round's
+# outline along the push); Sculta's cylinders are circular only and its revolve and extrude2d take
+# polygons, so those walls could only be faceted.

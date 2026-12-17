@@ -1,0 +1,8 @@
+# A ball of radius 10 centered on the origin, less a ball of radius 0.8 whose center is 10.4 from
+# the origin at height 5.501, on the half-plane at 120 degrees from +x toward +y. Both balls have
+# their poles on the vertical through their centers.
+units("mm")
+h = 5.501
+rho = sqrt(10.4 * 10.4 - h * h)
+part = sphere(10)
+  | cut(sphere(0.8, at=(rho * cos(120 * pi / 180), rho * sin(120 * pi / 180), h)))

@@ -1,0 +1,5 @@
+# A cube of side 10 from the origin to (10, 10, 10), united with a cylinder of radius 5 and
+# height 10 standing on the xy plane, its axis at x = 10, y = 5.
+units("mm")
+part = box(10, 10, 10, at=(5, 5, 5))
+  | add(cyl(5, 10, segs=128, at=(10, 5, 0), z0=0))

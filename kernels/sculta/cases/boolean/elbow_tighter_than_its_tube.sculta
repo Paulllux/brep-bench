@@ -1,0 +1,8 @@
+# The outside of a pipe elbow whose bend is tighter than the pipe is thick: a round tube of
+# radius 20 turned a quarter turn about the y axis, its centre-line 18 from the axis, with a
+# straight leg of length 40 at each end.
+#
+# Refused: the turn's outer surface is a spindle torus (tube radius 20 > centre-circle radius 18),
+# and Sculta has only ring tori: torus() requires the minor radius to be less than the major, its
+# exact surfaces are planes, cylinders, cones, spheres and ring tori, and revolve() takes a
+# polyline profile, so the disk's circular section could only be faceted.

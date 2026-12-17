@@ -1,0 +1,10 @@
+# A closed hollow dome, the disk of radius 20 from z = -2 to 0 and on it everything above z = 0
+# between 18 and 20 from the origin, with a post inside: the disk of radius 3 on the cavity's floor
+# extruded up until it meets the sphere of radius 18, and joined to the dome. Sculta has no
+# extrude up to a face, so the post is the cylinder run up past the sphere and kept inside it.
+units("mm")
+_post = cyl(3, 20, segs=64, z0=0) | intersect(sphere(18, segs=64))
+part = cyl(20, 2, segs=64, z0=-2)
+  | add(sphere(20, segs=64) | intersect(cyl(21, 21, segs=64, z0=0)))
+  | cut(sphere(18, segs=64) | intersect(cyl(19, 19, segs=64, z0=0)))
+  | add(_post)

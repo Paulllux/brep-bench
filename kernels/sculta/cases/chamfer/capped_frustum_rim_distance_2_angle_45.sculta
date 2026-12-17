@@ -1,0 +1,24 @@
+# A frustum on the z axis widening from radius 2 at z = 0 to radius 4 at z = 3, capped by the
+# part of the ball of radius 5 about the origin above z = 3, its rim chamfered by a distance and
+# an angle: 2 down the cone from the rim, the chamfer making 45 degrees with the cone's side,
+# turned toward the axis. The capped frustum is the ball within the frustum's cone carried on up
+# past the ball's top (below z = 3 the frustum lies inside the ball, above it the ball inside the
+# cone). The chamfer is the cone the chamfer's line sweeps; the solid is cut by the ring beyond it.
+units("mm")
+d = 2
+t = 45 * pi / 180
+_capped = sphere(5) | intersect(cone(2, 2 + 2 * 5.5 / 3, 5.5, segs=128, z0=0))
+# P, d down the side from the rim (4, 3), and the chamfer's line from it: the side's direction
+# (2, 3)/sqrt 13 turned by the angle toward the axis
+sx = 2 / sqrt(13)
+sz = 3 / sqrt(13)
+px = 4 - d * sx
+pz = 3 - d * sz
+ux = sx * cos(t) - sz * sin(t)
+uz = sx * sin(t) + sz * cos(t)
+# the section beyond that line, from 1 before P (outside the frustum) up to z = 5.5, revolved
+ax = px - ux
+az = pz - uz
+bx = px + (5.5 - pz) * ux / uz
+_ring = revolve([(ax, az), (bx, 5.5), (8, 5.5), (8, az), (ax, az)], segs=128)
+part = _capped | cut(_ring)

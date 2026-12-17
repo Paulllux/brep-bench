@@ -1,0 +1,5 @@
+# A torus about the z axis, centred on the origin, middle circle of radius 10 and tube of
+# radius 2, with everything where x < 0 cut away.
+units("mm")
+part = torus(10, 2, segs=96, rings=48)
+  | cut(box(20, 40, 10, at=(-10, 0, 0)))

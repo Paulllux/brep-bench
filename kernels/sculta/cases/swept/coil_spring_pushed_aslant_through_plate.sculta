@@ -1,0 +1,7 @@
+# A plate, the box from (-15, -15, 0) to (15, 15, 4), with a hole punched by a coil spring (a ball
+# of radius 0.4 swept three turns along the helix of radius 2 and lead 1.5 from (2, 0, -12)) slid
+# without turning by (3, 1, 18) wholly through it.
+#
+# Refused: Sculta has no helical sweep and no sweep of a solid: it cannot make the spring (the
+# tube about a helix) except as flat facets from tube() along sampled points, nor slide it to
+# sweep the free-form walls its coils' silhouettes draw.

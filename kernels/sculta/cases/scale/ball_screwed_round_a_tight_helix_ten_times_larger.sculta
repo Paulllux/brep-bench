@@ -1,0 +1,8 @@
+# Everything a ball of radius 20 passes through as its centre runs two turns along the helix of
+# radius 15 about the z axis rising 30 a turn, from (15, 0, 0): the solid within 20 of the helix's
+# arc, its tube folding through itself.
+#
+# Refused: Sculta has no sweep of a solid and no helical surface. Its sweep() and tube() follow a
+# polyline path, so the helix becomes straight segments and the tube a ring of facets, and its exact
+# surfaces are only planes, cylinders, cones, spheres and tori; the tube about a helix is none of
+# these (only the ball at each end would be exact).

@@ -1,0 +1,16 @@
+# A dog-bone plate from z = 0 to 10 with a boss on one lobe, the boss as wide as the lobe and on
+# its axis. The plate's outline is built from its pieces: the two lobes, radius 10 about
+# (-30, 0) and (30, 0); the waist, between y = -4 and 4; and at each end of the waist a block
+# out to where the blends touch the lobe (x = 30 - 1.25 sqrt 39), from which the four blends,
+# radius 6 about (+-(30 - 2 sqrt 39), +-10), are cut. The boss is the cylinder of radius 10 about
+# the vertical through (30, 0), from z = 0 to 30.
+units("mm")
+c = 30 - 2 * sqrt(39)
+t = 30 - 1.25 * sqrt(39)
+_plate = box(2 * t, 8, 10, at=(0, 0, 5))
+  | add(box(t - c, 20, 10, at=((c + t) / 2, 0, 5)))
+  | add(box(t - c, 20, 10, at=(-(c + t) / 2, 0, 5)))
+  | cut(cyl(6, 12, segs=128), at=[(c, 10, 5), (c, -10, 5), (-c, 10, 5), (-c, -10, 5)])
+  | add(cyl(10, 10, segs=128, at=(-30, 0, 5)))
+  | add(cyl(10, 10, segs=128, at=(30, 0, 5)))
+part = _plate | add(cyl(10, 30, segs=128, at=(30, 0, 0), z0=0))

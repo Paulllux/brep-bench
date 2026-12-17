@@ -1,0 +1,9 @@
+# A capsule's end: a cylinder of radius 5 on the z axis from z = 0 to z = 10, capped by the half
+# ball of radius 5 about (0, 0, 10), shelled inward to a wall 1 thick, open at its base. Sculta's
+# shell() opens only the top of an upright prism, so the cavity is cut as the shell describes it:
+# the side and the dome moved 1 inward, the cylinder of radius 4 capped by the ball of radius 4
+# about the same centre, running out through the base.
+units("mm")
+t = 1
+def capsule(r, z0) = cyl(r, 10 - z0, segs=128, z0=z0) | add(sphere(r, segs=128, at=(0, 0, 10)))
+part = capsule(5, 0) | cut(capsule(5 - t, -1))

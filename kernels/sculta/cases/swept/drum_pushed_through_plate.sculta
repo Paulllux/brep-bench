@@ -1,0 +1,12 @@
+# A plate, the box from (0, -5, 0) to (20, 5, 4), with a slot punched through it by a drum, the
+# solid cylinder of radius 2 about the line y = 0, z = -5 from x = 6 to x = 14, pushed straight up
+# by 16.
+# Sculta has no sweep of a solid. A cylinder lying on its side and pushed square to its axis sweeps
+# itself where it starts and where it stops and, between their axes, the box its section along
+# the push (6 <= x <= 14, |y| <= 2) is carried through.
+units("mm")
+_drum = cyl(2, 8, segs=128, axis=x, at=(10, 0, 0))
+_sweep = _drum | move(0, 0, -5)
+  | add(box(8, 4, 16, at=(10, 0, 3)))
+  | add(_drum | move(0, 0, 11))
+part = box(20, 10, 4, at=(10, 0, 2)) | cut(_sweep)

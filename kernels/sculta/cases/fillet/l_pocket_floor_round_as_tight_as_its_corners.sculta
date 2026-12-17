@@ -1,0 +1,28 @@
+# A block from (-20, -20, 0) to (20, 20, 8) with an L-shaped pocket cut 5 deep into its top: the L
+# through (-12, -12), (12, -12), (12, 0), (0, 0), (0, 12), (-12, 12), its convex corners rounded
+# to radius 1 and its re-entrant corner to radius 3 about (3, 3). The rim of the pocket's floor
+# rounded to radius 1, filling. The pocket left after the round is every ball of radius 1 inside
+# the pocket: its outline moved in by 1, Q' (the L through (-11, -11), (11, -11), (11, -1),
+# (-1, -1), (-1, 11), (-11, 11) with its re-entrant corner rounded to radius 4 about (3, 3)), from
+# z = 4 up, grown by 1: the pocket's outline from z = 4 up, Q' from z = 3 up, and at z = 4 the
+# tube of radius 1 along Q's edge: cylinders along its sides, balls on its convex corners and,
+# round its re-entrant corner, the quarter of the torus of tube radius 1 about the circle of
+# radius 4 about (3, 3).
+units("mm")
+r = 1
+z = 4
+top = 10
+hh = top - z
+_q = box(24, 12, hh, at=(0, -6, z + hh / 2)) | bevel(vertical, r, segs=8)
+  | add(box(12, 24, hh, at=(-6, 0, z + hh / 2)) | bevel(vertical, r, segs=8))
+  | add(box(4, 4, hh, at=(1, 1, z + hh / 2)) | cut(cyl(3, hh + 2, segs=96, at=(3, 3, z + hh / 2))))
+_q1 = box(22, 10, top - 3, at=(0, -6, (top + 3) / 2))
+  | add(box(10, 22, top - 3, at=(-6, 0, (top + 3) / 2)))
+  | add(box(5, 5, top - 3, at=(0.5, 0.5, (top + 3) / 2)) | cut(cyl(4, top, segs=96, at=(3, 3, (top + 3) / 2))))
+_tube = cyl(r, 22, segs=48, axis=x, at=(0, -11, z)) | add(sphere(r, at=(11, -11, z))) | add(cyl(r, 10, segs=48, axis=y, at=(11, -6, z)))
+  | add(sphere(r, at=(11, -1, z))) | add(cyl(r, 8, segs=48, axis=x, at=(7, -1, z)))
+  | add(torus(4, r, segs=96, at=(3, 3, z)) | intersect(box(6, 6, 3, at=(0, 0, z))))
+  | add(cyl(r, 8, segs=48, axis=y, at=(-1, 7, z))) | add(sphere(r, at=(-1, 11, z)))
+  | add(cyl(r, 10, segs=48, axis=x, at=(-6, 11, z))) | add(sphere(r, at=(-11, 11, z)))
+  | add(cyl(r, 22, segs=48, axis=y, at=(-11, 0, z))) | add(sphere(r, at=(-11, -11, z)))
+part = box(40, 40, 8, at=(0, 0, 4)) | cut(_q) | cut(_q1) | cut(_tube)

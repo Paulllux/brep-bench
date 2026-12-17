@@ -1,0 +1,7 @@
+# The common part of two balls of radius 5 about (-3, 0, 0) and (3, 0, 0), each bounded by the
+# standard biquadratic rational B-spline sphere (not a sphere primitive): a lens.
+#
+# Refused: Sculta has no surface defined by control points (no Bezier, B-spline or NURBS surface):
+# bezier() and nurbs() only return sampled 3D paths, and sheet() turns a grid of points into flat
+# facets. Its exact surfaces are only planes, cylinders, cones, spheres and tori.
+# (The case forbids building the balls as spheres.)

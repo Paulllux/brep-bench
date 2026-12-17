@@ -1,0 +1,6 @@
+# The block from the origin to (20, 20, 10) with a hole of radius 3 bored through it along the
+# line x = 10, y = 10, shelled inward to a wall 1 thick, open at its top face, z = 10.
+units("mm")
+part = box(20, 20, 10, at=(10, 10, 5))
+  | cut(cyl(3, 12, segs=128, at=(10, 10, 5)))
+  | shell(1)

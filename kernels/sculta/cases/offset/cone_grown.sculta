@@ -1,0 +1,21 @@
+# A cone on the z axis with its base of radius 3 at z = 0 and its apex at (0, 0, 4), grown by 1:
+# every point within 1 of it. The base moves down 1, the side out 1 along its normal, the rim
+# becomes a piece of a torus's tube of radius 1 and the apex a cap of a ball of radius 1.
+#
+# Sculta has no offset of a solid. Every point within d of a solid is in it, or within d of
+# one of its faces (on the face's outer side, its slab moved out d), of a convex edge (the
+# cylinder or torus of radius d about it) or of a convex corner (the ball of radius d about
+# it), so the grown solid is the union of those, built here.
+# The cone with its base's slab and its side's slab is turned from one meridian polygon: the
+# axis from z = -d up to the apex, the side's segment from (0, 4) to (3, 0) moved d along its
+# outward normal, and the base's segment moved d down.
+units("mm")
+d = 1
+r = 3
+h = 4
+_l = sqrt(r*r + h*h)
+_nr = h / _l
+_nz = r / _l
+part = union([revolve([(0, -d), (r, -d), (r, 0), (r + d*_nr, d*_nz), (d*_nr, h + d*_nz), (0, h)], segs=96),
+    torus(r, d, segs=96, rings=48, at=(0, 0, 0)),
+    sphere(d, segs=96, at=(0, 0, h))])

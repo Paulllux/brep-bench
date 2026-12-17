@@ -1,0 +1,5 @@
+# A cylinder of radius 2 along the x axis from x = -13 to 13, united with one of radius 5.5
+# parallel to y from y = -13 to 13 about the line x = 0, z = 7.499995.
+units("mm")
+part = cyl(2, 26, segs=128, axis=x)
+  | add(cyl(5.5, 26, segs=128, axis=y, at=(0, 0, 7.499995)))

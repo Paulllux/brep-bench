@@ -1,0 +1,6 @@
+# A rectangle 40 x 0.4 turned 6 degrees per unit of height from z = 0 to 60, a full turn, its
+# corners on four helices and its walls helicoidal ruled surfaces.
+
+# Refused: Sculta's `loft` has no guide curves, and both it and `sweep` (with `twist=`) join
+# sampled sections with flat triangles, so each twisted wall would be a strip of facets; Sculta
+# has no helicoid or other warped ruled surface (only planes, cylinders, cones, spheres and tori).

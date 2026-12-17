@@ -1,0 +1,9 @@
+# A plate, the box from (-10, -10, 0) to (10, 10, 4), cut right through by a core drill: the tube
+# between radii 1.5 and 2.5 about the line through (0, 0, 2) along u = (sin 30, 0, cos 30), from 18
+# to 6 before (0, 0, 2), slid along u by 24 to run from 6 to 18 past it. The core inside the tube
+# is cut free and stays: two solids.
+# Sculta has no sweep of a solid. A tube slid along its own axis sweeps the tube from where its
+# lower end starts to where its upper end stops: here from 18 before (0, 0, 2) to 18 past it.
+units("mm")
+part = box(20, 20, 4, at=(0, 0, 2))
+  | cut(pipe(2.5, 1.5, 36, segs=128) | rot(0, 30, 0) | move(0, 0, 2))

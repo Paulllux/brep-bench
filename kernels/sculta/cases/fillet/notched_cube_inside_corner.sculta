@@ -1,0 +1,13 @@
+# A cube from the origin to (20, 20, 20) with a notch cut from one corner, the notch's three
+# concave edges rounded to radius 3 all at once. The notch left after the rounds is every ball of
+# radius 3 inside the notch: the octant x, y, z >= 13 grown by 3 (three slabs, a cylinder of
+# radius 3 along each of its edges and a ball on its corner), cut from the cube.
+units("mm")
+r = 3
+c = 10 + r
+L = 30 - c
+m = c + L / 2
+_notch = union([box(L + r, L, L, at=(m - r / 2, m, m)), box(L, L + r, L, at=(m, m - r / 2, m)), box(L, L, L + r, at=(m, m, m - r / 2)),
+  cyl(r, L, segs=128, axis=x, at=(m, c, c)), cyl(r, L, segs=128, axis=y, at=(c, m, c)), cyl(r, L, segs=128, at=(c, c, m)),
+  sphere(r, at=(c, c, c))])
+part = box(20, 20, 20, at=(10, 10, 10)) | cut(_notch)

@@ -1,0 +1,13 @@
+# The upper half of a ball of radius 5 about the origin, the circle where its flat face meets the
+# ball chamfered with two distances: 2 in on the flat face, to the circle of radius 3, and 1 on
+# the ball, to the circle whose points are 1 in a straight line from the rim, the rim turned
+# 2 asin(1/10) up about the center. The chamfer is the cone between the two circles: the
+# hemisphere is cut by the ring under it, the revolve of the section below the chamfer's line.
+units("mm")
+R = 5
+phi = 2 * asin(1 / 10)
+r1 = R * cos(phi)
+z1 = R * sin(phi)
+k = z1 / (r1 - 3)
+_ring = revolve([(2, -k), (8, 5 * k), (8, -1), (2, -1), (2, -k)], segs=128)
+part = sphere(R) | cut(box(12, 12, 6, at=(0, 0, -3))) | cut(_ring)

@@ -1,0 +1,22 @@
+# A rod, the cylinder of radius 5 about the z axis from z = 0 to z = 20, grooved along its length
+# by a wheel of two overlapping beads slid past it: two tori on the axis parallel to y through
+# (11.5, 0, -9), both with the circle through their tube's centers of radius 6, the first centered
+# at (11.5, 0, -9) with a tube of radius 2, the second at (11.5, 1.5, -9) with a tube of radius
+# 1.5. The wheel slides without turning 40 along z.
+#
+# Sculta has no sweep of a solid, so the sweep is built by elementary geometry, bead by bead (the
+# sweep of a union is the union of the sweeps). Each slice of a bead square to its axis is an
+# annulus of outer radius 6 + w slid in its own plane by 40, more than its hole is wide: it sweeps
+# the stadium of radius 6 + w. So a bead's sweep is the bead with its hole filled (the torus and the
+# disk of radius 6 as thick as the bead) at each end, and between them the bead's outline seen
+# along z, a band 12 wide with a half disc of the tube's radius at each side, carried along.
+units("mm")
+def _filled(R, r, yc, zc) = torus(R, r, segs=96, rings=48, rot=(90, 0, 0), at=(11.5, yc, zc))
+  | add(cyl(R, 2 * r, segs=128, axis=y, at=(11.5, yc, zc)))
+def _band(R, r, yc) = box(2 * R, 2 * r, 40, at=(11.5, yc, 11))
+  | add(cyl(r, 40, segs=128, at=(11.5 - R, yc, 11)))
+  | add(cyl(r, 40, segs=128, at=(11.5 + R, yc, 11)))
+_swept = _band(6, 2, 0) | add(_band(6, 1.5, 1.5))
+  | add(_filled(6, 2, 0, -9)) | add(_filled(6, 1.5, 1.5, -9))
+  | add(_filled(6, 2, 0, 31)) | add(_filled(6, 1.5, 1.5, 31))
+part = cyl(5, 20, segs=128, z0=0) | cut(_swept)

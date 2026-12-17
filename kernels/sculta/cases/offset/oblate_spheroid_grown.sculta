@@ -1,0 +1,5 @@
+# The solid oblate spheroid (x^2 + y^2)/36 + z^2/9 <= 1, grown by 1: every point within 1 of it.
+#
+# Refused: Sculta has no offset of a solid and no spheroid: a sphere scaled unequally is only
+# planar facets. The grown solid's face, the spheroid's surface moved 1 along its normals, is no
+# quadric at all, which Sculta cannot make.

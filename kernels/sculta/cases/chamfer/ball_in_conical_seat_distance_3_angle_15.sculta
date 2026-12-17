@@ -1,0 +1,25 @@
+# A ball of radius 5 about the origin standing in a conical seat: the cylinder of radius 8 on the
+# z axis from z = -6 to 5, less everything above the cone z = 1 + r/2, joined to the ball, which
+# meets the seat's cone in a concave edge E, the circle of radius 4 at z = 3. The edge is chamfered
+# by a distance and an angle: 3 up the seat's cone from the edge, the chamfer making 15 degrees with
+# it, rising back toward the ball and filling the groove. The fill is the section from the
+# center out to under the chamfer's start P, up to P, along the chamfer's line to a point X inside
+# the ball (its nearest point to the center, or where it reaches the axis if sooner) and back to
+# the center, revolved: outside the seat and the ball it is the ring under the chamfer's cone.
+units("mm")
+d = 3
+t = 15 * pi / 180
+# the cone's side runs from E = (4, 3) along (2, 1)/sqrt 5
+sx = 2 / sqrt(5)
+sz = 1 / sqrt(5)
+px = 4 + d * sx
+pz = 3 + d * sz
+# the chamfer's line from P: the direction back along the side to E, turned upward by the angle
+ux = -sx * cos(t) - sz * sin(t)
+uz = sx * sin(t) - sz * cos(t)
+near = -(px * ux + pz * uz)
+axis = -px / ux
+s = (near + axis - abs(near - axis)) / 2
+_seat = cyl(8, 11, segs=128, z0=-6) | cut(cone(0, 11, 5.5, segs=128, z0=1))
+_fill = revolve([(0, 0), (px, 0), (px, pz), (px + s * ux, pz + s * uz), (0, 0)], segs=128)
+part = _seat | add(sphere(5)) | add(_fill)

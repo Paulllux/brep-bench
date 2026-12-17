@@ -1,0 +1,17 @@
+# A curved block, the sector of the ring between radii 8 and 12 about the z axis, z from -1 to 1,
+# polar angle 0 to 60 degrees, with a notch cut by half a drum turned about the z axis from -140
+# to +30 degrees, flat face first: the half with y <= 0 of the cylinder of radius 1 about the
+# vertical through (10, 0), z from -0.5 to 0.5.
+# Sculta has no sweep of a solid. Every circle about the z axis meets the half drum in one arc
+# ending on its flat face, which lies in the plane y = 0 through the z axis: its sweep is the ring
+# its flat face turns through (radii 9 to 11, z from -0.5 to 0.5) between the half-planes at -140
+# and 30 degrees, with the half drum where it starts (it trails the flat face, so where it stops
+# it lies within that ring).
+units("mm")
+def _wedge(a, b, h) = box(100, 50, h, at=(0, 25, 0)) | rot(0, 0, a)
+  | intersect(box(100, 50, h, at=(0, -25, 0)) | rot(0, 0, b))
+_block = pipe(12, 8, 2, segs=128) | intersect(_wedge(0, 60, 4))
+_half = cyl(1, 1, segs=128, at=(10, 0, 0)) | intersect(box(4, 2, 2, at=(10, -1, 0)))
+part = _block
+  | cut(pipe(11, 9, 1, segs=128) | intersect(_wedge(-140, 30, 4)))
+  | cut(_half | rot(0, 0, -140))

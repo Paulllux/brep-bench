@@ -1,0 +1,12 @@
+# The box from the origin to (30, 20, 10), its four vertical edges rounded to radius 4, all eight
+# sides drafted 5 degrees inward about the floor (pull +z): each plane turned about its bottom edge,
+# each quarter cylinder become a quarter cone about the same axis, radius 4 - z tan 5. Its section
+# at height z is the rounded rectangle moved d = z tan 5 inward: the two bars [d, 30 - d] x [4, 16]
+# and [4, 26] x [d, 20 - d] (prisms over the trapezoids of the drafted sides) and the four corners'
+# disks of radius 4 - d (the cones).
+units("mm")
+d = 10 * tan(5 * pi / 180)
+_bar_x = extrude2d([(0, 0), (30, 0), (30 - d, 10), (d, 10)], -16, -4) | rot(90, 0, 0)
+_bar_y = extrude2d([(0, 0), (20, 0), (20 - d, 10), (d, 10)], 4, 26) | rot(90, 0, 0) | rot(0, 0, 90)
+part = _bar_x | add(_bar_y)
+  | add(cone(4, 4 - d, 10, segs=128, z0=0), at=[(4, 4, 0), (26, 4, 0), (26, 16, 0), (4, 16, 0)])

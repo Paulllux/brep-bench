@@ -1,0 +1,5 @@
+# The common part of two cylinders of radius 0.003 and length 0.02 crossing at right angles at the
+# origin, one along the x axis and one along the y axis.
+units("mm")
+part = cyl(0.003, 0.02, segs=128, axis=x)
+  | intersect(cyl(0.003, 0.02, segs=128, axis=y))

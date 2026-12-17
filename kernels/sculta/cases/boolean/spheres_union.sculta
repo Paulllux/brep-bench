@@ -1,0 +1,3 @@
+# Two balls of radius 5, one centred on the origin and one at (6, 0, 0), united.
+units("mm")
+part = sphere(5, segs=64) | add(sphere(5, segs=64, at=(6, 0, 0)))

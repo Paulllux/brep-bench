@@ -1,0 +1,7 @@
+# The common part of two blocks on the square -12 <= x, y <= 12 under rational B-spline barrel
+# vaults (each exactly an arch of a cylinder of radius 15), the second turned a quarter turn.
+#
+# Refused: Sculta has no surface defined by control points (no Bezier, B-spline or NURBS surface):
+# bezier() and nurbs() only return sampled 3D paths, and sheet() turns a grid of points into flat
+# facets. Its exact surfaces are only planes, cylinders, cones, spheres and tori.
+# (The solid itself could be made exact from cylinders; the case is the B-spline faces.)

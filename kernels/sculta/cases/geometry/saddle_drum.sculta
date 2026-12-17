@@ -1,0 +1,5 @@
+# A drum of radius 8 about the z axis from z = 0 up to the saddle z = 10 + xy/8, a bilinear
+# B-spline patch.
+#
+# Refused: Sculta has no B-spline surface or hyperbolic paraboloid. sheet() builds the patch only as
+# a mesh of flat facets, and its exact surfaces are planes, cylinders, cones, spheres and ring tori.

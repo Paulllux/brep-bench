@@ -1,0 +1,7 @@
+# The box from the origin to (10, 8, 6), shrunk by 1: every point at least 1 from its outside.
+#
+# Sculta has no offset of a solid. A box's points at least d inside it are those at least d
+# inside each of its faces: the box with each face moved d inward, its edges sharp.
+units("mm")
+d = 1
+part = box(10 - 2*d, 8 - 2*d, 6 - 2*d, at=(5, 4, 3))

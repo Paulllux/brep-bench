@@ -1,0 +1,8 @@
+# A prism from z = 0 to 6 on a periodic uniform cubic B-spline of eight control points, a bean
+# dented at the top, its top rim chamfered by 1 on both faces: a ruled surface of constant slope
+# between the spline's inner parallel curve on the top and the spline at z = 5 on the side.
+
+# Refused: Sculta's 2D profiles are polygons: `nurbs()` and `bezier()` only sample a curve into
+# points, so the spline prism's side would be flat facets, and the chamfer, a surface of constant
+# slope over the spline's parallel curve, is not a surface Sculta has (planes, cylinders, cones,
+# spheres and tori).

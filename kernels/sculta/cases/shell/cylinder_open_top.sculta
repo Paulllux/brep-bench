@@ -1,0 +1,4 @@
+# A cylinder of radius 5 on the z axis from z = 0 to z = 10, shelled inward to a wall 1 thick,
+# open at its top face: a cup.
+units("mm")
+part = cyl(5, 10, segs=128, z0=0) | shell(1)

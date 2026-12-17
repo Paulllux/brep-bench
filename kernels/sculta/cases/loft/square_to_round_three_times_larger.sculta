@@ -1,0 +1,6 @@
+# A square-to-round transition from the square -60 <= x, y <= 60 at z = 0 to the circle of radius
+# 45 at z = 90: four flat triangles and four pieces of oblique cones, each with its apex at a
+# corner of the square.
+
+# Refused: Sculta's `loft` joins polygons, so the circle would be sampled and each conical piece
+# a fan of flat triangles; Sculta has no oblique cone (its cones are circular about their axis).

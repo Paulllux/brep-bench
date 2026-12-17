@@ -1,0 +1,7 @@
+# A plate from (-15, -10, 0) to (15, 10, 4) with a hole right through it on the ellipse
+# x^2/6^2 + y^2/3^2 = 1, the hole's rim on the top face chamfered by 1 on both faces: a countersink
+# of constant slope between the ellipse at z = 3 and its outer parallel curve on the top.
+
+# Refused: Sculta has no elliptic cylinder: a cylinder scaled unequally in x and y is a ring of
+# flat facets (its STEP writer lifts faces onto planes, cylinders, cones, spheres and tori only),
+# and the chamfer, a surface of constant slope over an ellipse's parallel curve, is none of those.

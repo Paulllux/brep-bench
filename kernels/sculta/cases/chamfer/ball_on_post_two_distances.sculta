@@ -1,0 +1,14 @@
+# A post, the cylinder of radius 3 on the z axis from z = 0 to 10, joined to a ball of radius 5
+# about (0, 0, 10), the concave edge where they meet (radius 3, z = 6) chamfered with two
+# distances: 2 down the post, to the circle at z = 4, and 1 on the ball, to the circle whose
+# points are 1 in a straight line from the edge, the edge turned 2 asin(1/10) about the ball's
+# center away from the post. The chamfer is the cone between the two circles, and the groove
+# under it is filled: the section from the axis inside the post out to the chamfer's start A,
+# along the chamfer to B and back to the ball's center, revolved.
+units("mm")
+phi = 2 * asin(1 / 10)
+# the edge is (3, -4) from the ball's center
+bx = 3 * cos(phi) + 4 * sin(phi)
+bz = 10 + 3 * sin(phi) - 4 * cos(phi)
+_fill = revolve([(0, 2), (2.5, 2), (3, 4), (bx, bz), (0, 10), (0, 2)], segs=128)
+part = cyl(3, 10, segs=128, z0=0) | add(sphere(5, at=(0, 0, 10))) | add(_fill)

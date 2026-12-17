@@ -1,0 +1,7 @@
+# The narrow cup sheet (floor to radius 3, bend a quarter torus of tube 2 about the circle of
+# radius 3 at z = 2, wall at radius 5 up to z = 10) thickened by 4 inward: its section through
+# the axis, the polygon (0, 0), (3, 0), (3, 2), (5, 2), (5, 10), (1, 10), (1, 4), (0, 4) as
+# (rho, z) with the bend's quarter disk of radius 2 about (3, 2), turned about the axis.
+units("mm")
+part = revolve([(0, 0), (3, 0), (3, 2), (5, 2), (5, 10), (1, 10), (1, 4), (0, 4)], segs=128)
+  | add(torus(3, 2, segs=96, rings=48, at=(0, 0, 2)) | intersect(pipe(5, 3, 2, segs=128, z0=0)))

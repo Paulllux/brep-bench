@@ -1,0 +1,6 @@
+# The block under the bicubic Bezier dome of nurbs/bezier-dome, cut by the plane z = 4 + x/2,
+# what lies on or below it kept.
+#
+# Refused: Sculta has no surface defined by control points (no Bezier, B-spline or NURBS surface):
+# bezier() and nurbs() only return sampled 3D paths, and sheet() turns a grid of points into flat
+# facets. Its exact surfaces are only planes, cylinders, cones, spheres and tori.

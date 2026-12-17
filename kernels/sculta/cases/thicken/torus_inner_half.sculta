@@ -1,0 +1,6 @@
+# The inner half (within 6 of the z axis) of the torus with middle circle 6 and tube 2, thickened
+# by 1 toward the axis: the solid between the tori of tube radius 2 and 3 about that circle,
+# within 6 of the axis.
+units("mm")
+part = torus(6, 3, segs=96, rings=48) | cut(torus(6, 2, segs=96, rings=48))
+  | intersect(cyl(6, 8, segs=128))

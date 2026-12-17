@@ -1,0 +1,8 @@
+# The box from the origin to (10, 8, 6), shelled outward to a wall 1 thick, open at its top face,
+# its edges kept sharp. Sculta's shell() works inward only, so the wall is made as the shell
+# describes it: the faces moved 1 outward bound the box from (-1, -1, -1) to (11, 9, 6), cut off
+# by the plane of the top, and the box itself is taken out of it.
+units("mm")
+t = 1
+part = box(10 + 2 * t, 8 + 2 * t, 6 + t, at=(5, 4, (6 - t) / 2))
+  | cut(box(10, 8, 6, at=(5, 4, 3)))

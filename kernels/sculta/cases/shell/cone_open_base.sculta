@@ -1,0 +1,12 @@
+# A solid cone on the z axis, its base the disk of radius 6 at z = 0 and its apex at (0, 0, 8),
+# shelled inward to a wall 1 thick, open at its base. Sculta's shell() on a curved solid offsets
+# its facets' vertices, so the cavity is cut as the shell describes it: the side moved 1 inward,
+# the cone of the same half-angle (sin a = 3/5) with its apex 1/sin a lower, run on down through
+# the base.
+units("mm")
+t = 1
+H = 8
+k = 6 / H
+h = H - t * 5 / 3
+part = cone(6, 0, H, segs=128, z0=0)
+  | cut(cone(k * (h + 1), 0, h + 1, segs=128, z0=-1))

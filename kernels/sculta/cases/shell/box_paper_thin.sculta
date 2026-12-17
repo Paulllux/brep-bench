@@ -1,0 +1,4 @@
+# The box from the origin to (10, 8, 6), shelled inward to a wall 0.001 thick, open at its top
+# face, z = 6.
+units("mm")
+part = box(10, 8, 6, at=(5, 4, 3)) | shell(0.001)

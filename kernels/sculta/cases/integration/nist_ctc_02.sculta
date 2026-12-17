@@ -1,0 +1,6 @@
+# NIST CTC-02, a cast housing: the reference solid of nist-ctc-02.step.gz, 635 faces, filleted
+# throughout, among them 34 B-spline surfaces.
+#
+# Refused: Sculta has no B-spline surface, and no fillet rolled along edges between curved faces
+# (its bevel rounds edges of flat faces only), so the casting's blends, B-spline faces among them,
+# cannot be made exactly; nor can it import the STEP file (load reads meshes).

@@ -1,0 +1,7 @@
+# A bottle cap on the z axis: a panel and skirt, 90 flat-topped knurl teeth round the skirt, and an
+# internal trapezoidal thread of pitch 2.7 inside the skirt from z = 2 to 8.8.
+#
+# Refused: Sculta has no helical surface. Its thread() samples a helix into flat facets (and has a
+# fixed profile, not the trapezoid given here), and its exact surfaces are only planes, cylinders,
+# cones, spheres and tori; the thread's flanks, helicoids, are none of these. (The shell and the
+# knurl, prisms over quadrilaterals, would be exact.)

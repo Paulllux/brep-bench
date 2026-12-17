@@ -1,0 +1,22 @@
+# A plate from the origin to (40, 30, 5) and a square boss on it from (12, 7, 5) to (28, 23, 15),
+# joined; the boss's upright edges rounded to radius 3 (Sculta's own bevel), then its root, now a
+# square of side 16 with corners of radius 3, rounded to radius 2, filling. The fill is the
+# boss's outline grown by 2 (corners of radius 5), from z = 5 to 7, less the tube of radius 2 at
+# z = 7 along that outline: cylinders along its sides and, about each corner's axis, the quarter
+# of the torus of tube radius 2 about the circle of radius 5 that lies in the corner.
+units("mm")
+r = 2
+cx = 20
+cy = 15
+s = 8 - 3
+z = 5 + r
+def corner(sx=1, sy=1) = torus(3 + r, r, segs=128, at=(cx + sx * s, cy + sy * s, z))
+  | intersect(box(3 + 2 * r, 3 + 2 * r, 2 * r + 2, at=(cx + sx * (s + (3 + 2 * r) / 2), cy + sy * (s + (3 + 2 * r) / 2), z)))
+_tube = union([
+  cyl(r, 2 * s, segs=128, axis=x, at=(cx, cy + 8 + r, z)), cyl(r, 2 * s, segs=128, axis=x, at=(cx, cy - 8 - r, z)),
+  cyl(r, 2 * s, segs=128, axis=y, at=(cx + 8 + r, cy, z)), cyl(r, 2 * s, segs=128, axis=y, at=(cx - 8 - r, cy, z)),
+  corner(1, 1), corner(-1, 1), corner(1, -1), corner(-1, -1)])
+_fill = box(16 + 2 * r, 16 + 2 * r, r, at=(cx, cy, 5 + r / 2)) | bevel(vertical, 3 + r, segs=8) | cut(_tube)
+part = box(40, 30, 5, at=(20, 15, 2.5))
+  | add(box(16, 16, 10, at=(cx, cy, 10)) | bevel(vertical, 3, segs=8))
+  | add(_fill)

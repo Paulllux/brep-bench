@@ -1,0 +1,4 @@
+# A solid elliptic cylinder: the ellipse x^2/25 + y^2/9 <= 1 in z = 0 extruded up to z = 10.
+#
+# Refused: Sculta has no elliptic curve or elliptic cylinder. extrude2d() takes only polygons, and
+# a cylinder scaled unequally loses its exact surface, so the side could only be flat facets.

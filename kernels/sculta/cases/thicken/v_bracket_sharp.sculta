@@ -1,0 +1,7 @@
+# A floor (0, 0, 0)-(10, 8, 0) and a wall rising from the y axis at 60 degrees to (5, y, 5 sqrt 3),
+# thickened by 1 outside the crease with the corner kept sharp: the section in y = const, the
+# hexagon through (0, 0), (10, 0), (10, -1), (-sqrt 3, -1), (5 - sqrt 3 / 2, 5 sqrt 3 + 1/2),
+# (5, 5 sqrt 3) as (x, z), extruded from y = 0 to 8.
+units("mm")
+_s = sqrt(3)
+part = extrude2d([(0, 0), (10, 0), (10, -1), (-_s, -1), (5 - _s / 2, 5 * _s + 0.5), (5, 5 * _s)], -8, 0, rot=(90, 0, 0))

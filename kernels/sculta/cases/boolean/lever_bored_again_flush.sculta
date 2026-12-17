@@ -1,0 +1,7 @@
+# A lever: a hub, the tube about the z axis from z = 0 to 20 of outside radius 12 and bore 8,
+# united with the arm, the box from (0, -5, 5) to (40, 5, 15); then the hub bored again right
+# through along z with the same radius 8 about the same axis.
+units("mm")
+part = pipe(12, 8, 20, segs=128, z0=0)
+  | add(box(40, 10, 10, at=(20, 0, 10)))
+  | cut(cyl(8, 22, segs=128, at=(0, 0, 10)))

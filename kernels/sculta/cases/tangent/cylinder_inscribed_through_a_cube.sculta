@@ -1,0 +1,5 @@
+# A cube of side 10 about the origin, united with a cylinder of radius 5 on the x axis from
+# x = -10 to 10, inscribed in it (turned so its seam is at 45 degrees to the lines of contact).
+units("mm")
+part = box(10, 10, 10)
+  | add(cyl(5, 20, segs=128, axis=x) | rot(45, 0, 0))

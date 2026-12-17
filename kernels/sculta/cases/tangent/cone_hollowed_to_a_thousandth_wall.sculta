@@ -1,0 +1,5 @@
+# A cone with its base of radius 5 at z = 0 and its apex at (0, 0, 10), less a cone of base
+# radius 4.999 with the same base plane and apex.
+units("mm")
+part = cone(5, 0, 10, z0=0)
+  | cut(cone(4.999, 0, 10, z0=0))

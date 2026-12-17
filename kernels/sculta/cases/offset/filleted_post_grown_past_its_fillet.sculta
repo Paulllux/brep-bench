@@ -1,0 +1,9 @@
+# A plate, the cylinder of radius 8 from z = -4 to 0, with a post, the cylinder of radius 3 from z
+# = 0 to 8, the concave edge between them filleted to radius 2; grown by 3: every point within 3
+# of it.
+#
+# Refused: Sculta has no offset of a solid, and the grown solid's surface at the post's top rim is
+# the horn torus of tube radius 3 about a circle of radius 3: points within 3 of that circle, a
+# tube as wide as its circle. Sculta's torus needs its tube radius less than its circle's (r < R),
+# and turning an arc about the axis gives only a ring of cones, facets; so Sculta cannot make that
+# face.

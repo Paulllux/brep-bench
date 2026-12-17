@@ -1,0 +1,8 @@
+# A plate from the origin to (14, 8, 4), drilled down through along z by two holes of radius
+# 1.25 at (3.5, 4) and (10.5, 4); then cross-drilled along x by a bore of radius 1.4 on the line
+# y = 4.5, z = 2, running past both ends.
+units("mm")
+part = box(14, 8, 4, at=(7, 4, 2))
+  | cut(cyl(1.25, 6, segs=64, at=(3.5, 4, 2)))
+  | cut(cyl(1.25, 6, segs=64, at=(10.5, 4, 2)))
+  | cut(cyl(1.4, 16, segs=64, axis=x, at=(7, 4.5, 2)))

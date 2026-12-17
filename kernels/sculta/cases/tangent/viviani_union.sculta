@@ -1,0 +1,7 @@
+# A ball of radius 10 about the origin (poles on the y axis, seam through (-10, 0, 0)) and a
+# cylinder of radius 5 about the line x = 5, y = 0, from z = -12 to 12 (seam on the z axis):
+# their common part.
+units("mm")
+_ball = sphere(10, segs=128, rot=(90, 0, 180))
+_drum = cyl(5, 24, segs=128, rot=(0, 0, 180), at=(5, 0, 0))
+part = _ball | add(_drum)

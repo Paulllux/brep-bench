@@ -1,0 +1,5 @@
+# Two cylinders of radius 3.5 and length 14 crossing at right angles, one along the x axis, the
+# other parallel to y about the line x = 0, z = 0.0002: their common part.
+units("mm")
+part = cyl(3.5, 14, segs=128, axis=x)
+  | intersect(cyl(3.5, 14, segs=128, axis=y, at=(0, 0, 0.0002)))

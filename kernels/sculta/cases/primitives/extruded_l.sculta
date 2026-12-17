@@ -1,0 +1,4 @@
+# The L-shaped outline through (0, 0), (20, 0), (20, 5), (5, 5), (5, 15) and (0, 15), extruded
+# 8 along +z.
+units("mm")
+part = extrude2d([(0, 0), (20, 0), (20, 5), (5, 5), (5, 15), (0, 15)], 0, 8)

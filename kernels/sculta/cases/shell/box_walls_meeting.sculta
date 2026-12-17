@@ -1,0 +1,14 @@
+# The box from the origin to (10, 8, 6), shelled inward to a wall 4 thick, open at its top face,
+# z = 6. Sculta's shell() refuses a wall half the width thick, so the cavity is made as the shell
+# describes it: the region on the inner side of each of the five walls moved 4 inward
+# (x >= 4, x <= 6, y >= 4, y <= 4, z >= 4), each side a large block, intersected; the walls
+# y = 0 and y = 8 moved meet in one plane, so the cavity has no volume.
+units("mm")
+t = 4
+def side(x, y, z) = box(40, 40, 40, at=(x, y, z))
+_cavity = side(t + 20, 4, 3)
+  | intersect(side(10 - t - 20, 4, 3))
+  | intersect(side(5, t + 20, 3))
+  | intersect(side(5, 8 - t - 20, 3))
+  | intersect(side(5, 4, t + 20))
+part = box(10, 8, 6, at=(5, 4, 3)) | cut(_cavity)

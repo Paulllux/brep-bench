@@ -1,0 +1,11 @@
+# Three rounds meeting at a cube's corner deleted, with the ball between them. A cube, the box
+# from the origin to (10, 10, 10), with the three edges that meet at its corner (10, 10, 10)
+# rounded to radius 2. Each round is a quarter cylinder about a line 2 inside its edge, and where
+# the three meet the corner is an eighth of a ball of radius 2 about (8, 8, 8): four faces,
+# tangent to each other and to the cube's faces.
+#
+# Refused: Sculta has no face deletion. It cannot take faces out of a solid and close the gap they
+# leave by running the faces round them on along their own surfaces until they meet; its only face
+# edits are extrude and inset, which push selected faces out or in and wall their boundary with
+# new flat faces. Building the edited result from scratch instead would skip the edit the case is
+# about.

@@ -1,0 +1,10 @@
+# A block's top moved up, carrying its round. A block, the box from the origin to (40, 30, 10), its
+# edge where the top meets the back, y = 30, rounded to radius 3 (a quarter cylinder about the line
+# y = 27, z = 7); then the top moved up by 6 to z = 16 with the round carried along unstretched, the
+# back and the two ends running on up to meet them.
+#
+# Refused: Sculta has no move-face that carries a round with it. Its extrude moves the selected
+# faces along their average face normal, with no direction of its own, and walls their boundary
+# with flat quads that carry no surface: selected together (z>7), the top and the round's facets
+# go off along a slant between +z and +y and the result passes through itself (Sculta rolls it
+# back), and the back's run-on above the round would be flat facets in any case.

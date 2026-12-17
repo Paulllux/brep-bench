@@ -1,0 +1,5 @@
+# A ball of radius 5 centered on the origin, its poles turned onto the line along (3, 0, 4),
+# bored through along the z axis by a cylinder of radius 3 running past both ends of the ball.
+units("mm")
+part = sphere(5, rot=(0, atan2(3, 4) * 180 / pi, 0))
+  | cut(cyl(3, 12, segs=128))

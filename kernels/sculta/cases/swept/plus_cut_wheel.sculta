@@ -1,0 +1,8 @@
+# A wheel cut by a plus-shaped tool turning in mesh with it, as a gear shaper cuts: the plus (arms
+# 30 long, 8 wide, z from -10 to 0) turns by t about the z axis while the disk of radius 40 about
+# (-50, 0), z from -8 to -2, turns by -2t/3 about its own axis, over t from 0 to 540 degrees.
+#
+# Refused: the wheel's walls are the envelopes of the plus's sides and the trochoid surfaces of
+# its corners under the meshing motion, which no rigid placement of a primitive gives. Sculta has
+# no sweep of a solid, Sculta's exact surfaces are only planes, cylinders, cones, spheres and
+# tori, and a union of sampled poses would only approximate the walls.

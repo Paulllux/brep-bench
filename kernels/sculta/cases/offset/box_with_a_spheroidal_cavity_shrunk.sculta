@@ -1,0 +1,6 @@
+# The cube from (-10, -10, -10) to (10, 10, 10) less the oblate spheroid (x^2 + y^2)/36 + z^2/9 <
+# 1, shrunk by 1: every point at least 1 from its boundary.
+#
+# Refused: Sculta has no offset of a solid and no spheroid: a sphere scaled unequally is only
+# planar facets. The grown cavity is bounded by the spheroid's surface moved 1 outward along its
+# normals, which is no quadric at all, which Sculta cannot make.

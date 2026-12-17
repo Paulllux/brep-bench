@@ -1,0 +1,7 @@
+# The chain of boolean/chain-of-three-balls, cut by the plane z = 0 through the balls' centres:
+# the part with z >= 0 is kept, a block below the plane cut away.
+units("mm")
+part = sphere(5)
+  | add(sphere(4, at=(7, 0, 0)))
+  | add(sphere(3, at=(10, 4, 0)))
+  | cut(box(30, 30, 10, at=(5, 0, -5)))

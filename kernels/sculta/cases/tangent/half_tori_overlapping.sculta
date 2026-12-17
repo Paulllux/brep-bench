@@ -1,0 +1,6 @@
+# Two halves of the solid torus about z, tube middle radius 10 and tube radius 3: the half z >= 0
+# and the half x >= 0 (turned a quarter turn about z), united.
+units("mm")
+_top = torus(10, 3, segs=64) | cut(box(30, 30, 4, at=(0, 0, -2)))
+_right = torus(10, 3, segs=64, rot=(0, 0, 90)) | cut(box(15, 30, 8, at=(-7.5, 0, 0)))
+part = _top | add(_right)

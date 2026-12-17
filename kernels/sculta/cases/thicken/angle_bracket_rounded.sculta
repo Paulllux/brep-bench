@@ -1,0 +1,8 @@
+# The floor (0, 0, 0)-(10, 8, 0) and the wall (0, 0, 0)-(0, 8, 10), thickened by 1 outside the
+# crease with the corner rounded: the floor's slab from z = -1 to 0, the wall's slab from x = -1
+# to 0, and between them the quarter of the cylinder of radius 1 about the crease with x <= 0 and
+# z <= 0, all from y = 0 to 8.
+units("mm")
+part = box(10, 8, 1, at=(5, 4, -0.5))
+  | add(box(1, 8, 10, at=(-0.5, 4, 5)))
+  | add(cyl(1, 8, segs=128, axis=y, at=(0, 4, 0)) | intersect(box(2, 10, 2, at=(-1, 4, -1))))

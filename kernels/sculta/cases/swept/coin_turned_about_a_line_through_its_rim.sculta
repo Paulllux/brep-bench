@@ -1,0 +1,8 @@
+# The solid a disc fills as it turns 90 degrees about the z axis: the cylinder of radius 2 about
+# the line through (2, 0, 0) along y, from y = 0 to y = 0.5, its rim in y = 0 passing through the
+# origin.
+#
+# Refused: Sculta has no sweep of a solid, and the turned disc cannot be composed from its other
+# operations: its rim at y = 0.5 is a circle off every plane through the turn's axis, so it sweeps
+# a surface of revolution whose section is no circle or line; Sculta's revolve takes polyline
+# profiles only and its only curved surfaces are cylinders, cones, spheres and tori.

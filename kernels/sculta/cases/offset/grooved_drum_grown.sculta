@@ -1,0 +1,13 @@
+# A drum, the cylinder of radius 10 on the z axis from z = 0 to z = 10, with a groove round its
+# side from z = 4.2 to z = 5.8 cut 3 deep (to radius 7), grown by 1: every point within 1 of it.
+#
+# Sculta has no offset of a solid. Growing distributes over a union (the points within d of
+# A or B are those within d of A or within d of B), and the grooved drum is the union of three
+# cylinders, of radius 10 from z = 0 to 4.2, of radius 7 from 4.2 to 5.8 and of radius 10 from
+# 5.8 to 10. A cylinder grown by d is the cylinder with its side moved out d, its ends moved out
+# d, and the tori of tube radius d about its rims.
+units("mm")
+d = 1
+def grown_cyl(r, z0, z1, d) = [cyl(r + d, z1 - z0, segs=96, z0=z0), cyl(r, z1 - z0 + 2*d, segs=96, z0=z0 - d),
+    torus(r, d, segs=96, rings=48, at=(0, 0, z0)), torus(r, d, segs=96, rings=48, at=(0, 0, z1))]
+part = union(grown_cyl(10, 0, 4.2, d) + grown_cyl(7, 4.2, 5.8, d) + grown_cyl(10, 5.8, 10, d))

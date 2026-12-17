@@ -1,0 +1,9 @@
+# A drilled block's hole deleted: the block is whole again. A block, the box from the origin to
+# (20, 10, 10), drilled right through along z by a hole of radius 3 whose axis is the vertical
+# line through (10, 5).
+#
+# Refused: Sculta has no face deletion. It cannot take faces out of a solid and close the gap they
+# leave by running the faces round them on along their own surfaces until they meet; its only face
+# edits are extrude and inset, which push selected faces out or in and wall their boundary with
+# new flat faces. Building the edited result from scratch instead would skip the edit the case is
+# about.

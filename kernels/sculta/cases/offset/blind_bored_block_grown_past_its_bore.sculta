@@ -1,0 +1,8 @@
+# The block from (-10, -10, 0) to (10, 10, 10) with a blind bore of radius 3 down its z axis, 8
+# deep to a floor at z = 2, grown by 4: every point within 4 of it.
+#
+# Refused: Sculta has no offset of a solid, and the grown solid's surface dimpling over the bore's
+# mouth is the spindle torus of tube radius 4 about a circle of radius 3: points within 4 of that
+# circle, a tube wider than its circle. Sculta's torus needs its tube radius less than its
+# circle's (r < R), and turning an arc about the axis gives only a ring of cones, facets; so
+# Sculta cannot make that face.

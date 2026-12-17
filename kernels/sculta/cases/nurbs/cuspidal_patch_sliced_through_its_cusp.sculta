@@ -1,0 +1,6 @@
+# A block under a cubic-by-linear Bezier patch with a cusp a hundredth beyond the face's edge,
+# sliced by the plane z = 11y/10.
+#
+# Refused: Sculta has no surface defined by control points (no Bezier, B-spline or NURBS surface):
+# bezier() and nurbs() only return sampled 3D paths, and sheet() turns a grid of points into flat
+# facets. Its exact surfaces are only planes, cylinders, cones, spheres and tori.

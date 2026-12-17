@@ -1,0 +1,8 @@
+# A round flange on the z axis: a plate of radius 32 from z = 0 to 6, a hub of radius 15 from
+# z = 6 to 16, a bore of radius 8 right through, and six bolt holes of radius 3 on the circle of
+# radius 24, one every 60 degrees, the cutting cylinders running past both faces of the plate.
+units("mm")
+part = cyl(32, 6, segs=128, z0=0)
+  | add(cyl(15, 10, segs=128, z0=6))
+  | cut(cyl(8, 18, segs=128, z0=-1))
+  | cut(cyl(3, 8, segs=64, z0=-1), at=[(24 * cos(60 * k * pi / 180), 24 * sin(60 * k * pi / 180), 0) for k in range(6)])

@@ -1,0 +1,8 @@
+# A rod, the cylinder of radius 5 about the z axis from z = 0 to z = 20, with a round-bottomed
+# helical groove cut by a ball of radius 1 whose center runs six turns along the helix of radius 5
+# and lead 4 from (5, 0, -2) to (5, 0, 22).
+#
+# Refused: Sculta has no helical sweep: it has no helix curve, no screw motion and no sweep of a
+# solid, so it cannot carry the ball along a screw. Its thread() is a faceted shaft of its own
+# trapezoidal profile, and sweep() or tube() along a sampled helix give flat facets, not the
+# helicoidal and screw-swept surfaces the groove (a tube about the helix) is bounded by.

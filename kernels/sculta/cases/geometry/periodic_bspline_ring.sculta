@@ -1,0 +1,5 @@
+# A ring about the z axis turned from the periodic uniform quadratic B-spline whose control
+# polygon is the square of corners (13, 0, 3), (7, 0, 3), (7, 0, -3), (13, 0, -3).
+#
+# Refused: Sculta has no B-spline curve or surface. revolve() takes only a polyline profile, so the
+# parabolic arcs could only be turned as a ring of cones.

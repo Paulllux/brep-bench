@@ -1,0 +1,5 @@
+# A ball of radius 5 centred on the origin, its surface the standard biquadratic rational NURBS
+# with two poles.
+#
+# Refused: Sculta has no NURBS or B-spline surface (nurbs() only samples a curve into a polyline),
+# and the case forbids a sphere primitive.

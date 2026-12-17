@@ -1,0 +1,4 @@
+# The box from the origin to (10, 8, 6), hollowed to a wall 1 thick with no opening: a closed
+# cavity.
+units("mm")
+part = box(10, 8, 6, at=(5, 4, 3)) | shell(1, open_top=false)

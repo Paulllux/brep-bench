@@ -1,0 +1,8 @@
+# A pulley on the z axis: a hub of radius 12 from z = -14 to 14, a rim of radius 28 from z = -9 to
+# 9, a bore of radius 6 right through, and a V groove: the triangle (22, 0), (29, -5), (29, 5) in
+# the xz plane (a closed profile) turned about the z axis and taken away.
+units("mm")
+part = cyl(12, 28, segs=128, z0=-14)
+  | add(cyl(28, 18, segs=128, z0=-9))
+  | cut(cyl(6, 30, segs=128, z0=-15))
+  | cut(revolve([(22, 0), (29, -5), (29, 5), (22, 0)], segs=128))

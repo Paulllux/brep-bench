@@ -1,0 +1,16 @@
+# A cube of side 10 with all twelve of its edges rounded to radius 1: the union of every ball of
+# radius 1 inside the cube, which is the cube shrunk by 1 (from (1, 1, 1) to (9, 9, 9)) grown
+# by 1: the shrunk cube's three slabs grown across its faces, a cylinder of radius 1 along each
+# of its twelve edges, and a ball of radius 1 on each of its eight corners.
+units("mm")
+r = 1
+a = 1
+b = 9
+m = (a + b) / 2
+L = b - a
+_slabs = union([box(L, L, L + 2 * r, at=(m, m, m)), box(L, L + 2 * r, L, at=(m, m, m)), box(L + 2 * r, L, L, at=(m, m, m))])
+_ex = [cyl(r, L, segs=128, axis=x, at=(m, y, z)) for (y, z) in [(a, a), (a, b), (b, a), (b, b)]]
+_ey = [cyl(r, L, segs=128, axis=y, at=(x, m, z)) for (x, z) in [(a, a), (a, b), (b, a), (b, b)]]
+_ez = [cyl(r, L, segs=128, at=(x, y, m)) for (x, y) in [(a, a), (a, b), (b, a), (b, b)]]
+_balls = [sphere(r, at=(x, y, z)) for (x, y, z) in [(a, a, a), (a, a, b), (a, b, a), (a, b, b), (b, a, a), (b, a, b), (b, b, a), (b, b, b)]]
+part = _slabs | add(_ex + _ey + _ez + _balls)

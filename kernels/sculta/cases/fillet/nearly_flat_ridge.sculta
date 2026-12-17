@@ -1,0 +1,7 @@
+# A prism 6 high on the pentagon (0, 0), (8, 0), (8, 5), (4, 5 + 4 tan 0.5), (0, 5), its ridge
+# along x = 4, where the two roof faces meet at 179 degrees, rounded to radius 180.
+#
+# Refused: Sculta has no fillet for this edge, and composing the round (the ridge cut back to the
+# cylinder of radius 180 below it) needs that cylinder as a mesh of at most 128 facets, each
+# spanning 2.8 degrees; the round turns through only 1 degree, inside a single facet, so the STEP
+# writer cannot lift it onto the cylinder and the round comes out as planar facets.

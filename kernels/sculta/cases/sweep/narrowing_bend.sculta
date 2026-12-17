@@ -1,0 +1,7 @@
+# A hollow square duct, wall 2, bent a quarter turn about the z axis on the arc of radius 30, its
+# section's half-width running linearly from 9 to 6 with the angle turned.
+#
+# Refused: Sculta has no sweep with a varying section along a curved path that is exact: sweep()
+# follows a polyline path (scale_end tapers along it), so the arc becomes straight segments and the
+# long faces facets. Those faces are ruled surfaces between spirals, and Sculta's exact surfaces are
+# only planes, cylinders, cones, spheres and tori.

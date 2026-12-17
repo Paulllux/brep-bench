@@ -1,0 +1,9 @@
+# A block from (0, 0, 0) to (10, 10, 5) whose vertical edge at x = y = 10 is broken by a flat
+# 0.0001 sqrt 2 wide, the two edges of the flat rounded together to radius 1. A ball of radius 1
+# cannot touch the flat; the round runs from side to side and swallows it: the corner outside the
+# cylinder of radius 1 about the line x = y = 9 is cut away.
+units("mm")
+r = 1
+part = extrude2d([(0, 0), (10, 0), (10, 9.9999), (9.9999, 10), (0, 10)], 0, 5)
+  | cut(box(r + 1, r + 1, 7, at=(10 - r + (r + 1) / 2, 10 - r + (r + 1) / 2, 2.5))
+        | cut(cyl(r, 9, segs=128, at=(10 - r, 10 - r, 2.5))))

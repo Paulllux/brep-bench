@@ -1,0 +1,10 @@
+# The L block over (0, 0), (20, 0), (20, 5), (5, 5), (5, 15), (0, 15), from z = 0 to 8, its six sides
+# drafted 30 degrees inward about the floor until each arm closes in a ridge under the top. Its
+# section at height z is the L moved z tan 30 into its material, which is the union of its two
+# arms' rectangles, (0, 0)-(20, 5) and (0, 0)-(5, 15), each moved so: so the solid is the union of
+# the two arms' hip roofs, each the common part of a prism along its length under its long sides'
+# planes and a prism across it under its ends' planes.
+units("mm")
+t = tan(30 * pi / 180)
+def roof(x0, x1, y0, y1) = extrude2d([(y0, 0), (y1, 0), ((y0 + y1) / 2, (y1 - y0) / 2 / t)], x0, x1) | rot(90, 0, 0) | rot(0, 0, 90) | intersect(extrude2d([(x0, 0), (x1, 0), ((x0 + x1) / 2, (x1 - x0) / 2 / t)], -y1, -y0) | rot(90, 0, 0))
+part = roof(0, 20, 0, 5) | add(roof(0, 5, 0, 15))

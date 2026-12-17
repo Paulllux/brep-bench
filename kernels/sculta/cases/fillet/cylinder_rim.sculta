@@ -1,0 +1,10 @@
+# A cylinder of radius 5 on the z axis, from z = 0 to z = 10, the circular edge around its top
+# face rounded to radius 1: the cylinder up to z = 9, the cylinder of radius 4 up to the top, and
+# the torus of tube radius 1 about the circle of radius 4 at z = 9 that rounds the rim.
+units("mm")
+R = 5
+h = 10
+r = 1
+part = cyl(R, h - r, segs=128, z0=0)
+  | add(cyl(R - r, h, segs=128, z0=0))
+  | add(torus(R - r, r, segs=128, at=(0, 0, h - r)))

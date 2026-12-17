@@ -1,0 +1,7 @@
+# A solid torus about the z axis, its tube of radius 2 about a middle circle of radius 4, grown by
+# 3: every point within 3 of it, an apple.
+#
+# Refused: Sculta has no offset of a solid, and the grown solid's surface is the spindle torus of
+# tube radius 5 about a circle of radius 4: points within 5 of that circle, a tube wider than its
+# circle. Sculta's torus needs its tube radius less than its circle's (r < R), and turning an arc
+# about the axis gives only a ring of cones, facets; so Sculta cannot make that face.

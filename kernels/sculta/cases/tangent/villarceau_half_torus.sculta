@@ -1,0 +1,8 @@
+# A solid torus about z, tube middle radius 5 and tube radius 3 (its seam turned into the plane
+# x = 0, y > 0), less the half-space 3x - 4z < 0, as a block reaching past the torus: what is
+# left is every point of the torus with z <= 3x/4.
+units("mm")
+_tilt = atan2(3, -4) * 180 / pi
+_away = box(40, 40, 40) | rot(0, _tilt, 0) | move(-20 * 3 / 5, 0, 20 * 4 / 5)
+part = torus(5, 3, segs=128, rot=(0, 0, 90))
+  | cut(_away)

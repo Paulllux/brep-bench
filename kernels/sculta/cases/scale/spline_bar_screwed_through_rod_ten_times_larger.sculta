@@ -1,0 +1,8 @@
+# A rod of radius 50 from z = 0 to 200 less everything a bar (a closed periodic cubic B-spline
+# section in the plane y = 0, extruded from y = -80 to 80) passes through as it is screwed about the
+# z axis from a turn of -90 to 1350 degrees, rising 60 a turn.
+#
+# Refused: Sculta has no spline curve in a profile (extrude2d takes polygons; nurbs() returns
+# sampled points), no sweep of a solid along a screw motion, and no free-form surface: its exact
+# surfaces are only planes, cylinders, cones, spheres and tori, and the envelope of the screwed
+# spline prism is none of them.

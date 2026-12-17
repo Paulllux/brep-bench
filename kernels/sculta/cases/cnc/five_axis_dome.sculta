@@ -1,0 +1,11 @@
+# The cylinder of radius 50 from z = 0 to 45, less everything four cutters pass through in a
+# five-axis program: a bull-nose mill roughing level rings, a ball-end mill held square to the
+# dome of radius 40 along 180 meridians and round 15 circles near the pole, a flat end mill facing
+# twelve seats and a drill drilling twelve holes square to the dome.
+#
+# Refused: Sculta has no sweep of a solid and no turn of a solid about an axis as a sweep: its
+# revolve() turns a 2D profile a whole turn about z, and its sweep() and tube() run a profile or a
+# circle along a path. Each of the program's turns (the ball-end mill leaning along a meridian, or
+# leaning and carried round the z axis) would have to be assembled by hand from pieces of tori,
+# spheres, cones and wedges, each derived by hand, and over a thousand such moves joined by mesh
+# booleans; Sculta provides none of this as an operation.

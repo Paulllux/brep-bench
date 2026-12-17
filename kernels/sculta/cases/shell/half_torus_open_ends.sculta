@@ -1,0 +1,9 @@
+# The half with y >= 0 of the solid torus about the z axis, its tube of radius 2 about a middle
+# circle of radius 6, shelled inward to a wall 0.5 thick, open at both flat faces: a curved pipe.
+# Sculta's shell() opens only the top, so the cavity is cut as the shell describes it: the torus
+# moved 0.5 inward, the torus of tube radius 1.5, running out through both ends.
+units("mm")
+t = 0.5
+part = torus(6, 2, segs=128, rings=48)
+  | cut(box(20, 10, 6, at=(0, -5, 0)))
+  | cut(torus(6, 2 - t, segs=128, rings=48))

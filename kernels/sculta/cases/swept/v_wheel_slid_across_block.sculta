@@ -1,0 +1,20 @@
+# A block, the box from (0, -5, 0) to (20, 5, 10), with a V groove cut across its top by a wheel
+# with a sharp rim: the solid of revolution, about the line through (-8, 0, 14) parallel to y, of
+# the triangle with corners (y, z) = (0, 8), (-3 tan 30, 11) and (3 tan 30, 11), slid without
+# turning along x by 36.
+#
+# Sculta has no sweep of a solid, so the sweep is built by elementary geometry. Seen along the
+# slide, the wheel's shadow is the hexagon |z - 14| <= 6 - |y| / tan 30, |y| <= 3 tan 30: its
+# flanks' lines square to the slide. On each line parallel to x the wheel holds one or two
+# stretches about its center, so slid by 36 it fills everything from its trailing end to its
+# leading end: the hexagon carried from x = -8 to 28, and before and after it the wheel's halves
+# with their bores filled (the solid of revolution of the triangle and the band under it).
+units("mm")
+t = 3 * tan(30 * pi / 180)
+def _filled(xc) = revolve([(0, -t), (3, -t), (6, 0), (3, t), (0, t)], segs=128)
+  | rot(90, 0, 0) | move(xc, 0, 14)
+# the hexagon drawn as (u, v) = (-z, y), extruded along w = x (rot (0, 90, 0) takes (u, v, w) to
+# (w, v, -u))
+_band = extrude2d([(-8, 0), (-11, t), (-17, t), (-20, 0), (-17, -t), (-11, -t)], -8, 28, rot=(0, 90, 0))
+_swept = _band | add(_filled(-8)) | add(_filled(28))
+part = box(20, 10, 10, at=(10, 0, 5)) | cut(_swept)

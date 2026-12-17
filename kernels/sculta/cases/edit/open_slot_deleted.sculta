@@ -1,0 +1,11 @@
+# An open slot in a block's side deleted: the side closes over it. A block, the box from the
+# origin to (20, 10, 10), with a slot cut into its side y = 0, top to bottom: 4 wide, from x = 8
+# to x = 12, running in to y = 5 and closed there by a half cylinder of radius 2 about the
+# vertical line through (10, 5). The slot has three faces: the flats x = 8 and x = 12, and the
+# half cylinder, tangent to both.
+#
+# Refused: Sculta has no face deletion. It cannot take faces out of a solid and close the gap they
+# leave by running the faces round them on along their own surfaces until they meet; its only face
+# edits are extrude and inset, which push selected faces out or in and wall their boundary with
+# new flat faces. Building the edited result from scratch instead would skip the edit the case is
+# about.

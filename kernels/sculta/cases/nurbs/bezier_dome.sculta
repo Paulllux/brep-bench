@@ -1,0 +1,6 @@
+# A block on the square 0 <= x, y <= 20 from the floor z = 0 up to a bicubic Bezier patch over
+# an even 4 x 4 grid of control points.
+#
+# Refused: Sculta has no surface defined by control points (no Bezier, B-spline or NURBS surface):
+# bezier() and nurbs() only return sampled 3D paths, and sheet() turns a grid of points into flat
+# facets. Its exact surfaces are only planes, cylinders, cones, spheres and tori.

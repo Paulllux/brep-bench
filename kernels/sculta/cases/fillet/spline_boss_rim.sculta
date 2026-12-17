@@ -1,0 +1,6 @@
+# A prism from z = 0 to z = 6 on a periodic uniform cubic B-spline bean, its top rim rounded to
+# radius 1: a pipe whose center runs on the spline's inner parallel curve.
+#
+# Refused: Sculta has no spline profile: extrude2d takes only polygons (a nurbs() curve is a
+# sampled polyline), so the prism's side could only be planar facets, and it has no fillet that
+# rolls a ball along a freeform edge.

@@ -1,0 +1,5 @@
+# A cylinder of radius 5 and height 10 on the z axis from z = 0, less a cylinder of radius 4.99997
+# on the same axis between the same two planes.
+units("mm")
+part = cyl(5, 10, segs=128, z0=0)
+  | cut(cyl(4.99997, 10, segs=128, z0=0))

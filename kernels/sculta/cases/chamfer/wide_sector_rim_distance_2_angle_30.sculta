@@ -1,0 +1,27 @@
+# A wide spherical sector: the part of a ball of radius 5 about the origin inside the cone about the z axis with
+# its apex at the origin and half angle a, cos a = 5/13. Its rim is chamfered by a distance and an angle:
+# 2 down the cone from the rim, the chamfer making 30 degrees with the cone's side, turned toward
+# the z axis. The chamfer is the cone that line sweeps; the sector is cut by the ring beyond it.
+units("mm")
+radius = 5
+half_angle = acos(5 / 13) * 180 / pi
+distance = 2
+angle = 30
+a = half_angle * pi / 180
+t = angle * pi / 180
+# the sector: the ball inside the cone about z with its apex at the origin
+_sector = sphere(radius) | intersect(cone(0, 1.2 * radius * tan(a), 1.2 * radius, segs=128, z0=0))
+# P, distance down the cone's side from the rim, and the chamfer's line from it, the side's
+# direction turned by the angle toward the axis
+px = (radius - distance) * sin(a)
+pz = (radius - distance) * cos(a)
+ux = sin(a - t)
+uz = cos(a - t)
+# the section beyond that line, from a little below P (outside the sector) up to the height of
+# the ball's pole, revolved: the ring the chamfer cuts away
+ax = px - 0.25 * px * ux
+az = pz - 0.25 * px * uz
+bx = px + (radius - pz) * ux / uz
+far = ax + bx + radius
+_ring = revolve([(ax, az), (bx, radius), (far, radius), (far, az), (ax, az)], segs=128)
+part = _sector | cut(_ring)

@@ -1,0 +1,6 @@
+# A plate from (-20, -20, 0) to (20, 20, 5) and on it a boss of radius 8 about the z axis from
+# z = 5 to 17, its side drafted 4 degrees about the plate's top (pull +z): the frustum of a cone
+# of radius 8 at z = 5 and 8 - 12 tan 4 at z = 17.
+units("mm")
+part = box(40, 40, 5, at=(0, 0, 2.5))
+  | add(cone(8, 8 - 12 * tan(4 * pi / 180), 12, segs=128, z0=5))

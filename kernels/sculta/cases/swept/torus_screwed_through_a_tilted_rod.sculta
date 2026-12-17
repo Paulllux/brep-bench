@@ -1,0 +1,8 @@
+# The rod and groove of swept/torus-screwed-through-rod turned rigidly so that the rod's axis is w
+# = (1, 2, 2)/3: a torus wheel (radii 6 and 2) carried along a screw of lead 30 about that axis
+# grinds a helical groove in the rod of radius 5.
+#
+# Refused: the groove's walls are the envelope of the torus under the screw, no surface Sculta
+# has. Sculta has no sweep of a solid along a screw and no helicoidal surface: Sculta's exact
+# surfaces are only planes, cylinders, cones, spheres and tori, and its thread(), sweep() and
+# tube() carry a section along a sampled helix as flat facets.

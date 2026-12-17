@@ -1,0 +1,6 @@
+# Balls of radius 5, 4 and 3 about the origin, (7, 0, 0) and (10, 4, 0), united one after
+# another.
+units("mm")
+part = sphere(5)
+  | add(sphere(4, at=(7, 0, 0)))
+  | add(sphere(3, at=(10, 4, 0)))

@@ -1,0 +1,9 @@
+# A block, the box from (-10, -10, -8) to (30, 25, 0), with a groove cut into its top by an
+# upright bull-nose mill (radius 2, its bottom corner rounded to 0.5, its bottom 1.5 below the
+# top) whose axis runs along the self-crossing cubic Bezier curve in z = 0 with control points (0,
+# 0, 0), (30, 20, 0), (-10, 20, 0) and (20, 0, 0).
+#
+# Refused: Sculta has no sweep of a solid and no exact curve: bezier() samples the spline into a
+# polyline, and tube() or sweep() along it give flat facets, not the offset surfaces (cylinder and
+# torus pieces carried along the curve) that bound the groove; nor can it carry a tool by a frame
+# riding a curve.

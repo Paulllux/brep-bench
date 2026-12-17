@@ -1,0 +1,6 @@
+# A cube of side 10 from the origin, with a slot from x = 5 to 5.000001 cut down into it from the
+# top to z = 5, by a block running past the cube's front, back and top.
+units("mm")
+w = 0.000001
+part = box(10, 10, 10, at=(5, 5, 5))
+  | cut(box(w, 12, 6, at=(5 + w / 2, 5, 8)))

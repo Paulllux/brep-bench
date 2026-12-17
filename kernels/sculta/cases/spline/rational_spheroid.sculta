@@ -1,0 +1,7 @@
+# The region between the z axis from (0, 0, -10) to (0, 0, 10) and a rational quadratic B-spline
+# of five control points and weights 1, sqrt 2/2, 1, sqrt 2/2, 1, two quarters of the ellipse
+# x^2/36 + z^2/100 = 1, turned a full turn about the z axis: a spheroid 12 wide and 20 tall.
+
+# Refused: Sculta has no ellipsoid and no NURBS profile: `revolve` takes a polyline, so the sampled
+# curve turns into a ring of cones, and a sphere scaled unequally is a mesh of flat facets (its STEP
+# writer lifts faces onto planes, cylinders, cones, spheres and tori only).

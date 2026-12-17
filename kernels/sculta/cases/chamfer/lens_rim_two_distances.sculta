@@ -1,0 +1,21 @@
+# The lens common to two balls of radius 5 about (0, 0, 3) and (0, 0, -3), its rim (radius 4,
+# z = 0) chamfered with two distances: 2 on the upper face and 1 on the lower. Each reaches the
+# circle whose points are that far in a straight line from the rim, the rim turned 2 asin(d/10)
+# about its face's ball's center toward the axis. The chamfer is the cone between the two
+# circles; the lens is cut by the ring beyond it, the revolve of the section past its line.
+units("mm")
+p2 = 2 * asin(2 / 10)
+p1 = 2 * asin(1 / 10)
+# the upper face is on the ball about (0, 0, -3), the lower on the ball about (0, 0, 3)
+ux = 4 * cos(p2) - 3 * sin(p2)
+uz = -3 + 4 * sin(p2) + 3 * cos(p2)
+lx = 4 * cos(p1) - 3 * sin(p1)
+lz = 3 - 4 * sin(p1) - 3 * cos(p1)
+# the chamfer's line carried its length on past each circle, out of the lens
+ax = ux + (ux - lx)
+az = uz + (uz - lz)
+ex = lx + (lx - ux)
+ez = lz + (lz - uz)
+_lens = sphere(5, at=(0, 0, 3)) | intersect(sphere(5, at=(0, 0, -3)))
+_ring = revolve([(ax, az), (ex, ez), (8, ez), (8, az), (ax, az)], segs=128)
+part = _lens | cut(_ring)

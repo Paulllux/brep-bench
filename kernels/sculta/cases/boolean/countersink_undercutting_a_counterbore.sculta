@@ -1,0 +1,10 @@
+# A disc of radius 100 from z = -20 to 20, counterbored to radius 60 from z = 0 up through its
+# top; then, from the counterbore's floor, a hole of radius 3.5 about the vertical through
+# (59.9, 0) down to z = -15 and its 90-degree countersink, of radius 4 on the floor and its
+# point 4 below. Both tools stop at the floor, so where they reach under the counterbore's wall
+# they leave it a ceiling.
+units("mm")
+part = cyl(100, 40, segs=128)
+  | cut(cyl(60, 21, segs=128, z0=0))
+  | cut(cyl(3.5, 15, segs=64, at=(59.9, 0, 0), z0=-15))
+  | cut(cone(0, 4, 4, segs=64, at=(59.9, 0, 0), z0=-4))

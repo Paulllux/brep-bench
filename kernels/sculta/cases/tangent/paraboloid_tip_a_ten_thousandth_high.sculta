@@ -1,0 +1,6 @@
+# The solid paraboloid x^2 + y^2 <= 8z, z <= 8, and the half-space below z = 1e-4: the
+# paraboloid's tip, 1e-4 high.
+#
+# Refused: Sculta has no paraboloid. Its exact surfaces are planes, cylinders, cones, spheres and
+# tori; the parabola turned about z could only be a polyline revolved into a ring of cones, a
+# facet approximation of the tip.

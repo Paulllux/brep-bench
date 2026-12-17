@@ -1,0 +1,36 @@
+# The regular tetrahedron with corners (3, 3, 3), (3, -3, -3), (-3, 3, -3) and (-3, -3, 3), grown
+# by 1: every point within 1 of it. Each face moves 1 outward, each edge becomes a piece of a
+# cylinder of radius 1 about it and each corner a piece of a ball of radius 1 about it.
+#
+# Sculta has no offset of a solid. Every point within d of a solid is in it, or within d of
+# one of its faces (on the face's outer side, its slab moved out d), of a convex edge (the
+# cylinder of radius d about it) or of a convex corner (the ball of radius d about it), so the
+# grown tetrahedron is the union of those, built here.
+#
+# The corner 3s (s one of (1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)) faces the plane
+# s.p = -3, so the tetrahedron is the cube [-3, 3]^3 less the four half-spaces s.p < -3.
+# A frame is turned by rot(a, b, 0) to carry z onto the unit vector n: a = -asin(ny),
+# b = atan2(nx, nz); its x and y then run along (cos b, 0, -sin b) and
+# (sin a sin b, cos a, sin a cos b). Each face's slab is its triangle, written in the frame of
+# its outward normal, extruded d outward and turned into place.
+units("mm")
+d = 1
+k = 1 / sqrt(3)
+def ang_a(nx, ny, nz) = -asin(ny) * 180 / pi
+def ang_b(nx, ny, nz) = atan2(nx, nz) * 180 / pi
+def fx(nx, ny, nz, x, y, z) = x * cos(atan2(nx, nz)) - z * sin(atan2(nx, nz))
+def fy(nx, ny, nz, x, y, z) = (x * sin(atan2(nx, nz)) + z * cos(atan2(nx, nz))) * sin(-asin(ny)) + y * cos(-asin(ny))
+def halfspace(sx, sy, sz) = box(40, 40, 40, rot=(ang_a(sx*k, sy*k, sz*k), ang_b(sx*k, sy*k, sz*k), 0), at=(-sx*k*(3*k + 20), -sy*k*(3*k + 20), -sz*k*(3*k + 20)))
+# the face opposite the corner 3s, through the other three corners p, q and r
+def slab(sx, sy, sz, px, py, pz, qx, qy, qz, rx, ry, rz) = extrude2d([(fx(-sx*k, -sy*k, -sz*k, px, py, pz), fy(-sx*k, -sy*k, -sz*k, px, py, pz)), (fx(-sx*k, -sy*k, -sz*k, qx, qy, qz), fy(-sx*k, -sy*k, -sz*k, qx, qy, qz)), (fx(-sx*k, -sy*k, -sz*k, rx, ry, rz), fy(-sx*k, -sy*k, -sz*k, rx, ry, rz))], 3*k, 3*k + d) | rot(ang_a(-sx*k, -sy*k, -sz*k), ang_b(-sx*k, -sy*k, -sz*k), 0)
+# the cylinder of radius d about the edge from p to q
+def edge(px, py, pz, qx, qy, qz) = cyl(d, 6*sqrt(2), segs=32, rot=(ang_a((qx-px)/(6*sqrt(2)), (qy-py)/(6*sqrt(2)), (qz-pz)/(6*sqrt(2))), ang_b((qx-px)/(6*sqrt(2)), (qy-py)/(6*sqrt(2)), (qz-pz)/(6*sqrt(2))), 0), at=((px+qx)/2, (py+qy)/2, (pz+qz)/2))
+_tet = box(6, 6, 6) | cut([halfspace(1, 1, 1), halfspace(1, -1, -1), halfspace(-1, 1, -1), halfspace(-1, -1, 1)])
+part = union([_tet,
+    slab(1, 1, 1, 3, -3, -3, -3, 3, -3, -3, -3, 3),
+    slab(1, -1, -1, 3, 3, 3, -3, 3, -3, -3, -3, 3),
+    slab(-1, 1, -1, 3, 3, 3, 3, -3, -3, -3, -3, 3),
+    slab(-1, -1, 1, 3, 3, 3, 3, -3, -3, -3, 3, -3),
+    edge(3, 3, 3, 3, -3, -3), edge(3, 3, 3, -3, 3, -3), edge(3, 3, 3, -3, -3, 3),
+    edge(3, -3, -3, -3, 3, -3), edge(3, -3, -3, -3, -3, 3), edge(-3, 3, -3, -3, -3, 3),
+    sphere(d, at=(3, 3, 3)), sphere(d, at=(3, -3, -3)), sphere(d, at=(-3, 3, -3)), sphere(d, at=(-3, -3, 3))])

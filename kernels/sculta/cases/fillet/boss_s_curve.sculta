@@ -1,0 +1,11 @@
+# A square plate from (-20, -20, 0) to (20, 20, 4) and a round boss of radius 5 on it from z = 4
+# to 8, joined, both circular edges of the boss rounded to radius 2. Above z = 6 the boss is the
+# rim's round, the torus of tube radius 2 about the circle of radius 3 at z = 6, with the disk of
+# radius 3 on top; below, the root's fill, the cylinder of radius 7 from z = 4 to 6 less the torus
+# of tube radius 2 about the circle of radius 7 at z = 6. The boss's side vanishes: the two meet
+# on the circle of radius 5 at z = 6.
+units("mm")
+r = 2
+_rim = torus(5 - r, r, segs=128, at=(0, 0, 6)) | add(cyl(5 - r, 2, segs=128, z0=6)) | cut(box(20, 20, 4, at=(0, 0, 4)))
+_root = cyl(5 + r, 2, segs=128, z0=4) | cut(torus(5 + r, r, segs=128, at=(0, 0, 6)))
+part = box(40, 40, 4, at=(0, 0, 2)) | add(_root) | add(_rim)

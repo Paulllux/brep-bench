@@ -1,0 +1,5 @@
+# A block from (-10, -10, 0) to (10, 10, 10), united with a cone whose apex is at the origin and
+# whose base is the disk of radius 5 in the plane z = 15.
+units("mm")
+part = box(20, 20, 10, at=(0, 0, 5))
+  | add(cone(0, 5, 15, segs=128, z0=0))

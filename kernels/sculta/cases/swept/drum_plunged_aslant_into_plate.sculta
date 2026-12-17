@@ -1,0 +1,8 @@
+# A plate, the box from (0, -5, 0) to (20, 5, 4), with a pocket cut into its underside by a drum
+# (radius 2 about the line y = 0, z = -5, from x = 6 to x = 14) slid by 8 along (0.3, 0, sqrt
+# 0.91), stopping inside.
+#
+# Refused: Sculta has no sweep of a solid, and the pocket cannot be composed from its other
+# operations: the push leans to the drum's flat ends, so their rims sweep oblique cylinders of
+# circular section in the planes x = const (elliptic cylinders), and Sculta's cylinders are right
+# circular only; scaling one unequally gives flat facets.

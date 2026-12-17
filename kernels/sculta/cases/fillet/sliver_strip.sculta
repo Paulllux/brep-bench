@@ -1,0 +1,10 @@
+# A plate from the origin to (20, 10, 2), the two edges of its face y = 10 that run along x
+# rounded to radius 0.9999: each corner strip outside the cylinder of that radius along x, r in
+# from the face and from the top or bottom, is cut away, leaving a strip 0.0002 tall between them.
+units("mm")
+r = 0.9999
+def corner(zc=0, zb=0) = box(22, r + 1, r + 1, at=(10, 10 - r + (r + 1) / 2, zb))
+  | cut(cyl(r, 24, segs=128, axis=x, at=(10, 10 - r, zc)))
+part = box(20, 10, 2, at=(10, 5, 1))
+  | cut(corner(r, r - (r + 1) / 2))
+  | cut(corner(2 - r, 2 - r + (r + 1) / 2))

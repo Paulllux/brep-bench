@@ -1,0 +1,9 @@
+# A round disk of radius 20 on the z axis, from z = -5 to 0, with six holes of radius 2 through
+# it along z, their axes on the circle of radius 12 at 0, 60, ... 300 degrees, cut one after
+# another, each hole its own cut. The cutting cylinders run past both faces.
+units("mm")
+_h = cyl(2, 7, segs=64)
+def _at(k) = (12 * cos(k * pi / 3), 12 * sin(k * pi / 3), -2.5)
+part = cyl(20, 5, segs=128, z0=-5)
+  | cut(_h, at=_at(0)) | cut(_h, at=_at(1)) | cut(_h, at=_at(2))
+  | cut(_h, at=_at(3)) | cut(_h, at=_at(4)) | cut(_h, at=_at(5))

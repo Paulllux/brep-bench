@@ -1,0 +1,9 @@
+# An L-block, the polygon (0, 0), (10, 0), (10, 3), (3, 3), (3, 10), (0, 10) in the xz plane
+# extruded along y from 0 to 10, its inside corner chamfered by 7 on both faces, adding material:
+# the chamfer is the plane through the far edges of both faces, (10, y, 3) and (3, y, 10), and
+# consumes them. The chamfer's fill is the triangle (3, 3), (10, 3), (3, 10) extruded likewise.
+# Both are drawn in xy, extruded along z and turned up into place (y to z).
+units("mm")
+_l = extrude2d([(0, 0), (10, 0), (10, 3), (3, 3), (3, 10), (0, 10)], 0, 10)
+_fill = extrude2d([(3, 3), (10, 3), (3, 10)], 0, 10)
+part = _l | add(_fill) | rot(90, 0, 0) | move(0, 10, 0)

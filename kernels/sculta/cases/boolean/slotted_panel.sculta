@@ -1,0 +1,9 @@
+# A panel, the box from the origin to (200, 120, 3), with 108 slots through it along z in 12
+# columns and 9 rows: slot (i, j) centred at (12 + 16i, 12 + 12j), 12 long in x and 4 wide, the
+# points within 2 of the line 8 long between its round ends' centres. Each slot's cutter is that
+# stadium as a block 8 by 4 and the two cylinders of radius 2 at its ends, running past both
+# faces; the 108 are cut in one batched cut.
+units("mm")
+_slot = [box(8, 4, 5), cyl(2, 5, segs=64, at=(-4, 0, 0)), cyl(2, 5, segs=64, at=(4, 0, 0))]
+part = box(200, 120, 3, at=(100, 60, 1.5))
+  | cut(_slot, at=[(12 + 16 * (k % 12), 12 + 12 * (k // 12), 1.5) for k in range(108)])

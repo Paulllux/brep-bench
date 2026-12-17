@@ -1,0 +1,7 @@
+# A cross of two drafted bars, each with every edge rounded to radius 8, its four inside corners
+# filled with a round of radius 8 rolled along the whole crease, between the walls and then
+# between the bars' rounds.
+#
+# Refused: Sculta has no draft and no rolling-ball fillet between curved faces; the fill between
+# two bars' rounds (the ball touching two cylinders that lean apart) has no primitive to compose
+# it from.

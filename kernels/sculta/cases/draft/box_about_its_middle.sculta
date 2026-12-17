@@ -1,0 +1,7 @@
+# The box from the origin to (20, 12, 10), its four sides drafted 5 degrees about the neutral
+# plane z = 5 (pull +z): the frustum whose section at height z is the box's rectangle inset
+# (z - 5) tan 5 on every side, made as the exact loft between the floor's rectangle and the top's.
+units("mm")
+d = 5 * tan(5 * pi / 180)
+part = loft([(0, [(-d, -d), (20 + d, -d), (20 + d, 12 + d), (-d, 12 + d)]),
+             (10, [(d, d), (20 - d, d), (20 - d, 12 - d), (d, 12 - d)])], exact=true)

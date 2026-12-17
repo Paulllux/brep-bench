@@ -1,0 +1,6 @@
+# A ball of radius 5 centered on the origin (its poles on the z axis), cut by the plane
+# x + z = 5: the cap where x + z > 5 is cut away by a block whose face lies on that plane.
+units("mm")
+s = 1 / sqrt(2)
+part = sphere(5)
+  | cut(box(30, 30, 30, at=(2.5 + 15 * s, 0, 2.5 + 15 * s), rot=(0, 45, 0)))

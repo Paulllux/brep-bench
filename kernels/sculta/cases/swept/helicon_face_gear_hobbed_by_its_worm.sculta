@@ -1,0 +1,7 @@
+# A face gear's 30 teeth hobbed in the ring between radii 40 and 52, z from -6 to 2, by a one-
+# start worm thread on the axis through (0, 30, 10) along x, the worm turning 30 times while the
+# gear turns once.
+#
+# Refused: Sculta has no sweep of a solid and no helical surface: it cannot make the worm's thread
+# (helicoids) exactly, nor carry it by the combined motion of two turns about skew axes; the
+# teeth's flanks are envelopes that would have to be computed outside the kernel.

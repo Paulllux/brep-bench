@@ -1,0 +1,8 @@
+# A cylinder of radius 5 on the z axis from z = 0 to z = 10, shelled inward to a wall 1 thick,
+# open at its curved side. Sculta's shell() opens only the top, so the cavity is cut as the shell
+# describes it: the region between the two ends moved 1 inward, z = 1 and z = 9, run on out
+# through the side, leaving two disks.
+units("mm")
+t = 1
+part = cyl(5, 10, segs=128, z0=0)
+  | cut(box(12, 12, 10 - 2 * t, at=(0, 0, 5)))

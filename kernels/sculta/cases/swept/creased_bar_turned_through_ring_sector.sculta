@@ -1,0 +1,10 @@
+# A curved block, the sector of the ring between radii 8 and 12 about the z axis, |z| <= 1, polar
+# angle 0 to 60 degrees, grooved by a bar drafted 2 degrees both ways from its parting plane
+# (spanned by (1, 0, 0) and (0, cos 20, -sin 20)), turned about the z axis from -140 to +140
+# degrees.
+#
+# Refused: Sculta has no sweep of a solid, and the groove cannot be composed from its other
+# operations: the bar's crease and edges are lines skew to the turn's axis, which sweep
+# hyperboloids of one sheet (the crease bounds the groove's floor near z = 0), and where the
+# drafted faces' cones take over from them would have to be computed outside the kernel; Sculta
+# has no hyperboloid, and its revolve takes polyline profiles only.

@@ -1,0 +1,5 @@
+# The block under the bicubic Bezier dome of nurbs/bezier-dome, the edge where the patch meets the
+# side y = 0 rounded to radius 1 by the rolling-ball blend between the freeform top and the side.
+#
+# Refused: Sculta has no freeform (Bezier, B-spline) surface to bound a solid with, and no
+# rolling-ball fillet; the blend's variable section could only be sampled into planar facets.

@@ -1,0 +1,8 @@
+# A cylinder of radius 0.00075 and height 0.0015 on the z axis from z = 0, and a copy slid
+# 0.000015 along x: their common part.
+units("mm")
+r = 0.00075
+h = 0.0015
+d = 0.000015
+part = cyl(r, h, segs=128, z0=0)
+  | intersect(cyl(r, h, segs=128, at=(d, 0, 0), z0=0))

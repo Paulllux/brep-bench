@@ -1,0 +1,5 @@
+# A ball of radius 5 about the origin (poles on z) and the half-space above z = 4.9999, as a block
+# reaching past the ball on every side but its floor: their common part.
+units("mm")
+part = sphere(5, segs=64)
+  | intersect(box(12, 12, 6, z0=4.9999))

@@ -1,0 +1,7 @@
+# A block, the box from (-6, -6, -8) to (36, 26, 0), with a groove cut into its top by a ball of
+# radius 3 whose center runs along the cubic Bezier curve in z = 0 with control points (0, 0, 0),
+# (10, 0, 0), (20, 20, 0) and (30, 20, 0).
+#
+# Refused: Sculta has no sweep of a solid and no exact curve: bezier() samples the spline into a
+# polyline, and tube() or sweep() along it give flat facets, not the canal surface (the tube about
+# the curve) that bounds the groove; nor can it carry a tool by a frame riding a curve.

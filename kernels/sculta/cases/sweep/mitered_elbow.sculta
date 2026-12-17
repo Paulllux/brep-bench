@@ -1,0 +1,5 @@
+# A square bar 10 x 10, two sides horizontal, swept along the path from (0, 0, 0) to (40, 0, 0)
+# and on to (20, 20 sqrt 3, 0), mitered at the corner in the bisecting plane, its ends flat and
+# square to the path.
+units("mm")
+part = sweep([(-5, -5), (5, -5), (5, 5), (-5, 5)], [(0, 0, 0), (40, 0, 0), (20, 20 * sqrt(3), 0)])

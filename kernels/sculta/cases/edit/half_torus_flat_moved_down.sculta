@@ -1,0 +1,8 @@
+# A half torus's flat face moved out. The upper half of a torus about the z axis, the circle
+# through its tube's middle of radius 10 and its tube of radius 4; then its flat face, the ring at
+# z = 0, moved 2 out of the solid to z = -2, the torus running on along its own surface, curving
+# back in, until it meets the plane there in the circles of radius 10 +- 2 sqrt 3.
+#
+# Refused: Sculta has no move-face whose neighbours run on along their own surfaces. Its only way to
+# move a face is extrude, which walls the moved face's boundary with straight, surface-less quads
+# along the move: here two faceted cylinders of radius 6 and 14 below z = 0, not the torus run on.

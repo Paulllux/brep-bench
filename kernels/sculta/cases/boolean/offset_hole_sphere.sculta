@@ -1,0 +1,5 @@
+# A ball of radius 20 centred on the origin, with a hole of radius 6 bored right through it
+# parallel to the y axis on the line x = 5, z = 0; the cylinder runs past the ball at both ends.
+units("mm")
+part = sphere(20, segs=96)
+  | cut(cyl(6, 50, segs=128, axis=y, at=(5, 0, 0)))

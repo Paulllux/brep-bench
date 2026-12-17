@@ -1,0 +1,8 @@
+# A rod of radius 500 from z = 0 to 2000 less everything the box 250 <= x <= 350, -50 <= y <= 50,
+# 200 <= z <= 300 passes through as it is screwed two turns about the z axis, rising 400 a turn: a
+# sealed helical tunnel.
+#
+# Refused: Sculta has no sweep of a solid along a screw motion and no helicoidal or helical ruled
+# surface: its sweep() follows a polyline path, so the tunnel's level faces (helicoids) and its
+# helical edges would be facets, and its exact surfaces are only planes, cylinders, cones, spheres
+# and tori.

@@ -1,0 +1,8 @@
+# The solid the box from (0, 0, 0) to (10, 6, 4) fills as it slides without turning along
+# (8, 5, 0), level, to the box from (8, 5, 0) to (18, 11, 4).
+# Sculta has no sweep of a solid. The slide keeps the box's top and bottom in their planes, so the
+# box sweeps the prism 4 high over what its rectangle sweeps in the plane: the hexagon through
+# its corners where it starts and where it stops, (0, 0), (10, 0), (18, 5), (18, 11), (8, 11),
+# (0, 6).
+units("mm")
+part = extrude2d([(0, 0), (10, 0), (18, 5), (18, 11), (8, 11), (0, 6)], 0, 4)

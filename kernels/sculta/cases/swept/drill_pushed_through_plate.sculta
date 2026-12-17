@@ -1,0 +1,14 @@
+# A plate, the box from (0, -5, 0) to (20, 5, 4), with a hole bored through it by a drill about
+# the vertical through (10, 0): a cylinder of radius 2 from z = 6 + 2/tan 59 deg up to z = 14,
+# ended below in a cone of 118 degrees pointed at (10, 0, 6), slid straight down its axis by 20.
+# Sculta has no sweep of a solid. A solid of revolution slid along its own axis, its radius
+# growing from its point to its widest, sweeps itself where it starts and where it stops and,
+# between them, the cylinder of its greatest radius, from where that radius begins on the drill
+# where it stops up to the drill's top where it starts.
+units("mm")
+zk = 2 / tan(59 * pi / 180)
+_drill = revolve([(0, 0), (2, zk), (2, 8), (0, 8)], segs=128)
+_sweep = _drill | move(10, 0, 6)
+  | add(cyl(2, 20 - zk + 8, segs=128, at=(10, 0, 0), z0=-14 + zk))
+  | add(_drill | move(10, 0, -14))
+part = box(20, 10, 4, at=(10, 0, 2)) | cut(_sweep)

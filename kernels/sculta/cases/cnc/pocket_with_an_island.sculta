@@ -1,0 +1,24 @@
+# The plate from (0, 0, -20) to (160, 110, 0), less everything three upright cutters pass through:
+# a flat end mill of radius 5 clearing the pocket round the island (the rectangle from (20, 20) to
+# (140, 90), its corners rounded to radius 12, less the disc of radius 15 about (60, 55)) in raster
+# passes and laps round its walls at z = -4, -8 and -12; a flat end mill of radius 3 boring the
+# island's top in circles of radius 6 at z = -3 and -6; and a drill of radius 4 with a 90-degree
+# point pecking four holes to z = -14 at (8, 8), (152, 8), (152, 102) and (8, 102).
+#
+# Sculta has no sweep of a solid, so the cutters' sweeps are built from what they make, which
+# follows from the description: at each depth the passes clear exactly the pocket less the island
+# (every point of the tip's region lies within 3 of a pass or a lap, less than the mill's radius,
+# and the laps run 5 inside the wall and 5 outside the island), the deepest to z = -12; the mill
+# of radius 3 run round the circle of radius 6 and down the centre clears the disc of radius 9
+# down to z = -6; and the drill's deepest plunge makes its cylinder down to 4 above its tip at
+# z = -14, and its point below.
+units("mm")
+_pocket = box(120, 70, 13, at=(80, 55, -5.5))
+  | bevel(vertical, 12, segs=8)
+  | cut(cyl(15, 15, segs=128, at=(60, 55, -5)))
+_holes = [cyl(4, 11, segs=128, at=(x, y, 0), z0=-10) | add(cone(0, 4, 4, segs=128, at=(x, y, 0), z0=-14))
+    for (x, y) in [(8, 8), (152, 8), (152, 102), (8, 102)]]
+part = box(160, 110, 20, at=(80, 55, -10))
+  | cut(_pocket)
+  | cut(cyl(9, 7, segs=128, at=(60, 55, 0), z0=-6))
+  | cut(_holes)

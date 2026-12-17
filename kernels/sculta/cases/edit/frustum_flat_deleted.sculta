@@ -1,0 +1,11 @@
+# A cone frustum's flat deleted: the frustum is whole again. A cone frustum about the z axis, of
+# radius 6 at z = 0 narrowing to radius 3 at z = 20 (radius 6 − 3z/20 at height z), with a flat
+# milled along its side: everything with y < −4 cut away. The cone is wider than 4 only below z =
+# 40/3, so the flat runs up from the base and ends where the cone narrows past it, its edge on the
+# cone a hyperbola.
+#
+# Refused: Sculta has no face deletion. It cannot take faces out of a solid and close the gap they
+# leave by running the faces round them on along their own surfaces until they meet; its only face
+# edits are extrude and inset, which push selected faces out or in and wall their boundary with
+# new flat faces. Building the edited result from scratch instead would skip the edit the case is
+# about.

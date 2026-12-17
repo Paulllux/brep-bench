@@ -1,0 +1,12 @@
+# A drilled block's rounded hole rim deleted: the top and the bore meet again. A block, the box
+# from the origin to (20, 10, 10), drilled through from top to bottom by a hole of radius 2 about
+# the vertical line x = 10, y = 5. The edge where the hole's wall meets the top, z = 10, is
+# rounded to radius 1: the round is a quarter of a torus whose tube has radius 1 about the circle
+# of radius 3 at z = 9, centered on the hole's axis, tangent to the top along the circle of radius
+# 3 and to the hole's wall along the circle at z = 9.
+#
+# Refused: Sculta has no face deletion. It cannot take faces out of a solid and close the gap they
+# leave by running the faces round them on along their own surfaces until they meet; its only face
+# edits are extrude and inset, which push selected faces out or in and wall their boundary with
+# new flat faces. Building the edited result from scratch instead would skip the edit the case is
+# about.

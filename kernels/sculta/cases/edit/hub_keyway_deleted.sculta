@@ -1,0 +1,11 @@
+# A hub's keyway deleted: the bore is round again. A hub: the tube about the z axis from z = 0 to
+# z = 20, outer radius 10, its bore of radius 4, with a keyway cut along the bore's whole length:
+# the box −1 ≤ x ≤ 1, −5 ≤ y ≤ 0 cut away, so the keyway is 2 wide and its floor is the plane y =
+# −5. It has three faces, its floor and its two walls (the planes x = −1 and x = 1), each running
+# from one end of the hub to the other.
+#
+# Refused: Sculta has no face deletion. It cannot take faces out of a solid and close the gap they
+# leave by running the faces round them on along their own surfaces until they meet; its only face
+# edits are extrude and inset, which push selected faces out or in and wall their boundary with
+# new flat faces. Building the edited result from scratch instead would skip the edit the case is
+# about.

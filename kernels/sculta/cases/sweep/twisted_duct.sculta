@@ -1,0 +1,7 @@
+# A solid duct along y from y = 0 to 40, from the square A, B, C, D at y = 0 to the diamond A', B',
+# C', D' at y = 40, each corner running straight to its partner, the four long faces twisted ruled
+# surfaces.
+#
+# Refused: Sculta has no ruled (bilinear) surface. Its loft between the square and the diamond
+# splits each twisted quadrilateral face into flat triangles, and its exact surfaces are only planes,
+# cylinders, cones, spheres and tori; a twisted ruled face (a hyperbolic paraboloid) is none of them.

@@ -1,0 +1,21 @@
+# A plus-shaped plate, its outline the polygon through (3, 0), (6, 0), (6, 3), (9, 3), (9, 6),
+# (6, 6), (6, 9), (3, 9), (3, 6), (0, 6), (0, 3) and (3, 3), extruded 4 along +z, shrunk by 1:
+# every point at least 1 from its boundary. Each arm is left 1 wide, and each of the four concave
+# vertical edges becomes a concave cylinder of radius 1 about it.
+#
+# Sculta has no offset of a solid. A point of a solid is at least d from its outside exactly when
+# it is more than d from every face, edge and corner of it, so the shrunk solid is the solid less
+# the slab of each face moved d inward and, at each concave edge (whose two faces' slabs leave a
+# gap there), the cylinder of radius d about it, built here.
+units("mm")
+d = 1
+h = 4
+_outline = [(3, 0), (6, 0), (6, 3), (9, 3), (9, 6), (6, 6), (6, 9), (3, 9), (3, 6), (0, 6), (0, 3), (3, 3)]
+# the sides along x, (x0, x1, y), and along y, (x, y0, y1); each side's slab straddles it
+_xsides = [(3, 6, 0), (6, 9, 3), (6, 9, 6), (3, 6, 9), (0, 3, 6), (0, 3, 3)]
+_ysides = [(6, 0, 3), (9, 3, 6), (6, 6, 9), (3, 6, 9), (0, 3, 6), (3, 0, 3)]
+_concave = [(3, 3), (6, 3), (6, 6), (3, 6)]
+part = extrude2d(_outline, d, h - d)
+  | cut([box(x1 - x0, 2*d, h, at=((x0 + x1)/2, y, h/2)) for (x0, x1, y) in _xsides])
+  | cut([box(2*d, y1 - y0, h, at=(x, (y0 + y1)/2, h/2)) for (x, y0, y1) in _ysides])
+  | cut([cyl(d, h, segs=64, at=(x, y, h/2)) for (x, y) in _concave])

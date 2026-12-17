@@ -1,0 +1,5 @@
+# A half cylinder, the half circle where its side meets its top rounded with a radius growing
+# linearly with the angle round the axis, 1 to 2.
+#
+# Refused: Sculta has no variable-radius fillet, and no surface for this round (its center runs on
+# a spiral of Archimedes); it could only be sampled into facets.

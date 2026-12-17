@@ -1,0 +1,6 @@
+# Two halves of the ball of radius 5 about the origin, the half z >= 0 (poles on z) and the half
+# x >= 0 (poles on x), united.
+units("mm")
+_top = sphere(5, segs=64) | cut(box(12, 12, 6, at=(0, 0, -3)))
+_right = sphere(5, segs=64, rot=(0, 90, 0)) | cut(box(6, 12, 12, at=(-3, 0, 0)))
+part = _top | add(_right)

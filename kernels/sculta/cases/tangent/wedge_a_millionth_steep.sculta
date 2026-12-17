@@ -1,0 +1,7 @@
+# A cube of side 10 from (-5, -5, -10) to (5, 5, 0) and the half-space above the plane
+# z = y 1e-6, as a block tilted about x: their common part.
+units("mm")
+a = atan(1e-6)
+_above = box(40, 40, 40) | rot(a * 180 / pi, 0, 0) | move(0, -20 * sin(a), 20 * cos(a))
+part = box(10, 10, 10, at=(0, 0, -5))
+  | intersect(_above)

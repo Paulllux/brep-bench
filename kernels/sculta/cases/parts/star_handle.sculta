@@ -1,0 +1,42 @@
+# A four-armed star handle: an outline in the xz plane of four tip circles of radius 4, 33.1 out on
+# the axes, and four fillet circles of radius 3, 15.9 out on the diagonals, joined by the straight
+# sides tangent to a tip circle and the fillet circle beside it, passing between them; extruded
+# from y = 0 to 12 with a 2-degree draft (each side moved h tan 2 inward at y = h, the tip radii
+# shrinking and the fillet radii growing by as much, the centres fixed).
+#
+# Built in a frame along z (the height h), then turned so that z runs along y. A side's unit normal
+# n is the same at every height (the two radii always sum to 7), so the side at height h is the
+# line n.p = n.C1 + 4 - h tan 2 (C1 its tip's centre): each pair of opposite parallel sides bounds
+# a drafted slab, a prism over a trapezoid. The section at height h is
+# - the two rhombi of the arms' sides carried on (each the common part of two slabs), cut back to
+#   the square through the tips' tangent points (two more drafted slabs; a tangent point lies at
+#   C1 + (4 - h tan 2) n);
+# - with the wedges at the fillets' centres between the radii to their tangent points;
+# - with the tip circles (cones) added and the fillet circles (cones, carried on 1 past each face)
+#   taken away.
+units("mm")
+t = tan(2 * pi / 180)
+a = 15.9 / sqrt(2)
+_dx = a - 33.1
+_dy = a
+_len = sqrt(_dx * _dx + _dy * _dy)
+_al = 7 / _len
+_be = sqrt(1 - _al * _al)
+nx = (_al * _dx + _be * _dy) / _len
+ny = (_al * _dy - _be * _dx) / _len
+c0 = 33.1 * nx + 4
+q0 = 33.1 + 4 * nx
+phi = atan2(ny, nx) * 180 / pi
+def slab(w) = extrude2d([(-w, 0), (w, 0), (w - 12 * t, 12), (-w + 12 * t, 12)], -80, 80) | rot(90, 0, 0)
+_rhomb = slab(c0) | rot(0, 0, phi) | intersect(slab(c0) | rot(0, 0, -phi))
+_square = extrude2d([(-q0, 0), (q0, 0), (q0 - 12 * t * nx, 12), (-q0 + 12 * t * nx, 12)], -80, 80) | rot(90, 0, 0)
+  | intersect(extrude2d([(-q0, 0), (q0, 0), (q0 - 12 * t * nx, 12), (-q0 + 12 * t * nx, 12)], -80, 80) | rot(90, 0, 0) | rot(0, 0, 90))
+_core = _rhomb | add(_rhomb | rot(0, 0, 90)) | intersect(_square)
+_wedge = extrude2d([(a, a), (a - 12 * nx, a - 12 * ny), (a - 12 * ny, a - 12 * nx)], 0, 12)
+_tips = [(33.1, 0, 0), (0, 33.1, 0), (-33.1, 0, 0), (0, -33.1, 0)]
+_fillets = [(a, a, 0), (-a, a, 0), (-a, -a, 0), (a, -a, 0)]
+part = _core
+  | add([_wedge, _wedge | rot(0, 0, 90), _wedge | rot(0, 0, 180), _wedge | rot(0, 0, 270)])
+  | add(cone(4, 4 - 12 * t, 12, segs=128, z0=0), at=_tips)
+  | cut(cone(3 - t, 3 + 13 * t, 14, segs=128, z0=-1), at=_fillets)
+  | rot(-90, 0, 0)

@@ -1,0 +1,6 @@
+# A tee of two solid cylinders, radius 6 along x and radius 3 up z, joined, the saddle-shaped
+# junction rounded to radius 1 by the concave rolling-ball blend between the two sides.
+#
+# Refused: Sculta has no rolling-ball fillet between curved faces; its bevel rounds the edges of
+# Z-prisms only, and the blend between two crossing cylinders (no torus, its section changing all
+# round) has no primitive to compose it from.

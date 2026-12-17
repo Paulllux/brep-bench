@@ -1,0 +1,9 @@
+# The solid a cone fills as it turns 150 degrees about the z axis, which crosses its axis aslant
+# at the origin: its axis along (cos 30, 0, sin 30), its point at -2 along it, opening 50 degrees
+# to a flat base 5 along it.
+#
+# Refused: Sculta has no sweep of a solid, and the turned cone cannot be composed from its other
+# operations: its rulings and its base's rim are skew to the turn's axis, so they sweep
+# hyperboloids and other surfaces of revolution whose sections are no circles or lines, met along
+# contact curves that would have to be computed outside the kernel; Sculta's revolve takes
+# polyline profiles only.

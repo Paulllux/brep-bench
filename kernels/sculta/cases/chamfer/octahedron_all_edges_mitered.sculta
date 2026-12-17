@@ -1,0 +1,11 @@
+# The octahedron |x| + |y| + |z| <= 10, all twelve of its edges chamfered with the same distance
+# sqrt 6 on both of their faces, the four chamfers at each corner mitered, meeting in a point: the
+# octahedron cut by the twelve chamfer planes |x| + |y| <= 8, |y| + |z| <= 8 and |z| + |x| <= 8,
+# each set of four the sides of a square prism turned 45 degrees about an axis.
+units("mm")
+s = 8 * sqrt(2)
+_octahedron = revolve([(0, -10), (10, 0), (0, 10)], segs=4)
+part = _octahedron
+  | intersect(box(s, s, 30, rot=(0, 0, 45)))
+  | intersect(box(30, s, s, rot=(45, 0, 0)))
+  | intersect(box(s, 30, s, rot=(0, 45, 0)))

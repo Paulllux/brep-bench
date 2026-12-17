@@ -1,0 +1,17 @@
+# The upper half of a ball of radius 5 about the origin, the circle where its flat face meets the
+# ball chamfered by a distance and an angle: 1 in from the rim on the flat face, the chamfer making
+# 45 degrees with it. The chamfer is the cone swept by the line from (5 - 1, 0) rising at 45 degrees
+# toward the rim's side; the hemisphere is cut by the ring under it, the revolve of the section
+# below that line.
+units("mm")
+R = 5
+d = 1
+theta = 45 * pi / 180
+p = R - d
+# the chamfer's line from 1 before its start, below the flat face, to 8 after, beyond the ball
+ax = p - cos(theta)
+az = -sin(theta)
+bx = p + 8 * cos(theta)
+bz = 8 * sin(theta)
+_ring = revolve([(ax, az), (bx, bz), (bx + 1, bz), (bx + 1, -2), (ax, -2), (ax, az)], segs=128)
+part = sphere(R) | cut(box(12, 12, 6, at=(0, 0, -3))) | cut(_ring)

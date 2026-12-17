@@ -1,0 +1,8 @@
+# An L-shaped block, the section through (0, 0), (10, 0), (10, 3), (3, 3), (3, 10), (0, 10) in xz
+# extruded from y = 0 to y = 10, its inside edge (x = 3, z = 3) rounded to radius 7, adding
+# material: the inside corner is filled up to the quarter cylinder of radius 7 on the line
+# x = 10, z = 10.
+units("mm")
+_l = extrude2d([(0, 0), (10, 0), (10, 3), (3, 3), (3, 10), (0, 10)], 0, 10) | rot(90, 0, 0) | move(0, 10, 0)
+part = _l
+  | add(box(7, 10, 7, at=(6.5, 5, 6.5)) | cut(cyl(7, 12, segs=128, axis=y, at=(10, 5, 10))))

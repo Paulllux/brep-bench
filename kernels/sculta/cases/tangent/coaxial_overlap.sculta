@@ -1,0 +1,5 @@
+# Two cylinders of radius 5 on the z axis, from z = 0 to 10 and from z = 6 to 16 (the second
+# turned a quarter turn about z), united.
+units("mm")
+part = cyl(5, 10, segs=128, z0=0)
+  | add(cyl(5, 10, segs=128, rot=(0, 0, 90), z0=6))

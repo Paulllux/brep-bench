@@ -1,0 +1,8 @@
+# The region of the xz plane between the z axis from (0, 0, -5) to (0, 0, 10), the segment from
+# (0, 0, -5) to (5 sqrt 3, 0, -5) and the rational quadratic Bezier from (5 sqrt 3, 0, -5) over
+# (10 sqrt 3, 0, 10) to (0, 0, 10), weights 1, 1/2, 1, turned a full turn about the z axis. With
+# those weights the curve is exactly the arc of the circle of radius 10 about the origin, so the
+# solid it turns is the ball of radius 10 above the plane z = -5: Sculta's revolve takes only a
+# polyline, so the arc is turned as the ball it sweeps, cut flat by a block below z = -5.
+units("mm")
+part = sphere(10) | cut(box(24, 24, 10, at=(0, 0, -10)))

@@ -1,0 +1,4 @@
+# The lens common to a ball of radius 5.511 centred on the origin and a ball of radius 3.317
+# centred at (4.231, 3.467, 2.653).
+units("mm")
+part = sphere(5.511, segs=64) | intersect(sphere(3.317, segs=64, at=(4.231, 3.467, 2.653)))

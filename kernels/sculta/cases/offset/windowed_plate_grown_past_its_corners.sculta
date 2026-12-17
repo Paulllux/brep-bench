@@ -1,0 +1,8 @@
+# The plate from (-20, -15, 0) to (20, 15, 4) with a window through it, the rectangle from (-10,
+# -7) to (10, 7) with its corners rounded to radius 2; grown by 3: every point within 3 of it.
+#
+# Refused: Sculta has no offset of a solid, and the grown solid's surface round each of the
+# window's rounded corners is the spindle torus of tube radius 3 about a circle of radius 2:
+# points within 3 of that circle, a tube wider than its circle. Sculta's torus needs its tube
+# radius less than its circle's (r < R), and turning an arc about the axis gives only a ring of
+# cones, facets; so Sculta cannot make that face.

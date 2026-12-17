@@ -1,0 +1,12 @@
+# A wedge 6 high on the triangle (0, 0), (10, 0), (10, 10 tan 5), its 5-degree knife edge along
+# the z axis rounded to radius 0.1. The ball touches each face 0.1 cot 2.5 from the edge, its
+# center on the bisecting plane 0.1 / sin 2.5 from the edge: the tip in front of the line
+# through those two contacts, outside the cylinder about that center, is cut away.
+units("mm")
+r = 0.1
+a = 5 * pi / 180
+t = r / tan(a / 2)
+d = r / sin(a / 2)
+part = extrude2d([(0, 0), (10, 0), (10, 10 * tan(a))], 0, 6)
+  | cut(extrude2d([(t, -1), (t, 0), (t * cos(a), t * sin(a)), (t * cos(a) - sin(a), t * sin(a) + cos(a)), (-1, 0)], -1, 7)
+        | cut(cyl(r, 10, segs=128, at=(d * cos(a / 2), d * sin(a / 2), 3))))

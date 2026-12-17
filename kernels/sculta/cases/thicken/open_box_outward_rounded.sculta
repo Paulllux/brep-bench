@@ -1,0 +1,19 @@
+# The floor and four walls of the cube from the origin to (10, 10, 10), with no top, thickened
+# by 1 out of the cube with its edges rounded: slabs 1 thick outside the floor and walls, a
+# quarter cylinder of radius 1 about each of the tray's eight edges and an eighth ball at each
+# floor corner. Built from those pieces: above the floor, the box from (-1, -1, 0) to
+# (11, 11, 10) with its upright edges rounded to radius 1; below it, the floor's slab, the
+# quarter cylinders about the floor's four edges and the eighth balls about its four corners;
+# then the cube cut out.
+units("mm")
+_qx = cyl(1, 10, segs=64, axis=x) | intersect(box(12, 1, 1, at=(0, -0.5, -0.5)))
+_qy = cyl(1, 10, segs=64, axis=y) | intersect(box(1, 12, 1, at=(-0.5, 0, -0.5)))
+_e = sphere(1, segs=64) | intersect(box(1, 1, 1, at=(-0.5, -0.5, -0.5)))
+_below = box(10, 10, 1, at=(5, 5, -0.5))
+  | add(_qx | move(5, 0, 0)) | add(_qx | rot(0, 0, 180) | move(5, 10, 0))
+  | add(_qy | move(0, 5, 0)) | add(_qy | rot(0, 0, 180) | move(10, 5, 0))
+  | add(_e) | add(_e | rot(0, 0, 90) | move(10, 0, 0))
+  | add(_e | rot(0, 0, 180) | move(10, 10, 0)) | add(_e | rot(0, 0, 270) | move(0, 10, 0))
+part = box(12, 12, 10, at=(5, 5, 5)) | bevel(vertical, 1, segs=8)
+  | add(_below)
+  | cut(box(10, 10, 12, at=(5, 5, 6)))

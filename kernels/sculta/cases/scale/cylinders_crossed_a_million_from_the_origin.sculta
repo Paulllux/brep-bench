@@ -1,0 +1,11 @@
+# The common part of two cylinders of radius 3 and length 20 centred on c = (600000, -800000, 0),
+# the first along (2, 3, 6)/7 and the second along (3, -6, 2)/7. Each is made on the z (resp. x)
+# axis and carried by the rotation taking z to (2, 3, 6)/7 and x to (3, -6, 2)/7 (as Euler angles
+# about x, y and z), then to c, before they are intersected.
+units("mm")
+rx = atan2(-3, 6) * 180 / pi
+ry = asin(-2 / 7) * 180 / pi
+rz = atan2(-6, 3) * 180 / pi
+c = (600000, -800000, 0)
+part = cyl(3, 20, segs=128, rot=(rx, ry, rz), at=c)
+  | intersect(cyl(3, 20, segs=128, axis=x, rot=(rx, ry, rz), at=c))

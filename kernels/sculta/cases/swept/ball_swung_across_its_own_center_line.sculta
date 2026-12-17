@@ -1,0 +1,7 @@
+# The solid a ball of radius 2 about (1, 0, 0) fills as it turns 120 degrees about the z axis,
+# which passes through it: everything within 2 of its center's arc of radius 1.
+#
+# Refused: Sculta has no sweep of a solid, and the turned ball's side, a piece of a spindle torus
+# (tube radius 2 about a circle of radius 1), is beyond its primitives: torus() requires the tube
+# radius to be less than the major radius, and revolve() takes only polyline profiles, so turning
+# the ball's circle section would give a ring of cones, not the torus.

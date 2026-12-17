@@ -1,0 +1,9 @@
+# A rod, the cylinder of radius 5 about the z axis from z = 0 to 20, with a thread cut partway up
+# it by the bar 4 <= x <= 12, |y| <= 8, |z| <= 1 carried along a screw of lead 6 from -90 to 900
+# degrees and then slid back along -x by 3.
+#
+# Refused: the groove's walls are helicoidal surfaces swept by the bar's tip edges. (The run-out,
+# the bar slid straight out, Sculta could build; the thread it cannot.) Sculta has no sweep of a
+# solid along a screw and no helicoidal surface: Sculta's exact surfaces are only planes,
+# cylinders, cones, spheres and tori, and its thread(), sweep() and tube() carry a section along a
+# sampled helix as flat facets.

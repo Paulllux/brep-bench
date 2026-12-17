@@ -1,0 +1,7 @@
+# The solid common to four balls of radius 10 centred at the vertices of a regular tetrahedron
+# of side 10: (0, 0, 0), (10, 0, 0), (5, 5 sqrt 3, 0) and (5, 5 sqrt 3 / 3, 10 sqrt(2/3)).
+units("mm")
+part = sphere(10, segs=64)
+  | intersect(sphere(10, segs=64, at=(10, 0, 0)))
+  | intersect(sphere(10, segs=64, at=(5, 5 * sqrt(3), 0)))
+  | intersect(sphere(10, segs=64, at=(5, 5 * sqrt(3) / 3, 10 * sqrt(2 / 3))))

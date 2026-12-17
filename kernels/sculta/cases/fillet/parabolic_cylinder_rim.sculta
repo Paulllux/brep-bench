@@ -1,0 +1,6 @@
+# A cylinder of radius 5 on the z axis, from z = 0 to z = 10, its top rim blended by a conic of
+# rho 0.5 (a parabola turned round the axis), tangent to the top and to the side each 2 from the
+# edge.
+#
+# Refused: Sculta has no conic blend, and revolve takes only polylines (each segment becomes a
+# plane, cylinder or cone), so the revolved parabola could only be a ring of conical facets.

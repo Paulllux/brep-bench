@@ -1,0 +1,22 @@
+# A block from (-40, -30, 0) to (40, 30, 16) with a pocket cut 10 deep into its top, the rectangle
+# from (-25, -15) to (25, 15) with corners rounded to radius 4, the rim of the pocket's floor
+# rounded to radius 4, filling. The pocket left after the round is every ball of radius 4 inside
+# the pocket: the rectangle from (-21, -11) to (21, 11) at z = 10 and above, grown by 4: boxes,
+# upright cylinders of radius 4 on its corners, cylinders of radius 4 along its floor edges and a
+# ball of radius 4 at each floor corner, cut from the block.
+units("mm")
+r = 4
+a = 21
+b = 11
+zc = 6 + r
+top = 20
+hh = top - zc
+_pocket = union([
+  box(2 * a, 2 * b, top - 6, at=(0, 0, (top + 6) / 2)),
+  box(2 * (a + r), 2 * b, hh, at=(0, 0, zc + hh / 2)), box(2 * a, 2 * (b + r), hh, at=(0, 0, zc + hh / 2)),
+  cyl(r, hh, segs=128, at=(a, b, zc + hh / 2)), cyl(r, hh, segs=128, at=(-a, b, zc + hh / 2)),
+  cyl(r, hh, segs=128, at=(a, -b, zc + hh / 2)), cyl(r, hh, segs=128, at=(-a, -b, zc + hh / 2)),
+  cyl(r, 2 * a, segs=128, axis=x, at=(0, b, zc)), cyl(r, 2 * a, segs=128, axis=x, at=(0, -b, zc)),
+  cyl(r, 2 * b, segs=128, axis=y, at=(a, 0, zc)), cyl(r, 2 * b, segs=128, axis=y, at=(-a, 0, zc)),
+  sphere(r, at=(a, b, zc)), sphere(r, at=(-a, b, zc)), sphere(r, at=(a, -b, zc)), sphere(r, at=(-a, -b, zc))])
+part = box(80, 60, 16, at=(0, 0, 8)) | cut(_pocket)
