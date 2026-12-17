@@ -1,0 +1,4 @@
+# A cube of side 10, one edge rounded with a radius growing linearly along it, 1 to 2.
+#
+# Refused: Sculta has no variable-radius fillet; the round is part of an oblique circular cone,
+# and Sculta's cones are right circular (an unequally scaled cone is faceted).

@@ -1,0 +1,9 @@
+# A block from the origin to (40, 30, 20), its front-top edge (y = 0, z = 20) rounded to radius 6
+# along its whole length (the strip y < 6, z > 14 outside the cylinder of radius 6 about the line
+# y = 6, z = 14 cut away), less the square hole from (16, 2) to (24, 10) right through it along z.
+units("mm")
+r = 6
+part = box(40, 30, 20, at=(20, 15, 10))
+  | cut(box(42, r + 1, r + 1, at=(20, r - (r + 1) / 2, 20 - r + (r + 1) / 2))
+        | cut(cyl(r, 44, segs=128, axis=x, at=(20, r, 20 - r))))
+  | cut(box(8, 8, 22, at=(20, 6, 10)))

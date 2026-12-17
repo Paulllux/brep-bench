@@ -1,0 +1,5 @@
+# A ball of radius 5 centered on the origin (its poles on the z axis), with everything on the side
+# x < 0 cut away by a block.
+units("mm")
+part = sphere(5)
+  | cut(box(10, 20, 20, at=(-5, 0, 0)))

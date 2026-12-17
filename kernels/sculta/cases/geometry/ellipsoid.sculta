@@ -1,0 +1,4 @@
+# A solid ellipsoid centred on the origin with semi-axes 6, 4 and 3 along x, y and z.
+#
+# Refused: Sculta has no ellipsoid. Its exact surfaces are planes, cylinders, cones, spheres and
+# ring tori; a ball scaled by 6, 4 and 3 keeps no exact surface and is written as flat facets.

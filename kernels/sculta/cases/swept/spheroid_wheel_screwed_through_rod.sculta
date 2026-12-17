@@ -1,0 +1,9 @@
+# A rod, the cylinder of radius 5 about the z axis from z = 0 to 20, with a helical groove ground
+# by an oblate spheroid (semi-axes 6, 6 and 1.5) carried along a screw of lead 30 about the z
+# axis.
+#
+# Refused: the groove's walls are the envelope of the spheroid under the screw, and Sculta has no
+# spheroid either (an unequal scale of a sphere is faceted). Sculta has no sweep of a solid along
+# a screw and no helicoidal surface: Sculta's exact surfaces are only planes, cylinders, cones,
+# spheres and tori, and its thread(), sweep() and tube() carry a section along a sampled helix as
+# flat facets.

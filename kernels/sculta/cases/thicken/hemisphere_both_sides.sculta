@@ -1,0 +1,4 @@
+# The upper half of the sphere of radius 5 about the origin, thickened by 1 to each side: the
+# solid between the spheres of radius 4 and 6 where z >= 0.
+units("mm")
+part = sphere(6, segs=64) | cut(sphere(4, segs=64)) | cut(box(14, 14, 7, at=(0, 0, -3.5)))

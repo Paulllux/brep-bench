@@ -1,0 +1,7 @@
+# The solid a ball of radius 1 about (5, 0, 0) fills as it is turned 180 degrees about the z axis
+# while slid by (25, 0, 0), both at a steady rate: the tube of radius 1 about the curtate trochoid
+# (5 cos pi t + 25t, 5 sin pi t, 0), 0 <= t <= 1, with a half ball at each end.
+#
+# Refused: Sculta has no sweep of a solid and no trochoid or other exact curve: tube() along
+# points sampled from the path gives flat facets, not the canal surface (the tube about the
+# trochoid) that bounds the solid.

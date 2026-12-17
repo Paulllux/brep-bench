@@ -1,0 +1,7 @@
+# A solid cone on the z axis, base radius 5 on the xy plane, apex at (0, 0, 10), cut by the plane
+# 4x + z = 10 through its apex: the side where 4x + z > 10 is cut away by a block whose face lies
+# on that plane, tilted to its normal (4, 0, 1).
+units("mm")
+a = atan2(4, 1)
+part = cone(5, 0, 10, segs=128, z0=0)
+  | cut(box(40, 40, 40, at=(2.5 + 20 * sin(a), 0, 20 * cos(a)), rot=(0, a * 180 / pi, 0)))

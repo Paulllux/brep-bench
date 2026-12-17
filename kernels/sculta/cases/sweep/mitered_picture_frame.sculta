@@ -1,0 +1,5 @@
+# A picture frame: the molding section (s, z) = (0, 2), (3, 2), (3, 0), (8, 0), (8, 6), (0, 6), s the
+# distance outward from the path, swept around the closed rectangle with corners (+-30, +-20, 0),
+# mitered at its four corners.
+units("mm")
+part = sweep([(0, 2), (3, 2), (3, 0), (8, 0), (8, 6), (0, 6)], [(30, -20, 0), (30, 20, 0), (-30, 20, 0), (-30, -20, 0)], closed=true)

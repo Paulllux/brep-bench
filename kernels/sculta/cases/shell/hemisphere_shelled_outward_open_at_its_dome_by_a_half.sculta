@@ -1,0 +1,7 @@
+# The upper half of the ball of radius 5 about the origin, shelled outward by a half, open at its
+# dome. Sculta's shell() works inward only, so the wall is made as the shell describes it: the
+# flat face moved 0.5 outward, onto the plane z = -0.5, run on until it meets the opening's
+# surface, the sphere: the slice of the ball between z = -0.5 and z = 0.
+units("mm")
+t = 0.5
+part = sphere(5, segs=128) | intersect(box(12, 12, t, at=(0, 0, -t / 2)))

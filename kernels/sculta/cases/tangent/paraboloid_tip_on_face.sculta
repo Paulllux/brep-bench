@@ -1,0 +1,6 @@
+# A block from (-10, -10, 0) to (10, 10, 10), united with the solid paraboloid x^2 + y^2 <= 8z,
+# z <= 12.5, its vertex on the middle of the block's bottom face.
+#
+# Refused: Sculta has no paraboloid. Its exact surfaces are planes, cylinders, cones, spheres and
+# tori; the parabola turned about z could only be a polyline revolved into a ring of cones, a
+# facet approximation of the paraboloid.

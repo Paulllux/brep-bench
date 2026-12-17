@@ -1,0 +1,10 @@
+# An L-shaped tray: the block from z = 0 to 20 over the L-shaped hexagon through (0, 0), (60, 0),
+# (60, 20), (20, 20), (20, 40) and (0, 40), its six vertical corners rounded to radius 5 and the rim
+# of its bottom rounded to radius 4, shelled inward to a wall 2 thick, open at its top.
+#
+# Refused: the bottom rim's round, at each outside corner, is a piece of a spindle torus (its tube
+# of radius 4 about a circle of radius 1), and the cavity's floor round likewise (radius 2 about a
+# circle of radius 1). Sculta's torus() needs the tube radius less than the ring's, and its
+# bevel(bottom_rim) rounds an edge that runs round a curved corner only with flat facets, so it
+# cannot make the rounded block exactly; and its shell() offsets a solid that is not an upright
+# prism by moving its facets' vertices.

@@ -1,0 +1,13 @@
+# A cylinder of radius 5 on the z axis from z = 0 to z = 10, grown by 1: every point within 1 of
+# it. The side moves out to radius 6, the ends to z = -1 and z = 11, and each rim becomes the
+# outer quarter of a torus's tube of radius 1 about it.
+#
+# Sculta has no offset of a solid. Every point within d of a solid is in it, or within d of
+# one of its faces (on the face's outer side, its slab moved out d), of a convex edge (the
+# cylinder or torus of radius d about it) or of a convex corner (the ball of radius d about
+# it), so the grown solid is the union of those, built here.
+units("mm")
+d = 1
+def grown_cyl(r, z0, z1, d) = [cyl(r + d, z1 - z0, segs=96, z0=z0), cyl(r, z1 - z0 + 2*d, segs=96, z0=z0 - d),
+    torus(r, d, segs=96, rings=48, at=(0, 0, z0)), torus(r, d, segs=96, rings=48, at=(0, 0, z1))]
+part = union(grown_cyl(5, 0, 10, d))

@@ -1,0 +1,6 @@
+# The square in the xy plane from (-10, -10) to (10, 10), thickened by 1 to each side as a
+# sheet 2 thick about its middle; its two round holes of radius 3 about (-5, 0) and (5, 0) are
+# then cut right through, the walls the circles sweep.
+units("mm")
+part = sheet([[(-10, -10, 0), (10, -10, 0)], [(-10, 10, 0), (10, 10, 0)]], t=2)
+  | cut(cyl(3, 4, segs=128), at=[(-5, 0, 0), (5, 0, 0)])

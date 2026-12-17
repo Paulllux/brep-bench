@@ -1,0 +1,23 @@
+# A spherical sector: the part of a ball of radius 5 about the origin inside the cone about the
+# z axis with its apex at the origin and half angle a, cos a = 3/5, its rim the circle of radius 4
+# at z = 3. The rim is chamfered with two distances: 2 down the cone, to the circle of radius 12/5
+# at z = 9/5, and 1 on the ball, to the circle whose points are 1 in a straight line from the rim,
+# the rim turned 2 asin(1/10) up about the center. The chamfer is the cone between the two
+# circles; the sector is cut by the ring beyond it, the revolve of the section past its line.
+units("mm")
+R = 5
+a = acos(3 / 5)
+phi = 2 * asin(1 / 10)
+cx = 12 / 5
+cz = 9 / 5
+bx = 4 * cos(phi) - 3 * sin(phi)
+bz = 4 * sin(phi) + 3 * cos(phi)
+# the chamfer's line from a quarter of its length before C (outside the sector) to its length
+# after B (outside the ball)
+ax = cx - (bx - cx) / 4
+az = cz - (bz - cz) / 4
+ex = bx + (bx - cx)
+ez = bz + (bz - cz)
+_sector = sphere(R) | intersect(cone(0, 1.2 * R * tan(a), 1.2 * R, segs=128, z0=0))
+_ring = revolve([(ax, az), (ex, ez), (2 * R, ez), (2 * R, az), (ax, az)], segs=128)
+part = _sector | cut(_ring)

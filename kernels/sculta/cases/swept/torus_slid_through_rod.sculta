@@ -1,0 +1,19 @@
+# A rod, the cylinder of radius 5 about the z axis from z = 0 to z = 20, grooved along its length
+# by a wheel slid past it: a torus with its axis parallel to y, the circle through its tube's
+# centers of radius 6 and its tube of radius 2, its center slid from (11.5, 0, -9) up to
+# (11.5, 0, 29).
+#
+# Sculta has no sweep of a solid, so the wheel's sweep is built by elementary geometry. Each slice
+# y = c of the torus is an annulus in the xz-plane, of radii 6 -+ w (w = sqrt(4 - c^2)), slid in
+# its own plane by 38, more than its hole is wide: it sweeps the stadium of radius 6 + w. So the
+# sweep is the torus with its hole filled (the torus and the disk of radius 6, |y| <= 2) at each
+# end, and between them the wheel's outline seen along z, the band 5.5 <= x <= 17.5, |y| <= 2 with
+# a half disc of radius 2 at each side, carried from z = -9 to 29.
+units("mm")
+def _filled(zc) = torus(6, 2, segs=96, rings=48, rot=(90, 0, 0), at=(11.5, 0, zc))
+  | add(cyl(6, 4, segs=128, axis=y, at=(11.5, 0, zc)))
+_band = box(12, 4, 38, at=(11.5, 0, 10))
+  | add(cyl(2, 38, segs=128, at=(5.5, 0, 10)))
+  | add(cyl(2, 38, segs=128, at=(17.5, 0, 10)))
+_swept = _filled(-9) | add(_filled(29)) | add(_band)
+part = cyl(5, 20, segs=128, z0=0) | cut(_swept)

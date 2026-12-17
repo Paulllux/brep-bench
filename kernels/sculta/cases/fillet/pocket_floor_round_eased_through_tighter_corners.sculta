@@ -1,0 +1,6 @@
+# A block with a rounded-square pocket, the rim of the pocket's floor rounded with a radius that
+# varies along it, 6 at the middle of each side falling linearly to 4 at the corners.
+#
+# Refused: Sculta has no variable-radius fillet; a round whose radius grows linearly along a
+# straight edge is an oblique circular cone, and Sculta's cones are right circular (an unequally
+# scaled cone is faceted).

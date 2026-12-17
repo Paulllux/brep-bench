@@ -1,0 +1,5 @@
+# Two solid tori of middle-circle radius 3 and tube radius 0.5, united keeping both bodies: one
+# about the z axis at the origin; one centred at (3, 0, 0) about a line parallel to y.
+units("mm")
+part = torus(3, 0.5, segs=96, rings=48)
+  | add(torus(3, 0.5, segs=96, rings=48, rot=(90, 0, 0), at=(3, 0, 0)))

@@ -1,0 +1,6 @@
+# A circle of radius 2 swept square to a quarter arc of radius 10 about the z axis, from (10, 0, 0)
+# to (0, 10, 0), its ends flat: the part of the solid torus (tube radius 2 about the circle of
+# radius 10) with x >= 0 and y >= 0, the torus cut down to that quadrant by a block.
+units("mm")
+part = torus(10, 2, segs=96, rings=48)
+  | intersect(box(20, 20, 10, at=(10, 10, 0)))

@@ -1,0 +1,15 @@
+# The block from the origin to (40, 30, 15) with a pocket cut into its top, the box from (8, 8, 5)
+# to (32, 22, 15) with its four vertical edges rounded to radius 4, all eight walls then drafted
+# 5 degrees about the floor (pull +z), widening upward: each plane turned about its bottom edge,
+# each quarter cylinder become a quarter cone about the same axis, radius 4 + (z - 5) tan 5. The
+# pocket's section at height z is the floor's rounded rectangle moved s = (z - 5) tan 5 outward:
+# the two bars [8 - s, 32 + s] x [12, 18] and [12, 28] x [8 - s, 22 + s] (prisms over the drafted
+# walls' trapezoids) and the corners' disks of radius 4 + s (the cones), all carried on 1 past the
+# top along the same slopes.
+units("mm")
+s = 11 * tan(5 * pi / 180)
+_bar_x = extrude2d([(8, 5), (32, 5), (32 + s, 16), (8 - s, 16)], -18, -12) | rot(90, 0, 0)
+_bar_y = extrude2d([(8, 5), (22, 5), (22 + s, 16), (8 - s, 16)], 12, 28) | rot(90, 0, 0) | rot(0, 0, 90)
+_pocket = _bar_x | add(_bar_y)
+  | add(cone(4, 4 + s, 11, segs=128, z0=5), at=[(12, 12, 0), (28, 12, 0), (28, 18, 0), (12, 18, 0)])
+part = box(40, 30, 15, at=(20, 15, 7.5)) | cut(_pocket)

@@ -1,0 +1,6 @@
+# The elliptic cylinder x^2/25 + y^2/9 <= 1, from z = 0 to 10, shrunk by 1: every point at least 1
+# from its outside.
+#
+# Refused: Sculta has no offset of a solid, and no ellipse: its 2D outlines are polygons, so an
+# ellipse is only facets. The ellipse moved along its normals is a curve that is not even an
+# ellipse (an ellipse's parallel curve), which Sculta cannot make either.

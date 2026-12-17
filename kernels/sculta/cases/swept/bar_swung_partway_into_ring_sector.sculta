@@ -1,0 +1,20 @@
+# A curved block, the sector of the ring between radii 8 and 12 about the z axis, z from -1 to 1,
+# polar angle 0 to 60 degrees, with a notch cut by a small bar, the box 10 <= x <= 11,
+# |y| <= 0.5, |z| <= 0.6, turned about the z axis from -140 to +30 degrees.
+# Sculta has no sweep of a solid. The bar is a prism along z, so it sweeps the same at every
+# height. At radius r it reaches out from its middle plane (y = 0) to the angle a(r) that its
+# farthest point at that radius makes, and its outer corners are the farthest from the axis, at
+# R = sqrt(11^2 + 0.5^2). So its sweep is the ring from 10 to R between the half-planes at -140
+# and 30 degrees, and beyond each half-plane what lies within angle a(r) of it: the points with
+# x >= 10 and y between 0 and -0.5 (where it starts) or between 0 and 0.5 (where it stops), within
+# R of the axis, turned with the bar.
+units("mm")
+R = sqrt(11 * 11 + 0.5 * 0.5)
+def _wedge(a, b, h) = box(100, 50, h, at=(0, 25, 0)) | rot(0, 0, a)
+  | intersect(box(100, 50, h, at=(0, -25, 0)) | rot(0, 0, b))
+_block = pipe(12, 8, 2, segs=128) | intersect(_wedge(0, 60, 4))
+_reach = cyl(R, 1.2, segs=128)
+part = _block
+  | cut(pipe(R, 10, 1.2, segs=128) | intersect(_wedge(-140, 30, 4)))
+  | cut(box(2, 0.5, 1.2, at=(11, -0.25, 0)) | intersect(_reach) | rot(0, 0, -140))
+  | cut(box(2, 0.5, 1.2, at=(11, 0.25, 0)) | intersect(_reach) | rot(0, 0, 30))

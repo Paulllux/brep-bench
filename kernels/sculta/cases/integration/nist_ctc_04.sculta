@@ -1,0 +1,7 @@
+# NIST CTC-04, a machined plate: the reference solid of nist-ctc-04.step.gz, 483 faces, its top cut
+# into pockets and islands filleted along their floors and walls (29 tori and 22 spheres).
+#
+# Refused: Sculta has no fillet rolled along an edge between a curved and a flat face, and no
+# blending of fillets where they meet at a corner: its bevel rounds the edges of flat faces of a
+# block, so the pockets' floor fillets running round their rounded corners (tori) and meeting in
+# spherical corners cannot be made; nor can it import the STEP file (load reads meshes).

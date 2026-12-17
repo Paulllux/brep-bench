@@ -1,0 +1,5 @@
+# Balls of radius 5 about the origin and about (9.999999, 0, 0): their common part, a lens 1e-6
+# thick.
+units("mm")
+part = sphere(5, segs=64)
+  | intersect(sphere(5, segs=64, at=(9.999999, 0, 0)))

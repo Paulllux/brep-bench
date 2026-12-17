@@ -1,0 +1,6 @@
+# NIST CTC-05, a turned part: the reference solid of nist-ctc-05.step.gz, 156 faces, among them 4
+# rational B-spline surfaces.
+#
+# Refused: Sculta has no B-spline or NURBS surface (its exact surfaces are only planes, cylinders,
+# cones, spheres and tori), so the part's four rational B-spline faces cannot be made; nor can it
+# import the STEP file (load reads meshes).

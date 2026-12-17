@@ -1,0 +1,4 @@
+# A solid torus about the z axis, centered on the origin: its tube's middle circle of radius 10,
+# the tube of radius 2.
+units("mm")
+part = torus(10, 2, segs=64)

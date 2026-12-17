@@ -1,0 +1,20 @@
+# The half of the ball of radius 5 about the origin above z = 0, its rim rounded to radius 1 by a
+# piece of a torus whose tube, of radius 1, runs about the circle of radius sqrt 15 at z = 1,
+# tangent to the flat along the circle of radius sqrt 15 and to the ball along the circle
+# through (5 sqrt 15/4, 5/4); hollowed to walls 2 thick, a closed cavity. Sculta's bevel()
+# rounds a circular edge only with flat facets, so the hemisphere is made as the round describes
+# it: the hemisphere with its rim cut off along the chord between the tangent points (inside the
+# cone through them), and the torus, which fills the rim back up to the round. Its shell()
+# offsets a curved solid's facets' vertices, so the cavity is cut as the shell describes it: the
+# ball moved 2 inward, of radius 3, above the flat moved up to z = 2 (the round, moved 2 inward,
+# turns inside out and is no part of it).
+units("mm")
+r = 1
+t = 2
+a = sqrt(15)
+k = (5 * a / 4 - a) / (5 / 4)
+_hemisphere = sphere(5, segs=96)
+  | intersect(cone(a, a + 6 * k, 6, segs=96, z0=0))
+  | add(torus(a, r, segs=96, rings=48, at=(0, 0, r)))
+part = _hemisphere
+  | cut(sphere(5 - t, segs=96) | intersect(cyl(4, 4, segs=96, z0=t)))

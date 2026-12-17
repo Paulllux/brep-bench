@@ -1,0 +1,6 @@
+# A square prism 0.001515 square about the z axis from z = 0 to 0.0015, less one 0.0015 square
+# about the same axis between the same planes.
+units("mm")
+h = 0.0015
+part = box(0.001515, 0.001515, h, z0=0)
+  | cut(box(0.0015, 0.0015, h, z0=0))

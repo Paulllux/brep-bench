@@ -1,0 +1,7 @@
+# A block, the box from (-3, -3, -3) to (3, 3, 3), with a sealed void: everything the cube from
+# (-1, -1, -1) to (1, 1, 1) passes through in a whole turn about its long diagonal.
+#
+# Refused: Sculta has no sweep of a solid, and the void cannot be composed from its other
+# operations: the cube's six edges skew to the diagonal sweep a hyperboloid of one sheet (waist
+# radius sqrt 2), and Sculta has no hyperboloid; its revolve takes polyline profiles only, which
+# would give a ring of cones.

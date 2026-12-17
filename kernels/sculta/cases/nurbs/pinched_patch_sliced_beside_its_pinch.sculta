@@ -1,0 +1,6 @@
+# A block under a bicubic Bezier patch whose parametrization is singular at (0, 0, 1/2), just
+# outside the face, cut by the plane -x + y + z/10 = 13/250.
+#
+# Refused: Sculta has no surface defined by control points (no Bezier, B-spline or NURBS surface):
+# bezier() and nurbs() only return sampled 3D paths, and sheet() turns a grid of points into flat
+# facets. Its exact surfaces are only planes, cylinders, cones, spheres and tori.

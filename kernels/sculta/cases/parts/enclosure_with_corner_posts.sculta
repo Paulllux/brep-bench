@@ -1,0 +1,11 @@
+# The lower half of an enclosure: the block from (-40, -25, 0) to (40, 25, 25), its four vertical
+# edges rounded to radius 6, shelled inward to a wall 2 thick, open at the top; a round post of
+# radius 4 about each vertical line through (+-34, +-19), from the floor z = 2 up to z = 20; and in
+# each post a blind hole of radius 1.5 from its top down to z = 10.
+units("mm")
+_posts = [(34, 19), (-34, 19), (-34, -19), (34, -19)]
+part = box(80, 50, 25, at=(0, 0, 12.5))
+  | bevel(vertical, 6, segs=8)
+  | shell(2, open_top=true)
+  | add(cyl(4, 18, segs=64, z0=2), at=[(x, y, 0) for (x, y) in _posts])
+  | cut(cyl(1.5, 11, segs=64, z0=10), at=[(x, y, 0) for (x, y) in _posts])

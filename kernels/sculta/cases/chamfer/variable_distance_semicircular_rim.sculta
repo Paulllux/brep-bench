@@ -1,0 +1,7 @@
+# The half of the cylinder of radius 5 on the z axis from z = 0 to 6 with x >= 0, its curved top
+# rim chamfered by a distance growing with the angle round it, from 1 to 2: a ruled surface between
+# an Archimedean spiral on the top and a helix on the side.
+
+# Refused: Sculta's bevel has one width along an edge, and the chamfer, ruled between a spiral and
+# a helix, is not a surface Sculta has (planes, cylinders, cones, spheres and tori); a loft or
+# sweep through sections would only approximate it with flat facets.

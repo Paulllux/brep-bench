@@ -1,0 +1,6 @@
+# A lemon: the circular segment of the disk of radius 5 about (-3, 0, 0) with x >= 0, turned
+# about the z axis.
+#
+# Refused: the lemon's surface is the inner part of a spindle torus, and Sculta has none: torus()
+# requires the tube radius to be less than the middle circle's, and revolve() takes only a
+# polyline profile, so the arc could only be turned as a ring of cones.

@@ -1,0 +1,5 @@
+# A solid torus about z, tube middle radius 10 and tube radius 3, united with a drum of radius 13
+# on the z axis from z = -1 to 1, which touches the torus's outer equator.
+units("mm")
+part = torus(10, 3, segs=64)
+  | add(cyl(13, 2, segs=128))

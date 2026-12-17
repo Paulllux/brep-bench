@@ -1,0 +1,5 @@
+# The floor (0, 0, 0)-(10, 8, 0) and the wall (0, 0, 0)-(0, 8, 10), thickened by 1 inside the
+# crease: the section in y = const, the L through (0, 0), (10, 0), (10, 1), (1, 1), (1, 10),
+# (0, 10) as (x, z), extruded from y = 0 to 8.
+units("mm")
+part = extrude2d([(0, 0), (10, 0), (10, 1), (1, 1), (1, 10), (0, 10)], -8, 0, rot=(90, 0, 0))

@@ -1,0 +1,13 @@
+# A ball of radius 10 on the origin and a post, the cylinder of radius 4 on the z axis from z = 0
+# to 15, joined; the circle where the post leaves the ball rounded to radius 2, adding material.
+# The round is the torus of tube radius 2 about the circle of radius 6 at z = 6 sqrt 3, tangent to
+# the post at z = 6 sqrt 3 and to the ball on the circle of radius 5 at z = 5 sqrt 3: the fill is
+# the ring between those heights inside radius 6, less that torus.
+# (At segs=128 Sculta writes a STEP face whose loop does not close; 64 segments write cleanly.)
+units("mm")
+r = 2
+zt = 6 * sqrt(3)
+zb = 5 * sqrt(3)
+part = sphere(10, segs=64)
+  | add(cyl(4, 15, segs=64, z0=0))
+  | add(cyl(4 + r, zt - zb, segs=64, z0=zb) | cut(torus(4 + r, r, segs=64, at=(0, 0, zt))))

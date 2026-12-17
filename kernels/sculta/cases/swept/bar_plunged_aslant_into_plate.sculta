@@ -1,0 +1,32 @@
+# A plate, the box from (0, -5, 0) to (20, 5, 4), with a pocket cut into its underside by a bar of
+# square section stood on a corner, everything with 6 <= x <= 14 and |y| + |z + 6| <= 1, slid
+# without turning by 8 along (0.3, 0, sqrt(1 - 0.3^2)), stopping inside the plate.
+# Sculta has no sweep of a solid. The bar is convex, so what it passes through is the convex hull
+# of the bar where it starts and where it stops: the zonotope of its edges a = (8, 0, 0),
+# b = (0, 1, 1), c = (0, -1, 1) and the slide v, bounded by six pairs of parallel planes square to
+# each two of them, each pair at the farthest the bar reaches across them at either end. Each
+# pair is a slab, a box turned to its normal; the sweep is their common part.
+units("mm")
+s = 0.3
+c = sqrt(1 - s * s)
+d = 8
+# the bar's middle where it starts
+mx = 10
+my = 0
+mz = -6
+def _len(x, y, z) = sqrt(x * x + y * y + z * z)
+# the slab of points p with |n.p - n.m| <= h, m the middle of the swept solid
+def _slab(nx, ny, nz, h) = box(200, 200, 2 * h / _len(nx, ny, nz),
+    at=(0, 0, (nx * (mx + d * s / 2) + ny * my + nz * (mz + d * c / 2)) / _len(nx, ny, nz)))
+  | rot(0, atan2(sqrt(nx * nx + ny * ny), nz) * 180 / pi, 0)
+  | rot(0, 0, atan2(ny, nx) * 180 / pi)
+# half the reach across normal n: half the sum of |n.g| over the generators a, b, c, v
+def _half(nx, ny, nz) = (abs(8 * nx) + abs(ny + nz) + abs(nz - ny) + abs(d * (s * nx + c * nz))) / 2
+def _pair(nx, ny, nz) = _slab(nx, ny, nz, _half(nx, ny, nz))
+_sweep = _pair(0, -1, 1)
+  | intersect(_pair(0, -1, -1))
+  | intersect(_pair(1, 0, 0))
+  | intersect(_pair(0, 1, 0))
+  | intersect(_pair(c, s, -s))
+  | intersect(_pair(-c, s, s))
+part = box(20, 10, 4, at=(10, 0, 2)) | cut(_sweep)

@@ -1,0 +1,11 @@
+# The part of a ball of radius 5 about the origin below the plane z = 3, the rim of its flat face
+# chamfered with two distances: 4 on the flat face, the whole way to its center, and 1 on the
+# ball, to the circle whose points are 1 in a straight line from the rim, the rim turned
+# 2 asin(1/10) down about the center. The chamfer is the cone from that circle up to its apex at
+# (0, 0, 3), and the solid the ball under that cone (below the apex, so below the flat face too).
+units("mm")
+phi = 2 * asin(1 / 10)
+bx = 4 * cos(phi) + 3 * sin(phi)
+bz = 3 * cos(phi) - 4 * sin(phi)
+h = 9
+part = sphere(5) | intersect(cone(h * bx / (3 - bz), 0, h, segs=128, z0=3 - h))

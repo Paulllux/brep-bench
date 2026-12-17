@@ -1,0 +1,8 @@
+# A block from the origin to (10, 4, 6), the two edges of its top face that run along x chamfered
+# with the same distance 2 on both faces, so that the top face vanishes and the chamfers meet in
+# the ridge y = 2, z = 6: the block cut by the planes z <= 4 + y and z <= 8 - y, two sides of a
+# square prism along x turned 45 degrees, its top edge on the ridge.
+units("mm")
+h = 10
+part = box(10, 4, 6, at=(5, 2, 3))
+  | intersect(box(12, h * sqrt(2), h * sqrt(2), at=(5, 2, 6 - h), rot=(45, 0, 0)))

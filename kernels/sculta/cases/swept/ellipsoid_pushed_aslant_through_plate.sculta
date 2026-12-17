@@ -1,0 +1,7 @@
+# A plate, the box from (-15, -15, 0) to (15, 15, 4), with a hole punched by the ellipsoid of
+# semi-axes 3, 2 and 1.5 about (-2, -1.5, -4) slid without turning by (4, 3, 12) wholly through
+# it.
+#
+# Refused: Sculta has no ellipsoid (scale() with unequal factors turns a sphere into flat facets)
+# and no sweep of a solid; the hole's wall is an oblique elliptic cylinder, and Sculta's cylinders
+# are circular only.

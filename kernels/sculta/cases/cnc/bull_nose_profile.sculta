@@ -1,0 +1,36 @@
+# The plate from (0, 0, -16) to (120, 120, 0), less everything a bull-nose mill of radius 4 with
+# its end corner rounded to radius 1.5 (held upright, 25 long from its tip) passes through as its
+# tip runs round a six-lobed flower about (60, 60) in laps at z = -4, -8 and -10: lobes of radius
+# 12 about the points 30 out at 0, 60, ... 300 degrees, valleys of radius d - 12 about the points
+# 40 out at 30, 90, ... 330 degrees, d = sqrt(2500 - 1200 sqrt 3), each tangent to its neighbours.
+#
+# Sculta has no sweep of a solid, so the mill's sweep is built from its pieces: turned round an
+# arc's centre it sweeps the mill's section turned about that centre (walls 4 either side of the
+# arc, a floor 2.5 either side, and between them the corner's tube of radius 1.5), kept to the
+# wedge of the arc; that turn is the section with its corners cut off along chords, a revolved
+# polyline, and the two tori that fill them back up to the rounds. The mill at each end of an arc
+# lies within the turns on either side of it, the flower being smooth, and the laps at z = -4 and
+# -8 and the plunges and the rise within the lap at z = -10, so the cut is the deepest lap's arcs.
+# A lobe runs (from its centre) 180 - a degrees either side of the outward direction, a valley b
+# degrees either side of the direction to (60, 60), with cos a = (30^2 + d^2 - 40^2)/(60 d) and
+# cos b = (40^2 + d^2 - 30^2)/(80 d).
+units("mm")
+z = -10
+top = z + 25
+d = sqrt(2500 - 1200 * sqrt(3))
+a = acos((900 + d * d - 1600) / (60 * d)) * 180 / pi
+b = acos((1600 + d * d - 900) / (80 * d)) * 180 / pi
+def pt(cx, cy, ang, dist) = (cx + dist * cos(ang * pi / 180), cy + dist * sin(ang * pi / 180))
+def wedge(cx, cy, mid, h) = extrude2d([(cx, cy)] + [pt(cx, cy, mid - h + h * i / 2, 25) for i in range(5)],
+    z - 1, top + 1)
+def turn(cx, cy, c, mid, h) = revolve([(c - 4, top), (c - 4, z + 1.5), (c - 2.5, z), (c + 2.5, z),
+    (c + 4, z + 1.5), (c + 4, top), (c - 4, top)], segs=96)
+  | move(cx, cy, 0)
+  | add(torus(c - 2.5, 1.5, segs=96, rings=48, at=(cx, cy, z + 1.5)))
+  | add(torus(c + 2.5, 1.5, segs=96, rings=48, at=(cx, cy, z + 1.5)))
+  | intersect(wedge(cx, cy, mid, h))
+def lobe(k) = turn(60 + 30 * cos(k * pi / 3), 60 + 30 * sin(k * pi / 3), 12, 60 * k, 180 - a)
+def valley(k) = turn(60 + 40 * cos((2 * k + 1) * pi / 6), 60 + 40 * sin((2 * k + 1) * pi / 6),
+    d - 12, 60 * k + 210, b)
+part = box(120, 120, 16, at=(60, 60, -8))
+  | cut([lobe(k) for k in range(6)] + [valley(k) for k in range(6)])

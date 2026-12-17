@@ -1,0 +1,10 @@
+# A hollow square tube tapering along the y axis from y = 0 to 40: square sections centred on the
+# axis, sides parallel to x and z, the outside 24 x 24 at y = 0 and 12 x 12 at y = 40 and the hole
+# 20 x 20 and 8 x 8, each corner running straight from end to end. Made along z as the exact loft
+# of the outer squares less the exact loft of the holes (carried on 1 past each end at the same
+# taper), then turned so that z runs along y.
+units("mm")
+def sq(h) = [(-h, -h), (h, -h), (h, h), (-h, h)]
+part = loft([(0, sq(12)), (40, sq(6))], exact=true)
+  | cut(loft([(-1, sq(10 + 0.15)), (41, sq(4 - 0.15))], exact=true))
+  | rot(-90, 0, 0)

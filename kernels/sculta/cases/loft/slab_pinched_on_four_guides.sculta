@@ -1,0 +1,6 @@
+# A slab lofted through rectangles from z = 0 to 24, its corners on four cubic Bezier guides,
+# each wall swept by a side of the rectangle between two guides.
+
+# Refused: Sculta's `loft` has no guide curves and joins its sections with flat triangles, so the
+# walls, each a cylinder over a cubic Bezier, would be strips of facets between sampled sections;
+# Sculta has no spline surface (only planes, cylinders, cones, spheres and tori).

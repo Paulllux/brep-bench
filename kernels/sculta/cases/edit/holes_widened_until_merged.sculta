@@ -1,0 +1,9 @@
+# Two holes widened until they merge. A plate, the box from the origin to (40, 30, 8), drilled
+# right through along z by two holes of radius 3 about the vertical lines through (15, 15) and
+# (25, 15); then both walls offset by 3 into the plate to radius 6, so that the holes overlap and
+# become one opening, the top and bottom trimmed to it.
+#
+# Refused: Sculta has no offset of selected faces. Its extrude translates the selected faces
+# rigidly along their one average normal (zero for a whole cylinder's wall), and solidify, shell
+# and inset offset a whole surface or each face within its own plane; none moves a curved face
+# along its own normals while trimming the faces beside it and the walls that meet.

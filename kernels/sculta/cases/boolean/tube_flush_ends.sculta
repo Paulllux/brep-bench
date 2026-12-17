@@ -1,0 +1,4 @@
+# A cylinder of radius 5 on the z axis from z = 0 to 10, less a cylinder of radius 3 on the same
+# axis that runs exactly from z = 0 to 10.
+units("mm")
+part = cyl(5, 10, segs=128, z0=0) | cut(cyl(3, 10, segs=128, z0=0))

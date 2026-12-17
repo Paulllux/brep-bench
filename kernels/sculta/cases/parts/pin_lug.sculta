@@ -1,0 +1,5 @@
+# A plate from (0, -5, 0) to (80, 5, 40) with a pin hole of radius 8 through its thickness along
+# y, about the line x = 60, z = 20; the cutting cylinder runs past both faces.
+units("mm")
+part = box(80, 10, 40, at=(40, 0, 20))
+  | cut(cyl(8, 12, segs=128, axis=y, at=(60, 0, 20)))

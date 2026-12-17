@@ -1,0 +1,26 @@
+# A plate from (-40, -25, 0) to (40, 25, 13), its upright edges rounded to radius 10, with a round
+# lug of radius 9 about the upright through (0, 25) joined to it, the lug's two concave edges with
+# the plate's north side rounded to radius 8 (blends about the uprights through (+-15, 33)), then
+# the whole bottom rim rounded to radius 2. The plan is the rounded rectangle, the lug's disk and
+# each blend's fill (the triangle between the north side, the line x = +-15 and the line from the
+# blend's axis to the lug's, less the blend's disk). The bottom rim's round is composed: that plan
+# from z = 2 up; the plan moved in by 2 (corners of radius 8, lug of radius 7, blends of radius
+# 10 about the same axes) from z = 0 up; and at z = 2 the tube of radius 2 along the moved-in
+# outline: cylinders along its straight pieces, tori about the corners' and the lug's axes, and
+# about each blend's axis the torus kept within the blend's angle.
+units("mm")
+r = 2
+h = 13
+def plan(d=0, z0=0) = box(80 - 2 * d, 50 - 2 * d, h - z0, at=(0, 0, (h + z0) / 2)) | bevel(vertical, 10 - d, segs=8)
+  | add(cyl(9 - d, h - z0, segs=96, at=(0, 25, (h + z0) / 2)))
+  | add(extrude2d([(15, 24 - d), (15, 33), (0, 25), (0, 24 - d)], z0, h) | cut(cyl(8 + d, h + 2, segs=96, at=(15, 33, h / 2))))
+  | add(extrude2d([(-15, 24 - d), (0, 24 - d), (0, 25), (-15, 33)], z0, h) | cut(cyl(8 + d, h + 2, segs=96, at=(-15, 33, h / 2))))
+def blend(sx=1) = torus(10, r, segs=96, at=(sx * 15, 33, r))
+  | intersect(extrude2d([(sx * 15, 33), (sx * 15, 13), (sx * (15 - 300 / 17), 33 - 160 / 17)], -1, 5))
+_tube = cyl(r, 60, segs=48, axis=x, at=(0, -23, r))
+  | add(torus(8, r, segs=96, at=(30, -15, r))) | add(cyl(r, 30, segs=48, axis=y, at=(38, 0, r)))
+  | add(torus(8, r, segs=96, at=(30, 15, r))) | add(cyl(r, 15, segs=48, axis=x, at=(22.5, 23, r)))
+  | add(blend(1)) | add(torus(7, r, segs=96, at=(0, 25, r))) | add(blend(-1))
+  | add(cyl(r, 15, segs=48, axis=x, at=(-22.5, 23, r))) | add(torus(8, r, segs=96, at=(-30, 15, r)))
+  | add(cyl(r, 30, segs=48, axis=y, at=(-38, 0, r))) | add(torus(8, r, segs=96, at=(-30, -15, r)))
+part = plan(0, r) | add(plan(r, 0)) | add(_tube)

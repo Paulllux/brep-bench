@@ -1,0 +1,17 @@
+# A block, the box from (-10, -10, -5) to (10, 10, 0), with a pocket cut into its top by an end
+# mill, the cylinder of radius 3 about the vertical through (1.5, 0) from z = -2 up to z = 4,
+# turned 120 degrees about the z axis, which passes through its flat end.
+# Sculta has no sweep of a solid. The mill is upright, so it sweeps the same at every height:
+# every circle about the z axis out to 1.5 lies wholly in its disc, and every circle from there
+# to 4.5 meets it in one arc centred on the plane y = 0 through its axis. So its sweep is the
+# cylinder of radius 4.5 about the z axis between the half-planes at 0 and 120 degrees, with the
+# mill where it starts and where it stops (of each, only the half beyond those half-planes adds
+# anything).
+units("mm")
+def _wedge(a, b, h) = box(100, 50, h, at=(0, 25, 0)) | rot(0, 0, a)
+  | intersect(box(100, 50, h, at=(0, -25, 0)) | rot(0, 0, b))
+_mill = cyl(3, 6, segs=128, at=(1.5, 0, 0), z0=-2)
+part = box(20, 20, 5, at=(0, 0, -2.5))
+  | cut(cyl(4.5, 6, segs=128, z0=-2) | intersect(_wedge(0, 120, 20)))
+  | cut(_mill | intersect(box(100, 50, 20, at=(0, -25, 0))))
+  | cut(_mill | rot(0, 0, 120) | intersect(box(100, 50, 20, at=(0, 25, 0)) | rot(0, 0, 120)))

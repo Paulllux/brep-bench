@@ -1,0 +1,11 @@
+# An L-block's step moved out. The L-block whose section is the polygon through (x, z) = (0, 0),
+# (40, 0), (40, 10), (15, 10), (15, 30), (0, 30), from y = 0 to y = 20; then its riser, the face
+# x = 15 from z = 10 to 30, moved out by 10 to x = 25, the foot's top cut back to start there and
+# the upright's top running on out to meet it.
+#
+# Refused: Sculta has no move-face that trims and extends the faces beside the moved one. Its
+# extrude only walls the moved face's boundary with new quads, so pushed out over the foot the
+# riser's lower wall would lie on the foot's top instead of cutting it back; and its face
+# selectors (one predicate at a time: a normal, an extreme coordinate, a centroid half-space or a
+# tag, with no and/or in the language) cannot pick the riser alone, since the end x = 40 faces +x
+# too.

@@ -1,0 +1,10 @@
+# A rib, the block from the origin to (4, 8, 5), the two upright edges of its end face y = 8
+# rounded to radius 1.99999995: each corner strip outside the cylinder of that radius about the
+# upright line r in from the side and the end is cut away.
+units("mm")
+r = 1.99999995
+def corner(xc=0, xb=0) = box(r + 1, r + 1, 7, at=(xb, 8 - r + (r + 1) / 2, 2.5))
+  | cut(cyl(r, 9, segs=128, at=(xc, 8 - r, 2.5)))
+part = box(4, 8, 5, at=(2, 4, 2.5))
+  | cut(corner(r, r - (r + 1) / 2))
+  | cut(corner(4 - r, 4 - r + (r + 1) / 2))

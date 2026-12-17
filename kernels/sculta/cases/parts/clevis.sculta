@@ -1,0 +1,10 @@
+# A clevis: the base box from (-20, -12, 0) to (20, 12, 8), and two ears 6 thick (x from -12 to -6
+# and from 6 to 12), each the rectangle y from -12 to 12, z from 8 to 30, with the half disk of
+# radius 12 about (y, z) = (0, 30) on top; the pin hole of radius 5 along x through both ears,
+# about the line y = 0, z = 30.
+units("mm")
+def ear(cx) = box(6, 24, 22, at=(cx, 0, 19)) | add(cyl(12, 6, segs=128, axis=x, at=(cx, 0, 30)))
+part = box(40, 24, 8, at=(0, 0, 4))
+  | add(ear(-9))
+  | add(ear(9))
+  | cut(cyl(5, 30, segs=128, axis=x, at=(0, 0, 30)))

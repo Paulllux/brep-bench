@@ -1,0 +1,32 @@
+# A block from z = 0 to z = 10 on the plan D (80 by 40, corners of radius 5, with a lobe of radius
+# 10 about (45, -5) hanging from its south side, entered by a concave dip about (30, -5) and left
+# by the rise x = 55 and a concave reverse arc about (60, 0) onto the step y = 5), its top rim
+# rounded to radius 2. D is built from its pieces: blocks with rounded corners, the lobe's disk,
+# and the dip's and reverse arc's squares less their disks. The round is composed: D up to z = 8;
+# D moved in by 2 (the same arcs about the same axes, radii 2 less where convex and 2 more where
+# concave) up to the top; and at z = 8 the tube of radius 2 along the moved-in outline:
+# cylinders along its straight pieces, the whole torus about the lobe's axis, and about the
+# corners' and the concave arcs' axes the tori kept within those arcs' quarters.
+units("mm")
+r = 2
+h = 10
+def plan(d=0, z0=0, z1=10) = box(80 - 2 * d, 35 - 2 * d, z1 - z0, at=(40, 22.5, (z0 + z1) / 2)) | bevel(vertical, 5 - d, segs=8)
+  | add(box(50 - d, 10 - d, z1 - z0, at=(30 - d / 2, 5 + d / 2, (z0 + z1) / 2)))
+  | add(box(10 - d, 5, z1 - z0, at=(5 + d / 2, 7.5, (z0 + z1) / 2)))
+  | add(cyl(5 - d, z1 - z0, segs=96, at=(5, 5, (z0 + z1) / 2)))
+  | add(box(5 + d, 6 + d, z1 - z0, at=(32.5 + d / 2, -2 + d / 2, (z0 + z1) / 2)) | cut(cyl(5 + d, z1 - z0 + 2, segs=96, at=(30, -5, (z0 + z1) / 2))))
+  | add(cyl(10 - d, z1 - z0, segs=96, at=(45, -5, (z0 + z1) / 2)))
+  | add(box(20 - 2 * d, 6 + d, z1 - z0, at=(45, -2 + d / 2, (z0 + z1) / 2)))
+  | add(box(6 + d, 6 + d, z1 - z0, at=(57 - d / 2, 3 + d / 2, (z0 + z1) / 2)) | cut(cyl(5 + d, z1 - z0 + 2, segs=96, at=(60, 0, (z0 + z1) / 2))))
+z = h - r
+def corner(cx=0, cy=0, sx=1, sy=1) = torus(3, r, segs=96, at=(cx, cy, z)) | intersect(box(6, 6, 6, at=(cx + 3 * sx, cy + 3 * sy, z)))
+_tube = cyl(r, 25, segs=48, axis=x, at=(17.5, 2, z))
+  | add(torus(7, r, segs=96, at=(30, -5, z)) | intersect(box(10, 10, 6, at=(35, 0, z))))
+  | add(torus(8, r, segs=96, at=(45, -5, z)))
+  | add(cyl(r, 5, segs=48, axis=y, at=(53, -2.5, z)))
+  | add(torus(7, r, segs=96, at=(60, 0, z)) | intersect(box(10, 10, 6, at=(55, 5, z))))
+  | add(cyl(r, 15, segs=48, axis=x, at=(67.5, 7, z))) | add(corner(75, 10, 1, -1))
+  | add(cyl(r, 25, segs=48, axis=y, at=(78, 22.5, z))) | add(corner(75, 35, 1, 1))
+  | add(cyl(r, 70, segs=48, axis=x, at=(40, 38, z))) | add(corner(5, 35, -1, 1))
+  | add(cyl(r, 30, segs=48, axis=y, at=(2, 20, z))) | add(corner(5, 5, -1, -1))
+part = plan(0, 0, z) | add(plan(r, 0, h)) | add(_tube)

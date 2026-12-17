@@ -1,0 +1,19 @@
+# A block from the origin to (10, 10, 30), grooved by the cylinder of radius 5 about the line
+# x = 5, z = 30 along y, which leaves two knife edges at the top of the walls x = 0 and x = 10,
+# both chamfered with the same distance 3 on both faces: on the wall to z = 27 and on the groove to
+# the line 3 from the edge in a straight line, the edge turned 2 asin(3/10) about the groove's
+# axis, x = 0.9, z = 30 - (3/10) sqrt 91. The chamfers are cut first, by the prisms over their
+# planes (the section past the chamfer's line, extruded along y), and the groove after: the same
+# solid, without first making the knife edges, where the wall's thickness falls to zero.
+units("mm")
+phi = 2 * asin(3 / 10)
+bx = 5 - 5 * cos(phi)
+bz = 30 - 5 * sin(phi)
+# the chamfer's line from (0, 27) to (bx, bz), carried on to x = -1 and to x = 3 (in the groove)
+k = (bz - 27) / bx
+_left = extrude2d([(-1, 27 - k), (3, 27 + 3 * k), (3, 31), (-1, 31)], -1, 11) | rot(90, 0, 0) | move(0, 10, 0)
+_right = extrude2d([(7, 27 + 3 * k), (11, 27 - k), (11, 31), (7, 31)], -1, 11) | rot(90, 0, 0) | move(0, 10, 0)
+part = box(10, 10, 30, at=(5, 5, 15))
+  | cut(_left)
+  | cut(_right)
+  | cut(cyl(5, 12, segs=128, axis=y, at=(5, 5, 30)))

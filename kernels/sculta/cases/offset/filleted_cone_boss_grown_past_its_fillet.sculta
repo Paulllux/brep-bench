@@ -1,0 +1,9 @@
+# A plate, the cylinder of radius 8 from z = -2 to 0, with a boss, the cone frustum from radius 4
+# at z = 0 to radius 1 at z = 6, the concave edge between them filleted to radius 1; grown by 2:
+# every point within 2 of it.
+#
+# Refused: Sculta has no offset of a solid, and the grown solid's surface at the boss's top rim is
+# the spindle torus of tube radius 2 about a circle of radius 1: points within 2 of that circle, a
+# tube wider than its circle. Sculta's torus needs its tube radius less than its circle's (r < R),
+# and turning an arc about the axis gives only a ring of cones, facets; so Sculta cannot make that
+# face.

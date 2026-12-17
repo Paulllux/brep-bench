@@ -1,0 +1,7 @@
+# A gear blank (the disk of radius 22 about the y axis, y from 0 to 6) with one tooth space cut by
+# a rack tooth rolled around it, module 2, 20 teeth, 20 degrees pressure angle.
+#
+# Refused: the space's flanks are involute surfaces of the base circle and its root the trochoid
+# surfaces the tooth's tip corners trace. Sculta has no sweep of a solid under rolling and no
+# involute surface: Sculta's exact surfaces are only planes, cylinders, cones, spheres and tori
+# (its gear() builds the involute from flat facets).

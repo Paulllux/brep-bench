@@ -1,0 +1,131 @@
+# The metric CTC-03 enclosure, re-authored in Aetheris and rebuilt here from that release's numbers
+# (its dimension table, nothing read at run time), in the reference's frame: a sheet T = 2 thick
+# bent to inside radii of 6 (outside 8); a 240 x 370 deck from (-241.3, 58.08726) at z = 76.2.
+# Sculta has no sheet-metal tool, so each flat is a block, or a prism of its outline the sheet
+# deep, each bend the ring between the inside and outside radii cut down to its sector, all united,
+# and the cut-outs cut.
+#
+# - The channel along x over the deck's width: walls bent down off the deck's long edges, 62 flat,
+#   and feet bent out at their bottoms, 44 flat.
+# - Bend reliefs: the walls' top corners notched 9 along and 12.5 down from the bends.
+# - Each foot: outer corners chamfered 12.5, two holes of radius 5.5, 25 from the foot's bend, 200
+#   apart, and a recess 126 wide centred on the deck, 25 straight then 32 deep, its inside corners
+#   rounded by arcs of radius 6 run over 6 across and 7 down; the front recess's mouth also
+#   rounded 6 at its corners.
+# - The deck: four holes of radius 8, holes of radius 25.5 and 19, two vent slots 20 wide and 110
+#   long.
+# - Side walls bent up 90 degrees off the deck's ends: the left 45 high, its top corners chamfered
+#   25; the right 32 high, its top corners rounded 12.5, stepped down 15 in its middle by 15 x 15
+#   bevels, its middle land 125 wide at 3 down, and from the land a tab bent out 45 degrees, 49 flat
+#   and its tip's corners rounded 12.5, pierced by a hole of radius 13.5 and four of radius 2.5.
+units("mm")
+T = 2
+Ri = 6
+Ro = Ri + T
+s2 = sqrt(2) / 2
+x0 = -241.3
+x1 = x0 + 240
+xm = (x0 + x1) / 2
+y0 = 58.08726
+y1 = y0 + 370
+ef = y0 - Ro - Ri - 44
+eb = y1 + Ro + Ri + 44
+zf = 76.2 - Ri - 62 - Ro
+ztop = 76.2 - Ri
+zfoot = zf + Ro
+up_to = 76.2 + T + Ri
+high = up_to + 32
+low = high - 15
+yc = y0 + 185
+tab0 = yc - 62.5
+tab1 = yc + 62.5
+root_z = high - 3
+axis_x = x1 + Ri + T + Ri
+
+def along_x(ya, yz, za, zz) = box(240, yz - ya, zz - za, at=(xm, (ya + yz) / 2, (za + zz) / 2))
+def bend_x(yo, zo, sy, sz) = pipe(Ro, Ri, 240, segs=128, axis=x, at=(xm, yo, zo)) | intersect(box(242, 10, 10, at=(xm, yo + 5 * sy, zo + 5 * sz)))
+def bend_y(xo, sx) = pipe(Ro, Ri, y1 - y0, segs=128, axis=y, at=(xo, (y0 + y1) / 2, up_to)) | intersect(box(10, y1 - y0 + 2, 10, at=(xo + 5 * sx, (y0 + y1) / 2, up_to - 5)))
+def yz_prism(pts, xa, xz) = extrude2d(pts, xa, xz) | rot(90, 0, 0) | rot(0, 0, 90)
+def relief(xa, xz, ya, yz) = box(xz - xa, yz - ya, 90 - (ztop - 12.5), at=((xa + xz) / 2, (ya + yz) / 2, (90 + ztop - 12.5) / 2))
+def foot_box(xa, xz, ya, yz) = box(xz - xa, yz - ya, 6, at=((xa + xz) / 2, (ya + yz) / 2, zf + T / 2))
+def foot_cyl(r, px, py) = cyl(r, 6, segs=128, at=(px, py, zf + T / 2))
+def deck_cyl(r, px, py) = cyl(r, 6, segs=128, at=(px, py, 77.2))
+
+# The channel.
+_channel = along_x(ef, y0 - Ro - Ri, zf, zf + T)
+  | add(bend_x(y0 - Ro - Ri, zfoot, 1, -1))
+  | add(along_x(y0 - Ro, y0 - Ri, zfoot, ztop))
+  | add(bend_x(y0, ztop, -1, 1))
+  | add(along_x(y0, y1, 76.2, 76.2 + T))
+  | add(bend_x(y1, ztop, 1, 1))
+  | add(along_x(y1 + Ri, y1 + Ro, zfoot, ztop))
+  | add(bend_x(y1 + Ro + Ri, zfoot, -1, -1))
+  | add(along_x(y1 + Ro + Ri, eb, zf, zf + T))
+
+# A recess's inside corner: the arc of radius 6 from the straight side's end (6 out from the floor's
+# end, 7 nearer the edge) to the floor's end, its centre on the recess's side of the chord.
+h = sqrt(36 - 85 / 4)
+dx = h * 7 / sqrt(85)
+dy = h * 6 / sqrt(85)
+_back_recess = foot_box(xm - 63, xm + 63, eb - 25, eb + 1)
+  | add(foot_box(xm - 57, xm + 57, eb - 32, eb - 25))
+  | add(foot_cyl(6, xm - 60 + dx, eb - 28.5 + dy))
+  | add(foot_cyl(6, xm + 60 - dx, eb - 28.5 + dy))
+_front_recess = foot_box(xm - 63, xm + 63, ef - 1, ef + 25)
+  | add(foot_box(xm - 57, xm + 57, ef + 25, ef + 32))
+  | add(foot_cyl(6, xm - 60 + dx, ef + 28.5 - dy))
+  | add(foot_cyl(6, xm + 60 - dx, ef + 28.5 - dy))
+  | add(foot_box(xm - 69, xm - 63, ef - 1, ef + 6) | cut(cyl(6, 8, segs=128, at=(xm - 69, ef + 6, zf + T / 2))))
+  | add(foot_box(xm + 63, xm + 69, ef - 1, ef + 6) | cut(cyl(6, 8, segs=128, at=(xm + 69, ef + 6, zf + T / 2))))
+_chamfers = [extrude2d([(x1 + 1, ef + 13.5), (x1 + 1, ef - 1), (x1 - 13.5, ef - 1)], zf - 1, zf + T + 1),
+             extrude2d([(x0 - 1, ef + 13.5), (x0 + 13.5, ef - 1), (x0 - 1, ef - 1)], zf - 1, zf + T + 1),
+             extrude2d([(x1 + 1, eb - 13.5), (x1 - 13.5, eb + 1), (x1 + 1, eb + 1)], zf - 1, zf + T + 1),
+             extrude2d([(x0 - 1, eb - 13.5), (x0 - 1, eb + 1), (x0 + 13.5, eb + 1)], zf - 1, zf + T + 1)]
+_mounts = [foot_cyl(5.5, xm - 100, y0 - Ro - Ri - 25), foot_cyl(5.5, xm + 100, y0 - Ro - Ri - 25),
+           foot_cyl(5.5, xm - 100, y1 + Ro + Ri + 25), foot_cyl(5.5, xm + 100, y1 + Ro + Ri + 25)]
+_reliefs = [relief(x0 - 10, x0 + 9, 40, y0), relief(x1 - 9, x1 + 10, 40, y0), relief(x0 - 10, x0 + 9, y1, y1 + 20), relief(x1 - 9, x1 + 10, y1, y1 + 20)]
+_fasteners = [deck_cyl(8, x0 + 202, y0 + 105 + k) for k in [-67.5, -22.5, 22.5, 67.5]]
+_vents = [box(20, 90, 6, at=(vx, y0 + 110, 77.2)) | add(deck_cyl(10, vx, y0 + 65)) | add(deck_cyl(10, vx, y0 + 155)) for vx in [x0 + 52.5, x0 + 117.5]]
+_channel = _channel
+  | cut(_reliefs)
+  | cut(_chamfers)
+  | cut(_front_recess)
+  | cut(_back_recess)
+  | cut(_mounts)
+  | cut(_fasteners)
+  | cut(_vents)
+  | cut(deck_cyl(25.5, x0 + 90, y0 + 300))
+  | cut(deck_cyl(19, x0 + 180, y0 + 275))
+
+# The side walls, bent up off the deck's ends.
+_left = yz_prism([(y0, up_to), (y0, up_to + 20), (y0 + 25, up_to + 45), (y1 - 25, up_to + 45), (y1, up_to + 20), (y1, up_to)], x0 - Ro, x0 - Ri)
+_right = yz_prism([(y0, up_to), (y0, high), (yc - 141.5, high), (yc - 126.5, low), (tab0, low), (tab0, root_z), (tab1, root_z), (tab1, low), (yc + 126.5, low), (yc + 141.5, high), (y1, high), (y1, up_to)], x1 + Ri, x1 + Ro)
+  | cut(box(4, 13.5, 13.5, at=(x1 + Ri + T / 2, y0 + 6.25, high - 6.25 + 0.5)) | cut(cyl(12.5, 6, segs=128, axis=x, at=(x1 + Ri + T / 2, y0 + 12.5, high - 12.5))))
+  | cut(box(4, 13.5, 13.5, at=(x1 + Ri + T / 2, y1 - 6.25, high - 6.25 + 0.5)) | cut(cyl(12.5, 6, segs=128, axis=x, at=(x1 + Ri + T / 2, y1 - 12.5, high - 12.5))))
+
+# The tab's bend, the ring about the line x = axis_x, z = root_z cut to its sector from 135 to 180
+# degrees, and the tab, made flat on the frame of its inside face (u along it, w along y, n through
+# it) and turned onto it.
+_tab_bend = pipe(Ro, Ri, tab1 - tab0, segs=128, axis=y, at=(axis_x, yc, root_z))
+  | intersect(box(20, tab1 - tab0 + 2, 10, at=(axis_x, yc, root_z + 5)))
+  | cut(box(40, 400, 40, rot=(0, 45, 0), at=(axis_x + 20 * s2, yc, root_z + 20 * s2)))
+reach = 49 + 12.5
+width = 125
+_tab = box(reach, width, T, at=(reach / 2, width / 2, T / 2))
+  | cut(box(13.5, 13.5, T + 2, at=(reach - 6.25 + 0.5, 6.25 - 0.5, T / 2)) | cut(cyl(12.5, T + 4, segs=128, at=(reach - 12.5, 12.5, T / 2))))
+  | cut(box(13.5, 13.5, T + 2, at=(reach - 6.25 + 0.5, width - 6.25 + 0.5, T / 2)) | cut(cyl(12.5, T + 4, segs=128, at=(reach - 12.5, width - 12.5, T / 2))))
+  | cut(cyl(13.5, T + 2, segs=128, at=(31, width / 2, T / 2)))
+  | cut(cyl(2.5, T + 2, segs=64, at=(17, 43.5, T / 2)))
+  | cut(cyl(2.5, T + 2, segs=64, at=(17, 81.5, T / 2)))
+  | cut(cyl(2.5, T + 2, segs=64, at=(49, 43.5, T / 2)))
+  | cut(cyl(2.5, T + 2, segs=64, at=(49, 81.5, T / 2)))
+  | rot(0, -45, 0)
+  | move(axis_x - Ri * s2, tab0, root_z + Ri * s2)
+
+part = _channel
+  | add(bend_y(x1, 1))
+  | add(bend_y(x0, -1))
+  | add(_left)
+  | add(_right)
+  | add(_tab_bend)
+  | add(_tab)

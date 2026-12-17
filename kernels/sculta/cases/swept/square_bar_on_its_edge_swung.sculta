@@ -1,0 +1,12 @@
+# The solid a square bar fills as it is swung a quarter turn about an axis it faces with an edge:
+# the prism from z = 0 to 3 on the square with corners (4, 0), (6, 2), (8, 0) and (6, -2), turned
+# 90 degrees about the z axis, right-handed.
+#
+# Sculta has no sweep of a solid, so the sweep is built by elementary geometry. The bar's points
+# lie from 4 to 8 from the axis, and at each distance their polar angles fill an interval symmetric
+# about 0, so the turn fills the quarter of the ring between radii 4 and 8 from 0 to 90 degrees, and
+# what lies beyond it is the bar where it starts and where it stops.
+units("mm")
+_bar = extrude2d([(4, 0), (6, -2), (8, 0), (6, 2)], 0, 3)
+_quarter = pipe(8, 4, 3, segs=128, z0=0) | intersect(box(20, 20, 5, at=(10, 10, 1.5)))
+part = _quarter | add(_bar) | add(_bar | rot(0, 0, 90))

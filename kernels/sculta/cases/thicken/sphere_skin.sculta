@@ -1,0 +1,4 @@
+# The sphere of radius 5 about the origin, as a closed sheet, thickened by 1 outward: the hollow
+# ball between the spheres of radius 5 and 6.
+units("mm")
+part = sphere(6, segs=96) | cut(sphere(5, segs=96))

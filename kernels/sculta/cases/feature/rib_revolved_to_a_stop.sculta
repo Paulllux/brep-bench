@@ -1,0 +1,13 @@
+# A hub, the cylinder of radius 10 on the z axis from z = 0 to 10; a stop, everything within 25 of
+# the axis between the half-planes at 120 and 135 degrees, from z = 0 to 10; and a rib, the
+# rectangle 5 <= x <= 20, 0 <= z <= 4 in the plane y = 0, turned about the z axis from 0 degrees
+# toward +y until it meets the stop's face at 120 degrees; all joined. Sculta's revolve() turns a
+# profile a whole turn only, and has no turn up to a face, so the rib is the whole turn kept
+# within the wedge from 0 to 120 degrees, where it meets the stop.
+units("mm")
+def dir(a, d) = (d * cos(a * pi / 180), d * sin(a * pi / 180))
+_stop = cyl(25, 10, segs=128, z0=0)
+  | intersect(extrude2d([(0, 0), dir(120, 40), dir(135, 40)], -1, 11))
+_rib = revolve([(5, 0), (20, 0), (20, 4), (5, 4), (5, 0)], segs=128)
+  | intersect(extrude2d([(0, 0), dir(0, 30), dir(60, 30), dir(120, 30)], -1, 5))
+part = cyl(10, 10, segs=128, z0=0) | add(_stop) | add(_rib)

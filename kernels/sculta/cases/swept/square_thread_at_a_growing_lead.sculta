@@ -1,0 +1,8 @@
+# A rod, the cylinder of radius 5 about the z axis from z = 0 to 20, threaded by the bar 4 <= x <=
+# 12, |y| <= 8, |z| <= 1 turned by theta about the z axis while it rises 6s + 0.3s^2, s =
+# theta/360 degrees.
+#
+# Refused: the groove's walls are swept by the bar's tip edges along a path of growing lead, ruled
+# surfaces that are not even helicoids. Sculta has no sweep of a solid, Sculta's exact surfaces
+# are only planes, cylinders, cones, spheres and tori, and its sweep() and tube() carry a section
+# along a sampled path as flat facets.

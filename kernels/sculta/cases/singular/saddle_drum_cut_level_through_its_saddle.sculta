@@ -1,0 +1,6 @@
+# The drum of geometry/saddle-drum (cylinder of radius 8, floor z = 0, top the bilinear saddle
+# z = 10 + xy/8), cut level by the plane z = 10.
+#
+# Refused: Sculta has no freeform (B-spline or bilinear) surface: no patch primitive, no solid
+# bounded by a NURBS surface, and no way to trim a solid by one. The saddle top could only be
+# approximated by a sampled mesh of planar facets, built point by point outside the kernel.

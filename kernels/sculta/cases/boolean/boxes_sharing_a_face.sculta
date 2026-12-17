@@ -1,0 +1,5 @@
+# Two cubes of side 10, the first from the origin to (10, 10, 10), the second from (10, 0, 0) to
+# (20, 10, 10), joined across the face they share.
+units("mm")
+part = box(10, 10, 10, at=(5, 5, 5))
+  | add(box(10, 10, 10, at=(15, 5, 5)))

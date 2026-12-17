@@ -1,0 +1,5 @@
+# A cube of side 10 from the origin and the ball of radius 5 about its center (5, 5, 5): their
+# common part.
+units("mm")
+part = box(10, 10, 10, at=(5, 5, 5))
+  | intersect(sphere(5, segs=64, at=(5, 5, 5)))

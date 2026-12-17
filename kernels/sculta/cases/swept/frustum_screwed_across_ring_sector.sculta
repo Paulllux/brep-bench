@@ -1,0 +1,9 @@
+# A curved block, the sector of the ring between radii 8 and 12 about the z axis, |z| <= 1, polar
+# angle 0 to 60 degrees, with a helical groove milled by a frustum (radius 0.4 at z = -0.6 to
+# radius 1 at z = 1.4 about the vertical through (10, 0)) screwed about the z axis, rising 2 a
+# turn, from -140 to +140 degrees.
+#
+# Refused: Sculta has no helical sweep: it has no helix curve, no screw motion and no sweep of a
+# solid, so it cannot carry the cutter along a screw. Its thread() is a faceted shaft of its own
+# trapezoidal profile, and sweep() or tube() along a sampled helix give flat facets, not the
+# helicoidal and screw-swept surfaces the groove is bounded by.

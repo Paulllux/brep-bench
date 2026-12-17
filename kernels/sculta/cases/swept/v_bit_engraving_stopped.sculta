@@ -1,0 +1,16 @@
+# A block, the box from (0, -10, -10) to (30, 10, 0), with a line engraved into its top by a V bit
+# that stops inside it at both ends: a 90-degree cone, its point at (5, 0, -2) and its flat top of
+# radius 5 at z = 3, slid without turning along x by 15.
+#
+# Sculta has no sweep of a solid, so the bit's sweep is built by elementary geometry: the cone at
+# each end, and between them what its silhouette (the two generators square to the slide, in the
+# plane x = 5) sweeps, the triangle (y, z) = (0, -2), (5, 3), (-5, 3) carried along x from 5 to 20.
+# (The flat top slid sweeps no volume.)
+units("mm")
+_bit0 = cone(0, 5, 5, segs=128, at=(5, 0, 0), z0=-2)
+_bit1 = cone(0, 5, 5, segs=128, at=(20, 0, 0), z0=-2)
+# the triangle drawn as (u, v) = (-z, y), extruded along w = x (rot (0, 90, 0) takes (u, v, w)
+# to (w, v, -u))
+_v = extrude2d([(2, 0), (-3, 5), (-3, -5)], 5, 20, rot=(0, 90, 0))
+_swept = _bit0 | add(_bit1) | add(_v)
+part = box(30, 20, 10, at=(15, 0, -5)) | cut(_swept)

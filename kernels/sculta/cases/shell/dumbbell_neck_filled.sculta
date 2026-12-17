@@ -1,0 +1,16 @@
+# A dumbbell plate, its outline the polygon through (0, 0), (10, 0), (10, 4), (14, 4), (14, 0),
+# (24, 0), (24, 10), (14, 10), (14, 6), (10, 6), (10, 10) and (0, 10), extruded 6 along +z,
+# shelled inward to a wall 1.5 thick, open at its top: the neck, 2 wide, fills. Sculta's shell()
+# keeps corners sharp and refuses walls that cross, so the cavity is cut as the shell describes
+# it, a pocket in each square: the square moved in by 1.5, and its bulge toward the neck, the
+# strip from there to the neck's mouth between y = 4 and 6 less the points within 1.5 of the
+# mouth's corners (the cylinders of radius 1.5 about them); from z = 1.5 up through the top.
+units("mm")
+t = 1.5
+def pocket(x0, xs, xm) = box(10 - 2 * t, 10 - 2 * t, 6, at=(x0 + 5, 5, t + 3))
+  | add(box(t, 2, 6, at=(xs, 5, t + 3)))
+  | cut(cyl(t, 8, segs=128, at=[(xm, 4, t + 3), (xm, 6, t + 3)]))
+part = extrude2d([(0, 0), (10, 0), (10, 4), (14, 4), (14, 0), (24, 0), (24, 10), (14, 10),
+    (14, 6), (10, 6), (10, 10), (0, 10)], 0, 6)
+  | cut(pocket(0, 10 - t / 2, 10))
+  | cut(pocket(14, 14 + t / 2, 14))

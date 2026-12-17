@@ -1,0 +1,11 @@
+# The part of the ball of radius 5 about the origin below the plane z = 3.9999, shelled inward to
+# a wall 1 thick, open at its flat face; the sphere moved inward barely reaches the opening.
+# Sculta's shell() on a curved solid offsets its facets' vertices, so the cavity is cut as the
+# shell describes it: the sphere moved 1 inward, the ball of radius 4, running out through the
+# opening in a pinhole.
+units("mm")
+t = 1
+h = 3.9999
+part = sphere(5, segs=128)
+  | cut(sphere(5 - t, segs=128))
+  | cut(box(12, 12, 6, at=(0, 0, h + 3)))

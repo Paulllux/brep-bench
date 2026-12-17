@@ -1,0 +1,6 @@
+# The solid bounded by two disks of radius 5 in z = -5 and z = 5 and the surface ruled between
+# their rims, each point at angle theta below joined to the point at theta + 90 degrees above.
+#
+# Refused: Sculta has no ruled surface between curves. Its loft() joins polygon sections by flat
+# triangles, so the twisted ruling (a hyperboloid of one sheet) could only be faceted; its exact
+# surfaces are planes, cylinders, cones, spheres and ring tori.

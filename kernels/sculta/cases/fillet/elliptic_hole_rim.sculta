@@ -1,0 +1,6 @@
+# A plate from (-15, -10, 0) to (15, 10, 4) with a hole on the ellipse x^2/6^2 + y^2/3^2 = 1, the
+# hole's top rim rounded to radius 1: a pipe whose center runs round the ellipse's outer parallel
+# curve.
+#
+# Refused: Sculta has no elliptic cylinder (a cylinder scaled unequally is faceted) and no fillet
+# that rolls a ball along a non-circular curved edge; the pipe surface could only be facets.

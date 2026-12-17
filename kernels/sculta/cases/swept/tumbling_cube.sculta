@@ -1,0 +1,8 @@
+# The solid a cube (the box from (2.4, -0.6, 1.4) to (3.6, 0.6, 2.6)) fills as it turns by t/4
+# about the vertical line through (2, 0, 0), seen from a frame turning by t about the line through
+# (0, 0.5, 0.5) along x, t from -75 to 75 degrees.
+#
+# Refused: under two simultaneous turns about skew axes the cube's faces and edges sweep ruled
+# envelopes that are no plane, cylinder or cone of fixed axis, and none of Sculta's surfaces:
+# Sculta's exact surfaces are only planes, cylinders, cones, spheres and tori. Sculta has no sweep
+# of a solid, and a union of sampled poses would only approximate it.

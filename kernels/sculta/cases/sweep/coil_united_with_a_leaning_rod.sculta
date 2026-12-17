@@ -1,0 +1,7 @@
+# A coil, the disk of radius 0.5 about (7, 0, 0.75) in the plane y = 0 screwed two turns about the z
+# axis, rising 2.5 a turn, united with the cylinder of radius 2 from (2.5, -6.5, 0.5) along 15 of
+# (-1, 2.5, 1).
+#
+# Refused: Sculta has no screw motion or helical sweep surface. Its sweep() and tube() follow a
+# polyline path, so the coil would be a ring of facets, and its exact surfaces are only planes,
+# cylinders, cones, spheres and tori; the coil's side, a tube about a helix, is none of these.

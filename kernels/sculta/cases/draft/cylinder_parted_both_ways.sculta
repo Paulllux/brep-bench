@@ -1,0 +1,7 @@
+# A cylinder of radius 10 about the z axis from z = 0 to 20, its side parted at z = 10 and each
+# half drafted 3 degrees away from the parting line: two frustums of cones joined at their wide
+# ends, radius 10 at z = 10 and 10 - 10 tan 3 at z = 0 and z = 20.
+units("mm")
+r = 10 - 10 * tan(3 * pi / 180)
+part = cone(r, 10, 10, segs=128, z0=0)
+  | add(cone(10, r, 10, segs=128, z0=10))

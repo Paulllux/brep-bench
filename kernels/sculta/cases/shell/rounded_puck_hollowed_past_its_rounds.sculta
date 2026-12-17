@@ -1,0 +1,15 @@
+# A puck: the cylinder of radius 6 on the z axis from z = 0 to z = 10, both its circular edges
+# rounded to radius 2 by quarters of tori whose tubes, of radius 2, run about the circles of radius
+# 4 at z = 2 and z = 8; hollowed to walls 3 thick, a closed cavity. Sculta's bevel() rounds a
+# circular edge only with flat facets, so the puck is made as the rounds describe it: the puck
+# with both corners cut off along the chords between the rounds' tangent points, a revolved
+# polyline, and the two tori, which fill the corners back up to the rounds. Its shell() offsets
+# a curved solid's facets' vertices, so the cavity is cut as the shell describes it: the side moved
+# 3 inward, the cylinder of radius 3, between the ends moved 3 inward, z = 3 and z = 7 (the rounds,
+# moved 3 inward, turn inside out and are no part of it).
+units("mm")
+r = 2
+t = 3
+_puck = revolve([(0, 0), (6 - r, 0), (6, r), (6, 10 - r), (6 - r, 10), (0, 10)], segs=96)
+  | add(torus(6 - r, r, segs=96, rings=48, at=[(0, 0, r), (0, 0, 10 - r)]))
+part = _puck | cut(cyl(6 - t, 10 - 2 * t, segs=96, z0=t))

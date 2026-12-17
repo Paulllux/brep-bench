@@ -1,0 +1,9 @@
+# A C-shaped bracket, the polygon through (x, z) = (0, 0), (40, 0), (40, 6), (6, 6), (6, 24),
+# (40, 24), (40, 30), (0, 30) in the plane y = -10 extruded along +y to y = 10 (the outline laid
+# in the xy plane, extruded along z and turned a quarter about x), with a hole of radius 4 on the
+# vertical through (28, 0) drilled down through its upper arm only. Sculta has no hole that runs
+# to the next face, so the drill is a cylinder from above the top down into the gap, z = 15.
+units("mm")
+part = extrude2d([(0, 0), (40, 0), (40, 6), (6, 6), (6, 24), (40, 24), (40, 30), (0, 30)], -10, 10,
+    rot=(90, 0, 0))
+  | cut(cyl(4, 16, segs=128, at=(28, 0, 23)))

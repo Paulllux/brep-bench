@@ -1,0 +1,9 @@
+# The box from the origin to (30, 10, 10), its four sides drafted 30 degrees inward about the floor
+# (pull +z) until the draft consumes the top: a hip roof, the solid under all four drafted planes.
+# Made as the common part of the prism along x under the long sides' planes (the triangle (y, z) =
+# (0, 0), (10, 0), (5, 5 / tan 30)) and the prism along y under the short sides' planes.
+units("mm")
+t = tan(30 * pi / 180)
+_long = extrude2d([(0, 0), (10, 0), (5, 5 / t)], 0, 30) | rot(90, 0, 0) | rot(0, 0, 90)
+_short = extrude2d([(0, 0), (30, 0), (15, 15 / t)], -11, 1) | rot(90, 0, 0)
+part = _long | intersect(_short)

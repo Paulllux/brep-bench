@@ -1,0 +1,8 @@
+# A cube of side 10 between the origin and (10, 10, 10), the edge where its faces x = 10 and
+# y = 10 meet rounded to radius 2: cut away the corner strip x >= 8, y >= 8 outside the cylinder
+# of radius 2 about the vertical through (8, 8).
+units("mm")
+r = 2
+part = box(10, 10, 10, at=(5, 5, 5))
+  | cut(box(r + 1, r + 1, 12, at=(10 - r + (r + 1) / 2, 10 - r + (r + 1) / 2, 5))
+        | cut(cyl(r, 14, segs=128, at=(10 - r, 10 - r, 5))))

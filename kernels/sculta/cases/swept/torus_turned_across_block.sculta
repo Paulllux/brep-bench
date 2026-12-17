@@ -1,0 +1,8 @@
+# A curved block (the ring sector between radii 8 and 12, |z| <= 1, from 0 to 60 degrees) grooved
+# by a torus (radii 2.5 and 2, axis through (5, 0, 0) leaning 25 degrees toward +y) turned about
+# the z axis from -140 to +140 degrees.
+#
+# Refused: the groove is the solid of revolution of the leaning torus's shadow on a half-plane
+# through the z axis, and that shadow's outline is an envelope curve, none of the torus's circles.
+# Sculta has no sweep of a solid, and its revolve takes only a polyline profile: a sampled
+# outline, computed outside it, would turn into a ring of cones.

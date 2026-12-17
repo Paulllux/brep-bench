@@ -1,0 +1,7 @@
+# A cylinder of radius 0.05 from z = 0 to 0.1, the circle where its side meets its top rounded
+# unequally, 0.01 across the top and 0.03 down the side, the round's section a quarter ellipse.
+#
+# Refused: Sculta's bevel rounds with circular sections only (equal setbacks), and it has no
+# elliptic surface of revolution: revolving a sampled quarter ellipse gives a ring of cones, and
+# scaling a torus unequally gives planar facets. Its exact surfaces are only planes, cylinders,
+# cones, spheres and circular tori.

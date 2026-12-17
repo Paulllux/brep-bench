@@ -1,0 +1,3 @@
+# A solid ball of radius 5 centered on the origin.
+units("mm")
+part = sphere(5)

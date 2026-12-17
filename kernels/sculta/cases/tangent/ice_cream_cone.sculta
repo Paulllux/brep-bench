@@ -1,0 +1,5 @@
+# A ball of radius 15 about the origin, united with a cone whose apex is at (0, 0, -25) and whose
+# base is the disk of radius 12 in the plane z = -9.
+units("mm")
+part = sphere(15, segs=64)
+  | add(cone(0, 12, 16, segs=128, z0=-25))

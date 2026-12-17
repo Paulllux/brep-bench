@@ -1,0 +1,7 @@
+# Everything a cone (point at -20w, base of radius 70 tan 25 at +50w, w = (cos 30, 0, sin 30))
+# passes through as it turns 150 degrees about the z axis, which crosses its axis inside it.
+#
+# Refused: Sculta has no sweep of a solid. The swept solid is bounded by the envelope of the cone's
+# side as it turns, found from the cone's silhouette in the turning direction; Sculta has no
+# operation that finds it, and building it from that computed curve would be geometry made outside
+# the kernel. (A union of the cone at many angles would only approximate it.)

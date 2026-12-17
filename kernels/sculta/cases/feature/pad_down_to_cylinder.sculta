@@ -1,0 +1,7 @@
+# A cylinder of radius 10 along the x axis from x = -20 to 20, with a square pad, |x| <= 3,
+# |y| <= 3 in the plane z = 15, extruded down until it meets the cylinder's side and joined to it.
+# Sculta has no extrude up to a face, so the pad is extruded down past the side, to the axis, and
+# the union takes what lies inside the cylinder.
+units("mm")
+part = cyl(10, 40, segs=128, axis=x)
+  | add(box(6, 6, 15, at=(0, 0, 7.5)))

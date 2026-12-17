@@ -1,0 +1,11 @@
+# A shaft's open keyway deleted: the shaft is whole again. A shaft, the cylinder of radius 5 about
+# the z axis from z = 0 to z = 20, with an open keyway cut into it: the box −1 ≤ x ≤ 1, y ≤ −3, z
+# ≥ 8 cut away, so the keyway is 2 wide, its floor 3 from the axis, and it runs from z = 8 out
+# through the shaft's top end. It has four faces: its floor (the plane y = −3), its two walls (the
+# planes x = −1 and x = 1) and its end (the plane z = 8).
+#
+# Refused: Sculta has no face deletion. It cannot take faces out of a solid and close the gap they
+# leave by running the faces round them on along their own surfaces until they meet; its only face
+# edits are extrude and inset, which push selected faces out or in and wall their boundary with
+# new flat faces. Building the edited result from scratch instead would skip the edit the case is
+# about.

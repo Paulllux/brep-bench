@@ -1,0 +1,18 @@
+# A block 20 by 12 by 5 from (-10, -6, 0) to (10, 6, 5), its four vertical edges rounded to
+# radius 3, then the rim of its top face rounded to radius 1. The block's vertical rounds are
+# Sculta's own bevel; the top rim's round is composed: the block up to z = 4, the block 1 smaller
+# all round (corners of radius 2) up to the top, and the tube of radius 1 at z = 4 along that
+# smaller outline, cylinders along its sides and tori about its corners' axes.
+units("mm")
+r = 1
+h = 5
+a = 10 - 3
+b = 6 - 3
+_tube = union([
+  cyl(r, 2 * a, segs=128, axis=x, at=(0, 6 - r, h - r)), cyl(r, 2 * a, segs=128, axis=x, at=(0, -(6 - r), h - r)),
+  cyl(r, 2 * b, segs=128, axis=y, at=(10 - r, 0, h - r)), cyl(r, 2 * b, segs=128, axis=y, at=(-(10 - r), 0, h - r)),
+  torus(3 - r, r, segs=128, at=(a, b, h - r)), torus(3 - r, r, segs=128, at=(-a, b, h - r)),
+  torus(3 - r, r, segs=128, at=(a, -b, h - r)), torus(3 - r, r, segs=128, at=(-a, -b, h - r))])
+part = box(20, 12, h - r, at=(0, 0, (h - r) / 2)) | bevel(vertical, 3, segs=8)
+  | add(box(20 - 2 * r, 12 - 2 * r, h, at=(0, 0, h / 2)) | bevel(vertical, 3 - r, segs=8))
+  | add(_tube)

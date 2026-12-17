@@ -1,0 +1,11 @@
+# The plate from (0, 0, -20) to (100, 80, 0), less everything a ball-end mill of radius 3 (a half
+# ball below a cylinder up to 30 above its tip, held upright) passes through as its tip runs
+# straight from point to point of f(x, y) = -5 + 4 sin(pi x/50) sin(pi y/40) in 41 zigzag passes
+# along y = 0, 2, ... 80, 944 moves in all.
+#
+# Refused: Sculta has no sweep of a solid (its sweep() and tube() run a 2D profile or a circle
+# along a path), no convex hull and no Minkowski sum. Its moves here are aslant, and the mill's
+# shank slid along an aslant line sweeps the hull of the shank at the move's two ends, whose top
+# and bottom are its circles slid aslant (elliptic cylinders, which Sculta makes only as facets);
+# the hull cannot be assembled exactly from its primitives with rigid motions and booleans, and
+# the 944 overlapping moves would each need several such booleans.

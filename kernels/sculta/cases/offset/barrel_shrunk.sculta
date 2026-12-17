@@ -1,0 +1,8 @@
+# A barrel, the ball of radius 5 about the origin cut by the planes z = -3 and z = 3, shrunk by
+# 1: every point at least 1 from its boundary.
+#
+# Sculta has no offset of a solid. A point is at least d inside the barrel exactly when it is at
+# least d inside the ball and each plane: the ball of radius 5 - d between the planes moved d in.
+units("mm")
+d = 1
+part = sphere(5 - d, segs=96) | intersect(box(12, 12, 2*(3 - d)))

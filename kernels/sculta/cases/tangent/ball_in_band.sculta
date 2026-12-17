@@ -1,0 +1,5 @@
+# A ball of radius 5 about the origin, united with a cylinder of the same radius on the z axis
+# from z = -3 to z = 3, which touches the ball's equator.
+units("mm")
+part = sphere(5)
+  | add(cyl(5, 6, segs=128))

@@ -1,0 +1,7 @@
+# A stepped shaft on the z axis: a cylinder of radius 20 from z = 0 to 60 and one of radius 12 from
+# z = 60 to 160, the inside corner at the shoulder rounded to radius 4: the ring 12 <= rho <= 16,
+# 60 <= z <= 64 less the solid torus of tube radius 4 about the circle of radius 16 at z = 64.
+units("mm")
+part = cyl(20, 60, segs=128, z0=0)
+  | add(cyl(12, 100, segs=128, z0=60))
+  | add(pipe(16, 11, 4, segs=128, z0=60) | cut(torus(16, 4, segs=96, rings=48, at=(0, 0, 64))))

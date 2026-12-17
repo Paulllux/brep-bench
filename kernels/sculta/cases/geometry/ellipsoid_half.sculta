@@ -1,0 +1,5 @@
+# The ellipsoid x^2/36 + y^2/16 + z^2/9 <= 1 with everything below z = 0 cut away.
+#
+# Refused: Sculta has no ellipsoid. Its exact surfaces are planes, cylinders, cones, spheres and
+# ring tori; a sphere scaled by unequal factors keeps no exact surface and is written as flat
+# facets, so the dome could only be faceted.

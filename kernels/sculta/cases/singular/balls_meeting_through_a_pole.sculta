@@ -1,0 +1,5 @@
+# Two balls of radius 5, one centered on the origin and one on (4.8, 0, 3.6), united; each ball's
+# poles on the vertical through its center.
+units("mm")
+part = sphere(5)
+  | add(sphere(5, at=(4.8, 0, 3.6)))

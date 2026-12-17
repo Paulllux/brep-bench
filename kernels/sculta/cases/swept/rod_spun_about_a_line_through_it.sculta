@@ -1,0 +1,26 @@
+# The solid a rod fills as it is spun partway about an upright line through it: the cylinder of
+# radius 0.5 along the x axis from x = -3 to 5, turned 120 degrees about the z axis, right-handed.
+#
+# Sculta has no sweep of a solid, so the sweep is built by elementary geometry, arm by arm. The arm
+# x >= 0 has its points at height z from 0 to sqrt(5^2 + 0.5^2 - z^2) from the z axis (its end
+# rim's far points). Within 5 of the axis their polar angles at each distance fill an interval
+# about 0, so the turn fills, from 0 to 120 degrees, the solid of revolution of that shadow (the ball
+# of radius sqrt(5^2 + 0.5^2) cut to |z| <= 0.5) and beyond it only the arm where it starts and
+# where it stops. Farther out only the end's rim reaches, and as it turns away it fills the rest of
+# the rod's own cylinder up to that ball: so each end of the turn adds the arm carried on to the
+# ball. The arm x <= 0 likewise, with the ball of radius sqrt(3^2 + 0.5^2), from 180 to 300 degrees.
+units("mm")
+# the wedge between polar angles a0 and a1 (less than 180 apart): the half-space left of the
+# half-plane at a0 and right of the one at a1, each a block turned about the z axis
+def _wedge(a0, a1) = box(40, 40, 4, at=(0, 20, 0)) | rot(0, 0, a0)
+  | intersect(box(40, 40, 4, at=(0, -20, 0)) | rot(0, 0, a1))
+r_out = sqrt(5 * 5 + 0.25)
+r_in = sqrt(3 * 3 + 0.25)
+def _fan(r, a0, a1) = sphere(r, segs=128, rings=64)
+  | intersect(box(20, 20, 1, at=(0, 0, 0)))
+  | intersect(_wedge(a0, a1))
+# the rod, each arm run on to its ball
+_arms = cyl(0.5, 6, segs=64, axis=x, at=(3, 0, 0)) | intersect(sphere(r_out, segs=128, rings=64))
+  | add(cyl(0.5, 4, segs=64, axis=x, at=(-2, 0, 0)) | intersect(sphere(r_in, segs=128, rings=64)))
+part = _fan(r_out, 0, 120) | add(_fan(r_in, 180, 300))
+  | add(_arms) | add(_arms | rot(0, 0, 120))

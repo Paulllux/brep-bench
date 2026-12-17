@@ -1,0 +1,5 @@
+# A solid cone on the disk of radius 5 in z = 0 with its apex at (0, 0, 10), its side one
+# rational quadratic-by-linear NURBS with a pole at the apex.
+#
+# Refused: Sculta has no NURBS or B-spline surface. nurbs() only samples a curve into a polyline,
+# and the case forbids a cone primitive.

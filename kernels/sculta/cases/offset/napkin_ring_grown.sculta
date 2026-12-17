@@ -1,0 +1,23 @@
+# A napkin ring, the ball of radius 5 about the origin with a hole of radius 3 bored through it
+# along the z axis, grown by 1: every point within 1 of it.
+#
+# Sculta has no offset of a solid. Every point within d of a solid is in it, or within d of
+# one of its faces (on the face's outer side, its slab moved out d), of a convex edge (the
+# cylinder or torus of radius d about it) or of a convex corner (the ball of radius d about
+# it), so the grown solid is the union of those, built here.
+# The sphere's face is the part of it outside the double cone through its rims (the circles of
+# radius 3 at z = +-4), so its slab is the ball of radius 5 + d less that cone and the bore; the bore's slab
+# is moved d into the hole, and each rim has its torus of tube radius d.
+units("mm")
+d = 1
+R = 5
+r = 3
+zr = sqrt(R*R - r*r)
+_ring = sphere(R, segs=96) | cut(cyl(r, 2*R + 2, segs=96))
+_k = r / zr
+_shell = sphere(R + d, segs=96)
+  | cut(cone(0, _k*(R + 2*d), R + 2*d, segs=96, z0=0))
+  | cut(cone(_k*(R + 2*d), 0, R + 2*d, segs=96, z0=-(R + 2*d)))
+  | cut(cyl(r, 2*R + 4*d, segs=96))
+part = union([_ring, _shell, pipe(r, r - d, 2*zr, segs=96, z0=-zr),
+    torus(r, d, segs=96, rings=48, at=(0, 0, zr)), torus(r, d, segs=96, rings=48, at=(0, 0, -zr))])

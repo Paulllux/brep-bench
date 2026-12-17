@@ -1,0 +1,8 @@
+# An M8 coarse thread (pitch 1.25, metric basic profile) united with its shank: the shank turned
+# from (0, 0), (4, 0), (4, 7.5), (r1, 10.625), (r1, 18.125), (0, 18.125); the ridge's trapezoid
+# section swept helically from z = 6.25 to 15.625.
+#
+# Refused: Sculta has no helicoidal surface and no helical sweep of a profile. Its thread() is a
+# faceted mesh with its own smoothed V profile and runout tapers, not the described trapezoid, and
+# sweep()/tube() along a sampled helix give flat facets; its exact surfaces are only planes,
+# cylinders, cones, spheres and tori.

@@ -1,0 +1,8 @@
+# A face gear's 30 teeth cut whole by a tapered single-start worm turning in mesh with it (a
+# spiroid pair): the worm turns by t about the line through (0, 30, 6) along x while the ring
+# blank turns by t/30 about the z axis.
+#
+# Refused: the thread itself is bounded by surfaces that are no screw's (a thread on a cone), and
+# the teeth's flanks are their envelopes under two turns about skew axes. Sculta has no sweep of a
+# solid, Sculta's exact surfaces are only planes, cylinders, cones, spheres and tori, and its
+# thread() is a faceted cylindrical screw.

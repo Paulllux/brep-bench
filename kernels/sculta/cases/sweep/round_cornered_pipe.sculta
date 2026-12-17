@@ -1,0 +1,9 @@
+# A disk of radius 3 swept along (-30, 0, 0) to the origin and on to (0, 30, 0), carried round the
+# corner by turning it about the z axis: every point within 3 of the path, cut off flat at its ends.
+# Each run is a cylinder of radius 3 ending flat at the corner, and the wedge they leave open
+# outside the corner (x >= 0, y <= 0) is filled by a quarter of the ball of radius 3 about the
+# origin, the ball cut down to that wedge by a block.
+units("mm")
+part = cyl(3, 30, segs=96, axis=x, at=(-15, 0, 0))
+  | add(cyl(3, 30, segs=96, axis=y, at=(0, 15, 0)))
+  | add(sphere(3, segs=96) | intersect(box(4, 4, 8, at=(2, -2, 0))))

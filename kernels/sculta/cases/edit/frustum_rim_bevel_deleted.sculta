@@ -1,0 +1,12 @@
+# A cone frustum's beveled top rim deleted: the top and the cone meet again. A cone frustum on the
+# z axis, its base the disk of radius 6 at z = 0, its side the cone 2r + z = 12, cut off at z = 6
+# where its top would be the disk of radius 3; but its top rim is beveled: the side stops at z = 5
+# (radius 3.5), and a steeper cone runs from there to the top, the disk of radius 2 at z = 6. That
+# is the frustum from radius 6 at z = 0 to 3.5 at z = 5 joined to the frustum from radius 3.5 at z
+# = 5 to 2 at z = 6.
+#
+# Refused: Sculta has no face deletion. It cannot take faces out of a solid and close the gap they
+# leave by running the faces round them on along their own surfaces until they meet; its only face
+# edits are extrude and inset, which push selected faces out or in and wall their boundary with
+# new flat faces. Building the edited result from scratch instead would skip the edit the case is
+# about.

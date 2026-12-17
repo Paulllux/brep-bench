@@ -1,0 +1,7 @@
+# The solid a square bar (side 2, z from 0 to 2, centered at (5, 0)) fills as it is carried round
+# the circle of radius 5 about the z axis while turning by -2t about its own center.
+#
+# Refused: the section's boundary is made of envelopes of the square's sides and the trochoids its
+# corners trace, curves of no kind Sculta has. Sculta has no sweep of a solid, and it could
+# extrude those curves only after sampling them into a polygon, as flat facets and from geometry
+# computed outside it.

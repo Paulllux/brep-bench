@@ -1,0 +1,10 @@
+# A cone frustum's two rounded rims deleted: its ends and its cone meet again. A cone frustum on
+# the z axis, from the disk of radius 6 at z = 0 to the disk of radius 3 at z = 6 (its side the
+# cone 2r + z = 12), with both its rims rounded to radius 3/2: each round a piece of a torus of
+# tube radius 3/2 tangent to the end and to the cone.
+#
+# Refused: Sculta has no face deletion. It cannot take faces out of a solid and close the gap they
+# leave by running the faces round them on along their own surfaces until they meet; its only face
+# edits are extrude and inset, which push selected faces out or in and wall their boundary with
+# new flat faces. Building the edited result from scratch instead would skip the edit the case is
+# about.

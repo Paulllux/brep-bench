@@ -1,0 +1,4 @@
+# The upper half of the sphere of radius 5 about the origin, thickened by 5 toward its centre:
+# the half ball of radius 5 where z >= 0.
+units("mm")
+part = sphere(5, segs=64) | cut(box(12, 12, 6, at=(0, 0, -3)))

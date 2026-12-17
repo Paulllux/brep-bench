@@ -1,0 +1,4 @@
+# The whole cylinder of radius 5 about the z axis from z = 0 to 10, thickened by 1 away from the
+# axis: the tube between radii 5 and 6.
+units("mm")
+part = pipe(6, 5, 10, segs=128, z0=0)

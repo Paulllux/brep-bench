@@ -1,0 +1,4 @@
+# A stepped shaft on the z axis: a cylinder of radius 5 from z = 0 to 10 and, standing on it, a
+# cylinder of radius 3 from z = 10 to 20, made one solid.
+units("mm")
+part = cyl(5, 10, segs=128, z0=0) | add(cyl(3, 10, segs=128, z0=10))

@@ -1,0 +1,6 @@
+# A cube of side 0.0015 from the origin and a copy raised 0.000015 along z, united.
+units("mm")
+s = 0.0015
+d = 0.000015
+part = box(s, s, s, at=(s / 2, s / 2, s / 2))
+  | add(box(s, s, s, at=(s / 2, s / 2, s / 2 + d)))

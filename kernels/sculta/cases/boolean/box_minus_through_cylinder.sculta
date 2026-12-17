@@ -1,0 +1,5 @@
+# A cube of side 10 from the origin, drilled through along z by a cylinder of radius 3 at
+# (5, 5) that runs past both faces, from z = -1 to z = 11.
+units("mm")
+part = box(10, 10, 10, at=(5, 5, 5))
+  | cut(cyl(3, 12, segs=128, at=(5, 5, 5)))

@@ -1,0 +1,12 @@
+# The cone on the z axis with its base of radius 6 at z = 0 and its apex at z = 12, its tip
+# rounded by a ball of radius 1 tangent to its side; shrunk by 1.5: every point at least 1.5 from
+# its outside.
+#
+# Sculta has no offset of a solid. As the case shows, the tip's ball moved 1.5 inward is less than
+# nothing and drops: the side, moved 1.5 in along its normal, runs on to its own apex, and the
+# base moves up 1.5. The side moved in by d is the same cone lowered by d/sin(a), a its half-angle
+# (sin a = 6/sqrt(180)).
+units("mm")
+d = 1.5
+_drop = d * sqrt(6*6 + 12*12) / 6
+part = cone(6, 0, 12, segs=96, z0=-_drop) | intersect(cyl(7, 12, segs=96, z0=d))

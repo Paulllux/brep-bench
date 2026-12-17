@@ -1,0 +1,9 @@
+# Twelve balls of radius 3, centred evenly on the circle of radius 10 about the z axis in z = 0,
+# the first at (10, 0, 0), joined one after another into one ring.
+units("mm")
+_b = sphere(3, segs=48)
+def _at(k) = (10 * cos(k * pi / 6), 10 * sin(k * pi / 6), 0)
+part = _b | move(10, 0, 0)
+  | add(_b, at=_at(1)) | add(_b, at=_at(2)) | add(_b, at=_at(3)) | add(_b, at=_at(4))
+  | add(_b, at=_at(5)) | add(_b, at=_at(6)) | add(_b, at=_at(7)) | add(_b, at=_at(8))
+  | add(_b, at=_at(9)) | add(_b, at=_at(10)) | add(_b, at=_at(11))

@@ -1,0 +1,7 @@
+# A solid torus about the z axis, its tube of radius 2 about a middle circle of radius 6, hollowed
+# to a wall 0.5 thick with no opening. Sculta's shell() on a curved solid offsets its facets'
+# vertices, so the cavity is cut as the shell describes it: the torus moved 0.5 inward, the torus
+# of tube radius 1.5.
+units("mm")
+t = 0.5
+part = torus(6, 2, segs=128, rings=48) | cut(torus(6, 2 - t, segs=128, rings=48))

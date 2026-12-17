@@ -1,0 +1,26 @@
+# A drum, the cylinder of radius 8 on the z axis from z = 0 to z = 6, with a flange round its side
+# from radius 8 to 11 and from z = 2.2 to 3.8; shrunk by 1: every point at least 1 from its
+# outside. The flange's faces, moved 1 in from each side, cross and take it all away; its two
+# inside edges become concave tori of tube radius 1 meeting in a low ridge.
+#
+# Sculta has no offset of a solid. A point of a solid is at least d from its outside exactly when
+# it is more than d from every face, edge and corner of it, so the shrunk solid is the solid less
+# the slab of each face moved d inward and, at each concave edge (whose two faces' slabs leave a
+# gap there), the torus of tube radius d about it, built here.
+units("mm")
+d = 1
+R = 8
+F = 11
+z0 = 2.2
+z1 = 3.8
+H = 6
+_drum = cyl(R, H, segs=96, z0=0) | add(cyl(F, z1 - z0, segs=96, z0=z0))
+part = _drum
+  | cut(cyl(F + 1, 2*d, segs=96, z0=H - d))
+  | cut(cyl(F + 1, 2*d, segs=96, z0=-d))
+  | cut(pipe(R + d, R - d, z0 + 1, segs=96, z0=-1))
+  | cut(pipe(R + d, R - d, H - z1 + 1, segs=96, z0=z1))
+  | cut(pipe(F + 1, R, 2*d, segs=96, z0=z1 - d))
+  | cut(pipe(F + 1, R, 2*d, segs=96, z0=z0 - d))
+  | cut(torus(R, d, segs=96, rings=48, at=(0, 0, z0)))
+  | cut(torus(R, d, segs=96, rings=48, at=(0, 0, z1)))

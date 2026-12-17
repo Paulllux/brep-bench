@@ -1,0 +1,6 @@
+# A ball of radius 5 bounded by one biquadratic rational B-spline face, the standard NURBS sphere,
+# grown by 2 by offsetting that face.
+#
+# Refused: Sculta has no NURBS surfaces (its solids are meshes whose faces it can lift onto
+# planes, cylinders, cones, spheres and tori only) and no offset of a face or solid, and the case
+# rules out a sphere.

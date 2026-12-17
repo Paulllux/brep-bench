@@ -1,0 +1,10 @@
+# A cube from the origin to (30, 30, 30), drilled right through by fifteen holes of radius 2.5:
+# three along x on the lines y = 7.5, 15, 22.5 at z = 15; three along y on the lines x = 7.5, 15,
+# 22.5 at z = 15; nine along z through (x, y, 0) for x and y each 7.5, 15 and 22.5. The cutting
+# cylinders run past the faces at both ends.
+units("mm")
+_g = [7.5, 15, 22.5]
+part = box(30, 30, 30, at=(15, 15, 15))
+  | cut(cyl(2.5, 34, segs=64, axis=x), at=[(15, a, 15) for a in _g])
+  | cut(cyl(2.5, 34, segs=64, axis=y), at=[(a, 15, 15) for a in _g])
+  | cut(cyl(2.5, 34, segs=64), at=[(a, 7.5, 15) for a in _g] + [(a, 15, 15) for a in _g] + [(a, 22.5, 15) for a in _g])

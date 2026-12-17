@@ -1,0 +1,8 @@
+# A worm's thread on a cone, the stretch from x = 30 to 40, turned once about its axis (the line
+# through (0, 30, 6) along x) while seen from a face gear that turns a thirtieth as far about the
+# z axis.
+#
+# Refused: the thread itself is bounded by surfaces that are no screw's (a thread on a cone), and
+# what it sweeps is their envelope under two turns about skew axes. Sculta has no sweep of a
+# solid, Sculta's exact surfaces are only planes, cylinders, cones, spheres and tori, and its
+# thread() is a faceted cylindrical screw.

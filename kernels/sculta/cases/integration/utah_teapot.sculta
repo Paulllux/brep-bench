@@ -1,0 +1,6 @@
+# Newell's teapot made a solid: the union of four solids (body, lid, spout and handle) bounded by
+# the 32 bicubic Bezier patches of the usual data set and flat faces.
+#
+# Refused: Sculta has no surface defined by control points (no Bezier, B-spline or NURBS surface):
+# bezier() and nurbs() only return sampled 3D paths, and sheet() turns a grid of points into flat
+# facets. Its exact surfaces are only planes, cylinders, cones, spheres and tori.

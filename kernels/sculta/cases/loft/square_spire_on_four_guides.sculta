@@ -1,0 +1,7 @@
+# A square spire lofted from an 18 x 18 square at z = 0 to a point at z = 24, its corners on four
+# cubic Bezier ridges, each wall swept by a side of the square between two ridges.
+
+# Refused: Sculta's `loft` has no guide curves and joins its sections with flat triangles, so the
+# walls, each swept by a segment between two cubic Bezier ridges, would be strips of facets
+# between sampled sections; Sculta has no spline surface (only planes, cylinders, cones, spheres
+# and tori).

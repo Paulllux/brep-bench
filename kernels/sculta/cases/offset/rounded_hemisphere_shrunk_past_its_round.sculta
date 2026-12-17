@@ -1,0 +1,9 @@
+# The half of the ball of radius 5 about the origin above z = 0, its rim rounded to radius 1,
+# shrunk by 3/2: every point at least 3/2 from its outside.
+#
+# Sculta has no offset of a solid. As the case shows, shrinking by more than the round's radius
+# leaves no round: the result is the sharp hemisphere's points at least d inside, the ball of
+# radius 5 - d above the flat moved up d.
+units("mm")
+d = 1.5
+part = sphere(5 - d, segs=96) | intersect(box(12, 12, 6, z0=d))

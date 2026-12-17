@@ -1,0 +1,5 @@
+# A ball of radius 0.005 about the origin and a ball of radius 0.004 about (0.002, 0.003, 0.006),
+# united.
+units("mm")
+part = sphere(0.005, segs=96)
+  | add(sphere(0.004, segs=96, at=(0.002, 0.003, 0.006)))

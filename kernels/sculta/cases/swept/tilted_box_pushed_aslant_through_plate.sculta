@@ -1,0 +1,39 @@
+# A plate, the box from (-15, -15, 0) to (15, 15, 4), with a hole punched through it by a tilted
+# box pushed aslant wholly through it: the box (-2, -1, -8) + a e1 + b e2 + c e3, |a| <= 2,
+# |b| <= 1.5, |c| <= 1, with e1 = (2, 1, 2)/3, e2 = (-2, 2, 1)/3, e3 = (1, 2, -2)/3, slid without
+# turning along (4, 2, 18).
+#
+# Sculta has no sweep of a solid, so the sweep is built by elementary geometry: a box slid along a
+# line is the box at each end and each of its six faces slid along the line. Each face slid is a
+# parallelepiped, made as a unit cube carried by Sculta's lattice deform onto its eight corners
+# (an affine map, so its faces stay flat).
+units("mm")
+e1x = 2 / 3
+e1y = 1 / 3
+e1z = 2 / 3
+e2x = -2 / 3
+e2y = 2 / 3
+e2z = 1 / 3
+e3x = 1 / 3
+e3y = 2 / 3
+e3z = -2 / 3
+dx = 4
+dy = 2
+dz = 18
+# the point (-2, -1, -8) + a e1 + b e2 + c e3, by component
+def _px(a, b, c) = -2 + a * e1x + b * e2x + c * e3x
+def _py(a, b, c) = -1 + a * e1y + b * e2y + c * e3y
+def _pz(a, b, c) = -8 + a * e1z + b * e2z + c * e3z
+# the parallelepiped on the corner o with edges u, v, w
+def _ppd(ox, oy, oz, ux, uy, uz, vx, vy, vz, wx, wy, wz) = box(1, 1, 1) | deform("lattice", corners=[(ox, oy, oz), (ox + ux, oy + uy, oz + uz), (ox + vx, oy + vy, oz + vz), (ox + ux + vx, oy + uy + vy, oz + uz + vz), (ox + wx, oy + wy, oz + wz), (ox + ux + wx, oy + uy + wy, oz + uz + wz), (ox + vx + wx, oy + vy + wy, oz + vz + wz), (ox + ux + vx + wx, oy + uy + vy + wy, oz + uz + vz + wz)])
+# the box, moved by s times the slide
+def _box(s) = _ppd(_px(-2, -1.5, -1) + s * dx, _py(-2, -1.5, -1) + s * dy, _pz(-2, -1.5, -1) + s * dz, 4 * e1x, 4 * e1y, 4 * e1z, 3 * e2x, 3 * e2y, 3 * e2z, 2 * e3x, 2 * e3y, 2 * e3z)
+# the faces a = +-2, b = +-1.5 and c = +-1, each slid along the line
+def _face_a(a) = _ppd(_px(a, -1.5, -1), _py(a, -1.5, -1), _pz(a, -1.5, -1), 3 * e2x, 3 * e2y, 3 * e2z, 2 * e3x, 2 * e3y, 2 * e3z, dx, dy, dz)
+def _face_b(b) = _ppd(_px(-2, b, -1), _py(-2, b, -1), _pz(-2, b, -1), 4 * e1x, 4 * e1y, 4 * e1z, 2 * e3x, 2 * e3y, 2 * e3z, dx, dy, dz)
+def _face_c(c) = _ppd(_px(-2, -1.5, c), _py(-2, -1.5, c), _pz(-2, -1.5, c), 4 * e1x, 4 * e1y, 4 * e1z, 3 * e2x, 3 * e2y, 3 * e2z, dx, dy, dz)
+_swept = _box(0) | add(_box(1))
+  | add(_face_a(-2)) | add(_face_a(2))
+  | add(_face_b(-1.5)) | add(_face_b(1.5))
+  | add(_face_c(-1)) | add(_face_c(1))
+part = box(30, 30, 4, at=(0, 0, 2)) | cut(_swept)

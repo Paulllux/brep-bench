@@ -1,0 +1,4 @@
+# A cube of side 10 between the origin and (10, 10, 10), all twelve of its edges chamfered with
+# the same distance 2 on both of their faces, each corner cut flat by a triangle.
+units("mm")
+part = box(10, 10, 10, at=(5, 5, 5)) | bevel(all, 2)

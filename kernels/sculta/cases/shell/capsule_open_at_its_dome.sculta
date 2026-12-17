@@ -1,0 +1,10 @@
+# A capsule's end: a cylinder of radius 5 on the z axis from z = 0 to z = 10, capped by the half
+# ball of radius 5 about (0, 0, 10), shelled inward to a wall 1 thick, open at its hemisphere.
+# Sculta's shell() opens only a flat top, so the cavity is cut as the shell describes it: the
+# side moved 1 inward, the cylinder of radius 4, and the base moved up to z = 1, the cylinder run
+# on up through the dome.
+units("mm")
+t = 1
+part = cyl(5, 10, segs=128, z0=0)
+  | add(sphere(5, segs=128, at=(0, 0, 10)))
+  | cut(cyl(5 - t, 20, segs=128, z0=t))

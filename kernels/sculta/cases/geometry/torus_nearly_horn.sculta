@@ -1,0 +1,4 @@
+# A solid torus centred on the origin about the z axis, middle circle of radius 5 and tube of
+# radius 4.99.
+units("mm")
+part = torus(5, 4.99, segs=96, rings=48)

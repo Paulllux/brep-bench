@@ -1,0 +1,17 @@
+# The part of a ball of radius 5 about the origin below the plane z = 3, the rim of its flat face
+# (radius 4) chamfered with two distances: 2 on the flat face, to the circle of radius 2, and 1 on
+# the ball, to the circle whose points are 1 in a straight line from the rim, the rim turned
+# 2 asin(1/10) down about the center. The chamfer is the cone between the two circles; the cut
+# ball is cut again by the ring beyond it, the revolve of the section past its line.
+units("mm")
+phi = 2 * asin(1 / 10)
+bx = 4 * cos(phi) + 3 * sin(phi)
+bz = 3 * cos(phi) - 4 * sin(phi)
+# the chamfer's line from (2, 3) on the flat face to B on the ball, carried a quarter of its
+# length on above the flat face and its length on beyond the ball
+ax = 2 - (bx - 2) / 4
+az = 3 - (bz - 3) / 4
+ex = bx + (bx - 2)
+ez = bz + (bz - 3)
+_ring = revolve([(ax, az), (ex, ez), (ex, 6), (ax, 6), (ax, az)], segs=128)
+part = sphere(5) | cut(box(12, 12, 4, at=(0, 0, 5))) | cut(_ring)

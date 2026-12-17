@@ -1,0 +1,8 @@
+# The shank of an M6 screw 16 long, turned from a polyline (a run-out cone and a 45-degree point),
+# with an external metric thread of pitch 1 of the basic trapezoidal profile growing out over the
+# run-out and chamfered away at the point.
+#
+# Refused: Sculta has no helical surface. Its thread() samples a helix into flat facets (and has a
+# fixed profile, not the metric basic trapezoid), and its exact surfaces are only planes, cylinders,
+# cones, spheres and tori; the thread's flanks, helicoids, are none of these. (The turned shank
+# would be exact.)

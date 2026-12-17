@@ -1,0 +1,8 @@
+# A prism 5 high on the L-shaped hexagon (0, 0), (9, 0), (9, 3), (3, 3), (3, 7), (0, 7), every edge
+# but the concave one rounded to radius 1 in one operation.
+#
+# Refused: Sculta's bevel of a prism's rims is faceted where it is not a box, and the round can
+# be composed (each arm with every edge rounded, from slabs, cylinders and balls, plus the corner
+# piece) except where the top and bottom rounds reach the sharp concave edge: there the surface
+# joining them is a quarter of a horn torus (tube radius 1 about a circle of radius 1), and
+# Sculta's torus() requires its tube radius to be less than its major radius.

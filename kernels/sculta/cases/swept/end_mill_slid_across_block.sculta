@@ -1,0 +1,12 @@
+# A block, the box from (0, -5, 0) to (20, 5, 10), with a slot cut across its top by an end mill,
+# the cylinder of radius 2 about the vertical through (-5, 0) from z = 7 up to z = 15, slid along
+# the x axis by 30.
+# Sculta has no sweep of a solid. An upright cylinder slid level along x sweeps the mill where it
+# starts and where it stops and, between their axes, the box its section square to the slide
+# (|y| <= 2, 7 <= z <= 15) is carried through.
+units("mm")
+_mill = cyl(2, 8, segs=128, z0=7)
+_sweep = _mill | move(-5, 0, 0)
+  | add(box(30, 4, 8, at=(10, 0, 11)))
+  | add(_mill | move(25, 0, 0))
+part = box(20, 10, 10, at=(10, 0, 5)) | cut(_sweep)

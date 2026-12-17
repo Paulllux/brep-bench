@@ -1,0 +1,7 @@
+# The L block over (0, 0), (30, 0), (30, 10), (10, 10), (10, 25), (0, 25), from z = 0 to 12, its six
+# sides drafted 6 degrees inward about the floor (pull +z): the exact loft between the L and the L
+# moved d = 12 tan 6 into its material, each side parallel to itself.
+units("mm")
+d = 12 * tan(6 * pi / 180)
+part = loft([(0, [(0, 0), (30, 0), (30, 10), (10, 10), (10, 25), (0, 25)]),
+             (12, [(d, d), (30 - d, d), (30 - d, 10 - d), (10 - d, 10 - d), (10 - d, 25 - d), (d, 25 - d)])], exact=true)

@@ -1,0 +1,29 @@
+# A curved block, the sector of the ring between radii 8 and 12 about the z axis, z from -1 to 1,
+# polar angle 0 to 60 degrees, with a notch cut by a bull-nose mill turned about the z axis from
+# -140 to +30 degrees. The mill stands about the vertical through (10, 0), from z = -0.5 to 0.5:
+# a cylinder of radius 1 whose bottom corner is rounded to radius 0.3 (a flat bottom of radius
+# 0.7, a quarter torus of tube radius 0.3 about the circle of radius 0.7 at z = -0.2, the side of
+# radius 1 from z = -0.2 up).
+# Sculta has no sweep of a solid. The mill is a solid of revolution about an upright axis, so every
+# circle about the z axis meets it in one arc, centred on the plane y = 0 through its axis: its
+# sweep is its section in that plane turned about the z axis from -140 to 30 degrees (the side's
+# rectangle into the ring between radii 9 and 11, the bottom's into the ring between 9.3 and
+# 10.7, the two quarter discs of the round into quarters of the tori R = 9.3 and R = 10.7,
+# r = 0.3, about z = -0.2), with the mill where it starts and where it stops (of each, only the
+# half beyond those half-planes adds anything). The pieces are built to abut, not overlap.
+units("mm")
+def _wedge(a, b, h) = box(100, 50, h, at=(0, 25, 0)) | rot(0, 0, a)
+  | intersect(box(100, 50, h, at=(0, -25, 0)) | rot(0, 0, b))
+_block = pipe(12, 8, 2, segs=128) | intersect(_wedge(0, 60, 4))
+_mill = cyl(1, 0.7, segs=96, z0=-0.2)
+  | add(cyl(0.7, 0.3, segs=96, z0=-0.5))
+  | add(torus(0.7, 0.3, segs=96, rings=48, at=(0, 0, -0.2)) | intersect(pipe(1.5, 0.7, 0.4, segs=96, z0=-0.6)))
+  | move(10, 0, 0)
+_turned = _wedge(-140, 30, 10)
+part = _block
+  | cut(pipe(11, 9, 0.7, segs=96, z0=-0.2) | intersect(_turned))
+  | cut(pipe(10.7, 9.3, 0.3, segs=96, z0=-0.5) | intersect(_turned))
+  | cut(torus(10.7, 0.3, segs=96, rings=48, at=(0, 0, -0.2)) | intersect(pipe(11.5, 10.7, 0.4, segs=96, z0=-0.6)) | intersect(_turned))
+  | cut(torus(9.3, 0.3, segs=96, rings=48, at=(0, 0, -0.2)) | intersect(pipe(9.3, 8.5, 0.4, segs=96, z0=-0.6)) | intersect(_turned))
+  | cut(_mill | rot(0, 0, -140) | intersect(_wedge(-230, -140, 10)))
+  | cut(_mill | rot(0, 0, 30) | intersect(_wedge(30, 120, 10)))

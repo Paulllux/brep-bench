@@ -1,0 +1,6 @@
+# A pipe of radius 20 swept along the planar cubic Bezier (0, 0, 0), (12, -16, 0), (32, -16, 0),
+# (44, 0, 0), its ends flat disks square to the curve.
+
+# Refused: Sculta's `sweep` and `tube` run a polygon along points sampled from the curve, so the
+# pipe's wall would be flat facets; the pipe surface about a cubic is not a surface Sculta has
+# (planes, cylinders, cones, spheres and tori).

@@ -1,0 +1,20 @@
+# The L-shaped plate whose outline is the polygon through (0, 0), (20, 0), (20, 5), (5, 5),
+# (5, 15) and (0, 15), extruded 8 along +z, grown by 1: every point within 1 of the plate.
+#
+# Sculta has no offset of a solid. Growing distributes over a union (the points within d of
+# A or B are those within d of A or within d of B), so the solid is grown as the union of its
+# convex pieces, each grown: a box grown by d is the box, its faces' slabs moved out d, the
+# cylinders of radius d about its edges and the balls of radius d about its corners.
+# The L is the union of the boxes [0, 20] x [0, 5] and [0, 5] x [0, 15], each 8 high.
+units("mm")
+d = 1
+def grown_box(x0, x1, y0, y1, z0, z1, d) = ([
+    box(x1 - x0 + 2*d, y1 - y0, z1 - z0, at=((x0+x1)/2, (y0+y1)/2, (z0+z1)/2)),
+    box(x1 - x0, y1 - y0 + 2*d, z1 - z0, at=((x0+x1)/2, (y0+y1)/2, (z0+z1)/2)),
+    box(x1 - x0, y1 - y0, z1 - z0 + 2*d, at=((x0+x1)/2, (y0+y1)/2, (z0+z1)/2))]
+  + [cyl(d, x1 - x0, segs=64, axis=x, at=((x0+x1)/2, y, z)) for (y, z) in [(y0, z0), (y1, z0), (y0, z1), (y1, z1)]]
+  + [cyl(d, y1 - y0, segs=64, axis=y, at=(x, (y0+y1)/2, z)) for (x, z) in [(x0, z0), (x1, z0), (x0, z1), (x1, z1)]]
+  + [cyl(d, z1 - z0, segs=64, at=(x, y, (z0+z1)/2)) for (x, y) in [(x0, y0), (x1, y0), (x0, y1), (x1, y1)]]
+  + [sphere(d, at=(x, y, z0)) for (x, y) in [(x0, y0), (x1, y0), (x0, y1), (x1, y1)]]
+  + [sphere(d, at=(x, y, z1)) for (x, y) in [(x0, y0), (x1, y0), (x0, y1), (x1, y1)]])
+part = union(grown_box(0, 20, 0, 5, 0, 8, d) + grown_box(0, 5, 0, 15, 0, 8, d))

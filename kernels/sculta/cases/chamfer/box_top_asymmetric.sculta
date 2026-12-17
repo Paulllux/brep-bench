@@ -1,0 +1,14 @@
+# A box from the origin to (20, 10, 6), the four edges around its top face chamfered with
+# distance 1 across the top and 2 down the side: the box cut by the four chamfer planes, the
+# plane of the edge at y = 10 through the lines y = 9, z = 6 and y = 10, z = 4, and the other three
+# likewise. Each plane is the face of a large block tilted atan 2 from the horizontal, standing
+# on the plane's line on the top face.
+units("mm")
+g = atan(2) * 180 / pi
+n1 = 2 / sqrt(5)
+n2 = 1 / sqrt(5)
+part = box(20, 10, 6, at=(10, 5, 3))
+  | cut(box(40, 40, 40, at=(10, 9 + 20 * n1, 6 + 20 * n2), rot=(-g, 0, 0)))
+  | cut(box(40, 40, 40, at=(10, 1 - 20 * n1, 6 + 20 * n2), rot=(g, 0, 0)))
+  | cut(box(40, 40, 40, at=(19 + 20 * n1, 5, 6 + 20 * n2), rot=(0, g, 0)))
+  | cut(box(40, 40, 40, at=(1 - 20 * n1, 5, 6 + 20 * n2), rot=(0, -g, 0)))

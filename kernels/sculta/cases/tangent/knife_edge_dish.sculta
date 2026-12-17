@@ -1,0 +1,4 @@
+# A cylinder of radius 5 on the z axis from z = 0 to 10, less a ball of radius 5 about (0, 0, 10).
+units("mm")
+part = cyl(5, 10, segs=64, z0=0)
+  | cut(sphere(5, segs=64, at=(0, 0, 10)))

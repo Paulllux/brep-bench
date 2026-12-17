@@ -1,0 +1,5 @@
+# A ball of radius 5 centred on the origin, with a hole of radius 3 bored right through it along
+# the z axis.
+units("mm")
+part = sphere(5, segs=64)
+  | cut(cyl(3, 12, segs=128))

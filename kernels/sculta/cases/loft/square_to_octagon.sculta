@@ -1,0 +1,9 @@
+# A transition from the square -20 <= x, y <= 20 at z = 0 to the octagon at z = 30 with corners
+# (6, -14), (14, -6), (14, 6), (6, 14), (-6, 14), (-14, 6), (-14, -6), (-6, -14), lofted so that
+# each side of the square joins the octagon's side parallel to it in a flat trapezoid, and each
+# corner of the square joins the octagon's cut side facing it in a flat triangle: the square is
+# given eight corners, each of its own twice, paired with the two ends of that cut side.
+units("mm")
+_square = [(20, -20), (20, -20), (20, 20), (20, 20), (-20, 20), (-20, 20), (-20, -20), (-20, -20)]
+_octagon = [(6, -14), (14, -6), (14, 6), (6, 14), (-6, 14), (-14, 6), (-14, -6), (-6, -14)]
+part = loft([(0, _square), (30, _octagon)])

@@ -1,0 +1,4 @@
+# A solid horn torus about the z axis, middle circle radius 5 and tube radius 5.
+#
+# Refused: Sculta's torus() requires the tube radius to be less than the middle circle's, so it has
+# no horn torus, and revolve() takes only a polyline profile, so the disk could only be faceted.

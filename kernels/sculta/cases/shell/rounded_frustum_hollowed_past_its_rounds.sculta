@@ -1,0 +1,23 @@
+# A cone frustum on the z axis, from the disk of radius 6 at z = 0 to the disk of radius 3 at
+# z = 6 (its side the cone 2r + z = 12), both rims rounded to radius 1.5 by pieces of tori tangent
+# to the flat faces and to the cone; hollowed to walls 2 thick, a closed cavity. Sculta's bevel()
+# rounds a circular edge only with flat facets, so the frustum is made as the rounds describe
+# them: each round's tube is centred 1.5 from its flat face and 1.5 from the cone, at radius
+# (10.5 - 1.5 sqrt 5)/2 for the bottom and (7.5 - 1.5 sqrt 5)/2 for the top, and touches the cone
+# along its normal (2, 1)/sqrt 5; the frustum with both corners cut off along the chords between
+# the tangent points, a revolved polyline, and the two tori fill the corners back up to the
+# rounds. Its shell() offsets a curved solid's facets' vertices, so the cavity is cut as the shell
+# describes it: inside the cone moved 2 inward, 2r + z = 12 - 2 sqrt 5, between the ends moved 2
+# inward, z = 2 and z = 4 (the rounds, moved 2 inward, turn inside out and are no part of it).
+units("mm")
+r = 1.5
+t = 2
+s5 = sqrt(5)
+cb = (12 - r - r * s5) / 2
+ct = (12 - (6 - r) - r * s5) / 2
+_frustum = revolve([(0, 0), (cb, 0), (cb + 2 * r / s5, r + r / s5),
+    (ct + 2 * r / s5, 6 - r + r / s5), (ct, 6), (0, 6)], segs=96)
+  | add(torus(cb, r, segs=96, rings=48, at=(0, 0, r)))
+  | add(torus(ct, r, segs=96, rings=48, at=(0, 0, 6 - r)))
+def side(z) = (12 - t * s5 - z) / 2
+part = _frustum | cut(cone(side(t), side(6 - t), 6 - 2 * t, segs=96, z0=t))

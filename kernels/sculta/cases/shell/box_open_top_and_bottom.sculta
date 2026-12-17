@@ -1,0 +1,7 @@
+# The box from the origin to (10, 8, 6), shelled inward to a wall 1 thick, open at its top and its
+# bottom. Sculta's shell() opens only the top, so the cavity is cut as the shell describes it: the
+# box from (1, 1) to (9, 7) in x and y, run on through both openings.
+units("mm")
+t = 1
+part = box(10, 8, 6, at=(5, 4, 3))
+  | cut(box(10 - 2 * t, 8 - 2 * t, 8, at=(5, 4, 3)))

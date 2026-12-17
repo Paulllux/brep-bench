@@ -1,0 +1,12 @@
+# A solid cone frustum on the z axis, from the disk of radius 6 at z = 0 to the disk of radius 3
+# at z = 4 (half-angle a, sin a = 3/5), shelled inward to a wall 2.7 thick, open at its top; the
+# moved side closes to a point below the top. Sculta's shell() on a curved solid offsets its
+# facets' vertices, so the cavity is made as the shell describes it: the region inside the side
+# moved 2.7 inward (the cone of the same half-angle, its apex 2.7/sin a below the side's apex
+# at z = 8) and above the base moved up to z = 2.7.
+units("mm")
+t = 2.7
+apex = 8 - t * 5 / 3
+_inside = cone(0.75 * apex, 0, apex, segs=128, z0=0)
+_above = cyl(10, 10, segs=128, z0=t)
+part = cone(6, 3, 4, segs=128, z0=0) | cut(_inside | intersect(_above))

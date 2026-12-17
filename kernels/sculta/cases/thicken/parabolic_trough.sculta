@@ -1,0 +1,6 @@
+# The parabolic cylinder z = x^2/8, -4 <= x <= 4, 0 <= y <= 10, a quadratic B-spline sheet,
+# thickened by 1 on its concave side.
+#
+# Refused: Sculta has no B-spline surface, parabola or offset of one. sheet() and sweep() build the
+# trough only as flat facets, extrude2d() takes only polygons, and its exact surfaces are planes,
+# cylinders, cones, spheres and ring tori.

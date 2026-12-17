@@ -1,0 +1,7 @@
+# Two slabs, the boxes (0, 0, 0)-(10, 10, 4) and (5, 3, 4)-(15, 13, 7), united along z = 4, where
+# the first's top is a flat bicubic Bezier patch and the second's bottom a flat biquadratic one.
+#
+# Refused: Sculta has no surface defined by control points (no Bezier, B-spline or NURBS surface):
+# bezier() and nurbs() only return sampled 3D paths, and sheet() turns a grid of points into flat
+# facets. Its exact surfaces are only planes, cylinders, cones, spheres and tori.
+# (The union itself would be exact from boxes; the case is the B-spline faces.)

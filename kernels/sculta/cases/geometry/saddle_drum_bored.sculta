@@ -1,0 +1,5 @@
+# The drum of geometry/saddle-drum, bored through along its axis with radius 3.
+#
+# Refused: Sculta has no B-spline surface or hyperbolic paraboloid for the saddle top. sheet()
+# builds the patch only as a mesh of flat facets, and its exact surfaces are planes, cylinders,
+# cones, spheres and ring tori.

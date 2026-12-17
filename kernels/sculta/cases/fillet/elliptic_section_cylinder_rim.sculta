@@ -1,0 +1,6 @@
+# A cylinder of radius 5 on the z axis, from z = 0 to z = 10, its top rim rounded unequally, 1 in
+# across the top and 3 down the side, with a quarter-ellipse section turned round the axis.
+#
+# Refused: Sculta has no asymmetric (two-distance) round, and revolve takes only polylines, so the
+# revolved quarter ellipse could only be a ring of conical facets (a torus scaled unequally is
+# faceted too).

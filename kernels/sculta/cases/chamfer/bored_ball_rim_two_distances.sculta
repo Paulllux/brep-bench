@@ -1,0 +1,15 @@
+# A ball of radius 5 about the origin bored right through along z by a hole of radius 2, the
+# upper rim of the bore, at z = sqrt 21, chamfered with two distances: 2 down the bore, to the
+# circle at z = sqrt 21 - 2, and 1 on the ball, to the circle whose points are 1 in a straight line
+# from the rim, the rim turned 2 asin(1/10) about the center away from the bore. The chamfer is
+# the cone between the two circles; the bored ball is cut by the solid cone inside it, carried on
+# down into the bore and up past the ball.
+units("mm")
+phi = 2 * asin(1 / 10)
+rz = sqrt(21)
+bx = 2 * cos(phi) + rz * sin(phi)
+bz = rz * cos(phi) - 2 * sin(phi)
+az = rz - 2
+z0 = az - 0.5
+def r_at(z) = 2 + (z - az) * (bx - 2) / (bz - az)
+part = sphere(5) | cut(cyl(2, 12, segs=128)) | cut(cone(r_at(z0), r_at(6), 6 - z0, segs=128, z0=z0))

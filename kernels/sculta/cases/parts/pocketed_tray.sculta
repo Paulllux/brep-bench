@@ -1,0 +1,11 @@
+# An open tray on its back: the block from (-36, 0, -24) to (36, 16, 24), less the pocket box from
+# (-33, 0, -21) to (33, 13, 21), opening through y = 0; then four standoffs, tubes along y of outer
+# radius 5 and inner 2 from y = 5 to y = 13, standing on the floor about (x, z) = (+-26, +-14),
+# their holes blind (the floor under them left whole).
+units("mm")
+part = box(72, 16, 48, at=(0, 8, 0))
+  | cut(box(66, 13, 42, at=(0, 6.5, 0)))
+  | add(pipe(5, 2, 8, segs=64, axis=y, at=(26, 9, 14)))
+  | add(pipe(5, 2, 8, segs=64, axis=y, at=(-26, 9, 14)))
+  | add(pipe(5, 2, 8, segs=64, axis=y, at=(-26, 9, -14)))
+  | add(pipe(5, 2, 8, segs=64, axis=y, at=(26, 9, -14)))

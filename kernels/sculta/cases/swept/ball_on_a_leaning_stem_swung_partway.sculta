@@ -1,0 +1,9 @@
+# A curved block, the sector of the ring between radii 8 and 12 about the z axis, |z| <= 1, polar
+# angle 0 to 60 degrees, with a notch cut by a ball of radius 0.8 about (10, 0, 0) on a stem of
+# radius 0.4 leaning 20 degrees toward +y, turned about the z axis from -140 to +30 degrees.
+#
+# Refused: Sculta has no sweep of a solid, and the stem's sweep cannot be composed from its other
+# operations: the stem's axis is skew to the turn's axis, so its side and its rim sweep surfaces
+# of revolution whose sections are no circles or lines (the envelope of a leaning cylinder under
+# the turn), and Sculta's revolve takes only polyline profiles, its only curved surfaces
+# cylinders, cones, spheres and tori. Those surfaces would have to be computed outside the kernel.

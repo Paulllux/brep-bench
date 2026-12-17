@@ -1,0 +1,6 @@
+# A square column from z = 0 to 40, side 30 - z/2, turned 4.5 degrees per unit of height, its
+# corners on four conical spirals and its walls twisted ruled surfaces.
+
+# Refused: Sculta's `loft` has no guide curves, and both it and `sweep` (with `twist=`) join
+# sampled sections with flat triangles, so each twisted wall would be a strip of facets; Sculta
+# has no warped ruled surface (only planes, cylinders, cones, spheres and tori).

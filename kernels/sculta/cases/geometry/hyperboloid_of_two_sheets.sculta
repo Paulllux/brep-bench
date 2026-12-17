@@ -1,0 +1,4 @@
+# The solid inside the upper sheet of z^2/9 - (x^2 + y^2)/16 = 1, below z = 6.
+#
+# Refused: Sculta has no hyperboloid. revolve() takes only a polyline profile, each segment becoming
+# a plane, cylinder or cone, so the hyperbola could only be turned as a ring of cones.

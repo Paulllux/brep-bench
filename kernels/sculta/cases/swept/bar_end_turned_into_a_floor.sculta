@@ -1,0 +1,10 @@
+# A curved block, the sector of the ring between radii 8 and 12 about the z axis, |z| <= 1, polar
+# angle 0 to 60 degrees, cut by a bar leaning 20 degrees out from upright, its end a 3 by 4
+# rectangle turned 5 degrees in its plane through (10, 0, 0), turned about the z axis from -140 to
+# +140 degrees.
+#
+# Refused: Sculta has no sweep of a solid, and the cut cannot be composed from its other
+# operations: the bar's end and its inner side each sweep a cone (their planes turned), but the
+# rim between them, a line skew to the turn's axis, sweeps a piece of a hyperboloid of one sheet
+# joining the two, and where each takes over would have to be computed outside the kernel. Sculta
+# has no hyperboloid, and its revolve takes polyline profiles only.

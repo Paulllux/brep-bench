@@ -1,0 +1,40 @@
+# The octahedron |x| + |y| + |z| <= 10, all twelve edges rounded to radius 2: the union of every
+# ball of radius 2 inside it, the octahedron shrunk by 2 (|x| + |y| + |z| <= 10 - 2 sqrt 3, the
+# common part of four slabs) grown by 2: that octahedron; each of its eight faces extruded 2
+# outward along its normal; along each of its twelve edges the cylinder of radius 2, kept between
+# the planes through the edge square to its two faces; and on each corner the ball of radius 2,
+# kept within the planes square to the corner's edges, in four pieces, each turned so its poles
+# lie on one edge. (Each piece is trimmed to the region of points nearest its face, edge or
+# corner, so that the pieces meet only across planes, and each ball's piece meets its edge's
+# cylinder on its equator; otherwise Sculta writes STEP faces whose loops do not close.)
+units("mm")
+r = 2
+s = 10 - 2 * sqrt(3)
+th = acos(1 / sqrt(3)) * 180 / pi
+t = 2 * s / sqrt(3)
+L = 3 * s
+def half(px=0, py=0, pz=0, nx=0, ny=0, nz=1) = box(L, L, L,
+  rot=(0, acos(nz / sqrt(nx * nx + ny * ny + nz * nz)) * 180 / pi, atan2(ny, nx) * 180 / pi),
+  at=(px + L / 2 * nx / sqrt(nx * nx + ny * ny + nz * nz), py + L / 2 * ny / sqrt(nx * nx + ny * ny + nz * nz), pz + L / 2 * nz / sqrt(nx * nx + ny * ny + nz * nz)))
+_k = box(3 * s, 3 * s, t, rot=(0, th, 45))
+  | intersect(box(3 * s, 3 * s, t, rot=(0, th, 135)))
+  | intersect(box(3 * s, 3 * s, t, rot=(0, th, -45)))
+  | intersect(box(3 * s, 3 * s, t, rot=(0, th, -135)))
+_f = extrude2d([(s / sqrt(6), -s / sqrt(2)), (s / sqrt(6), s / sqrt(2)), (-2 * s / sqrt(6), 0)], 0, r)
+  | rot(0, th, 45) | move(s / 3, s / 3, s / 3)
+_up = union([_f, _f | rot(0, 0, 90), _f | rot(0, 0, 180), _f | rot(0, 0, 270)])
+_faces = _up | add(_up | mirror(z))
+_h = cyl(r, s * sqrt(2), segs=128, rot=(0, 90, 135), at=(s / 2, s / 2, 0))
+  | intersect(half(s, 0, 0, 1, 1, -2)) | intersect(half(s, 0, 0, 1, 1, 2))
+_e = cyl(r, s * sqrt(2), segs=128, rot=(0, -45, 0), at=(s / 2, 0, s / 2))
+  | intersect(half(s, 0, 0, 1, -2, 1)) | intersect(half(s, 0, 0, 1, 2, 1))
+_d = cyl(r, s * sqrt(2), segs=128, rot=(0, 45, 0), at=(s / 2, 0, -s / 2))
+  | intersect(half(s, 0, 0, 1, -2, -1)) | intersect(half(s, 0, 0, 1, 2, -1))
+_edges = union([_h | rot(0, 0, 90 * k) for k in range(4)] + [_e | rot(0, 0, 90 * k) for k in range(4)] + [_d | rot(0, 0, 90 * k) for k in range(4)])
+_b = union([
+  sphere(r, rot=(0, -45, 0), at=(s, 0, 0)) | intersect(half(s, 0, 0, 1, 0, -1)) | intersect(half(s, 0, 0, 0, -1, 1)) | intersect(half(s, 0, 0, 0, 1, 1)),
+  sphere(r, rot=(0, 45, 0), at=(s, 0, 0)) | intersect(half(s, 0, 0, 1, 0, 1)) | intersect(half(s, 0, 0, 0, -1, -1)) | intersect(half(s, 0, 0, 0, 1, -1)),
+  sphere(r, rot=(0, 90, 135), at=(s, 0, 0)) | intersect(half(s, 0, 0, 1, -1, 0)) | intersect(half(s, 0, 0, 0, 1, -1)) | intersect(half(s, 0, 0, 0, 1, 1)),
+  sphere(r, rot=(0, 90, 45), at=(s, 0, 0)) | intersect(half(s, 0, 0, 1, 1, 0)) | intersect(half(s, 0, 0, 0, -1, 1)) | intersect(half(s, 0, 0, 0, -1, -1))])
+_balls = union([_b | rot(0, 0, 90 * k) for k in range(4)] + [_b | rot(0, -90, 0), _b | rot(0, 90, 0)])
+part = _k | add(_faces) | add(_edges) | add(_balls)

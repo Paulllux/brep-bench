@@ -1,0 +1,11 @@
+# A block from (-10, -10, -4) to (10, 10, 0), united with a cone whose apex is at the origin and
+# whose base of radius 3 is 3 along the axis (1, 0.3, 3).
+units("mm")
+dx = 1
+dy = 0.3
+dz = 3
+_tilt = atan2(sqrt(dx * dx + dy * dy), dz) * 180 / pi
+_bearing = atan2(dy, dx) * 180 / pi
+_cone = cone(0, 3, 3, segs=128, z0=0) | rot(0, _tilt, _bearing)
+part = box(20, 20, 4, at=(0, 0, -2))
+  | add(_cone)

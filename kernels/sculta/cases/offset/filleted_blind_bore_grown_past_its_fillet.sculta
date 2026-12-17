@@ -1,0 +1,24 @@
+# A block, the cylinder of radius 10 on the z axis from z = 0 to z = 8, with a blind bore of
+# radius 5 from its top down to a floor at z = 2, the bore's floor edge filleted to radius 2;
+# grown by 3: every point within 3 of it.
+#
+# Sculta has no offset of a solid. Every point within d of a solid is in it, or within d of
+# one of its faces (on the face's outer side, its slab moved out d), of a convex edge (the
+# cylinder or torus of radius d about it) or of a convex corner (the ball of radius d about
+# it), so the grown solid is the union of those, built here.
+# As the case shows, the fillet grown by more than its radius leaves nothing of its own: the
+# bore's wall and floor, moved, meet sharp past it. So the sharp bored block is grown: it, the
+# slabs of its bottom, side, top ring, the bore's wall (moved in) and floor (moved up), and the
+# tori of tube radius 3 about its two outer rims and the bore's mouth. Its concave edge needs none.
+units("mm")
+d = 3
+_block = cyl(10, 8, segs=96, z0=0) | cut(cyl(5, 7, segs=96, z0=2))
+part = union([_block,
+    cyl(10, d, segs=96, z0=-d),
+    pipe(10 + d, 10, 8, segs=96, z0=0),
+    pipe(10, 5, d, segs=96, z0=8),
+    pipe(5, 5 - d, 6, segs=96, z0=2),
+    cyl(5, d, segs=96, z0=2),
+    torus(10, d, segs=96, rings=48, at=(0, 0, 0)),
+    torus(10, d, segs=96, rings=48, at=(0, 0, 8)),
+    torus(5, d, segs=96, rings=48, at=(0, 0, 8))])

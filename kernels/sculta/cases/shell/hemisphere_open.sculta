@@ -1,0 +1,9 @@
+# The lower half of the ball of radius 5 about the origin, shelled inward to a wall 1 thick, open
+# at its flat face, z = 0: a bowl. Sculta's shell() works on upright prisms and opens only the
+# top, so the cavity is cut as the shell describes it: the sphere moved 1 inward, the ball of
+# radius 4, running out through the opening.
+units("mm")
+t = 1
+part = sphere(5, segs=128)
+  | cut(box(12, 12, 6, at=(0, 0, 3)))
+  | cut(sphere(5 - t, segs=128))

@@ -1,0 +1,19 @@
+# An L-block, the boxes from the origin to (20, 10, 6) and to (6, 10, 20), united; its concave
+# edge (x = 6, z = 6) and the two convex edges of the end y = 0 that meet it rounded to radius 2,
+# one after another. First the concave edge is filled up to the quarter cylinder of radius 2 on
+# the line x = 8, z = 8. Then the end face's edge, now one tangent chain, is rounded convex: along
+# the upright and the foot the corner strip outside a cylinder of radius 2 is cut away, and
+# round the quarter circle the corner outside the torus of tube radius 2 about the circle of
+# radius 4 about the line x = 8, z = 8 in the plane y = 2.
+units("mm")
+r = 2
+_l = box(20, 10, 6, at=(10, 5, 3)) | add(box(6, 10, 20, at=(3, 5, 10)))
+_fill = box(r, 10, r, at=(6 + r / 2, 5, 6 + r / 2)) | cut(cyl(r, 12, segs=128, axis=y, at=(6 + r, 5, 6 + r)))
+_up = box(r + 1, r + 1, 20 - 8 + 1, at=(6 - r + (r + 1) / 2, r - (r + 1) / 2, 8 + (20 - 8 + 1) / 2))
+  | cut(cyl(r, 15, segs=128, at=(6 - r, r, 14)))
+_foot = box(20 - 8 + 1, r + 1, r + 1, at=(8 + (20 - 8 + 1) / 2, r - (r + 1) / 2, 6 - r + (r + 1) / 2))
+  | cut(cyl(r, 15, segs=128, axis=x, at=(14, r, 6 - r)))
+_bend = box(2 * r, r + 1, 2 * r, at=(8 - r, r - (r + 1) / 2, 8 - r))
+  | intersect(cyl(2 * r, 4, segs=128, axis=y, at=(8, 0, 8)))
+  | cut(torus(2 * r, r, segs=128, rot=(90, 0, 0), at=(8, r, 8)))
+part = _l | add(_fill) | cut(_up) | cut(_foot) | cut(_bend)

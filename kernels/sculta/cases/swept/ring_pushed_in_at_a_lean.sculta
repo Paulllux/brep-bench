@@ -1,0 +1,7 @@
+# A block, the box from (-8, -8, -8) to (8, 8, 0), with a hole bored into its top by a torus
+# (radii 3 and 1) leaning 35 degrees toward +x, pushed straight down by 8 from center (0, 0, 4).
+#
+# Refused: the hole's walls are upright surfaces over the two closed curves where the leaning
+# torus's normal is level (its outlines seen from above), curves of no kind Sculta has. Sculta has
+# no sweep of a solid and could extrude those outlines only after sampling them into polygons, as
+# flat facets and from geometry computed outside it.

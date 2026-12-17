@@ -1,0 +1,8 @@
+# The L-shaped plate through (0, 0), (20, 0), (20, 5), (5, 5), (5, 15) and (0, 15), extruded 8
+# along +z, its inside corner's edge rounded to radius 4, grown by 5: every point within 5 of it.
+#
+# Refused: Sculta has no offset of a solid, and the grown solid's surface over the inside corner,
+# above the top and below the bottom, is the spindle torus of tube radius 5 about a circle of
+# radius 4: points within 5 of that circle, a tube wider than its circle. Sculta's torus needs its
+# tube radius less than its circle's (r < R), and turning an arc about the axis gives only a ring
+# of cones, facets; so Sculta cannot make that face.

@@ -1,0 +1,8 @@
+# The regularized intersection of the two tumbling-torus sweeps swept/tumbling-torus-crossed-
+# forward and swept/tumbling-torus-crossed-reverse.
+#
+# Refused: under two simultaneous turns about skew axes no line of the torus stays fixed, so the
+# swept solid's boundary is an envelope of no simpler kind, none of Sculta's surfaces: Sculta's
+# exact surfaces are only planes, cylinders, cones, spheres and tori. Sculta has no sweep of a
+# solid, and a union of sampled poses would only approximate it. It cannot build either operand,
+# so not their intersection.

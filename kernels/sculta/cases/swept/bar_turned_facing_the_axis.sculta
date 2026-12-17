@@ -1,0 +1,17 @@
+# A curved block, the sector of the ring between radii 8 and 12 about the z axis, z from -1 to 1,
+# polar angle 0 to 60 degrees, cut by a bar turned about the z axis from -140 to +140 degrees.
+# The bar's inner side is the plane through (10, 0, 0) square to (cos 20, 0, -sin 20), facing the
+# axis squarely and leaning out 20 degrees, so at height z its nearest point to the axis is at
+# 10 + z tan 20, in the plane y = 0; the bar runs 3 out from that side, past the block's outer
+# wall.
+# Sculta has no sweep of a solid. The bar passes wholly through the block, and every circle about
+# the z axis at the block's heights that reaches the bar meets it in one short arc, so within the
+# block it takes away everything a whole turn of it would: all that is 10 + z tan 20 or more from
+# the axis. That region is the cone section turned about the z axis.
+units("mm")
+t = tan(20 * pi / 180)
+def _wedge(a, b, h) = box(100, 50, h, at=(0, 25, 0)) | rot(0, 0, a)
+  | intersect(box(100, 50, h, at=(0, -25, 0)) | rot(0, 0, b))
+_block = pipe(12, 8, 2, segs=128) | intersect(_wedge(0, 60, 4))
+part = _block
+  | cut(revolve([(10 - 1.5 * t, -1.5), (13, -1.5), (13, 1.5), (10 + 1.5 * t, 1.5), (10 - 1.5 * t, -1.5)], segs=128))

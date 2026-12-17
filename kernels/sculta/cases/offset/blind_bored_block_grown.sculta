@@ -1,0 +1,10 @@
+# A block length x width x height with its edges rounded to radius fillet and a blind bore of
+# diameter diameter, depth deep, down its z axis, grown by growth: every point within growth of
+# it.
+#
+# Refused: Sculta has no offset of a solid. Over the bore's mouth the grown top is the torus of
+# tube radius growth about the bore's rim, of radius diameter/2; wherever growth is at least
+# diameter/2, as in the public instance (growth 4, rim radius 3), that is a horn or spindle torus,
+# its tube as wide as its circle or wider. Sculta's torus needs its tube radius less than its
+# circle's (r < R), and turning an arc about the axis gives only a ring of cones, facets; so
+# Sculta cannot make that face.

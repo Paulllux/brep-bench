@@ -1,0 +1,7 @@
+# An elliptic cylinder from z = 0 to 8 on the ellipse x^2/10^2 + y^2/6^2 = 1, its top rim
+# chamfered by 2 on both faces: a developable surface of constant slope between the ellipse's
+# inner parallel curve on the top and the ellipse at z = 6 on the side.
+
+# Refused: Sculta has no elliptic cylinder: a cylinder scaled unequally in x and y is a ring of
+# flat facets (its STEP writer lifts faces onto planes, cylinders, cones, spheres and tori only),
+# and the chamfer, a surface of constant slope over an ellipse's parallel curve, is none of those.

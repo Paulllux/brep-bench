@@ -1,0 +1,8 @@
+# The box from the origin to (30, 20, 20) drilled through along x by a hole of radius 4 about
+# y = 10, z = 10, its faces x = 0 and x = 30 then drafted 8 degrees inward about the floor (pull
+# +z): the prism along y over the trapezoid (x, z) = (0, 0), (30, 0), (30 - 20 tan 8, 20),
+# (20 tan 8, 20), from y = 0 to 20, less the hole.
+units("mm")
+d = 20 * tan(8 * pi / 180)
+part = extrude2d([(0, 0), (30, 0), (30 - d, 20), (d, 20)], -20, 0) | rot(90, 0, 0)
+  | cut(cyl(4, 40, segs=128, axis=x, at=(15, 10, 10)))

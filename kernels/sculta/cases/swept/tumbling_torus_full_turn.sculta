@@ -1,0 +1,8 @@
+# The solid a torus (center (3, 0, 2), axis along z, radii 1 and 0.16) fills as it turns by 0.375t
+# about the vertical line through (2, 0, 0) and then by -t about a second, skew line, t from -180
+# to 180 degrees.
+#
+# Refused: under two simultaneous turns about skew axes no line of the torus stays fixed, so the
+# swept solid's boundary is an envelope of no simpler kind, none of Sculta's surfaces: Sculta's
+# exact surfaces are only planes, cylinders, cones, spheres and tori. Sculta has no sweep of a
+# solid, and a union of sampled poses would only approximate it.

@@ -1,0 +1,4 @@
+# A ball of radius 5 centred on the origin, with everything below the xy plane cut away.
+units("mm")
+part = sphere(5, segs=64)
+  | cut(box(20, 20, 10, at=(0, 0, -5)))

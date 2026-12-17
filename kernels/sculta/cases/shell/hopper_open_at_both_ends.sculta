@@ -1,0 +1,14 @@
+# A hopper, the loft from the square 40 by 40 centred on the z axis at z = 0 to the rectangle 30
+# in x by 10 in y at z = 30, corner to corner, shelled inward to a wall 2 thick, open at both
+# ends. Sculta's shell() opens only the top, and offsets a lofted solid's vertices along their
+# normals, so the cavity is cut as the shell describes it: each wall moved 2 inward, square to
+# itself, is the plane |x| = 20 - z/6 - 2 sqrt(37)/6 or |y| = 20 - z/2 - 2 sqrt(5)/2, and the moved
+# planes bound the loft between the rectangles they cut from z = -1 and z = 31, run on through
+# both openings.
+units("mm")
+t = 2
+def rect(a, b) = [(-a, -b), (a, -b), (a, b), (-a, b)]
+def walls(a, b, z0, z1) = loft([(z0, rect(a - z0 / 6, b - z0 / 2)), (z1, rect(a - z1 / 6, b - z1 / 2))])
+a = 20 - t * sqrt(37) / 6
+b = 20 - t * sqrt(5) / 2
+part = walls(20, 20, 0, 30) | cut(walls(a, b, -1, 31))

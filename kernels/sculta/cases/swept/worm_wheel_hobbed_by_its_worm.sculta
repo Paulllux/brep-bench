@@ -1,0 +1,7 @@
+# A worm wheel's 30 teeth cut whole by its single-start worm (module 2, pitch radius 10, the line
+# through (0, 40, 0) along x) turning in mesh with the disk of radius 32, z from -6 to 6.
+#
+# Refused: the worm's thread is bounded by helicoids and the wheel's teeth by their envelope under
+# the mesh (involutes in the mid-plane, leaning off it). Sculta has no sweep of a solid, Sculta's
+# exact surfaces are only planes, cylinders, cones, spheres and tori, and its thread() and gear()
+# are faceted.

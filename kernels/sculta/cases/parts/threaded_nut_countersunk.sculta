@@ -1,0 +1,7 @@
+# An M6 hex nut 5.2 thick, bored at radius 3 with an internal metric thread of pitch 1 of the basic
+# trapezoidal profile, and both ends of the bore countersunk at 120 degrees.
+#
+# Refused: Sculta has no helical surface. Its thread() samples a helix into flat facets (and has a
+# fixed profile, not the metric basic trapezoid), and its exact surfaces are only planes, cylinders,
+# cones, spheres and tori; the thread's flanks, helicoids, are none of these. (The hexagon, bore and
+# countersinks would be exact.)

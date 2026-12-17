@@ -1,0 +1,25 @@
+# The half of the cylinder of radius 5 about the z axis from z = 0 to 10 where y >= 0, every edge
+# rounded to radius 1: every ball of radius 1 inside it, the half cylinder shrunk by 1 (the
+# circle's segment S of radius 4 above the chord y = 1, from z = 1 to 9) grown by 1. That is S
+# from z = 0 to 10; S grown by 1 in plan (the sector of radius 5 over S's arc, the strip under its
+# chord, a cylinder of radius 1 on each corner) from z = 1 to 9; and at z = 1 and z = 9 the tube
+# of radius 1 round S's edge: the torus of tube radius 1 about the circle of radius 4 within S's
+# angle, a cylinder along the chord and a ball on each corner. Built for x >= 0 and mirrored.
+# (The round pieces are turned so that a facet edge of each lies on the ray to S's corner, where
+# they meet tangentially; unturned, Sculta writes a STEP face whose loop does not close there.)
+units("mm")
+r = 1
+R = 5 - r
+c = sqrt(R * R - r * r)
+a0 = asin(r / R) * 180 / pi
+L = 8
+_wedge = extrude2d([(0, 0), (L * c / R, L * r / R), (L * c / R, L), (0, L)], -1, 11)
+def rim(z=1) = union([torus(R, r, segs=128, rot=(0, 0, a0), at=(0, 0, z)) | intersect(_wedge),
+  cyl(r, c, segs=128, axis=x, at=(c / 2, r, z)), sphere(r, rot=(0, 0, a0), at=(c, r, z))])
+_half = union([
+  cyl(R, 10, segs=128, rot=(0, 0, a0), z0=0) | intersect(box(6, 6, 12, at=(3, r + 3, 5))),
+  cyl(5, 10 - 2 * r, segs=128, rot=(0, 0, a0), z0=r) | intersect(_wedge),
+  box(c, r, 10 - 2 * r, at=(c / 2, r / 2, 5)),
+  cyl(r, 10 - 2 * r, segs=128, rot=(0, 0, a0), at=(c, r, 5)),
+  rim(r), rim(10 - r)])
+part = _half | add(_half | mirror(x))

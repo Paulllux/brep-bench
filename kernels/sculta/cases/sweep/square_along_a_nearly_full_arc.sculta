@@ -1,0 +1,8 @@
+# A square of side 2, from (9, 0, -1) to (11, 0, 1) in the xz plane, swept square to 350 degrees of
+# the arc of radius 10 about the z axis, anticlockwise from (10, 0, 0), its ends flat: the flat ring
+# between radii 9 and 11 from z = -1 to 1, less the 10-degree wedge between the half-planes through
+# the z axis at 350 and 0 degrees.
+units("mm")
+_wedge = box(40, 40, 4, at=(0, -20, 0))
+  | intersect(box(40, 40, 4, at=(0, 20, 0)) | rot(0, 0, -10))
+part = pipe(11, 9, 2, segs=128, at=(0, 0, 0), z0=-1) | cut(_wedge)

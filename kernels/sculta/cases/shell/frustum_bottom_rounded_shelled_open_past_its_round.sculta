@@ -1,0 +1,20 @@
+# A cone frustum on the z axis, from the disk of radius 6 at z = 0 to the disk of radius 3 at
+# z = 6 (its side the cone 2r + z = 12), its bottom rim rounded to radius 1.5 by a piece of a
+# torus tangent to the base and to the cone; shelled inward to walls 2 thick, open at its top.
+# Sculta's bevel() rounds a circular edge only with flat facets, so the frustum is made as the
+# round describes it: the round's tube is centred at height 1.5 and 1.5 from the cone, at radius
+# (10.5 - 1.5 sqrt 5)/2, and touches the base and the cone (along its normal (2, 1)/sqrt 5); the
+# frustum with its corner cut off along the chord between those tangent points, a revolved
+# polyline, and the torus fill the corner back up to the round. Its shell() offsets a curved
+# solid's facets' vertices, so the cavity is cut as the shell describes it: the cone moved 2
+# inward, 2r + z = 12 - 2 sqrt 5, above the base moved up to z = 2 (the round, moved 2 inward,
+# turns inside out and is no part of it), run on up through the top.
+units("mm")
+r = 1.5
+t = 2
+s5 = sqrt(5)
+c = (12 - r - r * s5) / 2
+_frustum = revolve([(0, 0), (c, 0), (c + 2 * r / s5, r + r / s5), (3, 6), (0, 6)], segs=96)
+  | add(torus(c, r, segs=96, rings=48, at=(0, 0, r)))
+def side(z) = (12 - t * s5 - z) / 2
+part = _frustum | cut(cone(side(t), side(7), 7 - t, segs=96, z0=t))

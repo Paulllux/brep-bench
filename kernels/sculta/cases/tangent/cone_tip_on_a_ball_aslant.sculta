@@ -1,0 +1,11 @@
+# A cone with its apex at the origin and its base of radius 5 8 along the axis (1, -0.3, 6),
+# united with a ball of radius 2 about (0, 0, -2), whose top the apex stands on.
+units("mm")
+dx = 1
+dy = -0.3
+dz = 6
+_tilt = atan2(sqrt(dx * dx + dy * dy), dz) * 180 / pi
+_bearing = atan2(dy, dx) * 180 / pi
+_cone = cone(0, 5, 8, segs=128, z0=0) | rot(0, _tilt, _bearing)
+part = sphere(2, segs=64, at=(0, 0, -2))
+  | add(_cone)

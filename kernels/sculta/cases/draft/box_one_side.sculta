@@ -1,0 +1,7 @@
+# The box from the origin to (20, 12, 10), its side x = 20 drafted 10 degrees inward about its
+# bottom edge (pull +z): the prism along y over the trapezoid (0, 0), (20, 0), (20 - 10 tan 10, 10),
+# (0, 10), made as the exact loft between the floor's rectangle and the top's.
+units("mm")
+d = 10 * tan(10 * pi / 180)
+part = loft([(0, [(0, 0), (20, 0), (20, 12), (0, 12)]),
+             (10, [(0, 0), (20 - d, 0), (20 - d, 12), (0, 12)])], exact=true)

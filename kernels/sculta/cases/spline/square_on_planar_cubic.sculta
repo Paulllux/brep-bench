@@ -1,0 +1,7 @@
+# A bar of square section 20 x 20 swept along the planar cubic Bezier (0, 0, 0), (16, 12, 0),
+# (18, 26, 0), (12, 34, 0), its top and bottom flat and its upright sides the curve's offsets 10
+# to either side.
+
+# Refused: Sculta's `sweep` runs the square along points sampled from the curve, and `extrude2d`
+# takes only polygons, so the upright sides, extrusions of the cubic's offset curves, would be flat
+# facets: Sculta has no spline surface (only planes, cylinders, cones, spheres and tori).

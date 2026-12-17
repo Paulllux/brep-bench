@@ -1,0 +1,7 @@
+# Five balls: radius 10 about the origin, 8 about (1, 0, 0), 6 about (1, 1, 0), 4 about
+# (1, 1, 1) and 2 about (1, 1.5, 1.5). The first less the second, joined with the third less the
+# fourth, joined with the fifth.
+units("mm")
+_outer = sphere(10, segs=64) | cut(sphere(8, segs=64, at=(1, 0, 0)))
+_middle = sphere(6, segs=64, at=(1, 1, 0)) | cut(sphere(4, segs=64, at=(1, 1, 1)))
+part = _outer | add(_middle) | add(sphere(2, segs=64, at=(1, 1.5, 1.5)))

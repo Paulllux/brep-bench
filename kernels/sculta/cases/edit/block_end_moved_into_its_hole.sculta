@@ -1,0 +1,8 @@
+# A block, the box from the origin to (40, 30, 10), drilled right through along z by a hole of
+# radius 5 about the vertical line through (30, 15); then its end face, the plane x = 40, moved 12
+# back into the block to the plane x = 28, opening the hole into a notch. Sculta's face extrude,
+# pushed inward, takes away what the face sweeps through on its way.
+units("mm")
+_block = box(40, 30, 10, at=(20, 15, 5))
+  | cut(cyl(5, 12, segs=128, at=(30, 15, 5)))
+part = _block | extrude("max_x", -12)

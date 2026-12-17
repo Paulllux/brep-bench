@@ -1,0 +1,6 @@
+# A cube of side 0.001 from the origin and a copy turned 1.2 degrees about the z axis, the line of
+# one of its edges: their common part.
+units("mm")
+s = 0.001
+part = box(s, s, s, at=(s / 2, s / 2, s / 2))
+  | intersect(box(s, s, s, at=(s / 2, s / 2, s / 2)) | rot(0, 0, 1.2))

@@ -1,0 +1,6 @@
+# A block -12 <= x <= 12, -8 <= y <= 8, 0 <= z <= 8, less the elliptic cylinder
+# x^2/36 + y^2/9 < 1 bored through along z.
+#
+# Refused: Sculta has no elliptic curve or elliptic cylinder to cut with. extrude2d() takes only
+# polygons, and a cylinder scaled unequally loses its exact surface, so the hole's wall could only
+# be flat facets.

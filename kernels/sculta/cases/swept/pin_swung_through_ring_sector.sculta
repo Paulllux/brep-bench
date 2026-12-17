@@ -1,0 +1,23 @@
+# A curved block with a slot swung through it by a pin. The block is the sector of the ring about
+# the z axis between radii 8 and 12, -1 <= z <= 1, from 0 to 60 degrees. The pin is the cylinder
+# of radius 0.5 along the x axis from x = 6 to 11, turned about the z axis from -140 to +140
+# degrees; cut from the block everything it passes through.
+#
+# Sculta has no sweep of a solid, so the pin's sweep is built by elementary geometry. Its points at
+# height z lie from 6 to sqrt(11^2 + 0.5^2 - z^2) from the z axis (the end rim's far points), and at
+# each distance their polar angles fill an interval symmetric about 0. So the turn fills, between
+# -140 and +140 degrees, the solid of revolution of that shadow: the ball of radius
+# sqrt(11^2 + 0.5^2) about the origin, cut to |z| <= 0.5, less the cylinder of radius 6. What lies
+# beyond is the pin where it starts and where it stops.
+units("mm")
+deg = pi / 180
+# the wedge between polar angles a0 and a1 (less than 180 apart), reaching past radius 12
+def _wedge(a0, a1) = extrude2d([(0, 0), (30 * cos(a0 * deg), 30 * sin(a0 * deg)), (30 * cos(a1 * deg), 30 * sin(a1 * deg))], -2, 2)
+_block = pipe(12, 8, 2, segs=128, z0=-1) | intersect(_wedge(0, 60))
+_pin = cyl(0.5, 5, segs=64, axis=x, at=(8.5, 0, 0))
+_fan = sphere(sqrt(121.25), segs=128, rings=64)
+  | intersect(box(30, 30, 1, at=(0, 0, 0)))
+  | cut(cyl(6, 2, segs=128))
+  | cut(_wedge(140, 220))
+_swept = _fan | add(_pin | rot(0, 0, -140)) | add(_pin | rot(0, 0, 140))
+part = _block | cut(_swept)

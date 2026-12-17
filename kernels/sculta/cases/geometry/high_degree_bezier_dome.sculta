@@ -1,0 +1,4 @@
+# A block on the square 0 <= x, y <= 20 under a non-rational Bezier patch of degree 15 each way.
+#
+# Refused: Sculta has no Bezier, B-spline or NURBS surface. bezier() only samples a curve into a
+# polyline, and sheet() builds a mesh of flat facets from a grid of points.

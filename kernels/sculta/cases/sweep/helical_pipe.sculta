@@ -1,0 +1,7 @@
+# A pipe of radius 1 along three turns of the helix of radius 10 about the z axis, rising 5 a turn,
+# its section square to the path and its ends flat.
+#
+# Refused: Sculta has no helical curve or helical sweep surface. Its sweep() and tube() follow a
+# polyline path, so a helix becomes a chain of straight segments and the pipe a ring of facets, and
+# its exact surfaces are only planes, cylinders, cones, spheres and tori; the pipe's side, a tube
+# about a helix, is none of these.

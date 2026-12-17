@@ -1,0 +1,7 @@
+# The pan sheet (floor to radius 5, bend a quarter torus of tube 1 about the circle of radius 5 at
+# z = 1, wall at radius 6 up to z = 8) thickened by 3 inward: its section through the axis, the
+# polygon (0, 0), (5, 0), (5, 1), (6, 1), (6, 8), (3, 8), (3, 3), (0, 3) as (rho, z) with the
+# bend's quarter disk of radius 1 about (5, 1), turned about the axis.
+units("mm")
+part = revolve([(0, 0), (5, 0), (5, 1), (6, 1), (6, 8), (3, 8), (3, 3), (0, 3)], segs=128)
+  | add(torus(5, 1, segs=96, rings=48, at=(0, 0, 1)) | intersect(pipe(6, 5, 1, segs=128, z0=0)))

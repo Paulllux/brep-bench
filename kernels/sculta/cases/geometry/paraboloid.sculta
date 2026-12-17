@@ -1,0 +1,4 @@
+# A solid paraboloid of revolution x^2 + y^2 <= 8z, filled up to z = 8.
+#
+# Refused: Sculta has no paraboloid. revolve() takes only a polyline profile, each segment becoming
+# a plane, cylinder or cone, so the parabola could only be turned as a ring of cones.

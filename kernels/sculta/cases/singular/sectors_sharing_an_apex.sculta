@@ -1,0 +1,7 @@
+# Two spherical sectors of a ball of radius 10, each the ball within 45 degrees of an axis through
+# the origin (a ball intersected with a cone of half-angle 45 degrees standing on its apex at the
+# origin): the first about +z, the second the first turned 60 degrees about y. Their common part.
+units("mm")
+r = 10
+_sector = sphere(r) | intersect(cone(0, 1.2 * r, 1.2 * r, segs=128, z0=0))
+part = _sector | intersect(_sector | rot(0, 60, 0))

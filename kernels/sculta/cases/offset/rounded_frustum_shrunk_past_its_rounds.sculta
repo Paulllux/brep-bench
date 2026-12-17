@@ -1,0 +1,11 @@
+# A cone frustum on the z axis from the disk of radius 6 at z = 0 to the disk of radius 3 at
+# z = 6, both its circular edges rounded to radius 1.5; shrunk by 2: every point at least 2 from its outside.
+#
+# Sculta has no offset of a solid. As the case shows, shrinking by more than the rounds' radius
+# leaves no round: the result is the sharp frustum shrunk, its bottom and top moved 2 in and
+# its side moved 2 in along its normal. The side, the cone with its apex at z = 12, moved in by
+# d is the same cone lowered by d/sin(a), a its half-angle (sin a = 3/sqrt(45)).
+units("mm")
+d = 2
+_drop = d * sqrt(3*3 + 6*6) / 3
+part = cone(6, 0, 12, segs=96, z0=-_drop) | intersect(cyl(7, 6 - 2*d, segs=96, z0=d))

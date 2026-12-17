@@ -1,0 +1,17 @@
+# The box from the origin to (10, 8, 6), shelled outward to a wall 1 thick, open at its top face,
+# its outside rounded: every point outside the box within 1 of its faces other than the top, up to
+# z = 6. Sculta's shell() works inward only and it has no offset, so the box grown by 1 is made
+# from its pieces: the box moved 1 out along each axis, a cylinder of radius 1 along each edge and
+# a ball of radius 1 at each corner; it is cut off at z = 6 and the box is taken out of it.
+units("mm")
+t = 1
+_grown = box(10 + 2 * t, 8, 6, at=(5, 4, 3))
+  | add(box(10, 8 + 2 * t, 6, at=(5, 4, 3)))
+  | add(box(10, 8, 6 + 2 * t, at=(5, 4, 3)))
+  | add(cyl(t, 6, segs=64, at=[(0, 0, 3), (10, 0, 3), (10, 8, 3), (0, 8, 3)]))
+  | add(cyl(t, 10, segs=64, axis=x, at=[(5, 0, 0), (5, 8, 0)]))
+  | add(cyl(t, 8, segs=64, axis=y, at=[(0, 4, 0), (10, 4, 0)]))
+  | add(sphere(t, segs=64, at=[(0, 0, 0), (10, 0, 0), (10, 8, 0), (0, 8, 0)]))
+part = _grown
+  | cut(box(14, 12, 4, at=(5, 4, 8)))
+  | cut(box(10, 8, 6, at=(5, 4, 3)))

@@ -1,0 +1,7 @@
+# The octahedron |x| + |y| + |z| <= 10, all twelve of its edges chamfered with the same distance
+# sqrt 6 on both of their faces, each corner cut flat by a square. The octahedron is the square
+# turned about the z axis in four steps: the profile from (0, -10) out to (10, 0) and up to
+# (0, 10), revolved in four segments, its corners on the axes.
+units("mm")
+_octahedron = revolve([(0, -10), (10, 0), (0, 10)], segs=4)
+part = _octahedron | bevel(all, sqrt(6))

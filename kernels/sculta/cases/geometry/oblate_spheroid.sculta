@@ -1,0 +1,5 @@
+# A solid oblate spheroid about the z axis, (x^2 + y^2)/36 + z^2/9 <= 1.
+#
+# Refused: Sculta has no ellipsoid or spheroid. A sphere scaled unequally loses its exact surface
+# and becomes flat facets, and revolve() takes only a polyline profile, so the ellipse could only
+# be turned as a ring of cones.

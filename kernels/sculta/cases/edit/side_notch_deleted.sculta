@@ -1,0 +1,10 @@
+# A half-round notch in a block's side deleted: the side closes over it. A block, the box from the
+# origin to (20, 10, 10), with a half-round notch in its side y = 0: the cylinder of radius 3
+# about the vertical line through (10, 0) is cut away, top to bottom. The notch's wall is half a
+# cylinder, its two straight edges both in the side y = 0, at x = 7 and x = 13.
+#
+# Refused: Sculta has no face deletion. It cannot take faces out of a solid and close the gap they
+# leave by running the faces round them on along their own surfaces until they meet; its only face
+# edits are extrude and inset, which push selected faces out or in and wall their boundary with
+# new flat faces. Building the edited result from scratch instead would skip the edit the case is
+# about.

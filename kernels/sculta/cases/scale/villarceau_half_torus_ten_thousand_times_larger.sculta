@@ -1,0 +1,9 @@
+# A solid torus about the z axis, its tube of radius 30000 about the circle of radius 50000, cut by
+# the bitangent plane 3x - 4z = 0: what lies on and below it, z <= 3x/4, is kept, a block beyond the
+# plane (its face on the plane, reaching past the torus) cut away. The torus is turned a quarter turn
+# about z so its seam lies in the plane x = 0 on the side y > 0.
+units("mm")
+L = 400000
+a = atan2(-3, 4) * 180 / pi
+part = torus(50000, 30000, segs=96, rings=48, rot=(0, 0, 90))
+  | cut(box(L, L, L, rot=(0, a, 0), at=(-3 / 5 * L / 2, 0, 4 / 5 * L / 2)))

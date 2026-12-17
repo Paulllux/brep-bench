@@ -1,0 +1,8 @@
+# The solid a ball of radius 2 fills as its center runs two turns along a helix of radius 1.5 and
+# lead 3 about the line through the origin along (1, 2, 2)/3, from (1, -1, 1/2) to (3, 3, 9/2):
+# everything within 2 of the helix's arc.
+#
+# Refused: Sculta has no helical sweep: it has no helix curve, no screw motion and no sweep of a
+# solid, so it cannot carry the ball along a screw. Its thread() is a faceted shaft of its own
+# trapezoidal profile, and sweep() or tube() along a sampled helix give flat facets, not the
+# helicoidal and screw-swept surfaces the tube about the helix is bounded by.

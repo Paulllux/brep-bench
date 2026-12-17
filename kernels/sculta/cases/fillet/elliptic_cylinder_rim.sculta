@@ -1,0 +1,5 @@
+# An elliptic cylinder from z = 0 to z = 8 on x^2/10^2 + y^2/6^2 = 1, its top rim rounded to
+# radius 2: a pipe whose center runs round the ellipse's inner parallel curve.
+#
+# Refused: Sculta has no elliptic cylinder (a cylinder scaled unequally is faceted) and no fillet
+# that rolls a ball along a non-circular curved edge; the pipe surface could only be facets.

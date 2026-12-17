@@ -1,0 +1,11 @@
+# A half torus's rounded outer rim deleted: the flat and the torus meet again. The half of the
+# ring torus about the z axis whose tube has radius 2 about the circle of radius 6 that lies above
+# the plane z = 0: its flat face the ring 4 ≤ r ≤ 8 at z = 0. Its outer rim, the circle of radius
+# 8 at z = 0, rounded to radius 1/2: a piece of a torus whose tube has radius 1/2 about the circle
+# of radius 6 + √2 at z = 1/2, tangent to the flat and to the half torus.
+#
+# Refused: Sculta has no face deletion. It cannot take faces out of a solid and close the gap they
+# leave by running the faces round them on along their own surfaces until they meet; its only face
+# edits are extrude and inset, which push selected faces out or in and wall their boundary with
+# new flat faces. Building the edited result from scratch instead would skip the edit the case is
+# about.

@@ -1,0 +1,8 @@
+# The box from the origin to (10, 8, 6), shelled inward to a wall 3.99 thick, open at its top
+# face, z = 6, leaving a cavity 0.02 wide. Sculta's shell() refuses a wall this close to half the
+# width, so the cavity is cut as the shell describes it: the box from (3.99, 3.99, 3.99) to
+# (6.01, 4.01, 6), run on up through the opening.
+units("mm")
+t = 3.99
+part = box(10, 8, 6, at=(5, 4, 3))
+  | cut(box(10 - 2 * t, 8 - 2 * t, 7 - t, at=(5, 4, (t + 7) / 2)))

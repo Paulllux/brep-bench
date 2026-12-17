@@ -1,0 +1,28 @@
+# A plate from z = 0 to z = 12 whose outline is six lobes, arcs of the circles of radius 8 about
+# the points 40 from the axis at 0, 60, ... 300 degrees, and six hollows, arcs of the circles of
+# radius 30 about the points D = 20 sqrt 3 + 6 sqrt 29 from the axis at 30, 90, ... degrees, each
+# tangent to the lobes beside it; both rims rounded to radius 1. The plan is the 12-gon through
+# the twelve points where lobes and hollows touch, with the lobes' disks added and the hollows'
+# disks cut away. The rounds are composed: the plan from z = 1 to 11; the plan moved in by 1
+# (lobes of radius 7, hollows of radius 31, about the same centres) from z = 0 to 12; and at z = 1
+# and z = 11 the tube of radius 1 along the moved-in outline: the whole torus about each lobe's
+# axis, and about each hollow's axis the torus kept within the hollow's angle.
+units("mm")
+r = 1
+h = 12
+D = 20 * sqrt(3) + 6 * sqrt(29)
+hx = D * cos(pi / 6)
+hy = D * sin(pi / 6)
+def tx(R=8, k=0) = 40 * cos(pi / 3 * k) + R * (D * cos(pi / 6 * (2 * k + 1)) - 40 * cos(pi / 3 * k)) / 38
+def ty(R=8, k=0) = 40 * sin(pi / 3 * k) + R * (D * sin(pi / 6 * (2 * k + 1)) - 40 * sin(pi / 3 * k)) / 38
+def ux(R=8, k=0) = 40 * cos(pi / 3 * k) + R * (D * cos(pi / 6 * (2 * k - 1)) - 40 * cos(pi / 3 * k)) / 38
+def uy(R=8, k=0) = 40 * sin(pi / 3 * k) + R * (D * sin(pi / 6 * (2 * k - 1)) - 40 * sin(pi / 3 * k)) / 38
+def plan(R=8, z0=0, z1=12) = extrude2d([(ux(R, 0), uy(R, 0)), (tx(R, 0), ty(R, 0)), (ux(R, 1), uy(R, 1)), (tx(R, 1), ty(R, 1)),
+    (ux(R, 2), uy(R, 2)), (tx(R, 2), ty(R, 2)), (ux(R, 3), uy(R, 3)), (tx(R, 3), ty(R, 3)),
+    (ux(R, 4), uy(R, 4)), (tx(R, 4), ty(R, 4)), (ux(R, 5), uy(R, 5)), (tx(R, 5), ty(R, 5))], z0, z1)
+  | add([cyl(R, z1 - z0, segs=96, at=(40 * cos(pi / 3 * k), 40 * sin(pi / 3 * k), (z0 + z1) / 2)) for k in range(6)])
+  | cut([cyl(38 - R, z1 - z0 + 2, segs=96, at=(D * cos(pi / 6 * (2 * k + 1)), D * sin(pi / 6 * (2 * k + 1)), (z0 + z1) / 2)) for k in range(6)])
+def hollow(z=1) = torus(31, r, segs=96, at=(hx, hy, z))
+  | intersect(extrude2d([(hx, hy), (hx + 2 * (tx(7, 0) - hx), hy + 2 * (ty(7, 0) - hy)), (hx + 2 * (ux(7, 1) - hx), hy + 2 * (uy(7, 1) - hy))], z - 2, z + 2))
+def rim(z=1) = union([torus(8 - r, r, segs=96, at=(40 * cos(pi / 3 * k), 40 * sin(pi / 3 * k), z)) | add(hollow(z) | rot(0, 0, 60 * k)) for k in range(6)])
+part = plan(8, r, h - r) | add(plan(8 - r, 0, h)) | add(rim(r)) | add(rim(h - r))

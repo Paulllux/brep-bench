@@ -1,0 +1,6 @@
+# The cap of the sphere of radius 10 about the origin where z >= 6, thickened by 2 away from the
+# centre: the solid between the spheres of radius 10 and 12 inside the cone with its apex at the
+# origin about the z axis whose half angle has cos = 3/5 (radius 4/3 of the height).
+units("mm")
+part = sphere(12, segs=96) | cut(sphere(10, segs=96))
+  | intersect(cone(0, 16, 12, segs=128, z0=0))

@@ -1,0 +1,15 @@
+# A block from the origin to (10, 10, 30) less the cylinder of radius 5 on the line x = 5, z = 30
+# along y, its two knife edges rounded to radius 3. The round at x = 0 is the cylinder of radius 3
+# about (3, 30 - 2 sqrt 15), touching the wall at z = 30 - 2 sqrt 15 and the groove at x = 15/4:
+# the corner between those contacts, outside that cylinder, is cut away; the round at x = 10 is
+# its mirror.
+units("mm")
+r = 3
+zc = 30 - 2 * sqrt(15)
+xt = 15 / 4
+def corner(x0=0, xc=3) = box(xt + 1, 12, 32 - zc, at=(x0, 5, zc + (32 - zc) / 2))
+  | cut(cyl(r, 14, segs=128, axis=y, at=(xc, 5, zc)))
+part = box(10, 10, 30, at=(5, 5, 15))
+  | cut(cyl(5, 12, segs=128, axis=y, at=(5, 5, 30)))
+  | cut(corner((xt - 1) / 2, r))
+  | cut(corner(10 - (xt - 1) / 2, 10 - r))

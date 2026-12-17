@@ -1,0 +1,7 @@
+# The straight bevel gear's blank with one tooth space cut by a pinion tooth turning about the
+# line through (0, 12, 0) along x while the gear turns 7/15 as fast about the z axis, the shafts
+# square and 12 apart.
+#
+# Refused: Sculta has no sweep of a solid: it cannot carry the tooth by the combined motion of two
+# turns about skew axes, and the space's flanks are envelopes of planes under that motion,
+# free-form surfaces that would have to be computed outside the kernel.

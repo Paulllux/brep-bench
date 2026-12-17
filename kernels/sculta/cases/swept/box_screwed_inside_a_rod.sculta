@@ -1,0 +1,8 @@
+# A rod, the cylinder of radius 5 about the z axis from z = 0 to z = 20, with a sealed helical
+# tunnel: everything the box 2.5 <= x <= 3.5, |y| <= 0.5, 2 <= z <= 3 passes through as it is
+# screwed two turns about the z axis, rising 4 a turn.
+#
+# Refused: Sculta has no helical sweep: it has no helix curve, no screw motion and no sweep of a
+# solid, so it cannot carry the box along a screw. Its thread() is a faceted shaft of its own
+# trapezoidal profile, and sweep() or tube() along a sampled helix give flat facets, not the
+# helicoidal and screw-swept surfaces the tunnel is bounded by.

@@ -1,0 +1,5 @@
+# A cube of side 10 about the origin and the ball about the origin of radius 5 sqrt 2, tangent to
+# its edges: their common part.
+units("mm")
+part = box(10, 10, 10)
+  | intersect(sphere(5 * sqrt(2), segs=64))

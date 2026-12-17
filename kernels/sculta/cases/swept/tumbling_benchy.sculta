@@ -1,0 +1,7 @@
+# The solid #3DBenchy fills as it rolls, pitches and yaws at three rates at once while carried
+# along a cubic Bezier curve.
+#
+# Refused: the boat rolls, pitches and yaws while it is carried along a curve, so its swept
+# solid's boundary is an envelope of its B-spline faces under a general motion, none of Sculta's
+# surfaces: Sculta's exact surfaces are only planes, cylinders, cones, spheres and tori. Sculta
+# has no sweep of a solid, and a union of sampled poses would only approximate it.

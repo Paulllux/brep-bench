@@ -1,0 +1,7 @@
+# An L bracket 10 thick (y from -5 to 5): a post from x = 0 to 20, z = 0 to 120, an arm from
+# x = 0 to 100, z = 100 to 120, and the inside corner rounded to radius 8: the square
+# 20 <= x <= 28, 92 <= z <= 100 less the disk of radius 8 about (28, 92).
+units("mm")
+part = box(20, 10, 120, at=(10, 0, 60))
+  | add(box(100, 10, 20, at=(50, 0, 110)))
+  | add(box(8, 10, 8, at=(24, 0, 96)) | cut(cyl(8, 12, segs=128, axis=y, at=(28, 0, 92))))

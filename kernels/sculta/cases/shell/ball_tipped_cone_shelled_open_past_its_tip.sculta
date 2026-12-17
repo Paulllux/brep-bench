@@ -1,0 +1,16 @@
+# A cone with its tip rounded: the cone on the z axis from its base of radius 6 at z = 0 to its
+# apex at z = 12, its tip rounded by the ball of radius 1 about (0, 0, 12 - sqrt 5), which touches
+# the side along the circle of radius 2/sqrt 5 at z = 12 - 4/sqrt 5; shelled to a wall 1.5 thick,
+# open at its base. The rounded cone is the cone below that circle, a frustum, joined to the ball.
+# Sculta's shell() offsets a curved solid's facets' vertices and opens only the top, so the cavity
+# is cut as the shell describes it: inside the side moved 1.5 inward, the cone of the same lean
+# with its apex 1.5 sqrt 5 lower, run on down through the base (the ball's face, moved 1.5
+# inward, is less than nothing and no part of it).
+units("mm")
+t = 1.5
+s5 = sqrt(5)
+zt = 12 - 4 / s5
+apex = 12 - t * s5
+part = cone(6, (12 - zt) / 2, zt, segs=64, z0=0)
+  | add(sphere(1, segs=64, at=(0, 0, 12 - s5)))
+  | cut(cone((apex + 1) / 2, 0, apex + 1, segs=64, z0=-1))

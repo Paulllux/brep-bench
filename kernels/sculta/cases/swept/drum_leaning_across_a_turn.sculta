@@ -1,0 +1,9 @@
+# A ring, radii 3 to 8 about the z axis, |z| <= 2.5, with a sealed channel cut by a drum (radius
+# 1, length 3) whose axis leans 25 degrees in the plane y = 1.2 about its middle (5, 1.2, 0),
+# turned 100 degrees about the z axis.
+#
+# Refused: Sculta has no sweep of a solid, and the channel cannot be composed from its other
+# operations: the drum's axis is skew to the turn's, so its side and its rims (circles leaning to
+# the axis) sweep surfaces of revolution whose sections are no circles or lines; Sculta's revolve
+# takes polyline profiles only and its only curved surfaces are cylinders, cones, spheres and
+# tori.

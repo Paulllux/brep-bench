@@ -1,0 +1,5 @@
+# Two solid tori about the z axis, middle circle radius 5 and tube radius 2, the first's middle
+# circle in z = -1 and the second's in z = 1: their common part.
+units("mm")
+part = torus(5, 2, segs=96, rings=48, at=(0, 0, -1))
+  | intersect(torus(5, 2, segs=96, rings=48, at=(0, 0, 1)))

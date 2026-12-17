@@ -1,0 +1,8 @@
+# A block, the box from (-6, -6, -8) to (36, 26, 0), with a groove cut into its top by a ring (a
+# torus standing upright across the curve, the circle through its tube's centers of radius 1.5,
+# its tube of radius 0.5) carried by a frame along a cubic Bezier curve.
+#
+# Refused: the groove's walls are the envelope of the torus under a frame turning as it runs along
+# a cubic curve, a surface that is none of Sculta's: Sculta's exact surfaces are only planes,
+# cylinders, cones, spheres and tori. Sculta has no sweep of a solid, and its sweep() and tube()
+# carry a 2D section along a sampled path as flat facets.

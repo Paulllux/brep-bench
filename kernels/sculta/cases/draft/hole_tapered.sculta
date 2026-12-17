@@ -1,0 +1,8 @@
+# The block from (-15, -15, 0) to (15, 15, 20) bored through along z by a hole of radius 6, its
+# wall drafted 3 degrees about the floor so that it widens upward: the block less the frustum of a
+# cone of radius 6 at z = 0 and 6 + 20 tan 3 at z = 20 (the cutter carried on 1 past each face
+# along the same cone).
+units("mm")
+t = tan(3 * pi / 180)
+part = box(30, 30, 20, at=(0, 0, 10))
+  | cut(cone(6 - t, 6 + 21 * t, 22, segs=128, z0=-1))
