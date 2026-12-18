@@ -15,26 +15,25 @@
 //! outer rim, between the hull and the band's underside, to 0.2 round the boat, rolling on onto the
 //! band's rounded rim where the underside is narrower than the ball's touch; the well's bow to 0.6;
 //! and after it the gunwale's inner rim to 0.2, one smooth crease round the well, on round the
-//! transom's side rounds and the bow's (each with the kernel's next release, the feature `next`).
+//! transom's side rounds and the bow's.
 //! The wheelhouse's walls, room, roof, doors, frames and windows are the reference's own planes,
 //! arcs and axes: the walls' corners rounded to 0.5, the roof a slab 3 thick with its corners
-//! rounded to 1.4 and its rims to 0.4, the eaves' edges with the walls to 0.75 (with `next` one
-//! crease round the house, the underside's rims rolled on onto it at the back and the front, where
+//! rounded to 1.4 and its rims to 0.4, the eaves' edges with the walls to 0.75 (one crease
+//! round the house, the underside's rims rolled on onto it at the back and the front, where
 //! the underside is narrower than their ball's touch), each doorway the prism of its jambs tangent
 //! to its arch. The wheel, the chimney (a 2° cone under its cap, the
 //! cap's rims rounded to 0.3, the lower rolled on into the cone), the cargo box (its walls leaning
-//! 5° below 13.77, its corners rounded to 1.285), the rod holder (with `next` its top's rim rounded
-//! to 0.1 and its foot to 0.2, one crease round it through the transom and the well), the drain and
-//! the hawse pipes, each with its ring 0.3 proud (a cylinder split by the hull's offset, with `next`
-//! drafted 5° into the hull), are the reference's own;
+//! 5° below 13.77, its corners rounded to 1.285), the rod holder (its top's rim rounded to 0.1 and
+//! its foot to 0.2, one crease round it through the transom and the well), the drain and
+//! the hawse pipes, each with its ring 0.3 proud (a cylinder split by the hull's offset, drafted 5°
+//! into the hull), are the reference's own;
 //! the lettering (`letters`) is the reference's own outlines, cut in the keel and the wheelhouse's
 //! back wall and through a plaque on the transom. Not built: the hawse pipes' mouths' lips sharp
-//! where the well's floor's round rolls on onto them (with `next` the pipes are cut before the
-//! rounds, as the reference's are, and each lip rounded to 0.003 for the ball to roll on), the
-//! inner rim's corner patches over the
-//! transom's sides' rounds and the bow's (the rim rolls on over them as one canal, within 0.05 of
-//! the reference's patches), and without `next` every round marked as needing it.
-use crate::sketch::{block, named, rolled, rolled_within};
+//! where the well's floor's round rolls on onto them (the pipes are cut before the rounds, as
+//! the reference's are, and each lip rounded to 0.003 for the ball to roll on), and the inner
+//! rim's corner patches over the transom's sides' rounds and the bow's (the rim rolls on over them
+//! as one canal, within 0.05 of the reference's patches).
+use crate::sketch::{block, named, rolled};
 use cad_kernel::boolean::{combined, split, Op};
 use cad_kernel::fillet::roll;
 use cad_kernel::props::volume;
@@ -148,39 +147,6 @@ type Corner = ([f64; 2], Option<[f64; 2]>);
 /// and the foredeck at 16.7°.
 const DECK: [[f64; 2]; 6] =
     [[-40., 8.5], [6., 8.5], [10.239089, 14.5], [40., 23.423498], [40., 60.], [-40., 60.]];
-/// The gunwale's band, 1.7 deep, seen from the side (x, z): its top, the sheer, an arc of radius
-/// 103.08 aft, one of 2 into the ramp, the ramp and the bow's plane; its underside, arcs of 104.78
-/// and 3 about centres near those, the ramp and the bow's plane 1.7 lower. Each corner is followed
-/// by the centre of the arc to the next where there is one.
-const SHEER: [Corner; 5] = [
-    ([-40., 12.04058], Some([-23.08122, 113.7248])),
-    ([4.16021, 14.30734], Some([3.63167, 16.23624])),
-    ([5.26512, 15.08219], None), ([9.5619, 21.16384], None), ([40., 30.29039], None)];
-const UNDER: [Corner; 5] = [
-    ([40., 28.51561], None), ([10.61192, 19.7039], None),
-    ([6.50879, 13.89634], Some([4.05862, 15.62743])),
-    ([4.85847, 12.73634], Some([-23.08122, 113.7248])),
-    ([-40., 10.31759], None)];
-/// The band's outline in plan aft of the bow (y ≤ 0, the other side its mirror image): the
-/// transom, arcs of 2.12, 320.93 and 41.01 about the centres given.
-const PLAN: [Corner; 4] = [
-    ([-29.1765, -9.12044], Some([-27.0565, -9.12044])),
-    ([-27.25923, -11.23072], Some([-57.94942, -330.68683])),
-    ([-1.00857, -14.85169], Some([6.26856, 25.51254])), ([11.2, -15.20489], None)];
-/// The bow's band, seen square to the bow's plane (s up the plane from x = 0, t = y): the
-/// starboard side's outline at the plane and 1.7 below it, from the stem aft, over uniform knots;
-/// the stem an arc between their first points through (31.723, 0).
-const BOW_TOP: [[f64; 2]; 14] = [
-    [31.2936, -1.3547], [30.852, -1.9871], [29.9265, -3.2224], [28.4192, -4.9797],
-    [26.7987, -6.6333], [25.071, -8.1745], [23.2429, -9.5952], [21.3235, -10.8899],
-    [19.3209, -12.0519], [17.2426, -13.0725], [15.099, -13.9473], [12.9005, -14.6734],
-    [11.405, -15.0556], [10.6517, -15.2213]];
-const BOW_LOW: [[f64; 2]; 14] = [
-    [31.2936, -1.3547], [30.8612, -1.9736], [29.9574, -3.1827], [28.4799, -4.9113],
-    [26.9051, -6.5302], [25.1945, -8.071], [23.3985, -9.4804], [21.5294, -10.7586],
-    [19.5945, -11.9015], [17.609, -12.9037], [15.5221, -13.787], [13.3864, -14.5259],
-    [11.9304, -14.9229], [11.1962, -15.0969]];
-const STEM: f64 = 31.723;
 /// The sheer's arc: its centre (x, z) and radius; the ramp's normal (x, z).
 const SHEER_C: [f64; 2] = [-23.0812226811, 113.72480466156];
 const SHEER_R: f64 = 103.08213815102;
@@ -195,9 +161,8 @@ fn underside() -> Vec<Corner> {
 /// (twice) and 1.
 const TRANSOM: [[f64; 2]; 6] = [[-26.7026, 9.20651], [-26.8341, 9.63482], [-26.9536, 10.0611],
                                 [-27.0673, 10.5155], [-27.0748, 10.5456], [-27.0822, 10.5757]];
-/// The bow's plane: its unit normal (x, z) and its distance from the origin.
+/// The bow's plane: its unit normal (x, z).
 const BOW_N: [f64; 2] = [-0.28720688576101716, 0.9578685738510573];
-const BOW_D: f64 = 17.52593293781024;
 /// The ring round each hawse pipe (starboard; port its mirror image), 0.3 proud of the hull: its
 /// face's net, the hull's offset there; its axis, a point of it and its radius.
 const RING_U: [f64; 10] = [0.852253988985, 0.852253988985, 0.852253988985, 0.852253988985,
@@ -242,8 +207,8 @@ const EAVES: [Corner; 8] = [
     ([17.710106, 8.45213], Some([16.310106, 8.45213])), ([16.229302, 9.849796], None),
     ([-3.969252, 8.68205], Some([-3.888448, 7.284383])), ([-5.288448, 7.284383], None)];
 /// A point of each edge of the roof's top and underside, rounded to 0.4, and of each wall's edge
-/// with the underside, rounded to 0.75 (the back, the sides, the front: with the kernel's next
-/// release the eaves are one crease round the house, rolled from the side's).
+/// with the underside, rounded to 0.75 (the back, the sides, the front: the eaves are one crease
+/// round the house, rolled from the side's).
 const ROOF_EDGES: [V; 16] = [
     [-8.9827, 3.5, 38.1119], [-8.602, 8.245, 38.1486], [-8.602, -8.245, 38.1486],
     [2.3832, 9.266, 39.2064], [2.3832, -9.266, 39.2064], [13.5306, 9.412, 40.2797],
@@ -322,11 +287,6 @@ fn outline(o: V, x: V, y: V, corners: &[Corner]) -> Profile {
               names: Vec::new() }
 }
 
-/// The prism through y = ±20 of an outline in the xz plane (`outline`'s corners).
-fn across(corners: &[Corner]) -> Result<Brep, String> {
-    Ok(prism(&outline([0.; 3], [1., 0., 0.], [0., 0., 1.], corners), -20., 20.)?)
-}
-
 /// A net of the reference's (`data`): its degrees, knots, poles flat row after row, and weights.
 fn net_of(du: usize, dv: usize, uk: &[f64], vk: &[f64], p: &[f64], w: Option<&[f64]>) -> Net {
     let n = vk.len() - dv - 1;
@@ -357,21 +317,6 @@ fn stretched(net: &Net, n: V, h: [f64; 2]) -> Net {
 /// The bilinear net from the row of poles `a` to the row `b`.
 fn bilinear(a: Vec<V>, b: Vec<V>) -> Net {
     Net::of(1, 1, vec![0., 0., 1., 1.], vec![0., 0., 1., 1.], vec![a, b], None)
-}
-
-/// Nets of one degree along `u`, each starting on the row the one before ends on, as one net: its
-/// `u` knots run on through each join, there as many as its degree, so it is the same surface.
-fn joined(nets: &[Net]) -> Net {
-    let d = nets[0].du;
-    let (mut poles, mut knots) = (nets[0].poles.clone(), nets[0].uknots[..nets[0].uknots.len() - 1].to_vec());
-    for n in &nets[1..] {
-        let shift = knots[knots.len() - 1] - n.uknots[0];
-        knots.truncate(knots.len() - d);
-        knots.extend(n.uknots[1..n.uknots.len() - 1].iter().map(|k| k + shift));
-        poles.extend(n.poles[1..].iter().cloned());
-    }
-    knots.push(knots[knots.len() - 1]);
-    Net::of(d, nets[0].dv, knots, nets[0].vknots.clone(), poles, None)
 }
 
 /// Ruled nets, each starting on the ruling the one before ends on, as one ruled net with no seam:
@@ -587,7 +532,6 @@ fn band() -> Result<Brep, String> {
     let mut half = half;
     half.insert(0, ([half[0].0[0], 0.], None));
     let (x, y, z) = ([1., 0., 0.], [0., 1., 0.], [0., 0., 1.]);
-    let port: Vec<Corner> = reversed(&half).iter().map(m).collect();
     // closed round the front by an arc of 3 tangent to both sides, past where the bow is cut
     let nose = [mid[0] + ((rm - 3.).powi(2) - mid[1] * mid[1]).sqrt(), 0.];
     let tip = toward(mid, rm, nose);
@@ -863,13 +807,10 @@ fn deck_from(floor: f64) -> Result<Brep, String> {
              -20., 20.)?)
 }
 
-/// (Needs the kernel's next release: the `next` feature.)
-///
 /// The well's solid with the edges the reference rounds rounded: to 1 the floor's and the ramp's
 /// rims along the sides, the crease between the floor and the ramp and the transom's foot, the
 /// three meeting the sides at the foot of the ramp in the ball's corner; and after them to 0.6 the
 /// transom's sides. On the solid every one is convex, taken away.
-#[cfg(feature = "next")]
 fn rounded_well(t: Brep, sides: [Brep; 2], aft: &Brep) -> Result<Brep, String> {
     let tol = tolerance(60.);
     // the hawse pipes' bores cut before the rounds, as the reference cuts them: beneath each pipe's
@@ -969,11 +910,10 @@ fn chimney() -> Result<Brep, String> {
 }
 
 /// The rod holder: a cylinder of radius 1.75 and length 8 leaning down aft along the transom, its
-/// top's rim rounded to 0.1 (with `next`).
+/// top's rim rounded to 0.1.
 fn rod_holder() -> Result<Brep, String> {
     let top = [-27.134241, 0., 12.4748358];
     let holder = cylinder(top, [0.2804565, 0., -0.9598667], 1.75, 8.)?;
-    #[cfg(feature = "next")]
     let holder = rolled(&holder, &[add(top, [0., 1.75, 0.])], 0.1)
         .map_err(|e| format!("the rod holder's rim: {e}"))?;
     Ok(holder)
@@ -996,7 +936,6 @@ pub fn build() -> Result<Brep, String> {
     let well = op(op(port.clone(), &[starboard.clone()], Op::Union)?, &[deck.clone()], Op::Common)
         .map_err(|e| format!("well kept above the deck: {e}"))?;
     let well = op(well, &[aft.clone()], Op::Cut)?;
-    #[cfg(feature = "next")]
     let well = rounded_well(well, [port, starboard], &aft)?;
     if stage("well") { return Ok(well); }
     let joined = op(hull, &[rail], Op::Union).map_err(|e| format!("hull with the band: {e}"))?;
@@ -1006,17 +945,14 @@ pub fn build() -> Result<Brep, String> {
     // the gunwale's outer rim, between the hull and the band's underside, rounded to 0.2 round
     // the whole boat in one run; where the underside is narrower than the ball's touch, the ball
     // rolls on onto the band's rounded rim
-    #[cfg(feature = "next")]
     let boat = rolled(&boat, &[[5.638, 14.839, 13.077]], 0.2).map_err(|e| format!("the gunwale's outer rim: {e}"))?;
     // the well's bow, where its walls meet at the stem, rounded to 0.6: run on down between the
     // floor's rounds, narrowing to a point there
-    #[cfg(feature = "next")]
     let boat = rolled(&boat, &[[27.67, 0., 23.16]], 0.6).map_err(|e| format!("the well's bow: {e}"))?;
     if stage("bow") { return Ok(boat); }
     // the gunwale's inner rim, where its top meets the well's walls and the transom's inside,
     // rounded to 0.2: after the bow's round and the transom's side rounds, so it runs round them,
     // one smooth crease closing round the well
-    #[cfg(feature = "next")]
     let boat = rolled(&boat, &[[-10.38, 11.48, 11.78]], 0.2).map_err(|e| format!("the gunwale's inner rim: {e}"))?;
     // the wheelhouse: its walls, their upright corners rounded to 0.5; the roof, its rims rounded
     // to 0.4; where the walls meet the roof's underside, rounded to 0.75, each round rolled along
@@ -1038,7 +974,6 @@ pub fn build() -> Result<Brep, String> {
     // the eaves: where the walls meet the roof's underside, rounded to 0.75, one crease round the
     // house; then the underside's rims to 0.4, rolled on onto the eaves' round where the underside
     // is narrower than the ball's touch (the back and the front)
-    #[cfg(feature = "next")]
     let mut parts = {
         let _ = walled;
         let roof = rolled(&slab, &ROOF_EDGES[..8], 0.4)?;
@@ -1049,18 +984,6 @@ pub fn build() -> Result<Brep, String> {
             .map_err(|e| format!("the roof's underside rim: {e}"))?;
         if stage("house") { return Ok(body); }
         vec![body]
-    };
-    #[cfg(not(feature = "next"))]
-    let mut parts = {
-        let roof = rolled(&slab, &ROOF_EDGES, 0.4)?;
-        let wide = convex(&[[nx, 0., nz, ROOF[1]], [-nx, 0., -nz, -ROOF[0]], [1., 0., 0., 20.],
-                            [-1., 0., 0., 12.], [0., 1., 0., 12.], [0., -1., 0., 12.]])?;
-        let under = named(op(walled, &[wide], Op::Union)?);
-        let mut parts = vec![house, roof];
-        for at in EAVE_EDGES {
-            parts.push(roll(&under, at, 0.75, tolerance(60.))?.piece);
-        }
-        parts
     };
     // the doors and their frames, each the prism of its outline in the plane of its side, the
     // doors no deeper than the deck
@@ -1107,10 +1030,7 @@ pub fn build() -> Result<Brep, String> {
             RING.iter().map(|r| r.iter().map(|&p| mirror(p)).collect()).collect();
         let top = net_run_on(&face, &RING_U, &RING_V, 1.5)?;
         let axis = mirror(RING_AXIS);
-        // (with `next` its side drafted 5°, narrowing into the hull as the reference's does)
-        #[cfg(not(feature = "next"))]
-        let post = cylinder(add(mirror(RING_AT), scale(axis, -1.)), axis, 2.763, 1.8)?;
-        #[cfg(feature = "next")]
+        // (its side drafted 5°, narrowing into the hull as the reference's does)
         let post = {
             let draft = 5f64.to_radians().tan();
             cad_kernel::build::cone(add(mirror(RING_AT), scale(axis, -1.)), axis, 2.763 + draft,
@@ -1123,7 +1043,6 @@ pub fn build() -> Result<Brep, String> {
     let boat = op(boat, &parts, Op::Union)?;
     // the rod holder's foot rounded to 0.2 where it stands through the transom's top and the well
     // (one crease round it, across the round at the transom's foot)
-    #[cfg(feature = "next")]
     let boat = rolled(&boat, &[[-24.606042495, 1.158122476, 8.5]], 0.2)
         .map_err(|e| format!("the rod holder's foot: {e}"))?;
     // the room, the doors, the windows, the cargo box's hold, the chimney's bore, the rod holder's
