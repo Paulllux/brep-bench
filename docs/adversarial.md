@@ -216,6 +216,12 @@ quadrature of the two tubes' lens, 153.3096352426.
   common part comes back empty, or refuses, depending on the cone's azimuth; OCCT fails some
   azimuths too. Unsettled.
 
+All five classes were then fixed in cad-kernel's own source, after 0.40.0. The board still runs
+0.40.0, so the table above stands until a release. Built from that source through this harness,
+all eleven pass or build. Its unsettled answers are 153.3096352427 for the tori's common part,
+1425.8270689313 for their union and 15.5100223496 for the cone on the torus, within 1e-9 of the
+other kernels. The same fuzzing then gave no new failure, and 28 of the old ones now pass.
+
 Also seen in the fuzzing and left as cases for later: a loop that "turns the wrong way" or "breaks
 in parameters" where a ball or a cone meets a torus, and "ill-conditioned, not built yet" where
 two surfaces are tangent along a line.
