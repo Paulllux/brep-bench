@@ -1,28 +1,28 @@
 //! #3DBenchy, the tugboat: a likeness built from numbers measured off the reference (as
 //! cad-kernel's and SolidCraft's likenesses read them), not the original's 1385 faces.
 //!
-//! The hull is the reference's own 12 × 6 bicubic side net and its mirror image, sewn with a ruled
-//! transom and flat faces at the keel and at z = 30, its stem and the transom's corners rounded 2,
-//! and kept below the gunwale's band: between the sheer and 1.7 below (each turning from the ramp
+//! The hull is a natural cubic loft through four horizontal sketches, each a pair of mirrored
+//! splines closed by a straight transom. The stem and transom corners are rounded 2. The hull
+//! is kept below the gunwale's band: between the sheer and 1.7 below (each turning from the ramp
 //! into the bow's plane by the reference's own round), within its outline in plan aft stood
 //! upright and the reference's own outline at the bow (each side's own: the reference is not
 //! quite symmetric there), round the stem, stood square to the bow's plane. The deck well is cut
-//! by the reference's own 16 × 8 nets for its walls, run on smoothly past their ends until they
-//! meet each other at the stem and the transom's inside (its own cubic) at the stern, those creases
+//! by the loft's sides offset 2 inward, meeting each other at the stem and the transom's
+//! inside (its own cubic) at the stern, those creases
 //! filleted 0.6 as the reference's are; kept above the deck, whose corners are rounded 1. The
 //! wheelhouse, its room and the door frames are half-spaces of the reference's planes; the roof a
 //! slab with its corners and rims rounded, the walls filleted into its underside; the cargo box a
 //! ruled loft; the windows, the frames, the wheel, the chimney (a 2° cone), the rod holder (its
 //! foot rounded into the floor, the transom's inside and the gunwale's top), the drain and the
 //! hawse pipes are cylinders and rounded rectangles on the reference's axes; the rings round the
-//! hawse pipes are walled by the reference's own ruled nets; the transom's name plate is its
+//! hawse pipes have measured ruled walls and faces offset 0.3 outward from the hull;
+//! the transom's name plate is its
 //! face's cubic run across. The gunwale's outer top edge, its inner top edge and its
 //! outer underside edge are each rounded 0.2 all round, and its underside 0.2 into the hull. The
-//! well's floor is rounded 1 into its walls and the transom's inside, and the walls' creases are
-//! rounded 0.6 after the floor's rounds and the gunwale's inner top round, as the reference's
-//! are: each runs on down the crease between two of the floor's rounds and up the crease between
-//! two of the top's, where the well's corners were left sharp, and dies out at both ends. The
-//! lettering engraved in the keel is its own cubics; that inside the back wall, polygons within
+//! well's floor is rounded 1 into its walls and the transom's inside. The walls' creases are
+//! rounded 0.6 after the floor's rounds but before the gunwale's inner top round, so the
+//! smaller top round follows the rounded corners. The lettering engraved in the keel is
+//! its own cubics; that inside the back wall, polygons within
 //! 0.02 of its outlines; the name plate's, the reference's own outlines. Port's outer top round
 //! where the ramp turns into the bow is springrep's, against port's final side, where the
 //! reference's was made against an earlier one and cut by the final side afterwards.
@@ -33,8 +33,8 @@ use std::f64::consts::TAU;
 
 use springrep::blend::fillet;
 use springrep::boolean::{difference, difference_all, half_space, intersection, union, union_all};
-use springrep::geom::{BSpline, Curve, NurbsSurface};
-use springrep::loft::{Section, loft};
+use springrep::geom::{BSpline, Curve, NurbsSurface, Surface};
+use springrep::loft::{EndCondition, LoftOptions, Section, loft, loft_with};
 use springrep::math::{Frame, Vec2, Vec3};
 use springrep::primitive::{block, cylinder};
 use springrep::profile::{NamedSegment, Profile, ProfileLoop, Segment};
@@ -44,94 +44,25 @@ use springrep::topo::{Brep, EdgeId, FaceId};
 
 use crate::shared::{arc_to, at, e, frame};
 
-/// The hull's side: its net's rows from the stern to the stem, each the x and y of a pole at each
-/// of the heights `Z`, over the knots `UKNOTS` × `VKNOTS`.
+/// Horizontal half-sections at z = 0, 10, 20 and 30, each a cubic spline from stern to bow.
 #[rustfmt::skip]
-const Z: [f64; 6] = [0., 3.3126, 9.8611, 19.9995, 26.6694, 30.];
-#[rustfmt::skip]
-const NET: [[f64; 12]; 12] = [
-    [-25., 6.5, -26.5778, 8.1974, -29.6968, 11.553, -30.0748, 13.1068, -30.0249, 13.7025, -30., 14.],
-    [-16.6667, 7., -18.0325, 8.9167, -20.7326, 12.7056, -19.3327, 13.9865, -19.3331, 14.2178, -19.3333, 14.3333],
-    [-6.9503, 7.583, -9.028, 9.6452, -13.1354, 13.7218, -9.056, 14.8302, -9.1013, 14.7116, -9.1239, 14.6524],
-    [1.7017, 8.1021, 1.0378, 10.5289, -0.2746, 15.3264, 4.8956, 15.9701, 4.7809, 15.3798, 4.7236, 15.0851],
-    [3.2739, 7.9057, 3.0053, 10.3968, 2.4744, 15.3214, 7.7345, 15.8089, 7.5896, 15.1603, 7.5173, 14.8365],
-    [6.123, 7.1416, 6.7751, 9.5913, 8.064, 14.4341, 13.3223, 14.6503, 13.1236, 13.964, 13.0245, 13.6213],
-    [7.4037, 6.5734, 8.5783, 8.9173, 10.9001, 13.5508, 16.0694, 13.6522, 15.8475, 12.9868, 15.7367, 12.6545],
-    [9.7103, 5.1657, 11.9032, 7.0927, 16.238, 10.902, 21.1789, 10.875, 20.9598, 10.3203, 20.8505, 10.0433],
-    [10.7385, 4.3248, 13.4249, 5.9417, 18.7355, 9.138, 23.5392, 9.0965, 23.3467, 8.6314, 23.2506, 8.3992],
-    [12.5589, 2.3759, 16.0795, 3.2432, 23.0391, 4.9578, 27.6261, 4.9346, 27.5696, 4.6859, 27.5415, 4.5618],
-    [13.3526, 1.2664, 17.2123, 1.6959, 24.8424, 2.5449, 29.3513, 2.5527, 29.4046, 2.4304, 29.4311, 2.3694],
-    [14., 0., 18.1032, 0., 26.2144, 0., 30.684, 0., 30.8948, 0., 31., 0.],
+const PLANS: [[[f64; 2]; 12]; 4] = [
+    [[-25.0, 6.5], [-16.6667, 7.0], [-6.9503, 7.583], [1.7017, 8.1021], [3.2739, 7.9057], [6.123, 7.1416],
+     [7.4037, 6.5734], [9.7103, 5.1657], [10.7385, 4.3248], [12.5589, 2.3759], [13.3526, 1.2664], [14.0, 0.0]],
+    [[-29.0, 11.0], [-19.8333, 12.0], [-11.4332, 12.9164], [0.9321, 14.2653], [3.5057, 14.2025], [8.6506, 13.2887],
+     [11.2193, 12.4368], [16.0265, 9.9672], [18.2622, 8.3504], [22.126, 4.5352], [23.7522, 2.3389], [25.0, 0.0]],
+    [[-30.0, 13.0], [-19.5636, 13.8333], [-9.7399, 14.6177], [4.0145, 15.716], [6.831, 15.566], [12.4056, 14.4426],
+     [15.1616, 13.4687], [20.3095, 10.7404], [22.699, 8.9868], [26.8558, 4.8761], [28.6214, 2.5208], [30.0, 0.0]],
+    [[-30.0, 14.0], [-19.3333, 14.3333], [-9.1239, 14.6524], [4.7236, 15.0851], [7.5173, 14.8365], [13.0245, 13.6213],
+     [15.7367, 12.6545], [20.8505, 10.0433], [23.2506, 8.3992], [27.5415, 4.5618], [29.4311, 2.3694], [31.0, 0.0]],
 ];
 #[rustfmt::skip]
 const UKNOTS: [f64; 16] = [
     0., 0., 0., 0., 0.50521, 0.50521, 0.62891, 0.62891, 0.7526, 0.7526, 0.8763, 0.8763, 1., 1., 1., 1.,
 ];
-#[rustfmt::skip]
-const VKNOTS: [f64; 10] = [0., 0., 0., 0., 0.33886, 0.66986, 1., 1., 1., 1.];
+/// The four plans' stations along the loft.
+const STATIONS: [f64; 4] = [0., 0.33885526461, 0.669860758304, 1.];
 
-/// The deck well's starboard wall (y ≤ 0), its net from the stern to the stem, each row bottom
-/// to top; the port wall its mirror image.
-#[rustfmt::skip]
-const WELL_U: [f64; 20] = [0.040602827599, 0.040602827599, 0.040602827599, 0.040602827599,
-    0.505209458052, 0.505209458052, 0.51294056027, 0.520671662488, 0.536133866924, 0.567058275796,
-    0.628907093539, 0.628907093539, 0.752604729026, 0.752604729026, 0.876302364513, 0.876302364513,
-    0.977861293688, 0.977861293688, 0.977861293688, 0.977861293688];
-#[rustfmt::skip]
-const WELL_V: [f64; 12] = [0.274351841444, 0.274351841444, 0.274351841444, 0.274351841444,
-    0.33885526461, 0.33885526461, 0.669860758304, 0.669860758304, 0.886231330491, 0.886231330491,
-    0.886231330491, 0.886231330491];
-#[rustfmt::skip]
-const WELL_NET: [[[f64; 3]; 8]; 16] = [
-    [[-26.1005, -8.708, 8.8668], [-26.2907, -8.9481, 9.4708], [-26.4586, -9.1683, 10.0713],
-     [-27.3202, -10.3764, 13.7249], [-27.3277, -10.8529, 16.9162], [-27.3422, -11.4578, 22.3793],
-     [-27.3501, -11.648, 24.5428], [-27.3591, -11.8217, 26.7159]],
-    [[-17.9387, -9.5864, 8.9013], [-18.0812, -9.8421, 9.4978], [-18.1935, -10.0736, 10.0905],
-     [-18.6571, -11.3215, 13.6781], [-18.0871, -11.7257, 16.8362], [-17.6418, -12.1287, 22.2911],
-     [-17.5969, -12.2208, 24.4491], [-17.5975, -12.2889, 26.6198]],
-    [[-10.1108, -10.4257, 8.9398], [-10.2692, -10.6917, 9.5297], [-10.378, -10.93, 10.1134],
-     [-10.6725, -12.2004, 13.633], [-9.3309, -12.5592, 16.754], [-8.2663, -12.783, 22.204],
-     [-8.1463, -12.7819, 24.3574], [-8.1302, -12.7488, 26.525]],
-    [[-1.2543, -11.3869, 8.9648], [-1.2607, -11.6765, 9.5483], [-1.229, -11.9319, 10.126],
-     [-0.7494, -13.2695, 13.587], [0.8645, -13.5292, 16.6712], [2.1316, -13.5144, 22.1088],
-     [2.2679, -13.4074, 24.2567], [2.2789, -13.2616, 26.4222]],
-    [[-0.9902, -11.4136, 8.9664], [-0.9917, -11.7042, 9.5505], [-0.9558, -11.9606, 10.1288],
-     [-0.4524, -13.3015, 13.5961], [1.1701, -13.5552, 16.6806], [2.444, -13.5336, 22.1092],
-     [2.5815, -13.4234, 24.2549], [2.5931, -13.2745, 26.4192]],
-    [[-0.4437, -11.4591, 8.9694], [-0.4351, -11.7515, 9.5544], [-0.3899, -12.0095, 10.1335],
-     [0.1633, -13.3556, 13.6085], [1.8016, -13.5984, 16.6927], [3.0878, -13.5624, 22.1083],
-     [3.2269, -13.4459, 24.2507], [3.239, -13.2907, 26.4134]],
-    [[0.513, -11.5135, 8.9755], [0.5404, -11.8089, 9.5622], [0.6023, -12.0695, 10.1429],
-     [1.2454, -13.4235, 13.6333], [2.908, -13.6449, 16.7173], [4.2126, -13.5835, 22.1081],
-     [4.3543, -13.4567, 24.2445], [4.367, -13.2914, 26.4041]],
-    [[2.4591, -11.5234, 8.9904], [2.5274, -11.8231, 9.5801], [2.6258, -12.0872, 10.1638],
-     [3.4607, -13.4487, 13.6815], [5.1589, -13.6234, 16.7642], [6.489, -13.5107, 22.1095],
-     [6.6333, -13.3656, 24.235], [6.6455, -13.1828, 26.3889]],
-    [[4.1511, -11.3542, 9.0082], [4.2593, -11.6541, 9.6002], [4.3929, -11.9178, 10.1863],
-     [5.4083, -13.2687, 13.7259], [7.1163, -13.399, 16.8074], [8.4516, -13.245, 22.1156],
-     [8.5953, -13.089, 24.2323], [8.6055, -12.8965, 26.3818]],
-    [[7.5264, -10.7638, 9.0488], [7.7186, -11.0565, 9.6453], [7.9258, -11.3127, 10.2362],
-     [9.3146, -12.6108, 13.8176], [11.019, -12.6568, 16.8965], [12.3483, -12.4321, 22.1345],
-     [12.4893, -12.2615, 24.2351], [12.4957, -12.0577, 26.3763]],
-    [[9.7711, -10.0294, 9.0825], [10.0256, -10.3068, 9.6812], [10.2868, -10.5488, 10.2747],
-     [11.9442, -11.7668, 13.8763], [13.6132, -11.7654, 16.954], [14.9138, -11.5108, 22.1552],
-     [15.0506, -11.3406, 24.2469], [15.054, -11.1398, 26.3839]],
-    [[13.97, -7.912, 9.1615], [14.3437, -8.1358, 9.764], [14.7076, -8.3296, 10.3615],
-     [16.8714, -9.2931, 13.9958], [18.4502, -9.233, 17.0695], [19.6952, -8.9669, 22.215],
-     [19.8336, -8.8145, 24.2931], [19.8444, -8.6386, 26.423]],
-    [[15.9338, -6.5214, 9.2041], [16.3648, -6.7063, 9.8076], [16.7779, -6.8657, 10.4066],
-     [19.1823, -7.6525, 14.0488], [20.7053, -7.5839, 17.1212], [21.9211, -7.3385, 22.2527],
-     [22.0645, -7.2044, 24.3263], [22.085, -7.0505, 26.4542]],
-    [[19.0401, -3.5288, 9.2855], [19.5584, -3.63, 9.8906], [20.0462, -3.7157, 10.4912],
-     [22.8122, -4.1263, 14.1418], [24.2511, -4.0608, 17.2077], [25.4556, -3.8799, 22.3339],
-     [25.6264, -3.7868, 24.4046], [25.6859, -3.682, 26.531]],
-    [[20.2715, -2.0021, 9.3209], [20.8231, -2.0604, 9.9262], [21.3393, -2.1085, 10.5273],
-     [24.2422, -2.3281, 14.1777], [25.6494, -2.2725, 17.2407], [26.8632, -2.1324, 22.3743],
-     [27.0529, -2.0615, 24.4458], [27.1375, -1.9822, 26.5727]],
-    [[21.2921, -0.368, 9.3555], [21.8695, -0.3828, 9.961], [22.4078, -0.3928, 10.5622],
-     [25.4149, -0.4185, 14.2111], [26.7995, -0.3684, 17.2691], [28.0432, -0.2659, 22.4169],
-     [28.2598, -0.2166, 24.4915], [28.3785, -0.1627, 26.6201]],
-];
 /// The transom's inside, aft in the deck well: a cubic in (x, z) run straight across, its poles
 /// from the bottom up over the knots `TRANSOM_V`.
 #[rustfmt::skip]
@@ -461,31 +392,8 @@ const PLATE_CORNERS: [([[f64; 3]; 4], [f64; 3]); 4] = [
       [-28.512857, 6.774108, 7.971042], [-28.512857, 6.500000, 7.971042]], [0.947922, 0., 0.318501]),
 ];
 
-/// The ring round the starboard hawse pipe, as the reference has it (the port one its mirror image):
-/// its face, 0.3 proud of the hull (the hull's offset there), a bicubic net, rows along u, over the
-/// knots `RING_U` × `RING_V`; its wall, ruled from its rim on that face toward the hull, a closed
-/// cubic in two pieces over `RIM_KNOTS`, the rim's poles (`RING_RIM`) and each ruling's other end
-/// 0.3 along it (`RING_WALL`), the rulings turning round the ring; and a direction the face is
-/// stood down along to the hull, the mean of the rulings.
-#[rustfmt::skip]
-const RING_FACE: [[f64; 3]; 36] = [
-    [23.154638, -8.366083, 17.852820], [23.380434, -8.358367, 18.556506], [23.572178, -8.340718, 19.260276],
-    [23.979574, -8.282989, 21.101323], [24.136632, -8.235704, 22.236498], [24.231061, -8.180924, 23.368883],
-    [23.586474, -7.983835, 17.851444], [23.811965, -7.976485, 18.555152], [24.003205, -7.959670, 19.258949],
-    [24.409977, -7.904699, 21.100061], [24.567341, -7.859691, 22.235279], [24.662538, -7.807560, 23.367699],
-    [24.007116, -7.589179, 17.850072], [24.232373, -7.582258, 18.553799], [24.423199, -7.566354, 19.257614],
-    [24.829612, -7.514350, 21.098772], [24.987478, -7.471753, 22.234021], [25.083653, -7.422409, 23.366469],
-    [25.384285, -6.218968, 17.845453], [25.609054, -6.213670, 18.549225], [25.798859, -6.201063, 19.253085],
-    [26.205130, -6.159655, 21.094329], [26.365427, -6.125571, 22.229650], [26.465705, -6.086018, 23.362163],
-    [26.283719, -5.189989, 17.842340], [26.508670, -5.186093, 18.546109], [26.698403, -5.176139, 19.249953],
-    [27.106407, -5.143091, 21.091114], [27.269687, -5.115594, 22.226411], [27.374211, -5.083550, 23.358913],
-    [27.106572, -4.110001, 17.839356], [27.332267, -4.107456, 18.543095], [27.522624, -4.100153, 19.246888],
-    [27.934318, -4.075540, 21.087842], [28.101941, -4.054759, 22.223047], [28.212159, -4.030406, 23.355485],
-];
-#[rustfmt::skip]
-const RING_U: [f64; 10] = [0.852253988985, 0.852253988985, 0.852253988985, 0.852253988985, 0.876302364513, 0.876302364513, 0.933336903132, 0.933336903132, 0.933336903132, 0.933336903132];
-#[rustfmt::skip]
-const RING_V: [f64; 10] = [0.601085378045, 0.601085378045, 0.601085378045, 0.601085378045, 0.669860758304, 0.669860758304, 0.781157913084, 0.781157913084, 0.781157913084, 0.781157913084];
+/// The starboard ring's ruled wall: its two cubic rim segments and the points
+/// 0.3 along their rulings toward the hull. The port ring is its mirror image.
 #[rustfmt::skip]
 const RING_RIM: ([[f64; 3]; 8], [[f64; 3]; 12]) = ([
     [27.750079925, -4.168398946, 20.608567664], [27.676019810, -4.092806161, 19.881492786],
@@ -931,178 +839,66 @@ fn bow_outline() -> Result<Vec<NamedSegment>, String> {
     ])
 }
 
-/// The hull below z = 30: the side's net and its mirror image, sewn with a ruled transom between
-/// their sternmost rows and the flat faces their rims bound at the keel and at z = 30.
-fn hull() -> Result<Brep, String> {
-    let side = |s: f64| -> Result<NurbsSurface, String> {
-        let ctrl = NET
-            .iter()
-            .flat_map(|row| (0..6).map(move |j| Vec3::new(row[2 * j], s * row[2 * j + 1], Z[j])));
-        NurbsSurface::new(
-            (3, 3),
-            (UKNOTS.to_vec(), VKNOTS.to_vec()),
-            (12, 6),
-            ctrl.collect(),
-            None,
-        )
-        .map_err(e)
-    };
-    let (port, starboard) = (side(1.)?, side(-1.)?);
-    let stern_row =
-        |s: f64| (0..6).map(move |j| Vec3::new(NET[0][2 * j], s * NET[0][2 * j + 1], Z[j]));
-    let transom = NurbsSurface::new(
-        (1, 3),
-        (vec![0., 0., 1., 1.], VKNOTS.to_vec()),
-        (2, 6),
-        stern_row(1.).chain(stern_row(-1.)).collect(),
-        None,
-    )
-    .map_err(e)?;
-    let mut pieces = vec![
-        Piece::whole(port.clone(), "port").map_err(e)?,
-        Piece::whole(starboard.clone(), "starboard").map_err(e)?,
-        Piece::whole(transom, "transom").map_err(e)?,
-    ];
-    for (v, j, name) in [(0., 0, "keel"), (1., 5, "top")] {
-        let rim = |s: &NurbsSurface| Curve::Nurbs(Box::new(s.iso_curve(false, v)));
-        let aft = |s: f64| Vec3::new(NET[0][2 * j], s * NET[0][2 * j + 1], Z[j]);
-        pieces.push(
-            Piece::planar(
-                vec![vec![
-                    Span::new(rim(&port), 0., 1.),
-                    Span::new(rim(&starboard), 1., 0.),
-                    Span::line(aft(-1.), aft(1.)).map_err(e)?,
-                ]],
-                name,
-            )
-            .map_err(e)?,
-        );
+/// The plans are equally spaced in height, but not in the loft's parameter.
+fn lofted() -> Result<Brep, String> {
+    let mut sections = Vec::new();
+    for (i, plan) in PLANS.iter().enumerate() {
+        let [x, y] = plan[0];
+        let outline = vec![
+            cubic(plan, &UKNOTS, true, false, "starboard")?,
+            cubic(plan, &UKNOTS, false, true, "port")?,
+            NamedSegment::line(v2([x, y]), v2([x, -y]), "transom"),
+        ];
+        let plane = at([0., 0., 10. * i as f64]);
+        sections.push(Section::new(Profile::outline(outline), plane));
     }
-    let hull = sew(&pieces, 0., "hull").map_err(e)?;
+    let options = LoftOptions::default()
+        .start(EndCondition::Natural)
+        .end(EndCondition::Natural)
+        .parameters(STATIONS.to_vec());
+    loft_with(&sections, None, false, &options, "hull").map_err(e)
+}
+
+fn hull(raw: &Brep) -> Result<Brep, String> {
     let corners = [
         ("hull.transom", "hull.port"),
         ("hull.transom", "hull.starboard"),
         ("hull.port", "hull.starboard"),
     ];
-    fillet(&hull, &corners, 2., "round").map_err(e)
+    fillet(raw, &corners, 2., "round").map_err(e)
 }
 
-/// How far past a net's edge the pole beside that edge goes when the net is run on straight, in
-/// the net's own steps there (pole to pole), and how many of that step's widths in the parameter
-/// the run is wide: at the foot and at the head.
-const RUN: [f64; 2] = [2., 0.5];
-
-/// A row of poles run on straight, along its own slope, from its first pole down to z = `low` and
-/// from its last up to z = `high`: three poles more each way over a knot of multiplicity 3, so the
-/// row itself is unchanged. The pole beside the row's own goes `RUN` of the row's own steps past
-/// it, and the run is as many of that step's widths wide in the parameter (see `run_on_knots`):
-/// the derivative along the row is then the same on both sides of that knot. Were each row's pole
-/// put by that row's own length instead, the derivatives would agree in direction row by row and
-/// differ in length from row to row, and a net of such rows would crease along the knot between
-/// its rows, where a rolling ball's contact has two places to rest.
-fn run_on(row: &[Vec3], low: f64, high: f64) -> Result<Vec<Vec3>, String> {
-    let n = row.len();
-    let run = |a: Vec3, b: Vec3, z: f64| a + (a - b) * ((z - a.z) / (a.z - b.z));
-    let (foot, head) = (run(row[0], row[1], low), run(row[n - 1], row[n - 2], high));
-    let near = (
-        row[0] + (row[0] - row[1]) * RUN[0],
-        row[n - 1] + (row[n - 1] - row[n - 2]) * RUN[1],
-    );
-    // each pole beside the row's own falls short of its run's end
-    if (near.0 - row[0]).norm() >= (foot - row[0]).norm()
-        || (near.1 - row[n - 1]).norm() >= (head - row[n - 1]).norm()
-    {
-        return Err("a run too short for its pole beside the net".into());
-    }
-    let mut out = vec![foot, (foot + near.0) * 0.5, near.0];
-    out.extend(row);
-    out.extend([near.1, (near.1 + head) * 0.5, head]);
-    Ok(out)
-}
-
-/// The knots of a clamped cubic's row run on by `run_on`: its own, with each end's knot kept 3
-/// times (inside now) and the run's own end 4 times, `RUN` of the end span's widths past it.
-fn run_on_knots(knots: &[f64]) -> Vec<f64> {
-    let n = knots.len();
-    let (first, last) = (knots[4] - knots[0], knots[n - 1] - knots[n - 5]);
-    let mut out = vec![knots[0] - RUN[0] * first; 4];
-    out.extend(&knots[1..n - 1]);
-    out.extend([knots[n - 1] + RUN[1] * last; 4]);
-    out
-}
-
-/// The deck well: inside each wall (the reference's net, run on straight, along its slope, down to
-/// z = 7 and up to 29 (see `run_on`), and forward past the stem and aft past the transom: three
-/// poles more each way over a knot of multiplicity 3, so the walls are unchanged, and each run as
-/// wide in the parameter as its poles are spaced, so the walls are smooth across those knots), forward of the transom's inside (its
-/// cubic, run on straight down and up, run across) and below z = 28.5; the creases where the walls
-/// meet at the stem and the transom's inside at its corners rounded 0.6 as the reference's are.
-/// Kept above the deck.
-fn well() -> Result<Brep, String> {
-    let (low, high) = (7., 29.);
-    // each column run on along its ends' direction, `back` and `on` times the end span (its poles a
-    // third of that apart, the run a third of as many end spans wide in the parameter)
-    let reach = |row: &[Vec3], a: Vec3, b: Vec3, back: f64, on: f64| -> Vec<Vec3> {
-        let (foot, head) = (row[0] + (row[0] - row[1]) * back, a + (a - b) * on);
-        let mut out: Vec<Vec3> = (0..3)
-            .map(|k| foot + (row[0] - foot) * (k as f64 / 3.))
-            .collect();
-        out.extend(row);
-        out.extend((1..4).map(|k| a + (head - a) * (k as f64 / 3.)));
-        out
+fn offset_side(side: &Brep, distance: f64) -> Result<NurbsSurface, String> {
+    let moved = springrep::sheet::offset(side, distance, "offset").map_err(e)?;
+    let id = moved.face_ids().next().ok_or("empty hull offset")?;
+    let Surface::Nurbs(net) = &moved.face(id).surface else {
+        return Err("expected a spline hull offset".into());
     };
-    let ext = |k: &[f64], lo: f64, hi: f64| {
-        let n = k.len();
-        let mut out = vec![lo; 4];
-        out.extend(&k[1..n - 1]);
-        out.extend([hi; 4]);
-        out
-    };
-    let vknots = run_on_knots(&WELL_V);
-    let wall = |s: f64, aft: f64, fore: f64| -> Result<Brep, String> {
-        // each row bottom to top, run on down and up
-        let rows: Vec<Vec<Vec3>> = WELL_NET
-            .iter()
-            .map(|row| {
-                let row: Vec<Vec3> = row
-                    .iter()
-                    .map(|&[x, y, z]| Vec3::new(x, s * y, z))
-                    .collect();
-                run_on(&row, low, high)
-            })
-            .collect::<Result<_, String>>()?;
-        // then each column (along u) run on aft and forward
-        let (nu, nv) = (rows.len(), rows[0].len());
-        let columns: Vec<Vec<Vec3>> = (0..nv)
-            .map(|j| {
-                let col: Vec<Vec3> = rows.iter().map(|r| r[j]).collect();
-                reach(&col, col[nu - 1], col[nu - 2], aft, fore)
-            })
-            .collect();
-        // the poles beside the net's own lie a third of the reach past its edge: the run is as
-        // many of the end span's widths wide in the parameter, so the wall is smooth across it
-        let n = WELL_U.len();
-        let uknots = ext(
-            &WELL_U,
-            WELL_U[0] - aft / 3. * (WELL_U[4] - WELL_U[0]),
-            WELL_U[n - 1] + fore / 3. * (WELL_U[n - 1] - WELL_U[n - 5]),
-        );
-        let mu = columns[0].len();
-        let ctrl = (0..mu)
-            .flat_map(|i| columns.iter().map(move |c| c[i]))
-            .collect();
-        let net =
-            NurbsSurface::new((3, 3), (uknots, vknots.clone()), (mu, nv), ctrl, None).map_err(e)?;
-        // the wall's inside is toward y = 0: the solid from it across to y = 20 s
-        let t = Vec3::new(0., s, 0.);
+    Ok((**net).clone())
+}
+
+fn reflected(net: &NurbsSurface, sign: f64) -> Result<NurbsSurface, String> {
+    let poles = net
+        .control_points()
+        .iter()
+        .map(|p| Vec3::new(p.x, sign * p.y, p.z))
+        .collect();
+    net.with_control_points(poles).map_err(e)
+}
+
+/// Cut the deck well between the inward offsets and above the deck.
+fn well(side: &Brep) -> Result<Brep, String> {
+    let offset = offset_side(side, -2.)?;
+    let wall = |s: f64| {
+        let net = reflected(&offset, s)?;
         under_net(
             &net,
-            t,
-            Vec3::new(0., 20. * s, 0.),
+            ((0., 1.), (0.2, 0.98)),
+            Vec3::Y * s,
+            Vec3::Y * (20. * s),
             if s < 0. { "port" } else { "starboard" },
         )
     };
-    // (the walls' net is the starboard one, y ≤ 0: its mirror image the port wall)
     // forward of the transom's inside: its cubic, run on straight down to z = 6.5 and up to 29.5
     let run2 = |a: [f64; 2], b: [f64; 2], z: f64| {
         Vec2::new(a[0] + (a[0] - b[0]) * ((z - a[1]) / (a[1] - b[1])), z)
@@ -1121,34 +917,23 @@ fn well() -> Result<Brep, String> {
         NamedSegment::line(Vec2::new(40., 6.5), Vec2::new(foot.x, foot.y), "side"),
         NamedSegment::line(Vec2::new(foot.x, foot.y), v2(TRANSOM[0]), "transom"),
     ];
-    // (the walls' net is the starboard one, y ≤ 0: its mirror image the port wall; the two are run
-    // on by different lengths past their ends, and the port wall is cut last, so that no face of
-    // the one lies on a face of the other)
-    let cavity = intersection(&wall(1., 0.75, 1.5)?, &across(inside, 20.)?).map_err(e)?;
+    let cavity = intersection(&wall(1.)?, &across(inside, 20.)?).map_err(e)?;
     let cavity = intersection(
         &cavity,
         &block(&at([-40., -20., 7.5]), Vec3::new(80., 40., 21.), "below").map_err(e)?,
     )
     .map_err(e)?;
-    let cavity = intersection(&cavity, &wall(-1., 0.85, 1.7)?).map_err(e)?;
-    // the deck's floor rounded 1 into the ramp and the ramp 1 into the bow's floor, before the well
-    // is cut (springrep's fillet refuses the edges once they end on the walls' nets): the edges
-    // where they meet run across through the deck's corners between them
-    let deck = across(outline(&DECK), 20.)?;
-    let floor: Vec<_> = deck
-        .edge_ids()
-        .filter(|&k| {
-            let edge = deck.edge(k);
-            DECK[1..3].iter().any(|&([x, z], _)| {
-                [edge.start, edge.end].iter().all(|&v| {
-                    let p = deck.vertex(v).point;
-                    (p.x - x).abs() < 1e-9 && (p.z - z).abs() < 1e-9
-                })
-            })
-        })
-        .collect();
-    let deck = springrep::blend::fillet_edges(&deck, &floor, 1., "round").map_err(e)?;
-    let mut cavity = intersection(&cavity, &deck).map_err(e)?;
+    let cavity = intersection(&cavity, &wall(-1.)?).map_err(e)?;
+    // Trim the deck to the well, then round both ends of the ramp into the flats.
+    // Each round ends on the two spline walls.
+    let cavity = intersection(&cavity, &across(outline(&DECK), 20.)?).map_err(e)?;
+    let floor = edges_where(&cavity, |sides| {
+        sides.iter().all(|s| s.is("across", Some("side")))
+    });
+    if floor.len() != 2 {
+        return Err(format!("expected two deck creases, found {}", floor.len()));
+    }
+    let mut cavity = springrep::blend::fillet_edges(&cavity, &floor, 1., "round").map_err(e)?;
     // the hawse pipes' bores cut before the floor is rounded, as the reference's are: where a bore
     // takes the wall away, the reference's round rides the bore's rim (springrep's rolls as if the
     // wall ran on, and the bore trims it)
@@ -1160,22 +945,18 @@ fn well() -> Result<Brep, String> {
     // as it, and at each corner the two rounds run on into each other's walls, meeting in a crease
     let rim = floor_rim(&cavity);
     let well = springrep::blend::fillet_edges(&cavity, &rim, 1., "floor").map_err(e)?;
-    // (the corners' creases are rounded in the boat, once the gunwale's inner top is)
+    // The corners' creases are rounded in the boat once this well is cut.
     Ok(well)
 }
 
-/// The well's corner creases in the boat, once its floor and the gunwale's inner top are rounded:
-/// where two of its walls, the transom's inside, the floor's rounds and the top's meet at an
-/// angle (the walls' corners, and the creases the floor's rounds and the top's make with each
-/// other and with the walls at each corner), not where a round meets its own wall or its own
-/// next piece tangentially.
+/// The corners between the well's walls and the transom, including their continuations
+/// between the floor rounds. Skip tangential joins between a round and its wall.
 fn corner_creases(b: &Brep) -> Vec<EdgeId> {
     let side = |s: &Side| {
         s.is("starboard", Some("face"))
             || s.is("port", Some("face"))
             || s.is("across", Some("transom"))
             || s.is("floor", None)
-            || s.is("inner", None)
     };
     edges_where(b, |[p, q]| side(&p) && side(&q) && p.normal().cross(q.normal()).norm() > 1e-3)
 }
@@ -1446,13 +1227,19 @@ fn chimney() -> Result<Brep, String> {
     .map_err(e)
 }
 
-/// The solid under a bicubic net `face`, down along `t` to the plane square to it through `base`:
-/// the net, a wall ruled along `t` from each of its edges, and the flat face they bound there.
-fn under_net(face: &NurbsSurface, t: Vec3, base: Vec3, feature: &str) -> Result<Brep, String> {
-    let ((u0, u1), (v0, v1)) = face.domain();
-    let mut pieces = vec![Piece::whole(face.clone(), "face").map_err(e)?];
+/// The offset between four isoparametric curves, closed down along `t`
+/// to the plane normal to it through `base`.
+fn under_net(
+    face: &NurbsSurface,
+    ((u0, u1), (v0, v1)): ((f64, f64), (f64, f64)),
+    t: Vec3,
+    base: Vec3,
+    feature: &str,
+) -> Result<Brep, String> {
+    let mut pieces = Vec::new();
+    let mut rim = Vec::new();
     let mut floor = Vec::new();
-    // round the net's edges as Piece::whole goes round them
+    let down = |p: Vec3| p + t * (base - p).dot(t);
     for (along_v, at, from, to) in [
         (false, v0, u0, u1),
         (true, u1, v0, v1),
@@ -1460,20 +1247,42 @@ fn under_net(face: &NurbsSurface, t: Vec3, base: Vec3, feature: &str) -> Result<
         (true, u0, v1, v0),
     ] {
         let edge = face.iso_curve(along_v, at);
+        let (a, b) = (edge.eval(from), edge.eval(to));
         let poles = edge.control_points();
-        let down: Vec<Vec3> = poles.iter().map(|&p| p + t * (base - p).dot(t)).collect();
-        let knots = edge.knots().to_vec();
-        let n = poles.len();
-        let ctrl = poles.iter().chain(&down).copied().collect();
-        let wall = NurbsSurface::new((1, 3), (vec![0., 0., 1., 1.], knots), (2, n), ctrl, None)
-            .map_err(e)?;
-        pieces.push(Piece::whole(wall.clone(), "wall").map_err(e)?);
-        floor.push(Span::new(
-            Curve::Nurbs(Box::new(wall.iso_curve(true, 1.))),
-            from,
-            to,
+        let ctrl = poles
+            .iter()
+            .copied()
+            .chain(poles.iter().copied().map(down))
+            .collect();
+        let wall = NurbsSurface::new(
+            (1, edge.degree()),
+            (vec![0., 0., 1., 1.], edge.knots().to_vec()),
+            (2, poles.len()),
+            ctrl,
+            None,
+        )
+        .map_err(e)?;
+        let low = Curve::Nurbs(Box::new(wall.iso_curve(true, 1.)));
+        let high = Curve::Nurbs(Box::new(edge));
+        let sides = vec![
+            Span::new(high.clone(), from, to),
+            Span::line(b, down(b)).map_err(e)?,
+            Span::new(low.clone(), to, from),
+            Span::line(down(a), a).map_err(e)?,
+        ];
+        pieces.push(Piece::bounded(
+            Surface::Nurbs(Box::new(wall)),
+            vec![sides],
+            "wall",
         ));
+        rim.push(Span::new(high, from, to));
+        floor.push(Span::new(low, from, to));
     }
+    pieces.push(Piece::bounded(
+        Surface::Nurbs(Box::new(face.clone())),
+        vec![rim],
+        "face",
+    ));
     pieces.push(Piece::planar(vec![floor], "floor").map_err(e)?);
     sew(&pieces, 0., feature).map_err(e)
 }
@@ -1481,22 +1290,16 @@ fn under_net(face: &NurbsSurface, t: Vec3, base: Vec3, feature: &str) -> Result<
 /// The rings round the hawse pipes: each within its wall, every ruling run on along itself out
 /// past the ring's face and in past the hull, the tube closed at each end by a cone of the end's
 /// poles to their centre; and under the ring's face, stood down along the mean ruling.
-fn hawse_rings() -> Result<Vec<Brep>, String> {
+fn hawse_rings(side: &Brep) -> Result<Vec<Brep>, String> {
     let mut rings = Vec::new();
+    // A patch just wider than the ring, extended past the ends of its rulings.
+    let patch = offset_side(side, 0.3)?;
     for s in [1., -1.] {
         let mirror = |[x, y, z]: [f64; 3]| Vec3::new(x, -s * y, z);
-        let ctrl = RING_FACE.iter().map(|&p| mirror(p)).collect();
-        let face = NurbsSurface::new(
-            (3, 3),
-            (RING_U.to_vec(), RING_V.to_vec()),
-            (6, 6),
-            ctrl,
-            None,
-        )
-        .map_err(e)?;
+        let face = reflected(&patch, -s)?;
         let t = mirror(RING_RULING);
         let base = mirror(RING_RIM.0[0]) + t * 1.5;
-        let under = under_net(&face, t, base, "under")?;
+        let under = under_net(&face, ((0.849, 0.937), (0.595, 0.79)), t, base, "under")?;
         // the wall's two pieces, each ruling from a ring's length out past the face to eight in
         let ends = |rim: &[[f64; 3]], wall: &[[f64; 3]], at: f64| -> Vec<Vec3> {
             rim.iter()
@@ -1627,7 +1430,7 @@ fn rounded(
     .map_err(e)
 }
 
-pub fn build() -> Result<Brep, String> {
+fn banded_hull(raw: &Brep) -> Result<Brep, String> {
     // the hull under the band, and the band: between the sheer and its underside, within its
     // outline in plan aft stood upright and its outline at the bow stood square to the bow's plane
     let mut below = UNDER.to_vec();
@@ -1666,14 +1469,33 @@ pub fn build() -> Result<Brep, String> {
     let band =
         intersection(&across(side, 20.)?, &intersection(&plan, &bow).map_err(e)?).map_err(e)?;
     let boat = union(
-        &intersection(&hull()?, &across(outline(&below), 20.)?).map_err(e)?,
+        &intersection(&hull(raw)?, &across(outline(&below), 20.)?).map_err(e)?,
         &band,
     )
     .map_err(e)?;
-    // the gunwale's underside rounded 0.2 into the hull, then the well cut
+    // the gunwale's underside rounded 0.2 into the hull
     let under = gunwale_under(&boat);
-    let boat = springrep::blend::fillet_edges(&boat, &under, 0.2, "under").map_err(e)?;
-    let boat = difference(&boat, &well()?).map_err(e)?;
+    springrep::blend::fillet_edges(&boat, &under, 0.2, "under").map_err(e)
+}
+
+pub fn build() -> Result<Brep, String> {
+    // Both offsets follow the same side of the loft before its corners are rounded.
+    let raw = lofted()?;
+    let faces = springrep::pick::faces_named(&raw, "hull.starboard");
+    let starboard = *faces.first().ok_or("missing starboard loft face")?;
+    let side = springrep::sheet::from_faces(&raw, &[starboard]).map_err(e)?;
+    // The outside and the well cutter are independent until the cut.
+    let (hull, cutter) = std::thread::scope(|scope| {
+        let cutter = scope.spawn(|| well(&side));
+        (banded_hull(&raw), cutter.join().expect("well construction panicked"))
+    });
+    let boat = difference(&hull?, &cutter?).map_err(e)?;
+    // Round the walls first so the larger round need not run up the crease
+    // between two smaller rounds at the gunwale.
+    let creases = corner_creases(&boat);
+    let boat = springrep::blend::fillet_edges(&boat, &creases, 0.6, "crease").map_err(e)?;
+    let inner = inner_top(&boat);
+    let boat = springrep::blend::fillet_edges(&boat, &inner, 0.2, "inner").map_err(e)?;
     // the wheelhouse: its walls, less its room and the room's upper part over the console
     let room = |front: f64, floor: f64| {
         let mut planes = ROOM.to_vec();
@@ -1750,15 +1572,6 @@ pub fn build() -> Result<Brep, String> {
         6.,
         0.5,
     )?;
-    // the gunwale's inner top edge rounded 0.2 all round, where its top meets the well's walls,
-    // creases and transom, before the rod holder stands through it
-    let inner = inner_top(&boat);
-    let boat = springrep::blend::fillet_edges(&boat, &inner, 0.2, "inner").map_err(e)?;
-    // the well's corners' creases rounded 0.6, as the reference's are after its floor's rounds and
-    // its top's: each round runs down the crease between two of the floor's rounds and up the
-    // crease between two of the top's, and dies out at both ends
-    let creases = corner_creases(&boat);
-    let boat = springrep::blend::fillet_edges(&boat, &creases, 0.6, "crease").map_err(e)?;
     // the gunwale's outer underside edge rounded 0.2 all round, where its underside meets its
     // outer side: past the slight corners where that side turns from upright to the bow's lean
     let outer = gunwale_outer_under(&boat);
@@ -1772,7 +1585,7 @@ pub fn build() -> Result<Brep, String> {
         let (jambs, arch) = arched(frame, [2.17, 6.0057 * s, 27.4935], along, 6.)?;
         stack.push(union(&jambs, &intersection(&arch, &slab).map_err(e)?).map_err(e)?);
     }
-    stack.extend(hawse_rings()?);
+    stack.extend(hawse_rings(&side)?);
     // the front window's frame: 1.5 round the window, 0.3 proud of the wall, square to it
     let front = [C45, 0., -S45];
     stack.push(rounded(

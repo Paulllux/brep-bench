@@ -27,16 +27,13 @@
 //! holes 25 deep in the foot, each with its 118° drill point.
 //!
 //! All of it is read off the reference STEP: the planes (their drafts and where they meet z = 0
-//! or the ears' top), axes and radii, the hole centres, and the pads' drafted walls, which are
-//! the reference's own ruled spline surface (its control net, below).
+//! or the ears' top), axes and radii, the hole centres, and the pads' ellipses and draft.
 use std::collections::BTreeMap;
 use std::f64::consts::TAU;
 
 use springrep::blend::{fillet, fillet_edges};
 use springrep::boolean::{difference, difference_all, intersection, union, union_all};
 use springrep::edit::{Affine, affine, draft};
-use springrep::geom::BSpline;
-use springrep::loft::{Section, loft};
 use springrep::math::{Frame, Vec2, Vec3};
 use springrep::pick::faces_named;
 use springrep::primitive::{block, cone, cylinder};
@@ -480,71 +477,11 @@ fn foot_outline() -> Vec<Vec2> {
 
 /// The recess's cutter: 45 in from the foot's sides on its face, z = −360, its corners R8 there,
 /// its walls drafted 3° up to its floor at z = −330, and rounded into the floor R8.
-///
-/// Workaround: springrep refuses the floor's round over the corners ("a blend about a circular
-/// edge that reaches past its axis"): drafted, the corners' cones are R6.43 at the floor, under
-/// the round's R8. So the cutter's rim is built from its section square to a side (the drafted
-/// wall, the R8 arc and the floor), swept along each side of the line of the corners' axes and
-/// turned about each corner's axis, which is the round run on past its axis as the reference
-/// has it, all but a point at the axis; inside each corner, where the two sides' rounds cross,
-/// the cutter is the sharp-cornered one with its floor rounded, which springrep makes.
 fn recess() -> Result<Brep, String> {
-    let (s3, c3) = 3f64.to_radians().sin_cos();
-    let t3 = s3 / c3;
-    // the section, u in from the line of the corners' axes and v up: the wall 8 out at z = −360,
-    // the round's centre 8 under the floor and 8 off the wall
-    let uc = 8. / c3 + 22. * t3 - 8.;
-    let touch = p(uc - 8. * c3, -338. + 8. * s3);
-    let foot = -8. - 10. * t3;
-    let section = Profile::outline(vec![
-        NamedSegment::line(p(20., -370.), p(20., -330.), "inside"),
-        NamedSegment::line(p(20., -330.), p(uc, -330.), "floor"),
-        arc_to(p(uc, -338.), p(uc, -330.), touch, true, "round"),
-        NamedSegment::line(touch, p(foot, -370.), "wall"),
-        NamedSegment::line(p(foot, -370.), p(20., -370.), "under"),
-    ]);
-    // its part outside a corner's axis, turned about it, the arc stopped 0.2 under the floor,
-    // 0.61 from the axis, rather than run up to the axis in a point
-    let cap = -330.2;
-    let reach = uc - (64. - (cap + 338f64).powi(2)).sqrt();
-    let outside = Profile::outline(vec![
-        NamedSegment::line(p(0., -370.), p(0., cap), "axis"),
-        NamedSegment::line(p(0., cap), p(reach, cap), "floor"),
-        arc_to(p(uc, -338.), p(reach, cap), touch, true, "round"),
-        NamedSegment::line(touch, p(foot, -370.), "wall"),
-        NamedSegment::line(p(foot, -370.), p(0., -370.), "under"),
-    ]);
-    let axes = inset(&foot_outline(), 53.);
-    let mut pieces = Vec::new();
-    for i in 0..6 {
-        let (a, b, c) = (axes[(i + 5) % 6], axes[i], axes[(i + 1) % 6]);
-        let heading = |d: Vec2| {
-            let d = Vec3::new(d.x, d.y, 0.);
-            Frame::new(Vec3::new(b.x, b.y, 0.), d, Vec3::Z.cross(d)).map_err(e)
-        };
-        pieces.push(extrude(&section, &heading(c - b)?, (c - b).norm(), "recess").map_err(e)?);
-        let turn = (b - a).cross(c - b).atan2((b - a).dot(c - b));
-        let corner = revolve(
-            &outside,
-            &heading(b - a)?,
-            Vec3::new(b.x, b.y, 0.),
-            Vec3::Z,
-            turn,
-            "recess",
-        )
-        .map_err(|x| format!("recess corner: {}", e(x)))?;
-        pieces.push(corner);
-    }
-    let core = Profile::polygon(&inset(&foot_outline(), 60.), &["core"; 6]);
-    pieces.push(extrude(&core, &at([0., 0., -370.]), 40., "recess").map_err(e)?);
-    let swept =
-        union_all(&pieces.iter().collect::<Vec<_>>()).map_err(|x| format!("recess: {}", e(x)))?;
-    let sharp = Profile::polygon(&inset(&foot_outline(), 45.), &["side"; 6]);
-    let sharp = extrude(&sharp, &at([0., 0., -370.]), 40., "recess").map_err(e)?;
-    let sharp = draft_down(&sharp, &["recess.side"], -360., -3.)?;
-    let sharp = fillet(&sharp, &[("recess.end", "recess.side")], 8., "recess_round")
-        .map_err(|x| format!("recess floor: {}", e(x)))?;
-    intersection(&sharp, &swept).map_err(|x| format!("recess: {}", e(x)))
+    let profile = rounded(&inset(&foot_outline(), 45.), 8.);
+    let tool = extrude(&profile, &at([0., 0., -370.]), 40., "recess").map_err(e)?;
+    let tool = draft_down(&tool, &["recess.side"], -360., -3.)?;
+    fillet(&tool, &[("recess.end", "recess.side")], 8., "recess_round").map_err(e)
 }
 
 /// The anticlockwise convex polygon `pts` with its corners rounded `r`.
@@ -593,177 +530,21 @@ fn turned(o: [f64; 3], d: [f64; 3], outline: &[Vec2], f: &str) -> Result<Brep, S
     revolve(&profile, &frame, o, d, TAU, f).map_err(|x| format!("{f}: {}", e(x)))
 }
 
-/// The right pad: its face on x = 265, its wall drafted 3° back toward the box, the reference's
-/// own ruled spline surface (two halves, above and below the axis) carried on to x = 235, inside
-/// the wall.
+/// Draft the elliptic pad from its outer face back into the housing.
 fn side_pad(f: &str) -> Result<Brep, String> {
-    let section = |x: f64| -> Result<Section, String> {
-        let mut segs = Vec::new();
-        for (knots, face, deep, xd) in [
-            (&UPPER_KNOTS, &UPPER_0, &UPPER_1, UPPER_X),
-            (&LOWER_KNOTS, &LOWER_0, &LOWER_1, LOWER_X),
-        ] {
-            let s = (265. - x) / (265. - xd);
-            let ctrl = face
-                .iter()
-                .zip(deep.iter())
-                .map(|(a, b)| Vec3::new(a[0] + s * (b[0] - a[0]), a[1] + s * (b[1] - a[1]), 0.))
-                .collect();
-            let mut k = vec![0.; 3];
-            k.extend(knots);
-            k.extend([1.; 3]);
-            let curve = BSpline::new(3, k, ctrl).map_err(e)?;
-            segs.push(NamedSegment::new(
-                Segment::Spline {
-                    curve,
-                    reversed: false,
-                },
-                "wall",
-            ));
-        }
-        // (u, v) on the section is (y, z)
-        let frame = Frame::new(Vec3::new(x, 0., 0.), Vec3::X, Vec3::Y).map_err(e)?;
-        Ok(Section::new(Profile::outline(segs), frame))
-    };
-    loft(&[section(265.)?, section(235.)?], true, f).map_err(|x| format!("{f}: {}", e(x)))
+    let plane = Frame::new(Vec3::new(265., 200., -185.), Vec3::X, Vec3::Y).map_err(e)?;
+    let outline = Profile::outline(vec![NamedSegment::new(
+        Segment::Ellipse {
+            center: Vec2::ZERO,
+            rotation: 0.,
+            major: 120.,
+            minor: 90.,
+            start: 0.,
+            sweep: TAU,
+        },
+        "wall",
+    )]);
+    let pad = extrude(&outline, &plane, -30., f).map_err(e)?;
+    let wall = faces_named(&pad, &format!("{f}.wall")).into_iter().collect::<Vec<_>>();
+    draft(&pad, &wall, &plane, 3_f64.to_radians()).map_err(e)
 }
-
-// The pad's wall, as the reference has it: each half cubic in its sweep round the pad, its knots
-// clamped at 0 and 1, and straight across from the face, x = 265, to the row at x = `*_X`; the
-// control points as (y, z).
-const UPPER_X: f64 = 253.022393524574;
-const LOWER_X: f64 = 249.474957445075;
-const UPPER_KNOTS: [f64; 19] = [
-    0.0,
-    0.0312852238778471,
-    0.062572167927938,
-    0.0938615680648041,
-    0.125154461020613,
-    0.187639063834718,
-    0.250163350851321,
-    0.312676024930951,
-    0.375203213024804,
-    0.499999987612804,
-    0.624796769434954,
-    0.687323960949153,
-    0.749836640028698,
-    0.812360924625535,
-    0.87484553212767,
-    0.906138425982482,
-    0.937427828440988,
-    0.96871477481108,
-    1.0,
-];
-const UPPER_0: [[f64; 2]; 21] = [
-    [320.0, -185.0],
-    [320.0, -181.553873380609],
-    [319.468740086191, -174.650206303115],
-    [317.121029796681, -164.542929840848],
-    [313.338221089716, -154.877917817003],
-    [306.609731639393, -142.805775948232],
-    [295.45403872366, -129.444625861151],
-    [279.091645459483, -116.585579865118],
-    [260.737863388785, -106.797471293405],
-    [234.611407530338, -97.6768140192672],
-    [200.000007878536, -93.2166920302907],
-    [165.388591929952, -97.6767816680381],
-    [139.262158806419, -106.797503575485],
-    [120.908339460624, -116.585547308495],
-    [104.54600180233, -129.444659856673],
-    [93.3902456711214, -142.805760081223],
-    [86.6617780699985, -154.877914118387],
-    [82.8789676739399, -164.54292646236],
-    [80.5312799534639, -174.650208260201],
-    [79.9999999999962, -181.553873321195],
-    [80.0, -185.0],
-];
-const UPPER_1: [[f64; 2]; 21] = [
-    [320.627719756503, -185.0],
-    [320.627719756503, -181.521988966536],
-    [320.091479837956, -174.553892407699],
-    [317.722444349524, -164.355590755772],
-    [313.907217206619, -154.608282024276],
-    [307.125273235543, -142.440886089303],
-    [295.891483747828, -128.98813710202],
-    [279.434005651812, -116.055617798674],
-    [260.988986411111, -106.219478073885],
-    [234.74719172515, -97.0590775715708],
-    [200.000009267014, -92.5823203571606],
-    [165.25280461642, -97.0590489235488],
-    [139.011037547956, -106.219506186744],
-    [120.565980561465, -116.05558764396],
-    [104.108551960033, -128.988169723214],
-    [92.8747093554645, -142.440867205948],
-    [86.0927818780226, -154.608278703567],
-    [82.2775532362538, -164.355587364208],
-    [79.9085396044721, -174.553893514098],
-    [79.3722802434931, -181.521988736006],
-    [79.3722802434966, -185.000000000113],
-];
-const LOWER_KNOTS: [f64; 19] = [
-    0.0,
-    0.0312852717587068,
-    0.0625722581129045,
-    0.0938616943313487,
-    0.125154615346231,
-    0.18763926048403,
-    0.25016355655457,
-    0.312676215748959,
-    0.375203394104956,
-    0.499999987734187,
-    0.624796588508212,
-    0.687323770250261,
-    0.749836434384043,
-    0.812360728103339,
-    0.874845377852203,
-    0.906138299766889,
-    0.937427738278131,
-    0.968714726935152,
-    1.0,
-];
-const LOWER_0: [[f64; 2]; 21] = [
-    [80.0, -185.0],
-    [80.0, -188.444458820055],
-    [80.5307276423454, -195.344692445335],
-    [82.8762586973626, -205.447662916756],
-    [86.65605066834, -215.109622791562],
-    [93.3802306339747, -227.17960087012],
-    [104.531380783957, -240.5413027402],
-    [120.891754092686, -253.403835067923],
-    [139.246798948678, -263.196085535988],
-    [165.378249149406, -272.321494052482],
-    [199.999992410938, -276.784434319928],
-    [234.621750863059, -272.321526570073],
-    [260.753179364584, -263.196053033058],
-    [279.108260995938, -253.403867642101],
-    [295.468578425414, -240.541268990826],
-    [306.619792554405, -227.179616075641],
-    [313.343950093865, -215.109626510956],
-    [317.123743850099, -205.447666274788],
-    [319.469252338488, -195.344690373127],
-    [320.0, -188.444458854034],
-    [320.0, -185.0],
-];
-const LOWER_1: [[f64; 2]; 21] = [
-    [79.1863669964216, -185.0],
-    [79.1863669964216, -188.485766717268],
-    [79.7235430682103, -195.469470264818],
-    [82.0966902665334, -205.690378587953],
-    [85.9184717115804, -215.458983790522],
-    [92.7119019517255, -227.652420858491],
-    [103.964255829718, -241.132877388076],
-    [120.447881873909, -254.090685778358],
-    [138.921208576263, -263.945226538755],
-    [165.202196562182, -273.122179093993],
-    [199.999990612464, -277.606694595625],
-    [234.797807490732, -273.122206810906],
-    [261.078767452633, -263.945199442526],
-    [279.552131534605, -254.09071523054],
-    [296.035709629588, -241.132845427665],
-    [307.288114387075, -227.652439972555],
-    [314.081529156752, -215.458987013781],
-    [317.903312130358, -205.690381966016],
-    [320.276437686862, -195.469469292284],
-    [320.813633003578, -188.485766972621],
-    [320.813633003578, -184.999999999999],
-];

@@ -1,6 +1,6 @@
 //! The prism from z = 0 to 5 on the L (0, 0), (9, 0), (9, 3), (3, 3), (3, 7), (0, 7), every edge
 //! but its one concave edge, the upright through (3, 3), rounded to radius 1 in one operation.
-use springrep::blend::{EdgeName, fillet_edges};
+use springrep::blend::{CornerOther, EdgeName, Edges, FilletOptions, Radius, fillet_with};
 use springrep::math::Vec2;
 use springrep::pick::edges_named;
 use springrep::profile::Profile;
@@ -20,5 +20,13 @@ pub fn build() -> Result<Brep, String> {
         return Err("the two inner sides meet in more than one edge".into());
     };
     let convex: Vec<EdgeId> = prism.edge_ids().filter(|&id| id != inside).collect();
-    fillet_edges(&prism, &convex, 1., "round").map_err(e)
+    // The ball sweeps a quarter horn torus at each end of the sharp inside edge.
+    fillet_with(
+        &prism,
+        Edges::Ids(&convex),
+        Radius::Constant(1.),
+        &FilletOptions::default().corner_other(CornerOther::Sweep),
+        "round",
+    )
+    .map_err(e)
 }
