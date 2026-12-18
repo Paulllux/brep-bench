@@ -24,7 +24,7 @@
 //! cut from the plate.
 use crate::solids::*;
 use solidcore_record::Seg2;
-use solidcraft_kernel::{PathSeg, SweepControl, SweepOrientation, sweep_with};
+use solidcraft_kernel::{PathSeg, SweepOptions, SweepOrientation, sweep_with};
 use std::f64::consts::PI;
 
 fn surface(x: f64, y: f64) -> f64 {
@@ -60,7 +60,7 @@ fn pass(centres: &[Vec3]) -> R<Vec<Body>> {
     // the slab: the section through the axis square to y, from the centre up, carried along
     let section = Plane { origin: centres[0], x: Vec3::Y, y: Vec3::Z };
     let path: Vec<PathSeg> = centres.windows(2).map(|m| PathSeg::Line { a: m[0], b: m[1] }).collect();
-    let along = SweepControl { orientation: SweepOrientation::Parallel, ..SweepControl::default() };
+    let along = SweepOptions { orientation: SweepOrientation::Parallel, ..SweepOptions::default() };
     let mut pieces = vec![sweep_with(&section, &rect(-3.0, 0.0, 3.0, 27.0), &path, &along)?];
     let dirs: Vec<Vec3> = centres.windows(2).map(|m| m[1] - m[0]).collect();
     for (i, d) in dirs.iter().enumerate() {

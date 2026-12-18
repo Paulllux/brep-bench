@@ -2,16 +2,9 @@
 //! by the bar 4 ≤ x ≤ 12, −8 ≤ y ≤ 8, −1 ≤ z ≤ 1 carried along the screw about the z axis that
 //! rises 6 a turn, from a turn of −90° to one of 1350°.
 //!
-//! solidcraft-kernel has no sweep of a solid, so the bar's sweep is built by elementary geometry
-//! from the kernel's helical sweep of planar regions (`sweep_helix`), which is the set a region
-//! passes through wherever the screw carries it across itself, never along it. Split the bar by
-//! the plane y = 0, through the screw's axis. The half on y ≥ 0 moves away from a point only
-//! through its face z = −1, its back x = 12 and the cut y = 0 (the screw turns from +x toward +y),
-//! so a point it passes over and leaves before the end is left through one of those; the half on
-//! y ≤ 0 likewise first reaches a point through its face z = 1, its back or the cut. So the bar's
-//! sweep is the bar where it starts and where it ends, with the screw sweeps of its section by
-//! y = 0, its faces z = ±1 and its back. The back stays 12 from the axis and the two places of the
-//! bar lie wholly below and above the rod, so the section and the faces are what it cuts.
+//! Built with the kernel's sweep of a solid: solidcore-ops' `screw_cut`, the rod less everything
+//! the bar passes through along the screw (the helpers below are the elementary
+//! construction other cases still share).
 use crate::bench::{rotated, translated};
 use crate::shared::sweep::SCREW_TOLERANCE;
 use crate::solids::*;
@@ -65,7 +58,6 @@ pub fn screw_ops(profile: &[Curve], lead: f64, start: f64, stop: f64) -> Result<
     translated(turned, [0.0, 0.0, lead * start / 360.0])
 }
 
-pub fn build() -> R<Body> {
-    let rod = zcyl(0.0, 0.0, 5.0, 0.0, 20.0)?;
-    bar_cut(rod, (4.0, -8.0, -1.0), (12.0, 8.0, 1.0), 6.0, -90.0, 1350.0)
+pub fn build() -> Result<OpsBody, Refusal> {
+    crate::shared::solid_sweep::bar_cut([4.0, -8.0, -1.0], [12.0, 8.0, 1.0], 6.0, -90.0, 1350.0)
 }

@@ -16,6 +16,7 @@ pub mod shell;
 pub mod singular;
 pub mod spline;
 pub mod sweep;
+pub mod solid_sweep;
 pub mod swept;
 pub mod tangent;
 pub mod thicken;
