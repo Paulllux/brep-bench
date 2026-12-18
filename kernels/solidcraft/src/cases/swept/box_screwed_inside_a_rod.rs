@@ -2,7 +2,9 @@
 //! tunnel: what the box 2.5 ≤ x ≤ 3.5, −0.5 ≤ y ≤ 0.5, 2 ≤ z ≤ 3 passes through as the screw about
 //! the z axis that rises 4 a turn carries it from a turn of 0° to one of 720°.
 //!
-//! solidcraft-kernel has no sweep of a solid, so the box's sweep is built by elementary geometry
+//! Built with the kernel's sweep of a solid: solidcore-ops' `screw_cut`, the rod less everything
+//! the box passes through along the screw. `rod`, for the case a hundred times larger, still
+//! builds the box's sweep by elementary geometry
 //! from the kernel's helical sweep of planar regions (`sweep_helix`). On each cylinder about the
 //! axis the screw slides the cylinder along itself, and unrolled, the box's trace there is one
 //! rectangle or two, each from z = 2 to z = 3 between two angles. A rectangle slid along a line
@@ -16,8 +18,11 @@
 use super::square_bar_screwed_through_rod::{screw, screwed};
 use crate::solids::*;
 
-pub fn build() -> R<Body> {
-    rod(1.0)
+pub fn build() -> Result<solidcore_ops::Body, crate::Refusal> {
+    let rod = solidcore_ops::make_cylinder([0.0; 3], 5.0, 20.0)?;
+    let cube = solidcore_ops::make_box([2.5, -0.5, 2.0], [1.0, 1.0, 1.0])?;
+    let screw = crate::shared::solid_sweep::z_screw(0.0, 720.0, 4.0);
+    Ok(solidcore_ops::swept_volume::screw_cut(&rod, &cube, &screw)?)
 }
 
 /// The rod and its tunnel with every length `s` times as long.

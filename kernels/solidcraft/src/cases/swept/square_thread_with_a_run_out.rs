@@ -3,17 +3,16 @@
 //! z axis that rises 6 a turn from a turn of −90° to one of 900°, then slid along −x by 3, straight
 //! out of its groove.
 //!
-//! solidcraft-kernel has no sweep of a solid, so the bar's sweep is the union of its two motions'
-//! sweeps. The screw's is built as `square-bar-screwed-through-rod`'s is: the bar where it
-//! starts, wholly below the rod, and where the screw stops, with the screw sweeps of its section
-//! by y = 0, its faces z = ±1 and its back, 12 from the axis. Where the screw stops the bar is
-//! −12 ≤ x ≤ −4, −8 ≤ y ≤ 8, 14 ≤ z ≤ 16, and slid along its own length by 3 it passes over the
-//! box −15 ≤ x ≤ −4 of the same section, which holds the bar where the screw stops as well.
-use super::square_bar_screwed_through_rod::bar_cut;
-use crate::solids::*;
+//! Built with the kernel's sweep of a solid: solidcore-ops' `screw_cut` for the screw, then the
+//! rod less `swept_volume` of the bar where the screw stops, slid by (−3, 0, 0).
+use crate::bench::cut;
+use crate::shared::solid_sweep::{at_turn, bar_cut};
+use crate::Refusal;
+use solidcore_ops::swept_volume::{swept_volume, Motion};
+use solidcore_ops::{make_box, Body};
 
-pub fn build() -> R<Body> {
-    let rod = zcyl(0.0, 0.0, 5.0, 0.0, 20.0)?;
-    let threaded = bar_cut(rod, (4.0, -8.0, -1.0), (12.0, 8.0, 1.0), 6.0, -90.0, 900.0)?;
-    cut(&threaded, &block((-15.0, -8.0, 14.0), (-4.0, 8.0, 16.0))?)
+pub fn build() -> Result<Body, Refusal> {
+    let threaded = bar_cut([4.0, -8.0, -1.0], [12.0, 8.0, 1.0], 6.0, -90.0, 900.0)?;
+    let stopped = at_turn(make_box([4.0, -8.0, -1.0], [8.0, 16.0, 2.0])?, 900.0, 6.0)?;
+    cut(threaded, swept_volume(&stopped, &Motion::Slide { by: [-3.0, 0.0, 0.0] })?)
 }

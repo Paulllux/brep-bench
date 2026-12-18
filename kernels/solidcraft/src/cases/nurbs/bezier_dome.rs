@@ -1,7 +1,7 @@
 use crate::solids::*;
 use solidcore_record::Seg2;
 use solidcraft_geom::bspline::NurbsSurface;
-use solidcraft_geom::tspline::TSpline;
+use solidcore_nurbs::tspline::TSpline;
 
 /// The heights zᵢⱼ of the dome's control points, row i at x = 20i/3, column j at y = 20j/3.
 pub const HEIGHTS: [[f64; 4]; 4] =
@@ -21,7 +21,7 @@ pub fn patch() -> Result<NurbsSurface, String> {
 /// T-mesh without T-junctions is the tensor surface itself, one face bounded by its four
 /// boundary curves.
 pub fn sheet(s: &NurbsSurface) -> Result<Body, crate::Refusal> {
-    let ts = TSpline::from_nurbs(s).map_err(|e| e.to_string())?;
+    let ts = TSpline::from_tensor(&solidcore_nurbs::tspline::Tensor { degree: s.degree(), knots: s.knots().clone(), ctrl: s.homogeneous().to_vec() }).map_err(|e| e.to_string())?;
     Ok(solidcraft_kernel::tspline_sheet(&ts)?)
 }
 

@@ -16,7 +16,7 @@
 use crate::solids::*;
 use solidcore_record::Seg2;
 use solidcraft_geom::bspline::NurbsSurface;
-use solidcraft_geom::tspline::TSpline;
+use solidcore_nurbs::tspline::TSpline;
 
 type Net = [[[f64; 3]; 4]; 4];
 
@@ -91,7 +91,7 @@ fn sheet(net: &Net) -> Result<Body, crate::Refusal> {
     // u along the rows, v along the columns, u fastest
     let pts: Vec<Vec3> = (0..4).flat_map(|j| (0..4).map(move |i| net[i][j])).map(|[x, y, z]| v3(x, y, z)).collect();
     let s = NurbsSurface::new([3, 3], [knots.clone(), knots], &pts, &[1.0; 16]).map_err(|e| e.to_string())?;
-    let ts = TSpline::from_nurbs(&s).map_err(|e| e.to_string())?;
+    let ts = TSpline::from_tensor(&solidcore_nurbs::tspline::Tensor { degree: s.degree(), knots: s.knots().clone(), ctrl: s.homogeneous().to_vec() }).map_err(|e| e.to_string())?;
     Ok(solidcraft_kernel::tspline_sheet(&ts)?)
 }
 

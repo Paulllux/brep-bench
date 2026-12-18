@@ -1,5 +1,5 @@
 use crate::solids::*;
-use solidcraft_kernel::{PathSeg, SweepControl, sweep_with};
+use solidcraft_kernel::{PathSeg, SweepOptions, sweep_with};
 use std::f64::consts::TAU;
 
 /// SolidCraft draws a section turning steadily along a straight run as a sweep with a twist,
@@ -9,6 +9,6 @@ use std::f64::consts::TAU;
 /// runs along a helix rising 60 in a turn.
 pub fn build() -> R<Body> {
     let up = PathSeg::Line { a: Vec3::ZERO, b: v3(0.0, 0.0, 60.0) };
-    let ctl = SweepControl { twist: TAU, ..SweepControl::default() };
+    let ctl = SweepOptions { twist: TAU, ..SweepOptions::default() };
     sweep_with(&Plane::XY, &rect(-20.0, -0.2, 20.0, 0.2), &[up], &ctl)
 }
