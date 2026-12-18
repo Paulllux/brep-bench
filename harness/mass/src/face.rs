@@ -542,7 +542,27 @@ impl<'a> Face<'a> {
                 None => return unsupported(NOT_CONVERGING),
             }
         } else if !halve {
-            if let Some((parted, ha, hb)) = self.parting(path, a, b, hw * went, tol, spent)? {
+            if let Some((parted, ha, hb, pole)) =
+                self.parting(path, a, b, hw * went, tol, spent)?
+            {
+                if pole {
+                    // by a pole the path ends at, where the rate turns about the axis as fast
+                    // as the panel is short (a curve that passes the axis a rounding off,
+                    // `parting`): the parting grows as the panel is halved, and H, read on the
+                    // inverted path, changes with u across the turn, so no mean of it mends
+                    // the rate's integral. The panel is taken along the inverted path alone,
+                    // by `chords`, which is near where one of the surface's rates dies away
+                    let along = hw * went + parted;
+                    match self.chords(path, a, b, along, tol, spent)? {
+                        Some(out) => return Ok(out),
+                        None if depth < 48 => {
+                            let l = self.adaptive(path, a, mid, depth + 1, tol, spent)?;
+                            let r = self.adaptive(path, mid, b, depth + 1, tol, spent)?;
+                            return Ok(std::array::from_fn(|i| l[i] + r[i]));
+                        }
+                        None => {}
+                    }
+                }
                 halve = (0..NM).any(|i| (0.5 * parted * (hb[i] - ha[i])).abs() > tol[i] / 64.0);
                 if halve && depth >= 48 {
                     // halved as far as parameters go and still parted: the inverted path
@@ -583,7 +603,7 @@ impl<'a> Face<'a> {
     /// How far the path the integrand's rate follows and the path its H is read on part over
     /// [a, b], and H at the inverted path's two ends there; None where that is too little to
     /// count, by `tol`. `went` is the rate integrated over [a, b]; the parting is how far the
-    /// inverted path went in u, less that.
+    /// inverted path went in u, less that. And whether either end is a pole the path ends at.
     fn parting(
         &mut self,
         path: &Path,
@@ -592,7 +612,7 @@ impl<'a> Face<'a> {
         went: f64,
         tol: &Measures,
         spent: &mut usize,
-    ) -> R<Option<(f64, Measures, Measures)>> {
+    ) -> R<Option<(f64, Measures, Measures, bool)>> {
         if path.line.is_some() {
             return Ok(None);
         }
@@ -609,12 +629,24 @@ impl<'a> Face<'a> {
         }
         // or rounding's by a pole, where u is an angle about a point the path comes near, and
         // inverting a point there gives its angle no better than the point's own rounding over
-        // how far it is from the pole (|S_u|): it is the rate that is right there
+        // how far it is from the pole (|S_u|): it is the rate that is right there. Not at an end
+        // of the path that is the pole itself: no angle was inverted there, the loop set it to
+        // the direction the path leaves in (loops.rs). A curve that passes the axis a rounding
+        // off (a circle turned about an axis askew of every coordinate plane, and written)
+        // turns half about it at the pole, in no length, and the rate's integral takes
+        // whatever part of that turn its points happen to fall on: the inverted path is right
+        // there
         let [cx, cy, cz] = self.c;
         let reach = self.l + pymax(pymax(cx.abs(), cy.abs()), cz.abs());
-        for p in [pa, pb] {
+        let rounding = 1e3 * f64::EPSILON * reach;
+        let mut pole = false;
+        for (p, t) in [(pa, a), (pb, b)] {
             let (_, su, _) = self.s.ev(p.0, p.1)?;
-            if parted.abs() * norm(su) <= 1e3 * f64::EPSILON * reach {
+            if (t == path.t0 || t == path.t1) && norm(su) <= rounding {
+                pole = true;
+                continue;
+            }
+            if parted.abs() * norm(su) <= rounding {
                 return Ok(None);
             }
         }
@@ -625,7 +657,7 @@ impl<'a> Face<'a> {
         if (0..NM).all(|i| (parted * pymax(ha[i].abs(), hb[i].abs())).abs() <= tol[i]) {
             return Ok(None);
         }
-        Ok(Some((parted, ha, hb)))
+        Ok(Some((parted, ha, hb, pole)))
     }
 
     /// Where a path is at `t`, on the (u, v) plane: its curve's point there inverted onto the
