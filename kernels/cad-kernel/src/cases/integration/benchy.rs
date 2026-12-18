@@ -12,8 +12,8 @@
 //! crease between the floor and the ramp, rounded to 1, the three meeting in a ball's corner at
 //! the ramp's foot each side, its transom's foot to 1 and the transom's sides to 0.6; the gunwale's
 //! outer rim, between the hull and the band's underside, to 0.2 round the boat, rolling on onto the
-//! band's rounded rim where the underside is narrower than the ball's touch (each with the kernel's
-//! next release, the feature `next`). The
+//! band's rounded rim where the underside is narrower than the ball's touch; the well's bow to 0.6
+//! (each with the kernel's next release, the feature `next`). The
 //! wheelhouse's walls, room, roof, doors, frames and windows are the reference's own planes, arcs
 //! and axes: the walls' corners rounded to 0.5, the roof a slab 3 thick with its corners rounded
 //! to 1.4 and its rims to 0.4, the eaves' edges with the walls to 0.75, each doorway the prism of
@@ -22,10 +22,9 @@
 //! 13.77, its corners rounded to 1.285), the rod holder, the drain and the hawse pipes, each with
 //! its ring 0.3 proud (a cylinder split by the hull's offset), are the reference's own; the
 //! lettering (`letters`) is the reference's own outlines, cut in the keel and the wheelhouse's back
-//! wall and through a plaque on the transom. Not built: the well's bow rounded to 0.6, the
-//! gunwale's inner rim rounded to 0.2 (its run goes on tangent into the transom's side's round, its
-//! contact crossing their seam in another section than the run's), the transom's top rims and the
-//! roof's back.
+//! wall and through a plaque on the transom. Not built: the gunwale's inner rim rounded to 0.2 (its
+//! run goes on tangent into the transom's side's round, its contact crossing their seam in another
+//! section than the run's), the transom's top rims and the roof's back.
 use crate::sketch::{block, named, rolled, rolled_within};
 use cad_kernel::boolean::{combined, split, Op};
 use cad_kernel::fillet::roll;
@@ -972,6 +971,10 @@ pub fn build() -> Result<Brep, String> {
     // rolls on onto the band's rounded rim
     #[cfg(feature = "next")]
     let boat = rolled(&boat, &[[5.638, 14.839, 13.077]], 0.2).map_err(|e| format!("the gunwale's outer rim: {e}"))?;
+    // the well's bow, where its walls meet at the stem, rounded to 0.6: run on down between the
+    // floor's rounds, narrowing to a point there
+    #[cfg(feature = "next")]
+    let boat = rolled(&boat, &[[27.67, 0., 23.16]], 0.6).map_err(|e| format!("the well's bow: {e}"))?;
     // the wheelhouse: its walls, their upright corners rounded to 0.5; the roof, its rims rounded
     // to 0.4; where the walls meet the roof's underside, rounded to 0.75, each round rolled along
     // its wall against the underside run on past the roof
