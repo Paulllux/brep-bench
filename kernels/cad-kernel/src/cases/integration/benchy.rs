@@ -10,7 +10,8 @@
 //! y = 0, the two united, kept above the deck (the ramp, its ridge and the foredeck one face) and
 //! aft of the transom's inside (one face); its floor's rims along its walls and the ramp, and the
 //! crease between the floor and the ramp, rounded to 1, the three meeting in a ball's corner at
-//! the ramp's foot each side, its transom's foot to 1 and the transom's sides to 0.6; the gunwale's
+//! the ramp's foot each side, its transom's foot to 1, and after them the transom's sides to 0.6,
+//! each run on down between the foot's round and the floor's to a point on the floor; the gunwale's
 //! outer rim, between the hull and the band's underside, to 0.2 round the boat, rolling on onto the
 //! band's rounded rim where the underside is narrower than the ball's touch; the well's bow to 0.6;
 //! and after it the gunwale's inner rim to 0.2, one smooth crease round the well, on round the
@@ -27,11 +28,11 @@
 //! the hawse pipes, each with its ring 0.3 proud (a cylinder split by the hull's offset, with `next`
 //! drafted 5° into the hull), are the reference's own;
 //! the lettering (`letters`) is the reference's own outlines, cut in the keel and the wheelhouse's
-//! back wall and through a plaque on the transom. Not built: the corner patches where the well's
-//! rounds of 1 meet the transom's sides' of 0.6 and where the inner rim meets the bow's round (the
-//! rounds meet in creases instead, a few hundredths of a square millimetre off), the well's rim
-//! rounded round the hawse pipes' mouths (it is cut by them), and without `next` every round
-//! marked as needing it.
+//! back wall and through a plaque on the transom. Not built: the well's rim rounded on round the
+//! hawse pipes' mouths, between the floor and the pipe (the pipe cuts it instead, a few hundredths
+//! of a millimetre off over a square millimetre each side), the inner rim's corner patches over the
+//! transom's sides' rounds and the bow's (the rim rolls on over them as one canal, within 0.05 of
+//! the reference's patches), and without `next` every round marked as needing it.
 use crate::sketch::{block, named, rolled, rolled_within};
 use cad_kernel::boolean::{combined, split, Op};
 use cad_kernel::fillet::roll;
@@ -865,8 +866,8 @@ fn deck_from(floor: f64) -> Result<Brep, String> {
 ///
 /// The well's solid with the edges the reference rounds rounded: to 1 the floor's and the ramp's
 /// rims along the sides, the crease between the floor and the ramp and the transom's foot, the
-/// three meeting the sides at the foot of the ramp in the ball's corner; to 0.6 the transom's sides
-/// and the bow, where the two sides meet. On the solid every one is convex, taken away.
+/// three meeting the sides at the foot of the ramp in the ball's corner; and after them to 0.6 the
+/// transom's sides. On the solid every one is convex, taken away.
 #[cfg(feature = "next")]
 fn rounded_well(t: Brep, sides: [Brep; 2], aft: &Brep) -> Result<Brep, String> {
     let tol = tolerance(60.);
@@ -909,15 +910,13 @@ fn rounded_well(t: Brep, sides: [Brep; 2], aft: &Brep) -> Result<Brep, String> {
     let pieces = [&pieces[0], &corners[0].piece, &pieces[2], &corners[1].piece, &pieces[1], &pieces[3], &pieces[4]]
         .map(|p| p.clone());
     let ring = cad_kernel::fillet::joined(&pieces, tol).map_err(|e| format!("the well's rounds joined: {e}"))?;
-    let mut others = vec![roll_at([-26.486, 0., 8.5], 1.)?];
-    for p in [[-27.518, 9.802, 12.347], [-27.518, -9.802, 12.347]] {
-        others.push(roll_at(p, 0.6)?);
-    }
-    let mut t = combined(&t, &ring, Op::Cut, 0.).map_err(|e| format!("the well's floor rounded: {e}"))?;
-    for (k, r) in others.iter().enumerate() {
-        t = combined(&t, &r.piece, Op::Cut, 0.).map_err(|e| format!("the well's round {k} applied: {e}"))?;
-    }
-    Ok(t)
+    let foot = roll_at([-26.486, 0., 8.5], 1.)?;
+    let t = combined(&t, &ring, Op::Cut, 0.).map_err(|e| format!("the well's floor rounded: {e}"))?;
+    let t = combined(&t, &foot.piece, Op::Cut, 0.).map_err(|e| format!("the transom's foot rounded: {e}"))?;
+    // the transom's sides after the rounds of 1, each run on down between the transom's foot's
+    // round and the side's rim along the floor, narrowing to a point on the floor
+    rolled(&t, &[[-27.518, 9.802, 12.347], [-27.518, -9.802, 12.347]], 0.6)
+        .map_err(|e| format!("the transom's sides: {e}"))
 }
 
 /// The chimney: a cone tapering 2° from radius 2.75 at z = 37, under a cap of radius 3.5 from
