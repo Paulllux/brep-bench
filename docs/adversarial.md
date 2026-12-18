@@ -157,3 +157,59 @@ Its 16 wrong answers come from four defects:
   - Rounds meeting at a vertex are refused unless every face is a plane.
   - A boolean whose meeting circle passes 9e-5 from a sphere's pole refuses ("a region's
     boundary does not close"); exactly through the pole, it passes.
+
+## Against cad-kernel (December 2026)
+
+cad-kernel 0.40.0 passed every case on the board except the two benchies. Eleven more cases were
+written to find where it stops. They came out of fuzzing it against oracles that use no B-rep:
+
+- about 2,000 Booleans of box grids, non-manifold ones included, against an exact voxel count;
+- about 1,000 polycubes grown, shrunk and hollowed with sharp corners, against a voxel morphology;
+- rounded prisms, tetrahedra and cylinder rims, against Steiner's and Pappus's closed forms;
+- about 9,000 random Booleans of boxes, cylinders, balls, cones and tori, against OCCT. Where the
+  two disagreed, a ray-interval volume integrator that uses no kernel judged between them.
+
+None of these found a wrong answer from cad-kernel. Every disagreement with OCCT that the
+integrator could judge was OCCT's error, and every round cad-kernel accepted was exact. Its
+failures were refusals and empty solids, and they fall into the classes the cases below isolate.
+
+| case | cad-kernel | OCCT 8.0 |
+|---|---|---|
+| `singular/viviani-common-through-the-balls-poles` | refused | pass |
+| `singular/viviani-cut-through-the-balls-poles` | refused | pass |
+| `singular/viviani-union-through-the-balls-poles` | refused | pass |
+| `singular/cone-along-a-cylinders-wall-common` | refused | pass |
+| `singular/cone-along-a-cylinders-wall-cut` | refused | pass |
+| `singular/cone-along-a-cylinders-wall-union` | refused | pass |
+| `singular/ball-pole-on-a-frustums-rim-united` | pass | pass |
+| `singular/ball-pole-on-a-frustums-rim-united-turned` | refused | pass |
+| `tangent/equal-tori-side-by-side-common` | **wrong** (empty) | built |
+| `tangent/equal-tori-side-by-side-union` | refused | built |
+| `singular/cone-apex-on-a-torus-top-circle-common` | **wrong** (empty) | built |
+
+- **A curve through both of a ball's poles.** In `tangent/viviani-*` the curve runs through both
+  of the ball's poles and crosses itself at (10, 0, 0), on the seam; those pass. Turn the cylinder
+  a quarter turn about the ball's axis, seam left at +x, and the crossing moves to (0, 10, 0). All
+  three Booleans then refuse ("a sphere's pieces do not close"). Variants through one pole only
+  pass.
+- **A pole on a rim.** A ball whose pole touches a frustum's top rim unites exactly when its seam
+  faces the same way as the frustum's. Turned a quarter turn about the frustum's axis, seams left
+  where they were, the same union refuses ("a sphere's pieces do not close"). The answer is carried
+  over unchanged from the unturned case.
+- **An apex on a rim, its axis on a wall.** A cone whose axis is a ruling of a cylinder, its base
+  centred on the cylinder's bottom rim and its apex on the top rim. The cone's surface crosses the
+  cylinder's along a curve from rim to rim and through the apex. All three Booleans refuse
+  ("cylinder/cone pieces do not close", or "shell kept on one side … joined round an edge"). The
+  closed forms are new; OCCT matches them to 1e-11 and so does cad-kernel when the cone's seam is
+  moved off the crossing.
+- **Equal tori side by side.** Two equal tori in one plane, their centres 6 apart. Their tubes
+  cross in curves that run through the four points where the tubes are tangent. The common part
+  comes back empty; the union refuses. There is no closed form and no second kernel yet, so both
+  cases are unsettled.
+- **A cone's apex on a torus.** A cone lying across a torus's top, its apex on the top circle. The
+  common part comes back empty, or refuses, depending on the cone's azimuth; OCCT fails some
+  azimuths too. Unsettled.
+
+Also seen in the fuzzing and left as cases for later: a loop that "turns the wrong way" or "breaks
+in parameters" where a ball or a cone meets a torus, and "ill-conditioned, not built yet" where
+two surfaces are tangent along a line.
