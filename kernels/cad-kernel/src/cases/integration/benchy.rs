@@ -27,8 +27,11 @@
 //! the hawse pipes, each with its ring 0.3 proud (a cylinder split by the hull's offset, with `next`
 //! drafted 5° into the hull), are the reference's own;
 //! the lettering (`letters`) is the reference's own outlines, cut in the keel and the wheelhouse's
-//! back wall and through a plaque on the transom. Not built: the transom's top rims, and without
-//! `next` the roof's underside rim rolled on onto the eaves.
+//! back wall and through a plaque on the transom. Not built: the corner patches where the well's
+//! rounds of 1 meet the transom's sides' of 0.6 and where the inner rim meets the bow's round (the
+//! rounds meet in creases instead, a few hundredths of a square millimetre off), the well's rim
+//! rounded round the hawse pipes' mouths (it is cut by them), and without `next` every round
+//! marked as needing it.
 use crate::sketch::{block, named, rolled, rolled_within};
 use cad_kernel::boolean::{combined, split, Op};
 use cad_kernel::fillet::roll;
