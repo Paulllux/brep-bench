@@ -1003,9 +1003,9 @@ pub fn build() -> Result<Brep, String> {
     let slab = prism(&outline(o, [nz, 0., -nx], [0., 1., 0.], &EAVES), 0., ROOF[1] - ROOF[0])?;
     // the eaves: where the walls meet the roof's underside, rounded to 0.75, one crease round the
     // house; then the underside's rims to 0.4, rolled on onto the eaves' round where the underside
-    // is narrower than the ball's touch (the back and the front); the house added last
+    // is narrower than the ball's touch (the back and the front)
     #[cfg(feature = "next")]
-    let (mut parts, house) = {
+    let mut parts = {
         let _ = walled;
         let roof = rolled(&slab, &ROOF_EDGES[..8], 0.4)?;
         let body = op(house, &[roof], Op::Union)?;
@@ -1014,10 +1014,10 @@ pub fn build() -> Result<Brep, String> {
         let body = rolled(&body, &ROOF_EDGES[8..], 0.4)
             .map_err(|e| format!("the roof's underside rim: {e}"))?;
         if stage("house") { return Ok(body); }
-        (Vec::new(), Some(body))
+        vec![body]
     };
     #[cfg(not(feature = "next"))]
-    let (mut parts, house) = {
+    let mut parts = {
         let roof = rolled(&slab, &ROOF_EDGES, 0.4)?;
         let wide = convex(&[[nx, 0., nz, ROOF[1]], [-nx, 0., -nz, -ROOF[0]], [1., 0., 0., 20.],
                             [-1., 0., 0., 12.], [0., 1., 0., 12.], [0., -1., 0., 12.]])?;
@@ -1026,7 +1026,7 @@ pub fn build() -> Result<Brep, String> {
         for at in EAVE_EDGES {
             parts.push(roll(&under, at, 0.75, tolerance(60.))?.piece);
         }
-        (parts, None::<Brep>)
+        parts
     };
     // the doors and their frames, each the prism of its outline in the plane of its side, the
     // doors no deeper than the deck
@@ -1078,10 +1078,6 @@ pub fn build() -> Result<Brep, String> {
         let within = cells.into_iter().max_by(|a, b| volume(a).total_cmp(&volume(b)));
         parts.push(within.ok_or("no ring")?);
     }
-    // (the house last: its underside's rim, rolled run by run, leaves a sliver between two runs'
-    // pieces at each front corner, cut by planes through two fits of one arc, and the port door's
-    // frame added to it is refused; the rest of the boat added first, its Booleans drop the sliver)
-    parts.extend(house);
     let boat = op(boat, &parts, Op::Union)?;
     // the room, the doors, the windows, the cargo box's hold, the chimney's bore, the rod holder's
     // bore, the drain, what is engraved in the keel and the hawse pipes
