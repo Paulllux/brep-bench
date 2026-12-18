@@ -28,9 +28,10 @@
 //! the hawse pipes, each with its ring 0.3 proud (a cylinder split by the hull's offset, with `next`
 //! drafted 5° into the hull), are the reference's own;
 //! the lettering (`letters`) is the reference's own outlines, cut in the keel and the wheelhouse's
-//! back wall and through a plaque on the transom. Not built: the well's rim rounded on round the
-//! hawse pipes' mouths, between the floor and the pipe (the pipe cuts it instead, a few hundredths
-//! of a millimetre off over a square millimetre each side), the inner rim's corner patches over the
+//! back wall and through a plaque on the transom. Not built: the hawse pipes' mouths' lips sharp
+//! where the well's floor's round rolls on onto them (with `next` the pipes are cut before the
+//! rounds, as the reference's are, and each lip rounded to 0.003 for the ball to roll on), the
+//! inner rim's corner patches over the
 //! transom's sides' rounds and the bow's (the rim rolls on over them as one canal, within 0.05 of
 //! the reference's patches), and without `next` every round marked as needing it.
 use crate::sketch::{block, named, rolled, rolled_within};
@@ -871,6 +872,16 @@ fn deck_from(floor: f64) -> Result<Brep, String> {
 #[cfg(feature = "next")]
 fn rounded_well(t: Brep, sides: [Brep; 2], aft: &Brep) -> Result<Brep, String> {
     let tol = tolerance(60.);
+    // the hawse pipes' bores cut before the rounds, as the reference cuts them: beneath each pipe's
+    // mouth the wall is narrower than the floor's round's ball can touch, and the ball rolls on onto
+    // the mouth's lip, rounded to 0.003 for it to roll on (the reference's lip is sharp, the ball
+    // touching the edge itself)
+    let lips = [[24.1034, 4.4168, 18.8761], [24.1034, -4.4168, 18.8761]];
+    let bored = |x: Brep| -> Result<Brep, String> {
+        let x = op(x, &hawse_bores()?, Op::Union).map_err(|e| format!("the hawse pipes' bores in the well: {e}"))?;
+        rolled(&x, &lips, 0.003).map_err(|e| format!("the hawse pipes' mouths' lips: {e}"))
+    };
+    let t = bored(t)?;
     let t = named(t);
     let roll_at = |p: V, r: f64| roll(&t, p, r, tol).map_err(|e| format!("the well's edge at {p:?}: {e}"));
     let corners = [[6., 10.72, 8.5], [6., -10.72, 8.5]].map(|p| {
@@ -891,7 +902,7 @@ fn rounded_well(t: Brep, sides: [Brep; 2], aft: &Brep) -> Result<Brep, String> {
         let beyond = if s > 0. { block([-28.5, -16., 6.], [31., 0., 44.])? } else { block([-28.5, 0., 6.], [31., 16., 44.])? };
         let alone = op(op(half, &[beyond], Op::Union).map_err(|e| format!("half and beyond: {e}"))?, &[deck_from(FOOT)?], Op::Common)
             .map_err(|e| format!("half on the deck: {e}"))?;
-        let alone = named(op(alone, &[aft.clone()], Op::Cut)?);
+        let alone = named(bored(op(alone, &[aft.clone()], Op::Cut)?)?);
         let p = [16.924, 9.657 * s, 16.504];
         let run = roll(&alone, p, 1., tol).map_err(|e| format!("the well's rim along the deck at {p:?}: {e}"))?;
         let edge = (0..t.edges().len()).min_by(|&a, &b| {
@@ -917,6 +928,14 @@ fn rounded_well(t: Brep, sides: [Brep; 2], aft: &Brep) -> Result<Brep, String> {
     // round and the side's rim along the floor, narrowing to a point on the floor
     rolled(&t, &[[-27.518, 9.802, 12.347], [-27.518, -9.802, 12.347]], 0.6)
         .map_err(|e| format!("the transom's sides: {e}"))
+}
+
+/// The hawse pipes' bores.
+fn hawse_bores() -> Result<Vec<Brep>, String> {
+    [1., -1.].into_iter().map(|s| {
+        let axis = [0.7071068, -0.6984011 * s, -0.1106159];
+        cylinder([20.6648035, -1.084281 * s, 21.4208481], axis, 2., 12.)
+    }).collect()
 }
 
 /// The chimney: a cone tapering 2° from radius 2.75 at z = 37, under a cap of radius 3.5 from
@@ -1122,10 +1141,7 @@ pub fn build() -> Result<Brep, String> {
                                  10.)?,
                         cylinder([-20., 0., 1.6], [-1., 0., 0.], 1., 6.5)?];
     cuts.extend(letters::keel()?);
-    for s in [1., -1.] {
-        let axis = [0.7071068, -0.6984011 * s, -0.1106159];
-        cuts.push(cylinder([20.6648035, -1.084281 * s, 21.4208481], axis, 2., 12.)?);
-    }
+    cuts.extend(hawse_bores()?);
     // the wheel on the console's face, 1.5 thick, a ring 0.5 deep sunk in its face round its boss
     let aft = [-0.9969173, 0., 0.0784591];
     let hub = [6.6220836, 0., 19.6889206];
