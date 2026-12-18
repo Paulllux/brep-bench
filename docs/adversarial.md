@@ -161,7 +161,8 @@ Its 16 wrong answers come from four defects:
 ## Against cad-kernel (December 2026)
 
 cad-kernel 0.40.0 passed every case on the board except the two benchies. Eleven more cases were
-written to find where it stops. They came out of fuzzing it against oracles that use no B-rep:
+written to find where it stops, and then run on the other leading kernels too. They came out of
+fuzzing it against oracles that use no B-rep:
 
 - about 2,000 Booleans of box grids, non-manifold ones included, against an exact voxel count;
 - about 1,000 polycubes grown, shrunk and hollowed with sharp corners, against a voxel morphology;
@@ -173,25 +174,30 @@ None of these found a wrong answer from cad-kernel. Every disagreement with OCCT
 integrator could judge was OCCT's error, and every round cad-kernel accepted was exact. Its
 failures were refusals and empty solids, and they fall into the classes the cases below isolate.
 
-| case | cad-kernel | OCCT 8.0 |
-|---|---|---|
-| `singular/viviani-common-through-the-balls-poles` | refused | pass |
-| `singular/viviani-cut-through-the-balls-poles` | refused | pass |
-| `singular/viviani-union-through-the-balls-poles` | refused | pass |
-| `singular/cone-along-a-cylinders-wall-common` | refused | pass |
-| `singular/cone-along-a-cylinders-wall-cut` | refused | pass |
-| `singular/cone-along-a-cylinders-wall-union` | refused | pass |
-| `singular/ball-pole-on-a-frustums-rim-united` | pass | pass |
-| `singular/ball-pole-on-a-frustums-rim-united-turned` | refused | pass |
-| `tangent/equal-tori-side-by-side-common` | **wrong** (empty) | built |
-| `tangent/equal-tori-side-by-side-union` | refused | built |
-| `singular/cone-apex-on-a-torus-top-circle-common` | **wrong** (empty) | built |
+| case | cad-kernel | cadrs | kentron | next.BREP | springrep | leancad | OCCT |
+|---|---|---|---|---|---|---|---|
+| `singular/viviani-common-through-the-balls-poles` | refused | refused | pass | pass | refused | pass | pass |
+| `singular/viviani-cut-through-the-balls-poles` | refused | refused | pass | pass | refused | pass | pass |
+| `singular/viviani-union-through-the-balls-poles` | refused | refused | pass | pass | refused | pass | pass |
+| `singular/cone-along-a-cylinders-wall-common` | refused | pass | pass | pass | pass | pass | pass |
+| `singular/cone-along-a-cylinders-wall-cut` | refused | pass | pass | pass | pass | pass | pass |
+| `singular/cone-along-a-cylinders-wall-union` | refused | pass | pass | pass | pass | pass | pass |
+| `singular/ball-pole-on-a-frustums-rim-united` | pass | pass | pass | pass | pass | **wrong** (no solid) | pass |
+| `singular/ball-pole-on-a-frustums-rim-united-turned` | refused | refused | pass | pass | pass | **wrong** (no solid) | pass |
+| `tangent/equal-tori-side-by-side-common` | **wrong** (empty) | built | built | built | built | built | built |
+| `tangent/equal-tori-side-by-side-union` | refused | built | built | built | built | built | built |
+| `singular/cone-apex-on-a-torus-top-circle-common` | **wrong** (empty) | refused | **wrong** (empty) | built | built | refused | built |
 
-- **A curve through both of a ball's poles.** In `tangent/viviani-*` the curve runs through both
-  of the ball's poles and crosses itself at (10, 0, 0), on the seam; those pass. Turn the cylinder
-  a quarter turn about the ball's axis, seam left at +x, and the crossing moves to (0, 10, 0). All
-  three Booleans then refuse ("a sphere's pieces do not close"). Variants through one pole only
-  pass.
+Every kernel's implementation places the seams and poles where the case says. Only next.BREP and
+OCCT build all eleven. Every built answer to the three unsettled cases agrees with the others to
+about 1e-9, except kentron's (2e-8 off). For the tori's common part they also agree with a
+quadrature of the two tubes' lens, 153.3096352426.
+
+- **A curve through both of a ball's poles.** `tangent/viviani-*` keeps the ball's poles off the
+  curve, and passes. Put them on it, on the z axis with the seam toward +x. With the cylinder on
+  the seam's side, so the curve crosses itself at (10, 0, 0), the Booleans still pass. Turn the
+  cylinder a quarter turn, so the crossing is at (0, 10, 0), and all three refuse ("a sphere's
+  pieces do not close"). Variants through one pole only pass.
 - **A pole on a rim.** A ball whose pole touches a frustum's top rim unites exactly when its seam
   faces the same way as the frustum's. Turned a quarter turn about the frustum's axis, seams left
   where they were, the same union refuses ("a sphere's pieces do not close"). The answer is carried

@@ -609,6 +609,17 @@ import cases.thicken.spherical_cap
 import cases.thicken.torus_inner_half
 import cases.thicken.tube
 import cases.thicken.v_bracket_sharp
+import cases.singular.viviani_common_through_the_balls_poles
+import cases.singular.viviani_cut_through_the_balls_poles
+import cases.singular.viviani_union_through_the_balls_poles
+import cases.singular.cone_along_a_cylinders_wall_common
+import cases.singular.cone_along_a_cylinders_wall_cut
+import cases.singular.cone_along_a_cylinders_wall_union
+import cases.singular.ball_pole_on_a_frustums_rim_united
+import cases.singular.ball_pole_on_a_frustums_rim_united_turned
+import cases.tangent.equal_tori_side_by_side_common
+import cases.tangent.equal_tori_side_by_side_union
+import cases.singular.cone_apex_on_a_torus_top_circle_common
 
 /-- The cases under their names. -/
 def registry : List (String × (Unit → LeanKernel.Res LeanKernel.Solid)) := [
@@ -1103,7 +1114,18 @@ def registry : List (String × (Unit → LeanKernel.Res LeanKernel.Solid)) := [
   ("thicken/spherical-cap", Bench.thicken.spherical_cap.solid),
   ("thicken/torus-inner-half", Bench.thicken.torus_inner_half.solid),
   ("thicken/tube", Bench.thicken.tube.solid),
-  ("thicken/v-bracket-sharp", Bench.thicken.v_bracket_sharp.solid)]
+  ("thicken/v-bracket-sharp", Bench.thicken.v_bracket_sharp.solid),
+  ("singular/viviani-common-through-the-balls-poles", Bench.singular.viviani_common_through_the_balls_poles.solid),
+  ("singular/viviani-cut-through-the-balls-poles", Bench.singular.viviani_cut_through_the_balls_poles.solid),
+  ("singular/viviani-union-through-the-balls-poles", Bench.singular.viviani_union_through_the_balls_poles.solid),
+  ("singular/cone-along-a-cylinders-wall-common", Bench.singular.cone_along_a_cylinders_wall_common.solid),
+  ("singular/cone-along-a-cylinders-wall-cut", Bench.singular.cone_along_a_cylinders_wall_cut.solid),
+  ("singular/cone-along-a-cylinders-wall-union", Bench.singular.cone_along_a_cylinders_wall_union.solid),
+  ("singular/ball-pole-on-a-frustums-rim-united", Bench.singular.ball_pole_on_a_frustums_rim_united.solid),
+  ("singular/ball-pole-on-a-frustums-rim-united-turned", Bench.singular.ball_pole_on_a_frustums_rim_united_turned.solid),
+  ("tangent/equal-tori-side-by-side-common", Bench.tangent.equal_tori_side_by_side_common.solid),
+  ("tangent/equal-tori-side-by-side-union", Bench.tangent.equal_tori_side_by_side_union.solid),
+  ("singular/cone-apex-on-a-torus-top-circle-common", Bench.singular.cone_apex_on_a_torus_top_circle_common.solid)]
 
 /-- Those made from numbers given by name, each with the case's own where none is. -/
 def parameterized : List (String × ((String → Rat → Rat) → LeanKernel.Res LeanKernel.Solid)) := [

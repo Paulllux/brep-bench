@@ -340,14 +340,13 @@ cut leaves a disc a hundredth as thick as it is wide; slid, the two sides cross 
 the cut leaves a crescent 0.000015 wide at its widest. A tolerance that does not shrink with the
 model takes the two sides, or the copy's end and the cylinder's, for one.
 
-Pinch points on another surface's curve. Viviani's solid, its cut and its union, turned a quarter
-turn so the curve crosses itself away from the ball's seam while still running through both poles. A
-cone whose axis is a ruling of a cylinder, apex on the top rim and base centred on the bottom one:
-common part, cut and union, each with a closed form. A ball whose pole lies on a frustum's top rim,
-united, and the same turned a quarter turn with its seams left where they were. Two equal tori side
-by side in one plane, whose tubes are tangent at four points, and a cone whose apex lies on a
-torus's top circle; these three are unsettled. [adversarial.md](adversarial.md) says how they were
-found.
+Pinch points on another surface's curve. Viviani's solid, its cut and its union, with the ball's
+poles on the curve and its seam away from the curve's crossing. A cone whose axis is a ruling of a
+cylinder, apex on the top rim and base centred on the bottom one: common part, cut and union, each
+with a closed form. A ball whose pole lies on a frustum's top rim, united, and the same turned a
+quarter turn with its seams left where they were. Two equal tori side by side in one plane, whose
+tubes are tangent at four points, and a cone whose apex lies on a torus's top circle; these three
+are unsettled. [adversarial.md](adversarial.md) says how they were found.
 
 ## From brep-conformance (`scale/`, and some in `boolean/`, `fillet/` and `offset/`)
 
