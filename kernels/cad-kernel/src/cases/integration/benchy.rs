@@ -22,8 +22,10 @@
 //! the underside is narrower than their ball's touch), each doorway the prism of its jambs tangent
 //! to its arch. The wheel, the chimney (a 2° cone under its cap, the
 //! cap's rims rounded to 0.3, the lower rolled on into the cone), the cargo box (its walls leaning
-//! 5° below 13.77, its corners rounded to 1.285), the rod holder, the drain and the hawse pipes,
-//! each with its ring 0.3 proud (a cylinder split by the hull's offset), are the reference's own;
+//! 5° below 13.77, its corners rounded to 1.285), the rod holder (with `next` its top's rim rounded
+//! to 0.1 and its foot to 0.2, one crease round it through the transom and the well), the drain and
+//! the hawse pipes, each with its ring 0.3 proud (a cylinder split by the hull's offset, with `next`
+//! drafted 5° into the hull), are the reference's own;
 //! the lettering (`letters`) is the reference's own outlines, cut in the keel and the wheelhouse's
 //! back wall and through a plaque on the transom. Not built: the transom's top rims, and without
 //! `next` the roof's underside rim rolled on onto the eaves.
@@ -945,6 +947,17 @@ fn chimney() -> Result<Brep, String> {
                [-4., 0., 0.], [0., 0., 1.], TAU)?)
 }
 
+/// The rod holder: a cylinder of radius 1.75 and length 8 leaning down aft along the transom, its
+/// top's rim rounded to 0.1 (with `next`).
+fn rod_holder() -> Result<Brep, String> {
+    let top = [-27.134241, 0., 12.4748358];
+    let holder = cylinder(top, [0.2804565, 0., -0.9598667], 1.75, 8.)?;
+    #[cfg(feature = "next")]
+    let holder = rolled(&holder, &[add(top, [0., 1.75, 0.])], 0.1)
+        .map_err(|e| format!("the rod holder's rim: {e}"))?;
+    Ok(holder)
+}
+
 fn stage(s: &str) -> bool { std::env::var("BENCHY_STAGE").is_ok_and(|v| v == s) }
 
 pub fn build() -> Result<Brep, String> {
@@ -1065,7 +1078,7 @@ pub fn build() -> Result<Brep, String> {
                          [0., 0., -1., -13.773], [0., 0., 1., 15.5], [1., 0., 0., -6.5]])?;
     parts.extend([rolled(&lower, &[[-17.7558, 5.7558, 11.], [-17.7558, -5.7558, 11.]], 1.285)?,
                   rolled(&upper, &[[-17.9984, 5.9984, 14.6], [-17.9984, -5.9984, 14.6]], 1.285)?,
-                  cylinder([-27.134241, 0., 12.4748358], [0.2804565, 0., -0.9598667], 1.75, 8.)?]);
+                  rod_holder()?]);
     // the rings round the hawse pipes: a cylinder split by the hull's offset, the cell within
     for m in [1., -1.] {
         let mirror = |p: V| [p[0], m * p[1], p[2]];
@@ -1073,12 +1086,25 @@ pub fn build() -> Result<Brep, String> {
             RING.iter().map(|r| r.iter().map(|&p| mirror(p)).collect()).collect();
         let top = net_run_on(&face, &RING_U, &RING_V, 1.5)?;
         let axis = mirror(RING_AXIS);
+        // (with `next` its side drafted 5°, narrowing into the hull as the reference's does)
+        #[cfg(not(feature = "next"))]
         let post = cylinder(add(mirror(RING_AT), scale(axis, -1.)), axis, 2.763, 1.8)?;
+        #[cfg(feature = "next")]
+        let post = {
+            let draft = 5f64.to_radians().tan();
+            cad_kernel::build::cone(add(mirror(RING_AT), scale(axis, -1.)), axis, 2.763 + draft,
+                                    2.763 - 0.8 * draft, 1.8)?
+        };
         let cells = split(&post, &top, tolerance(60.))?;
         let within = cells.into_iter().max_by(|a, b| volume(a).total_cmp(&volume(b)));
         parts.push(within.ok_or("no ring")?);
     }
     let boat = op(boat, &parts, Op::Union)?;
+    // the rod holder's foot rounded to 0.2 where it stands through the transom's top and the well
+    // (one crease round it, across the round at the transom's foot)
+    #[cfg(feature = "next")]
+    let boat = rolled(&boat, &[[-24.606042495, 1.158122476, 8.5]], 0.2)
+        .map_err(|e| format!("the rod holder's foot: {e}"))?;
     // the room, the doors, the windows, the cargo box's hold, the chimney's bore, the rod holder's
     // bore, the drain, what is engraved in the keel and the hawse pipes
     let [r0, r1] = [(8.5, CONSOLE), (20.5, ROOM[2][3])]
