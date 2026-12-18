@@ -17,14 +17,16 @@
 //! transom's side rounds and the bow's (each with the kernel's next release, the feature `next`).
 //! The wheelhouse's walls, room, roof, doors, frames and windows are the reference's own planes,
 //! arcs and axes: the walls' corners rounded to 0.5, the roof a slab 3 thick with its corners
-//! rounded to 1.4 and its rims to 0.4, the eaves' edges with the walls to 0.75, each doorway the
-//! prism of its jambs tangent to its arch. The wheel, the chimney (a 2° cone under its cap, the
+//! rounded to 1.4 and its rims to 0.4, the eaves' edges with the walls to 0.75 (with `next` one
+//! crease round the house, the underside's rims rolled on onto it at the back and the front, where
+//! the underside is narrower than their ball's touch), each doorway the prism of its jambs tangent
+//! to its arch. The wheel, the chimney (a 2° cone under its cap, the
 //! cap's rims rounded to 0.3, the lower rolled on into the cone), the cargo box (its walls leaning
 //! 5° below 13.77, its corners rounded to 1.285), the rod holder, the drain and the hawse pipes,
 //! each with its ring 0.3 proud (a cylinder split by the hull's offset), are the reference's own;
 //! the lettering (`letters`) is the reference's own outlines, cut in the keel and the wheelhouse's
-//! back wall and through a plaque on the transom. Not built: the transom's top rims and the roof's
-//! back.
+//! back wall and through a plaque on the transom. Not built: the transom's top rims, and without
+//! `next` the roof's underside rim rolled on onto the eaves.
 use crate::sketch::{block, named, rolled, rolled_within};
 use cad_kernel::boolean::{combined, split, Op};
 use cad_kernel::fillet::roll;
@@ -233,7 +235,8 @@ const EAVES: [Corner; 8] = [
     ([17.710106, 8.45213], Some([16.310106, 8.45213])), ([16.229302, 9.849796], None),
     ([-3.969252, 8.68205], Some([-3.888448, 7.284383])), ([-5.288448, 7.284383], None)];
 /// A point of each edge of the roof's top and underside, rounded to 0.4, and of each wall's edge
-/// with the underside, rounded to 0.75 (the back, the sides, the front).
+/// with the underside, rounded to 0.75 (the back, the sides, the front: with the kernel's next
+/// release the eaves are one crease round the house, rolled from the side's).
 const ROOF_EDGES: [V; 16] = [
     [-8.9827, 3.5, 38.1119], [-8.602, 8.245, 38.1486], [-8.602, -8.245, 38.1486],
     [2.3832, 9.266, 39.2064], [2.3832, -9.266, 39.2064], [13.5306, 9.412, 40.2797],
@@ -998,14 +1001,33 @@ pub fn build() -> Result<Brep, String> {
                                   [11.905, 8.3518, 20.], [11.905, -8.3518, 20.]], 0.5)?;
     let o = scale(up_roof, ROOF[0]);
     let slab = prism(&outline(o, [nz, 0., -nx], [0., 1., 0.], &EAVES), 0., ROOF[1] - ROOF[0])?;
-    let roof = rolled(&slab, &ROOF_EDGES, 0.4)?;
-    let wide = convex(&[[nx, 0., nz, ROOF[1]], [-nx, 0., -nz, -ROOF[0]], [1., 0., 0., 20.],
-                        [-1., 0., 0., 12.], [0., 1., 0., 12.], [0., -1., 0., 12.]])?;
-    let under = named(op(walled, &[wide], Op::Union)?);
-    let mut parts = vec![house, roof];
-    for at in EAVE_EDGES {
-        parts.push(roll(&under, at, 0.75, tolerance(60.))?.piece);
-    }
+    // the eaves: where the walls meet the roof's underside, rounded to 0.75, one crease round the
+    // house; then the underside's rims to 0.4, rolled on onto the eaves' round where the underside
+    // is narrower than the ball's touch (the back and the front); the house added last
+    #[cfg(feature = "next")]
+    let (mut parts, house) = {
+        let _ = walled;
+        let roof = rolled(&slab, &ROOF_EDGES[..8], 0.4)?;
+        let body = op(house, &[roof], Op::Union)?;
+        let body = rolled(&body, &[EAVE_EDGES[1]], 0.75).map_err(|e| format!("the eaves: {e}"))?;
+        if stage("eaves") { return Ok(body); }
+        let body = rolled(&body, &ROOF_EDGES[8..], 0.4)
+            .map_err(|e| format!("the roof's underside rim: {e}"))?;
+        if stage("house") { return Ok(body); }
+        (Vec::new(), Some(body))
+    };
+    #[cfg(not(feature = "next"))]
+    let (mut parts, house) = {
+        let roof = rolled(&slab, &ROOF_EDGES, 0.4)?;
+        let wide = convex(&[[nx, 0., nz, ROOF[1]], [-nx, 0., -nz, -ROOF[0]], [1., 0., 0., 20.],
+                            [-1., 0., 0., 12.], [0., 1., 0., 12.], [0., -1., 0., 12.]])?;
+        let under = named(op(walled, &[wide], Op::Union)?);
+        let mut parts = vec![house, roof];
+        for at in EAVE_EDGES {
+            parts.push(roll(&under, at, 0.75, tolerance(60.))?.piece);
+        }
+        (parts, None::<Brep>)
+    };
     // the doors and their frames, each the prism of its outline in the plane of its side, the
     // doors no deeper than the deck
     let doorway = |k: usize, m: f64, h: [f64; 2]| {
@@ -1056,6 +1078,10 @@ pub fn build() -> Result<Brep, String> {
         let within = cells.into_iter().max_by(|a, b| volume(a).total_cmp(&volume(b)));
         parts.push(within.ok_or("no ring")?);
     }
+    // (the house last: its underside's rim, rolled run by run, leaves a sliver between two runs'
+    // pieces at each front corner, cut by planes through two fits of one arc, and the port door's
+    // frame added to it is refused; the rest of the boat added first, its Booleans drop the sliver)
+    parts.extend(house);
     let boat = op(boat, &parts, Op::Union)?;
     // the room, the doors, the windows, the cargo box's hold, the chimney's bore, the rod holder's
     // bore, the drain, what is engraved in the keel and the hawse pipes
