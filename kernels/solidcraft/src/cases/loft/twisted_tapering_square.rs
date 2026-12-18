@@ -1,5 +1,5 @@
 use crate::solids::*;
-use solidcraft_kernel::{PathSeg, SweepControl, sweep_with};
+use solidcraft_kernel::{PathSeg, SweepOptions, sweep_with};
 use std::f64::consts::PI;
 
 /// SolidCraft draws a section turning and shrinking steadily along a straight run as a sweep
@@ -9,6 +9,6 @@ use std::f64::consts::PI;
 /// side 30 − z/2 turned 4.5° per unit, its sides straight: each wall is swept by one of them.
 pub fn build() -> R<Body> {
     let up = PathSeg::Line { a: Vec3::ZERO, b: v3(0.0, 0.0, 40.0) };
-    let ctl = SweepControl { twist: PI, scale: 10.0 / 30.0, ..SweepControl::default() };
+    let ctl = SweepOptions { twist: PI, scale: 10.0 / 30.0, ..SweepOptions::default() };
     sweep_with(&Plane::XY, &rect(-15.0, -15.0, 15.0, 15.0), &[up], &ctl)
 }

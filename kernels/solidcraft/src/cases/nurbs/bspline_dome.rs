@@ -1,8 +1,9 @@
 use super::bezier_dome::{block_under, sheet};
 use crate::solids::*;
 use solidcore_record::Seg2;
-use solidcraft_geom::bspline::{BezierPatch, HPoint, NurbsSurface};
-use solidcraft_geom::tspline::TSpline;
+use solidcraft_geom::bspline::{HPoint, NurbsSurface};
+use solidcore_nurbs::tspline::BezierPatch;
+use solidcore_nurbs::tspline::TSpline;
 
 /// The knots along u, a double knot at 2/5.
 const U: [f64; 10] = [0.0, 0.0, 0.0, 0.0, 0.4, 0.4, 1.0, 1.0, 1.0, 1.0];
@@ -41,7 +42,7 @@ pub fn build() -> Result<Body, crate::Refusal> {
         (0..5).flat_map(|j| (0..6).map(move |i| v3(X[i], Y[j], Z[i][j]))).collect();
     let surface = NurbsSurface::new([3, 3], [U.to_vec(), V.to_vec()], &pts, &[1.0; 30])
         .map_err(|e| e.to_string())?;
-    let mut patches = TSpline::from_nurbs(&surface)
+    let mut patches = TSpline::from_tensor(&solidcore_nurbs::tspline::Tensor { degree: surface.degree(), knots: surface.knots().clone(), ctrl: surface.homogeneous().to_vec() })
         .and_then(|t| t.bezier_elements())
         .map_err(|e| e.to_string())?;
     patches.sort_by(|a, b| a.t[0].total_cmp(&b.t[0]).then(a.s[0].total_cmp(&b.s[0])));

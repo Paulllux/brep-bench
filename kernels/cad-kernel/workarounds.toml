@@ -65,7 +65,6 @@
 "fillet/plate-full-round" = "no round that consumes the face between its edges (the ball slid along the rectangle's two sides)"
 "fillet/plate-rim-over-a-blended-lug" = "no round across a rolled blend (the blends rounded in the plan)"
 "fillet/rib-end-rounded-a-hair-under-half-its-width" = "the solid rounds lose the thin end strip (the plan rounded before extrusion)"
-"fillet/spline-boss-rim" = "no periodic B-spline (rounded half by half)"
 "fillet/vane-on-a-spherical-crown" = "no round of a chain whose contact crosses a seam aslant (one continuous wall extruded and the foot rolled in halves)"
 "fillet/variable-radius-concave-edge" = "no variable-radius round"
 "fillet/variable-radius-edge" = "no variable-radius round"
