@@ -1,0 +1,59 @@
+[
+ {
+  "naam": "BB:chamfer/edge-chamfer-across-a-bore",
+  "groep": "brepbench chamfer",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      40,
+      30,
+      20
+     ]
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      20,
+      6,
+      -1
+     ],
+     4,
+     22,
+     "z"
+    ]
+   ],
+   [
+    "afschuin",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        0.0,
+        0.0,
+        20.0
+       ],
+       [
+        40.0,
+        0.0,
+        20.0
+       ]
+      ]
+     ]
+    },
+    5
+   ]
+  ]
+ }
+]

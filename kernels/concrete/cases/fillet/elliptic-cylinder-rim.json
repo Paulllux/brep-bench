@@ -1,0 +1,32 @@
+[
+ {
+  "naam": "BB:fillet/elliptic-cylinder-rim",
+  "groep": "brepbench fillet",
+  "ops": [
+   [
+    "nurbs"
+   ],
+   [
+    "basis",
+    [
+     "ellipsprisma",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      10,
+      6
+     ],
+     8
+    ]
+   ],
+   [
+    "afrond",
+    "boven",
+    2
+   ]
+  ]
+ }
+]

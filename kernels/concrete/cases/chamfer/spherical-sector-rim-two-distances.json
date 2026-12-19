@@ -1,0 +1,66 @@
+[
+ {
+  "naam": "BB:chamfer/spherical-sector-rim-two-distances",
+  "groep": "brepbench chamfer",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     5
+    ]
+   ],
+   [
+    "snij",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      0
+     ],
+     0,
+     8,
+     6,
+     "z"
+    ]
+   ],
+   [
+    "afschuin",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -4.0,
+        -4.0,
+        3.0
+       ],
+       [
+        4.0,
+        4.0,
+        3.0
+       ]
+      ]
+     ]
+    },
+    {
+     "afstanden": [
+      2,
+      1
+     ],
+     "vlak": [
+      1.7320508075688774,
+      0.9999999999999999,
+      1.5
+     ]
+    }
+   ]
+  ]
+ }
+]

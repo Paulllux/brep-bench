@@ -1,0 +1,39 @@
+[
+ {
+  "naam": "BB:thicken/tube",
+  "groep": "brepbench thicken",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     5,
+     10,
+     "z"
+    ]
+   ],
+   [
+    "verdik",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       4.330127018922194,
+       2.4999999999999996,
+       5.0
+      ]
+     ]
+    },
+    1,
+    {
+     "zijde": "buiten"
+    }
+   ]
+  ]
+ }
+]

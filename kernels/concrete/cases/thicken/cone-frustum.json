@@ -1,0 +1,40 @@
+[
+ {
+  "naam": "BB:thicken/cone-frustum",
+  "groep": "brepbench thicken",
+  "ops": [
+   [
+    "basis",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      0
+     ],
+     6,
+     3,
+     4,
+     "z"
+    ]
+   ],
+   [
+    "verdik",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       3.897114317029974,
+       2.2499999999999996,
+       2.0
+      ]
+     ]
+    },
+    1,
+    {
+     "zijde": "buiten"
+    }
+   ]
+  ]
+ }
+]

@@ -1,0 +1,67 @@
+[
+ {
+  "naam": "BB:sweep/mitered-elbow",
+  "groep": "brepbench sweep",
+  "ops": [
+   [
+    "basis",
+    [
+     "veeg",
+     {
+      "profiel": [
+       [
+        "veelhoek",
+        [
+         [
+          0,
+          -5,
+          -5
+         ],
+         [
+          0,
+          5,
+          -5
+         ],
+         [
+          0,
+          5,
+          5
+         ],
+         [
+          0,
+          -5,
+          5
+         ]
+        ]
+       ]
+      ],
+      "pad": [
+       "veelhoekpad",
+       [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         40,
+         0,
+         0
+        ],
+        [
+         20,
+         [
+          "wortel",
+          1200
+         ],
+         0
+        ]
+       ],
+       "verstek"
+      ]
+     }
+    ]
+   ]
+  ]
+ }
+]

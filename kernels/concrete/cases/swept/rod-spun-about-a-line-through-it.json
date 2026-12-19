@@ -1,0 +1,47 @@
+[
+ {
+  "naam": "BB:swept/rod-spun-about-a-line-through-it",
+  "parameters": {},
+  "eisen": [],
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "cilinder",
+      [
+       -3,
+       0,
+       0
+      ],
+      [
+       5,
+       0,
+       0
+      ],
+      0.5
+     ],
+     "beweging": [
+      "draai",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "van": 0,
+       "tot": 120
+      }
+     ]
+    }
+   ]
+  ]
+ }
+]

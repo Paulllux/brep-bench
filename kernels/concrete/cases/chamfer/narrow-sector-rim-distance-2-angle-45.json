@@ -1,0 +1,64 @@
+[
+ {
+  "naam": "BB:chamfer/narrow-sector-rim-distance-2-angle-45",
+  "groep": "brepbench chamfer",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     5
+    ]
+   ],
+   [
+    "snij",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      0
+     ],
+     0,
+     6,
+     8,
+     "z"
+    ]
+   ],
+   [
+    "afschuin",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -3.0,
+        -3.0,
+        4.0
+       ],
+       [
+        3.0,
+        3.0,
+        4.0
+       ]
+      ]
+     ]
+    },
+    {
+     "afstand": 2,
+     "hoek": 45,
+     "vlak": [
+      1.299038105676658,
+      0.7499999999999999,
+      2
+     ]
+    }
+   ]
+  ]
+ }
+]

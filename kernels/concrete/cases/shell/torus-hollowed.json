@@ -1,0 +1,31 @@
+[
+ {
+  "naam": "BB:shell/torus-hollowed",
+  "groep": "brepbench shell",
+  "ops": [
+   [
+    "basis",
+    [
+     "torus",
+     [
+      0,
+      0,
+      0
+     ],
+     6,
+     2,
+     0,
+     360
+    ]
+   ],
+   [
+    "schil",
+    {
+     "soort": "vlakken",
+     "punten": []
+    },
+    0.5
+   ]
+  ]
+ }
+]

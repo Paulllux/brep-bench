@@ -1,0 +1,36 @@
+[
+ {
+  "naam": "BB:boolean/stepped-shaft",
+  "groep": "brepbench boolean",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     5,
+     10,
+     "z"
+    ]
+   ],
+   [
+    "plus",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      10
+     ],
+     3,
+     10,
+     "z"
+    ]
+   ]
+  ]
+ }
+]

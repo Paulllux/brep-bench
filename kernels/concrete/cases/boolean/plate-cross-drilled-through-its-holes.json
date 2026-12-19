@@ -1,0 +1,66 @@
+[
+ {
+  "naam": "BB:boolean/plate-cross-drilled-through-its-holes",
+  "groep": "brepbench boolean",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      14,
+      8,
+      4
+     ]
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      3.5,
+      4,
+      -1
+     ],
+     1.25,
+     6,
+     "z"
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      10.5,
+      4,
+      -1
+     ],
+     1.25,
+     6,
+     "z"
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      -1,
+      4.5,
+      2
+     ],
+     1.4,
+     16,
+     "x"
+    ]
+   ]
+  ]
+ }
+]

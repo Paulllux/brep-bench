@@ -1,0 +1,36 @@
+[
+ {
+  "naam": "BB:boolean/tube",
+  "groep": "brepbench boolean",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     5,
+     10,
+     "z"
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      -1
+     ],
+     3,
+     12,
+     "z"
+    ]
+   ]
+  ]
+ }
+]

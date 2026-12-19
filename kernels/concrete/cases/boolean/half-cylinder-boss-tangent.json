@@ -1,0 +1,38 @@
+[
+ {
+  "naam": "BB:boolean/half-cylinder-boss-tangent",
+  "groep": "brepbench boolean",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      10,
+      10,
+      10
+     ]
+    ]
+   ],
+   [
+    "plus",
+    [
+     "cyl",
+     [
+      10,
+      5,
+      0
+     ],
+     5,
+     10,
+     "z"
+    ]
+   ]
+  ]
+ }
+]

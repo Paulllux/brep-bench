@@ -1,0 +1,61 @@
+[
+ {
+  "naam": "BB:offset/filleted-post-grown-past-its-fillet",
+  "groep": "brepbench offset",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      -4
+     ],
+     8,
+     4,
+     "z"
+    ]
+   ],
+   [
+    "plus",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     3,
+     8,
+     "z"
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -3.0,
+        -3.0,
+        0.0
+       ],
+       [
+        3.0,
+        3.0,
+        0.0
+       ]
+      ]
+     ]
+    },
+    2
+   ],
+   [
+    "offset",
+    3
+   ]
+  ]
+ }
+]

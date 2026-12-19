@@ -1,0 +1,72 @@
+[
+ {
+  "naam": "BB:edit/blind-bore-floor-round-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      -10,
+      -10,
+      0
+     ],
+     [
+      20,
+      20,
+      10
+     ]
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      4
+     ],
+     4,
+     7,
+     "z"
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -4,
+        -4,
+        4
+       ],
+       [
+        4,
+        4,
+        4
+       ]
+      ]
+     ]
+    },
+    1
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       3.6,
+       0,
+       4.2
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

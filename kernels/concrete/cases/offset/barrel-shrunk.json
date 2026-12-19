@@ -1,0 +1,40 @@
+[
+ {
+  "naam": "BB:offset/barrel-shrunk",
+  "groep": "brepbench offset",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     5
+    ]
+   ],
+   [
+    "snij",
+    [
+     "box",
+     [
+      -6,
+      -6,
+      -3
+     ],
+     [
+      12,
+      12,
+      6
+     ]
+    ]
+   ],
+   [
+    "offset",
+    -1
+   ]
+  ]
+ }
+]

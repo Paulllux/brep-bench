@@ -1,0 +1,62 @@
+[
+ {
+  "naam": "BB:swept/drum-end-screwed-through-rod",
+  "groep": "brepbench swept",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "cilinder",
+      [
+       4,
+       0,
+       0
+      ],
+      [
+       12,
+       0,
+       0
+      ],
+      1.2
+     ],
+     "beweging": [
+      "schroef",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "van": -90,
+       "tot": 1350,
+       "spoed": 6
+      }
+     ],
+     "werkstuk": [
+      "cilinder",
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       20
+      ],
+      5
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

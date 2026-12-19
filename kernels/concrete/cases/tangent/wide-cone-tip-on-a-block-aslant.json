@@ -1,0 +1,43 @@
+[
+ {
+  "naam": "BB:tangent/wide-cone-tip-on-a-block-aslant",
+  "groep": "brepbench tangent",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      -10,
+      -10,
+      -4
+     ],
+     [
+      20,
+      20,
+      4
+     ]
+    ]
+   ],
+   [
+    "plus",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      0
+     ],
+     0,
+     3,
+     3,
+     [
+      1,
+      0.3,
+      3
+     ]
+    ]
+   ]
+  ]
+ }
+]

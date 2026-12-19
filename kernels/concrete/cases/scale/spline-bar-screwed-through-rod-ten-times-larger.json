@@ -1,0 +1,95 @@
+[
+ {
+  "naam": "BB:scale/spline-bar-screwed-through-rod-ten-times-larger",
+  "groep": "brepbench scale",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "spline_staaf",
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       -80,
+       80
+      ],
+      [
+       [
+        35,
+        0
+       ],
+       [
+        45,
+        -15
+       ],
+       [
+        80,
+        -15
+       ],
+       [
+        120,
+        -10
+       ],
+       [
+        120,
+        10
+       ],
+       [
+        80,
+        15
+       ],
+       [
+        45,
+        15
+       ]
+      ]
+     ],
+     "beweging": [
+      "schroef",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "van": -90,
+       "tot": 1350,
+       "spoed": 60
+      }
+     ],
+     "werkstuk": [
+      "cilinder",
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       200
+      ],
+      50
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

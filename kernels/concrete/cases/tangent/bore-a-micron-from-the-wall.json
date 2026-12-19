@@ -1,0 +1,36 @@
+[
+ {
+  "naam": "BB:tangent/bore-a-micron-from-the-wall",
+  "groep": "brepbench tangent",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     5,
+     10,
+     "z"
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      0.999999,
+      0,
+      -1
+     ],
+     4,
+     12,
+     "z"
+    ]
+   ]
+  ]
+ }
+]

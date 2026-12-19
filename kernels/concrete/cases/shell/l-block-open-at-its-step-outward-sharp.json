@@ -1,0 +1,58 @@
+[
+ {
+  "naam": "BB:shell/l-block-open-at-its-step-outward-sharp",
+  "groep": "brepbench shell",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      20,
+      5,
+      20
+     ]
+    ]
+   ],
+   [
+    "plus",
+    [
+     "box",
+     [
+      15,
+      0,
+      0
+     ],
+     [
+      5,
+      20,
+      20
+     ]
+    ]
+   ],
+   [
+    "schil",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       7.0,
+       5.0,
+       10.0
+      ]
+     ]
+    },
+    1,
+    {
+     "zijde": "buiten",
+     "verbinding": "snij"
+    }
+   ]
+  ]
+ }
+]

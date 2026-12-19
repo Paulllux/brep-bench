@@ -1,0 +1,62 @@
+[
+ {
+  "naam": "BB:offset/filleted-cone-boss-grown-twice-its-fillet",
+  "groep": "brepbench offset",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      -2
+     ],
+     8,
+     2,
+     "z"
+    ]
+   ],
+   [
+    "plus",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      0
+     ],
+     4,
+     1,
+     6,
+     "z"
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -4.0,
+        -4.0,
+        0.0
+       ],
+       [
+        4.0,
+        4.0,
+        0.0
+       ]
+      ]
+     ]
+    },
+    1.5
+   ],
+   [
+    "offset",
+    3
+   ]
+  ]
+ }
+]

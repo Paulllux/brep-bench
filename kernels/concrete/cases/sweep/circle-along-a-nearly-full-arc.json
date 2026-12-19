@@ -1,0 +1,41 @@
+[
+ {
+  "naam": "BB:sweep/circle-along-a-nearly-full-arc",
+  "groep": "brepbench sweep",
+  "ops": [
+   [
+    "basis",
+    [
+     "veeg",
+     {
+      "profiel": [
+       [
+        "cirkel",
+        [
+         10,
+         0,
+         0
+        ],
+        2
+       ]
+      ],
+      "pad": [
+       "boog",
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ],
+       350
+      ]
+     }
+    ]
+   ]
+  ]
+ }
+]

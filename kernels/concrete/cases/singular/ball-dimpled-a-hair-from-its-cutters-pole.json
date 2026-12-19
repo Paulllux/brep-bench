@@ -1,0 +1,32 @@
+[
+ {
+  "naam": "BB:singular/ball-dimpled-a-hair-from-its-cutters-pole",
+  "groep": "brepbench singular",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     10
+    ]
+   ],
+   [
+    "min",
+    [
+     "bol",
+     [
+      -4.413020479218285,
+      7.643575684848028,
+      5.501
+     ],
+     0.8
+    ]
+   ]
+  ]
+ }
+]

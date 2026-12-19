@@ -1,0 +1,90 @@
+[
+ {
+  "naam": "BB:swept/bull-nose-swung-partway-into-ring-sector",
+  "groep": "brepbench swept",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "staand",
+      [
+       10,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       [
+        "boog",
+        [
+         -0.5,
+         0.7
+        ],
+        [
+         -0.2,
+         1
+        ],
+        [
+         -0.2,
+         0.7
+        ],
+        0.3
+       ],
+       [
+        "lijn",
+        [
+         -0.2,
+         1
+        ],
+        [
+         0.5,
+         1
+        ]
+       ]
+      ]
+     ],
+     "beweging": [
+      "draai",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "van": -140,
+       "tot": 30
+      }
+     ],
+     "werkstuk": [
+      "ringsector",
+      [
+       8,
+       12
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       0,
+       60
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

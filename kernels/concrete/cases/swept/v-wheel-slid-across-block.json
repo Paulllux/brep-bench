@@ -1,0 +1,62 @@
+[
+ {
+  "naam": "BB:swept/v-wheel-slid-across-block",
+  "groep": "brepbench swept",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "omw",
+      [
+       -8,
+       0,
+       14
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       [
+        0,
+        6
+       ],
+       [
+        -1.7320508075688772,
+        3
+       ],
+       [
+        1.7320508075688772,
+        3
+       ]
+      ]
+     ],
+     "beweging": [
+      "schuif",
+      [
+       36,
+       0,
+       0
+      ]
+     ],
+     "werkstuk": [
+      "doos",
+      [
+       0,
+       -5,
+       0
+      ],
+      [
+       20,
+       5,
+       10
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

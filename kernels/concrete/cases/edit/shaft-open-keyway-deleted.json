@@ -1,0 +1,66 @@
+[
+ {
+  "naam": "BB:edit/shaft-open-keyway-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     5,
+     20,
+     "z"
+    ]
+   ],
+   [
+    "min",
+    [
+     "box",
+     [
+      -1,
+      -6,
+      8
+     ],
+     [
+      2,
+      3,
+      13
+     ]
+    ]
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       0,
+       -3,
+       12
+      ],
+      [
+       -1,
+       -4,
+       12
+      ],
+      [
+       1,
+       -4,
+       12
+      ],
+      [
+       0,
+       -4,
+       8
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

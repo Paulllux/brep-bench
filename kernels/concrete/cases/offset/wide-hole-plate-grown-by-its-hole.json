@@ -1,0 +1,42 @@
+[
+ {
+  "naam": "BB:offset/wide-hole-plate-grown-by-its-hole",
+  "groep": "brepbench offset",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      -30,
+      -30,
+      0
+     ],
+     [
+      60,
+      60,
+      4
+     ]
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      -1
+     ],
+     20,
+     6,
+     "z"
+    ]
+   ],
+   [
+    "offset",
+    20
+   ]
+  ]
+ }
+]

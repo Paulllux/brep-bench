@@ -1,0 +1,57 @@
+[
+ {
+  "naam": "BB:shell/puck-bottom-rounded-shelled-open-past-its-round",
+  "groep": "brepbench shell",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     6,
+     10,
+     "z"
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -6.0,
+        -6.0,
+        0.0
+       ],
+       [
+        6.0,
+        6.0,
+        0.0
+       ]
+      ]
+     ]
+    },
+    2
+   ],
+   [
+    "schil",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       0.8660254037844387,
+       0.49999999999999994,
+       10.0
+      ]
+     ]
+    },
+    3
+   ]
+  ]
+ }
+]

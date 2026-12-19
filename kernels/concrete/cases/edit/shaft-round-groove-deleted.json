@@ -1,0 +1,50 @@
+[
+ {
+  "naam": "BB:edit/shaft-round-groove-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     5,
+     20,
+     "z"
+    ]
+   ],
+   [
+    "min",
+    [
+     "torus",
+     [
+      0,
+      0,
+      10
+     ],
+     5,
+     1.5,
+     0,
+     360
+    ]
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       3.5,
+       0,
+       10
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "naam": "BB:boolean/sphere-lens",
+  "groep": "brepbench boolean",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     5
+    ]
+   ],
+   [
+    "snij",
+    [
+     "bol",
+     [
+      6,
+      0,
+      0
+     ],
+     5
+    ]
+   ]
+  ]
+ }
+]

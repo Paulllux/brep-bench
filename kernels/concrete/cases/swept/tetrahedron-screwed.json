@@ -1,0 +1,59 @@
+[
+ {
+  "naam": "BB:swept/tetrahedron-screwed",
+  "parameters": {},
+  "eisen": [],
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "romp",
+      [
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        5,
+        -1,
+        -1
+       ],
+       [
+        3,
+        1,
+        -1
+       ],
+       [
+        3,
+        -1,
+        1
+       ]
+      ]
+     ],
+     "beweging": [
+      "schroef",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "van": 0,
+       "tot": 540,
+       "spoed": 5
+      }
+     ]
+    }
+   ]
+  ]
+ }
+]

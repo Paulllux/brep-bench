@@ -1,0 +1,68 @@
+[
+ {
+  "naam": "BB:edit/hemisphere-rim-round-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     5
+    ]
+   ],
+   [
+    "snij",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     6,
+     6,
+     "z"
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -5,
+        -5,
+        0
+       ],
+       [
+        5,
+        5,
+        0
+       ]
+      ]
+     ]
+    },
+    1
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       4.620983133994804,
+       0,
+       0.3363010339995828
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

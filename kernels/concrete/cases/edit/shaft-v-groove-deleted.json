@@ -1,0 +1,65 @@
+[
+ {
+  "naam": "BB:edit/shaft-v-groove-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     5,
+     20,
+     "z"
+    ]
+   ],
+   [
+    "min",
+    [
+     "omw",
+     [
+      [
+       6,
+       7
+      ],
+      [
+       3,
+       10
+      ],
+      [
+       6,
+       13
+      ]
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       4,
+       0,
+       9
+      ],
+      [
+       4,
+       0,
+       11
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

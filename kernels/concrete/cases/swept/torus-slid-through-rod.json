@@ -1,0 +1,51 @@
+[
+ {
+  "naam": "BB:swept/torus-slid-through-rod",
+  "groep": "brepbench swept",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "torus",
+      [
+       11.5,
+       0,
+       -9
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      6,
+      2
+     ],
+     "beweging": [
+      "schuif",
+      [
+       0,
+       0,
+       38
+      ]
+     ],
+     "werkstuk": [
+      "cilinder",
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       20
+      ],
+      5
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

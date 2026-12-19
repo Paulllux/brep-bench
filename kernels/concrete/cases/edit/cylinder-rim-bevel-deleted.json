@@ -1,0 +1,50 @@
+[
+ {
+  "naam": "BB:edit/cylinder-rim-bevel-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     6,
+     8,
+     "z"
+    ]
+   ],
+   [
+    "plus",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      8
+     ],
+     6,
+     4,
+     2,
+     "z"
+    ]
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       5,
+       0,
+       9
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

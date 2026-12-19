@@ -1,0 +1,47 @@
+[
+ {
+  "naam": "BB:offset/box-with-a-spheroidal-cavity-grown",
+  "groep": "brepbench offset",
+  "ops": [
+   [
+    "nurbs"
+   ],
+   [
+    "basis",
+    [
+     "box",
+     [
+      -10,
+      -10,
+      -10
+     ],
+     [
+      20,
+      20,
+      20
+     ]
+    ]
+   ],
+   [
+    "min",
+    [
+     "ellipsoide",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      6,
+      6,
+      3
+     ]
+    ]
+   ],
+   [
+    "offset",
+    1
+   ]
+  ]
+ }
+]

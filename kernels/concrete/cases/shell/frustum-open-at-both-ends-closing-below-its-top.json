@@ -1,0 +1,42 @@
+[
+ {
+  "naam": "BB:shell/frustum-open-at-both-ends-closing-below-its-top",
+  "groep": "brepbench shell",
+  "ops": [
+   [
+    "basis",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      0
+     ],
+     6,
+     3,
+     4,
+     "z"
+    ]
+   ],
+   [
+    "schil",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       0.8660254037844387,
+       0.49999999999999994,
+       0.0
+      ],
+      [
+       0.8660254037844387,
+       0.49999999999999994,
+       4.0
+      ]
+     ]
+    },
+    2.7
+   ]
+  ]
+ }
+]

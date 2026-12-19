@@ -1,0 +1,64 @@
+[
+ {
+  "naam": "BB:chamfer/spherical-sector-rim-distance-3-angle-30",
+  "groep": "brepbench chamfer",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     5
+    ]
+   ],
+   [
+    "snij",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      0
+     ],
+     0,
+     8,
+     6,
+     "z"
+    ]
+   ],
+   [
+    "afschuin",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -4.0,
+        -4.0,
+        3.0
+       ],
+       [
+        4.0,
+        4.0,
+        3.0
+       ]
+      ]
+     ]
+    },
+    {
+     "afstand": 3,
+     "hoek": 30,
+     "vlak": [
+      1.7320508075688774,
+      0.9999999999999999,
+      1.5
+     ]
+    }
+   ]
+  ]
+ }
+]

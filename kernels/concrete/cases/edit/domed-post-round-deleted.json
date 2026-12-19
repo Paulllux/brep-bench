@@ -1,0 +1,82 @@
+[
+ {
+  "naam": "BB:edit/domed-post-round-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      3
+     ],
+     5
+    ]
+   ],
+   [
+    "snij",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      6
+     ],
+     6,
+     3,
+     "z"
+    ]
+   ],
+   [
+    "plus",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     4,
+     6,
+     "z"
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -4,
+        -4,
+        6
+       ],
+       [
+        4,
+        4,
+        6
+       ]
+      ]
+     ]
+    },
+    1
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       3.9426028923173684,
+       0,
+       5.979667149854743
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

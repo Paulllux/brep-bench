@@ -1,0 +1,48 @@
+[
+ {
+  "naam": "BB:shell/capsule-open-at-its-dome",
+  "groep": "brepbench shell",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     5,
+     10,
+     "z"
+    ]
+   ],
+   [
+    "plus",
+    [
+     "bol",
+     [
+      0,
+      0,
+      10
+     ],
+     5
+    ]
+   ],
+   [
+    "schil",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       3.061862178478973,
+       1.7677669529663687,
+       13.535533905932738
+      ]
+     ]
+    },
+    1
+   ]
+  ]
+ }
+]

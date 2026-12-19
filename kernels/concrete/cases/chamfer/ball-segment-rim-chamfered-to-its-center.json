@@ -1,0 +1,67 @@
+[
+ {
+  "naam": "BB:chamfer/ball-segment-rim-chamfered-to-its-center",
+  "groep": "brepbench chamfer",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     5
+    ]
+   ],
+   [
+    "snij",
+    [
+     "box",
+     [
+      -6,
+      -6,
+      -6
+     ],
+     [
+      12,
+      12,
+      9
+     ]
+    ]
+   ],
+   [
+    "afschuin",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -4.0,
+        -4.0,
+        3.0
+       ],
+       [
+        4.0,
+        4.0,
+        3.0
+       ]
+      ]
+     ]
+    },
+    {
+     "afstanden": [
+      4,
+      1
+     ],
+     "vlak": [
+      0.8660254037844387,
+      0.49999999999999994,
+      3
+     ]
+    }
+   ]
+  ]
+ }
+]

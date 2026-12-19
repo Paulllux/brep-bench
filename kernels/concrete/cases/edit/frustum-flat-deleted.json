@@ -1,0 +1,52 @@
+[
+ {
+  "naam": "BB:edit/frustum-flat-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      0
+     ],
+     6,
+     3,
+     20,
+     "z"
+    ]
+   ],
+   [
+    "min",
+    [
+     "box",
+     [
+      -7,
+      -7,
+      -1
+     ],
+     [
+      14,
+      3,
+      22
+     ]
+    ]
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       0,
+       -4,
+       5
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

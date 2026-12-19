@@ -1,0 +1,59 @@
+[
+ {
+  "naam": "BB:swept/cube-spun-on-its-diagonal-inside-a-block",
+  "groep": "brepbench swept",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "doos",
+      [
+       -1,
+       -1,
+       -1
+      ],
+      [
+       1,
+       1,
+       1
+      ]
+     ],
+     "beweging": [
+      "draai",
+      {
+       "as": [
+        [
+         -1,
+         -1,
+         -1
+        ],
+        [
+         1,
+         1,
+         1
+        ]
+       ],
+       "van": 0,
+       "tot": 360
+      }
+     ],
+     "werkstuk": [
+      "doos",
+      [
+       -3,
+       -3,
+       -3
+      ],
+      [
+       3,
+       3,
+       3
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

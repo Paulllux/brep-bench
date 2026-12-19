@@ -1,0 +1,72 @@
+[
+ {
+  "naam": "BB:edit/hole-rim-round-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      20,
+      10,
+      10
+     ]
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      10,
+      5,
+      -1
+     ],
+     2,
+     12,
+     "z"
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        8,
+        3,
+        10
+       ],
+       [
+        12,
+        7,
+        10
+       ]
+      ]
+     ]
+    },
+    1
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       12.4,
+       5,
+       9.8
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

@@ -1,0 +1,54 @@
+[
+ {
+  "naam": "BB:edit/boss-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      -4
+     ],
+     8,
+     4,
+     "z"
+    ]
+   ],
+   [
+    "plus",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     3,
+     8,
+     "z"
+    ]
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       3,
+       0,
+       4
+      ],
+      [
+       1.5,
+       0,
+       8
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

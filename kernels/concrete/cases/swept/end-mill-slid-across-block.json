@@ -1,0 +1,49 @@
+[
+ {
+  "naam": "BB:swept/end-mill-slid-across-block",
+  "groep": "brepbench swept",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "cilinder",
+      [
+       -5,
+       0,
+       7
+      ],
+      [
+       -5,
+       0,
+       15
+      ],
+      2
+     ],
+     "beweging": [
+      "schuif",
+      [
+       30,
+       0,
+       0
+      ]
+     ],
+     "werkstuk": [
+      "doos",
+      [
+       0,
+       -5,
+       0
+      ],
+      [
+       20,
+       5,
+       10
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

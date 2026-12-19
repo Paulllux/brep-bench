@@ -1,0 +1,61 @@
+[
+ {
+  "naam": "BB:fillet/edge-round-across-a-square-hole",
+  "groep": "brepbench fillet",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      40,
+      30,
+      20
+     ]
+    ]
+   ],
+   [
+    "min",
+    [
+     "box",
+     [
+      16,
+      2,
+      -1
+     ],
+     [
+      8,
+      8,
+      22
+     ]
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        0.0,
+        0.0,
+        20.0
+       ],
+       [
+        40.0,
+        0.0,
+        20.0
+       ]
+      ]
+     ]
+    },
+    6
+   ]
+  ]
+ }
+]

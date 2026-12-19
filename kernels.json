@@ -421,6 +421,19 @@
       "source": "kernels/sculta/cases/{category}/{name_snake}.sculta",
       "step": true,
       "binary": ["kernels/sculta/target/release/brep-bench-sculta"]
+    },
+    {
+      "name": "Concrete",
+      "kernel": "https://github.com/Paulllux/concrete",
+      "license": "MIT",
+      "backend": "C++",
+      "frontend": "JSON (recipes of the kernel's operations)",
+      "build": ["python3", "kernels/concrete/build.py"],
+      "command": ["kernels/concrete/bin/brep-bench-concrete"],
+      "version": ["kernels/concrete/bin/brep-bench-concrete", "--version"],
+      "source": "kernels/concrete/cases/{category}/{name}.json",
+      "step": true,
+      "binary": ["kernels/concrete/bin/brep-bench-concrete"]
     }
   ]
 }

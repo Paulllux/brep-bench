@@ -1,0 +1,25 @@
+[
+ {
+  "naam": "BB:geometry/hyperboloid-of-two-sheets",
+  "groep": "brepbench geometry",
+  "ops": [
+   [
+    "nurbs"
+   ],
+   [
+    "basis",
+    [
+     "kwadriek",
+     [
+      9,
+      -16,
+      0,
+      144
+     ],
+     3,
+     6
+    ]
+   ]
+  ]
+ }
+]

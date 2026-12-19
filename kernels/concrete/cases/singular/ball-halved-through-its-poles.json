@@ -1,0 +1,36 @@
+[
+ {
+  "naam": "BB:singular/ball-halved-through-its-poles",
+  "groep": "brepbench singular",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     5
+    ]
+   ],
+   [
+    "snij",
+    [
+     "box",
+     [
+      0,
+      -6,
+      -6
+     ],
+     [
+      6,
+      12,
+      12
+     ]
+    ]
+   ]
+  ]
+ }
+]

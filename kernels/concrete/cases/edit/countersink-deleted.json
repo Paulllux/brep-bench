@@ -1,0 +1,72 @@
+[
+ {
+  "naam": "BB:edit/countersink-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      20,
+      10,
+      10
+     ]
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      10,
+      5,
+      -1
+     ],
+     2,
+     12,
+     "z"
+    ]
+   ],
+   [
+    "afschuin",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        8,
+        3,
+        10
+       ],
+       [
+        12,
+        7,
+        10
+       ]
+      ]
+     ]
+    },
+    2
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       13,
+       5,
+       9
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

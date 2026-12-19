@@ -1,0 +1,26 @@
+[
+ {
+  "naam": "BB:offset/cylinder-grown",
+  "groep": "brepbench offset",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     5,
+     10,
+     "z"
+    ]
+   ],
+   [
+    "offset",
+    1
+   ]
+  ]
+ }
+]

@@ -1,0 +1,57 @@
+[
+ {
+  "naam": "BB:edit/frustum-rim-round-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      0
+     ],
+     6,
+     3,
+     6,
+     "z"
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -3,
+        -3,
+        6
+       ],
+       [
+        3,
+        3,
+        6
+       ]
+      ]
+     ]
+    },
+    1
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       2.9076971233692386,
+       0,
+       5.850650808352039
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

@@ -1,0 +1,31 @@
+[
+ {
+  "naam": "BB:shell/oblate-spheroid-hollowed",
+  "groep": "brepbench shell",
+  "ops": [
+   [
+    "nurbs"
+   ],
+   [
+    "basis",
+    [
+     "ellipsoide",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      6,
+      6,
+      3
+     ]
+    ]
+   ],
+   [
+    "shell",
+    1
+   ]
+  ]
+ }
+]

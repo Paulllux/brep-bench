@@ -1,0 +1,36 @@
+[
+ {
+  "naam": "BB:tangent/grazing-cylinders",
+  "groep": "brepbench tangent",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      -15,
+      0,
+      0
+     ],
+     5,
+     30,
+     "x"
+    ]
+   ],
+   [
+    "snij",
+    [
+     "cyl",
+     [
+      0,
+      -15,
+      9.99
+     ],
+     5,
+     30,
+     "y"
+    ]
+   ]
+  ]
+ }
+]

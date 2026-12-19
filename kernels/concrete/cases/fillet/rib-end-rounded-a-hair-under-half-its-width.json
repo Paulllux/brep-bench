@@ -1,0 +1,57 @@
+[
+ {
+  "naam": "BB:fillet/rib-end-rounded-a-hair-under-half-its-width",
+  "groep": "brepbench fillet",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      8,
+      5
+     ]
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        0.0,
+        8.0,
+        0.0
+       ],
+       [
+        0.0,
+        8.0,
+        5.0
+       ]
+      ],
+      [
+       [
+        4.0,
+        8.0,
+        0.0
+       ],
+       [
+        4.0,
+        8.0,
+        5.0
+       ]
+      ]
+     ]
+    },
+    1.99999995
+   ]
+  ]
+ }
+]

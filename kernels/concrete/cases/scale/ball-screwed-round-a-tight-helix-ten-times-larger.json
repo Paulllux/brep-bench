@@ -1,0 +1,43 @@
+[
+ {
+  "naam": "BB:scale/ball-screwed-round-a-tight-helix-ten-times-larger",
+  "parameters": {},
+  "eisen": [],
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "bol",
+      [
+       15,
+       0,
+       0
+      ],
+      20
+     ],
+     "beweging": [
+      "schroef",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "van": 0,
+       "tot": 720,
+       "spoed": 30
+      }
+     ]
+    }
+   ]
+  ]
+ }
+]

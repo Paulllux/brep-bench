@@ -1,0 +1,63 @@
+[
+ {
+  "naam": "BB:swept/torus-screwed-through-rod",
+  "groep": "brepbench swept",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "torus",
+      [
+       11.5,
+       0,
+       0
+      ],
+      [
+       0,
+       0.6555561291295052,
+       -0.7551464504059723
+      ],
+      6,
+      2
+     ],
+     "beweging": [
+      "schroef",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "van": -108,
+       "tot": 348,
+       "spoed": 30
+      }
+     ],
+     "werkstuk": [
+      "cilinder",
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       20
+      ],
+      5
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

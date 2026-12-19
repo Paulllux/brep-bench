@@ -1,0 +1,31 @@
+[
+ {
+  "naam": "BB:offset/flat-elliptic-cylinder-grown",
+  "groep": "brepbench offset",
+  "ops": [
+   [
+    "nurbs"
+   ],
+   [
+    "basis",
+    [
+     "ellipsprisma",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      10,
+      2
+     ],
+     10
+    ]
+   ],
+   [
+    "offset",
+    1
+   ]
+  ]
+ }
+]
