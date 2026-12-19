@@ -34,6 +34,7 @@
 "draft/box-four-sides" = "no draft of a solid's faces"
 "draft/box-one-side" = "no draft of a solid's faces"
 "draft/box-outward" = "no draft of a solid's faces"
+"draft/box-sides-drafted" = "no draft of a solid's faces"
 "draft/box-top-drafted-away" = "no draft of a solid's faces"
 "draft/cylinder-parted-both-ways" = "no draft of a solid's faces"
 "draft/hole-tapered" = "no draft of a solid's faces"

@@ -418,3 +418,60 @@ all, and none that does was built for a program of hundreds of moves.
 - **A dome machined in five axes** by four cutters in 238 passes: roughed by a bull-nose mill in
   level rings, finished by a ball-end mill held square to the dome along 180 meridians and round 15
   circles near its pole, then spot-faced and drilled square to it. Unsettled.
+
+## Holdout sets (the cases tagged `parameterized`)
+
+A [parameterized case](../SPEC.md#a-parameterized-case) states a case of the suite over its
+numbers, with one closed form for all of them, and is run beside its public instance at probes on
+the edges of its space and at a secret set, its holdout set, drawn from a seed the board does not
+show. The board draws each kernel's holdout sets side by side: what it passes of them, against
+what it passes of the public cases, tells a kernel that builds the solid from one fitted to the
+instance that was published. So their numbers move features against one another, and do not only
+scale them. Beside the two above (a sector's rim chamfered, a blind-bored block grown):
+
+- **A block drilled through aslant**
+  ([`boolean/block-drilled-through-aslant`](../cases/boolean/block-drilled-through-aslant.md)):
+  the hole anywhere in the block, leaning up to 60° toward any side, its mouths ellipses.
+- **A disk with any number of holes indexed around it**
+  ([`boolean/indexed-pattern-of-any-count`](../cases/boolean/indexed-pattern-of-any-count.md)):
+  from one hole to twenty-four, a whole number, up to holes that nearly touch.
+- **Two crossed cylinders' common part**
+  ([`boolean/crossed-cylinders-common`](../cases/boolean/crossed-cylinders-common.md)): the
+  Steinmetz solid with its axes at any angle from 20° to 160°.
+- **Two balls' common part**
+  ([`boolean/two-balls-common`](../cases/boolean/two-balls-common.md)): the second ball anywhere
+  that it overlaps the first, off every axis, a lens until the smaller ball is inside the larger.
+- **A drilled block's hole deleted**
+  ([`edit/drilled-block-hole-deleted`](../cases/edit/drilled-block-hole-deleted.md)): the same
+  leaning hole, taken out again by deleting its wall; the answer is always the block.
+- **A box with its four sides drafted about a level**
+  ([`draft/box-sides-drafted`](../cases/draft/box-sides-drafted.md)): the neutral plane at any
+  height, the sides leaning inward or outward, up to where the top or the floor would close; and
+  through no draft at all.
+- **A cylinder's rim rounded** ([`fillet/cylinder-rim-rounded`](../cases/fillet/cylinder-rim-rounded.md))
+  and **a block's edge rounded** ([`fillet/block-edge-rounded`](../cases/fillet/block-edge-rounded.md)):
+  each up to the round that consumes a face, the cylinder's top to a dome or its side to nothing,
+  the block's face to a tangent edge.
+- **A disphenoid grown** ([`offset/disphenoid-grown`](../cases/offset/disphenoid-grown.md)): the
+  tetrahedron on alternate corners of any box, no two of its dihedral angles alike, by Steiner's
+  formula.
+- **A plate drilled off its center, grown**
+  ([`offset/plate-drilled-off-center-grown`](../cases/offset/plate-drilled-off-center-grown.md)):
+  the hole anywhere in the plate, grown short of its radius, by it and past it, where it closes.
+- **A ball cut by a plane and shelled open at the cut**
+  ([`shell/sphere-open-at-a-cut`](../cases/shell/sphere-open-at-a-cut.md)): the cut below the
+  equator, on it and above it, up to where the inside sphere no longer reaches the plane and the
+  cavity is sealed.
+- **A box slid any way** ([`swept/box-slid-any-way`](../cases/swept/box-slid-any-way.md)): the
+  slide in any direction of the sphere, through the directions that lie in a face's plane, where
+  pairs of the zonotope's faces merge.
+- **A slot punched by a drum pushed aslant**
+  ([`swept/drum-pushed-aslant-through-plate`](../cases/swept/drum-pushed-aslant-through-plate.md)):
+  the push leaning across the drum's axis and along it, where each end of the slot turns from a
+  flat into half an oblique elliptic cylinder, its area an elliptic integral.
+- **A pipe along a helix** ([`sweep/pipe-along-a-helix`](../cases/sweep/pipe-along-a-helix.md)):
+  any radius, pitch, part of a turn and section short of the pipe meeting itself, up to a steep
+  helix whose pipe passes through its axis.
+- **A spherical cap thickened outward**
+  ([`thicken/spherical-cap-outward`](../cases/thicken/spherical-cap-outward.md)): from a shallow
+  cap through the hemisphere, where its rim's cone is flat, to most of the sphere.
