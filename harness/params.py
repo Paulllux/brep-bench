@@ -81,12 +81,28 @@ class Family:
             if b["along"] not in self.specs:
                 raise ValueError(f"{cid}: boundary {name} moves {b['along']}, not a number of "
                                  "the case")
+            if self.whole(b["along"]):
+                raise ValueError(f"{cid}: boundary {name} moves {b['along']}, a whole number")
+        for name in self.names:
+            if self.whole(name) and self.specs[name].get("closed") != "both":
+                raise ValueError(f"{cid}: {name} is a whole number, so its range is closed at "
+                                 "both ends")
 
     # a number's range, and its place in it
 
     def bounds(self, name, values):
         low, high = (evaluate(b, values) for b in self.specs[name]["range"])
         return low, high
+
+    def whole(self, name):
+        """Whether a number is a whole one (`whole = true`): a count, of holes or of sides."""
+        return bool(self.specs[name].get("whole"))
+
+    def nearest(self, name, v, low, high):
+        """`v` as the number may be: a whole number the nearest whole one within its range."""
+        if not self.whole(name):
+            return v
+        return float(min(max(round(v), math.ceil(low)), math.floor(high)))
 
     def closed(self, name):
         c = self.specs[name].get("closed", "")
@@ -108,7 +124,8 @@ class Family:
         out = {}
         for name in self.names:
             low, high = self.bounds(name, values)
-            out[name] = (values[name] - low) / (high - low)
+            # a whole number whose range is one number wide is at its low end
+            out[name] = (values[name] - low) / (high - low) if high > low else 0.0
         return out
 
     def values(self, fractions):
@@ -116,7 +133,7 @@ class Family:
         out = {}
         for name in self.names:
             low, high = self.bounds(name, out)
-            out[name] = low + fractions[name] * (high - low)
+            out[name] = self.nearest(name, low + fractions[name] * (high - low), low, high)
         return out
 
     def moved(self, base, **fractions):
@@ -265,7 +282,7 @@ class Family:
     def draw(self, rng):
         """An instance drawn at random: each number where its `draw` says (`uniform` or `log`
         between two formulas of the numbers before it, by default uniform over its range), or at
-        its public value with the chance its `keep` gives."""
+        its public value with the chance its `keep` gives; a whole number a whole one."""
         for _ in range(1000):
             out = {}
             for name in self.names:
@@ -276,10 +293,13 @@ class Family:
                 d = spec.get("draw", {})
                 if "log" in d:
                     low, high = (evaluate(x, out) for x in d["log"])
-                    out[name] = math.exp(rng.uniform(math.log(low), math.log(high)))
+                    out[name] = self.nearest(
+                        name, math.exp(rng.uniform(math.log(low), math.log(high))), low, high)
                 else:
                     low, high = (evaluate(x, out) for x in d.get("uniform", spec["range"]))
-                    out[name] = rng.uniform(low, high)
+                    # a whole number: each one in the range as likely as another
+                    out[name] = (float(rng.randint(math.ceil(low), math.floor(high)))
+                                 if self.whole(name) else rng.uniform(low, high))
             if not self.outside(out):
                 return out
         raise ValueError(f"{self.cid}: no draw within the ranges in 1000 tries")
