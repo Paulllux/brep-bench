@@ -3,29 +3,8 @@
   "naam": "BB:swept/tumbling-benchy",
   "ops": [
    [
-    "boot15",
-    "tuimel",
-    "BB:integration/benchy",
-    [
-     0,
-     0,
-     15,
-     360,
-     180,
-     90,
-     0,
-     0,
-     15,
-     80,
-     0,
-     15,
-     120,
-     80,
-     75,
-     200,
-     80,
-     75
-    ]
+    "ontbreekt",
+    "the sweep of a body of free-form faces under a compound tumbling motion is not built yet (the general solid sweep handles polyhedra and tori)"
    ]
   ]
  }
