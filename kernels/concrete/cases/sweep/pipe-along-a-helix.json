@@ -1,0 +1,49 @@
+[
+ {
+  "naam": "BB:sweep/pipe-along-a-helix",
+  "groep": "brepbench sweep",
+  "parameters": {
+   "radius": 10,
+   "pitch": 5,
+   "turns": 3,
+   "section": 1
+  },
+  "ops": [
+   [
+    "basis",
+    [
+     "veeg",
+     {
+      "profiel": [
+       [
+        "cirkel",
+        [
+         "=radius",
+         0,
+         0
+        ],
+        "=section"
+       ]
+      ],
+      "pad": [
+       "schroeflijn",
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ],
+       "=pitch",
+       "=turns"
+      ],
+      "einde": "vlak"
+     }
+    ]
+   ]
+  ]
+ }
+]

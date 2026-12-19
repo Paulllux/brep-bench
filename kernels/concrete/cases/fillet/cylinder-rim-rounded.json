@@ -1,0 +1,48 @@
+[
+ {
+  "naam": "BB:fillet/cylinder-rim-rounded",
+  "groep": "brepbench fillet",
+  "parameters": {
+   "radius": 5,
+   "height": 10,
+   "round": 1
+  },
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     "=radius",
+     "=height",
+     "z"
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        "=-radius",
+        "=-radius",
+        "=height"
+       ],
+       [
+        "=radius",
+        "=radius",
+        "=height"
+       ]
+      ]
+     ]
+    },
+    "=round"
+   ]
+  ]
+ }
+]
