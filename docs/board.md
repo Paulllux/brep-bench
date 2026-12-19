@@ -41,7 +41,7 @@ descending, then back to the order drawn, with blank cells last. It has:
   forms (or, for an unsettled case, a note that it has none yet); a drawing of the expected solid
   (three views and an isometric); a table of every kernel's entry at a glance, a column each (its
   outcome, its errors or measures, its time, CPU time and peak memory, and its lines of code,
-  comments left out), its columns sorted by a click on a row's head; and the entry picked, by a click on that table or
+  comments left out, a JSON recipe's counted as the page lays it out), its columns sorted by a click on a row's head; and the entry picked, by a click on that table or
   on the buttons under it: its solid in a 3D viewer, as its STEP file has it (meshed in the
   browser by Open CASCADE, occt-import-js), each face colored by the kind of its surface, with
   the edges between them drawn, and, at a click on *Control nets*, each B-spline surface's

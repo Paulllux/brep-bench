@@ -171,11 +171,11 @@ td.closed .katex-display { margin: 0; }
 td.closed .katex-display > .katex { text-align: left; }
 pre { background: var(--card); padding: 12px; border-radius: 6px; overflow-x: auto;
       font-size: 0.85em; margin: 6px 0 0; }
-/* a kernel's code, its tokens marked by harness/highlight.py */
+/* a kernel's code, its tokens marked by harness/highlight.py (.p a JSON key) */
 pre.code .c { color: var(--hl-comment); } pre.code .s { color: var(--hl-string); }
 pre.code .n, pre.code .b { color: var(--hl-number); } pre.code .k { color: var(--hl-keyword); }
 pre.code .t { color: var(--hl-type); } pre.code .f { color: var(--hl-function); }
-pre.code .m { color: var(--hl-macro); }
+pre.code .m { color: var(--hl-macro); } pre.code .p { color: var(--hl-type); }
 
 /* bars of outcomes: segments in the marks' colours, 1px of surface between them */
 .bar { display: flex; gap: 1px; width: 160px; height: 10px; }

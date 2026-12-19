@@ -6,13 +6,22 @@ code as HTML, escaped, its tokens in <span>s whose classes style.css colours:
   t a type (a Capitalised name), f a function called or defined, m a macro or an attribute.
 
 A language is told by the file's extension: Rust (.rs), Python (.py), Rhai (.rhai),
-Firmament (.firmament), Solvent (.sv) and Lean 4 (.lean); any other file comes back escaped and
-nothing more.
-`loc(code, path)` counts its lines of code by the same lexers, leaving out comments. A lexer here is a
+Firmament (.firmament), Solvent (.sv), Lean 4 (.lean) and JSON (.json); any other file comes back
+escaped and nothing more.
+
+JSON is laid out anew before it is marked (`json_layout`): a file written by a serialiser, one
+number to a line (Concrete's recipes, `json.dump(indent=1)`), is read as the value it is and
+written back to WIDTH columns, each number as the file spells it.  Its marks: p a key, f an
+operation (an array's first element, a word: `["draai", …]`), m a formula (a string that starts
+with `=`), s any other string, n a number, b true, false and null.  A file that is not JSON is
+lexed as it stands.
+`loc(code, path)` counts its lines of code by the same lexers, leaving out comments; JSON's as it
+is laid out, the lines shown. A lexer here is a
 list of patterns tried in order at each place, not a parser: it knows strings and comments from
 code, and names by their spelling and by whether a `(` follows them (in Lean, which applies a
 function without one, by whether a `def` or the like declares them). Standard library only."""
 import html
+import json
 import os
 import re
 
@@ -100,7 +109,153 @@ LEXERS = {
         ("n", NUMBER),
         ("id", LEAN_PART + r"(?:\." + LEAN_PART + r")*"),
     ], LEAN_KEYWORDS, ["true", "false", "sorry"], LEAN_DECLARES),
+    # JSON that will not parse, lexed as it stands; JSON that does is laid out (json_layout)
+    ".json": lexer([
+        ("s", DQ),
+        ("n", r"-?" + NUMBER),
+        ("id", r"[A-Za-z_]\w*"),
+    ], [], ["true", "false", "null"]),
 }
+
+# JSON is laid out to this many columns, the width of the code in this repository
+WIDTH = 100
+# an operation's name: the word an array starts with (`["schuif", [0, 0, 5]]`)
+OPERATION = re.compile(r"[A-Za-z_][\w.]*\Z")
+
+
+class _Number(str):
+    """A JSON number as its file spells it (`0.0`, `1e-05`), so that laying it out changes none."""
+
+
+class _Object(list):
+    """A JSON object as its (key, value) pairs, in order, a key repeated kept."""
+
+
+def _parse(code):
+    """The JSON value `code` holds, its numbers spelled as written, or None if it holds none."""
+    try:
+        return json.loads(code, parse_int=_Number, parse_float=_Number,
+                          parse_constant=_Number, object_pairs_hook=_Object)
+    except ValueError:
+        return None
+
+
+def _flat(v, head=False):
+    """Value `v` on one line, as (text, class) pieces; `head` marks it the first element of an
+    array, where a word names an operation."""
+    if isinstance(v, _Object):
+        out = [("{", None)]
+        for i, (key, x) in enumerate(v):
+            out += [(", " if i else "", None), (json.dumps(key, ensure_ascii=False), "p"),
+                    (": ", None)] + _flat(x)
+        return out + [("}", None)]
+    if isinstance(v, list):
+        out = [("[", None)]
+        for i, x in enumerate(v):
+            out += [(", " if i else "", None)] + _flat(x, i == 0)
+        return out + [("]", None)]
+    if isinstance(v, _Number):
+        return [(str(v), "n")]
+    if isinstance(v, str):
+        cls = "f" if head and OPERATION.match(v) else "m" if v.startswith("=") else "s"
+        return [(json.dumps(v, ensure_ascii=False), cls)]
+    return [(json.dumps(v), "b")]  # true, false, null
+
+
+def _width(pieces):
+    return sum(len(t) for t, _ in pieces)
+
+
+def _scalar(v):
+    return not isinstance(v, list)  # an _Object is a list
+
+
+def _packed(v):
+    """Whether array `v` is laid out packed, as many elements to a line as fit: numbers, or
+    tuples of them (points, knots)."""
+    return all(_scalar(x) or (isinstance(x, list) and not isinstance(x, _Object)
+                              and all(_scalar(y) for y in x)) for x in v)
+
+
+def _layout(v, col, indent, tail, head=False):
+    """Value `v` laid out from column `col`, its lines broken at `indent`, with `tail` columns
+    after it on its last line (a comma, closing brackets): on one line where it fits in WIDTH;
+    else an array of numbers or points packed, its rows under its first element; else an element
+    or a key to a line, an operation's name kept beside its `[`."""
+    flat = _flat(v, head)
+    if not isinstance(v, list) or not v or col + _width(flat) + tail <= WIDTH:
+        return flat
+    inner = indent + 2
+    if isinstance(v, _Object):
+        out = [("{", None)]
+        for i, (key, x) in enumerate(v):
+            k = json.dumps(key, ensure_ascii=False)
+            last = i == len(v) - 1
+            out += [("\n" + " " * inner, None), (k, "p"), (": ", None)]
+            out += _layout(x, inner + len(k) + 2, inner, 0 if last else 1)
+            out += [] if last else [(",", None)]
+        return out + [("\n" + " " * indent + "}", None)]
+    if _packed(v):
+        # numpy's way: the rows under the first element, unless that is too far right to leave
+        # room, when they start a line of their own
+        hug = col + 1 <= WIDTH // 2
+        at = col + 1 if hug else inner
+        out = [("[", None)] if hug else [("[\n" + " " * at, None)]
+        x0 = at
+        for i, x in enumerate(v):
+            last = i == len(v) - 1
+            reserve = (1 + tail if hug else 0) if last else 1
+            pieces = _flat(x, i == 0)
+            if x0 > at and x0 + 2 + _width(pieces) + reserve > WIDTH:
+                out.append((",\n" + " " * at, None))
+                x0 = at
+            elif x0 > at:
+                out.append((", ", None))
+                x0 += 2
+            if x0 == at:  # too wide for a row of its own only: a point longer than the line
+                pieces = _layout(x, x0, at, reserve, i == 0)
+            out += pieces
+            # after an element broken over lines, the next starts a row of its own
+            x0 = WIDTH if any("\n" in t for t, _ in pieces) else x0 + _width(pieces)
+        return out + [("]" if hug else "\n" + " " * indent + "]", None)]
+    out = [("[", None)]
+    rest = v
+    if isinstance(v[0], str) and OPERATION.match(v[0]):
+        out += _flat(v[0], True)
+        rest = v[1:]
+        if not rest:
+            return out + [("]", None)]
+        out.append((",", None))
+    x0 = None  # the column after the last of a run of numbers and words on one line, or None
+    for i, x in enumerate(rest):
+        last = i == len(rest) - 1
+        reserve = 0 if last else 1
+        if _scalar(x) and not isinstance(x, _Object):
+            pieces = _flat(x)
+            if x0 is not None and x0 + 1 + _width(pieces) + reserve <= WIDTH:
+                out.append((" ", None))
+                x0 += 1
+            else:
+                out.append(("\n" + " " * inner, None))
+                x0 = inner
+            out += pieces
+            x0 += _width(pieces)
+        else:
+            out.append(("\n" + " " * inner, None))
+            out += _layout(x, inner, inner, reserve)
+            x0 = None
+        if not last:
+            out.append((",", None))
+            x0 = None if x0 is None else x0 + 1
+    return out + [("\n" + " " * indent + "]", None)]
+
+
+def json_layout(code):
+    """JSON `code` laid out to WIDTH columns as (text, class) pieces, or None if it is not JSON."""
+    v = _parse(code)
+    if v is None:
+        return None
+    return _layout(v, 0, 0, 0) + [("\n", None)]
 
 
 def kind(name, after, keywords, constants, calls=True):
@@ -150,7 +305,11 @@ def tokens(code, lex):
 def loc(code, path):
     """The lines of `code` that hold code: not blank, and not only comment (or a Python
     docstring). A file in no language known here counts its lines that are not blank."""
-    lex = LEXERS.get(os.path.splitext(path)[1])
+    ext = os.path.splitext(path)[1]
+    laid = json_layout(code) if ext == ".json" else None
+    if laid is not None:
+        code = "".join(t for t, _ in laid)
+    lex = None if laid is not None else LEXERS.get(ext)
     if lex:
         kept, at = [], 0
         for start, end, cls in tokens(code, lex):
@@ -163,7 +322,12 @@ def loc(code, path):
 
 
 def highlight(code, path):
-    lex = LEXERS.get(os.path.splitext(path)[1])
+    ext = os.path.splitext(path)[1]
+    laid = json_layout(code) if ext == ".json" else None
+    if laid is not None:
+        return "".join(f"<span class={cls}>{html.escape(t)}</span>" if cls else html.escape(t)
+                       for t, cls in laid if t)
+    lex = LEXERS.get(ext)
     if not lex:
         return html.escape(code)
     out, at = [], 0

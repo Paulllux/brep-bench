@@ -1249,8 +1249,9 @@ def entry(en, exp):
         out.append("<p class=muted>No implementation yet.</p>")
     else:
         rel = os.path.relpath(src, ROOT)
+        laid = " as laid out here" if src.endswith(".json") else ""  # highlight.json_layout
         out.append(f"<p class=muted><a href='{REPO}/blob/main/{e(rel)}'>{e(rel)}</a> · {n} "
-                   f"line{'' if n == 1 else 's'} of code, comments left out</p>"
+                   f"line{'' if n == 1 else 's'} of code{laid}, comments left out</p>"
                    f"<pre class=code>{highlight(code, src)}</pre>")
     out.append("</section>")
     return "\n".join(out)
