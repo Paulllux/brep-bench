@@ -1,0 +1,36 @@
+[
+ {
+  "naam": "BB:boolean/hemisphere",
+  "groep": "brepbench boolean",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     5
+    ]
+   ],
+   [
+    "snij",
+    [
+     "box",
+     [
+      -6,
+      -6,
+      0
+     ],
+     [
+      12,
+      12,
+      6
+     ]
+    ]
+   ]
+  ]
+ }
+]

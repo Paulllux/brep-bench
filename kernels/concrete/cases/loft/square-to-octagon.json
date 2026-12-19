@@ -1,0 +1,21 @@
+[
+ {
+  "naam": "BB:loft/square-to-octagon",
+  "ops": [
+   [
+    "spline11",
+    "loft",
+    {
+     "omhulsel_vierkant": [
+      40
+     ],
+     "achthoek": [
+      14,
+      6,
+      30
+     ]
+    }
+   ]
+  ]
+ }
+]

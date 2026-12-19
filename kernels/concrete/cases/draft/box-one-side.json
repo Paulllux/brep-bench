@@ -1,0 +1,48 @@
+[
+ {
+  "naam": "BB:draft/box-one-side",
+  "groep": "brepbench draft",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      20,
+      12,
+      10
+     ]
+    ]
+   ],
+   [
+    "lossing",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       20.0,
+       6.0,
+       5.0
+      ]
+     ]
+    },
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    10
+   ]
+  ]
+ }
+]

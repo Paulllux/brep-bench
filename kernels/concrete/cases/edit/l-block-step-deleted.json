@@ -1,0 +1,60 @@
+[
+ {
+  "naam": "BB:edit/l-block-step-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "prism_z",
+     [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       0
+      ],
+      [
+       20,
+       5
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       5,
+       15
+      ],
+      [
+       0,
+       15
+      ]
+     ],
+     0,
+     8
+    ]
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       5,
+       10,
+       4
+      ],
+      [
+       10,
+       5,
+       4
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

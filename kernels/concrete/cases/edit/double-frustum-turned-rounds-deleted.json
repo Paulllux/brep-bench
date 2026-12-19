@@ -1,0 +1,72 @@
+[
+ {
+  "naam": "BB:edit/double-frustum-turned-rounds-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      0
+     ],
+     3,
+     5,
+     4,
+     "z"
+    ]
+   ],
+   [
+    "plus",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      4
+     ],
+     5,
+     2,
+     4,
+     "z"
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -5,
+        -5,
+        4
+       ],
+       [
+        5,
+        5,
+        4
+       ]
+      ]
+     ]
+    },
+    1
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       4.825138920703175,
+       0,
+       3.984232786315833
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

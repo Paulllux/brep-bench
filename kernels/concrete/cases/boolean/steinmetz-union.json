@@ -1,0 +1,36 @@
+[
+ {
+  "naam": "BB:boolean/steinmetz-union",
+  "groep": "brepbench boolean",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      -15,
+      0,
+      0
+     ],
+     5,
+     30,
+     "x"
+    ]
+   ],
+   [
+    "plus",
+    [
+     "cyl",
+     [
+      0,
+      -15,
+      0
+     ],
+     5,
+     30,
+     "y"
+    ]
+   ]
+  ]
+ }
+]

@@ -1,0 +1,80 @@
+[
+ {
+  "naam": "BB:chamfer/variable-distance-semicircular-rim",
+  "groep": "brepbench chamfer",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     5,
+     6,
+     "z"
+    ]
+   ],
+   [
+    "snij",
+    [
+     "box",
+     [
+      0,
+      -6,
+      -1
+     ],
+     [
+      6,
+      12,
+      8
+     ]
+    ]
+   ],
+   [
+    "afschuin",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        0.0,
+        -5.0,
+        6.0
+       ],
+       [
+        5.0,
+        5.0,
+        6.0
+       ]
+      ]
+     ]
+    },
+    {
+     "verloop": [
+      [
+       [
+        0,
+        -5,
+        6
+       ],
+       1,
+       1
+      ],
+      [
+       [
+        0,
+        5,
+        6
+       ],
+       2,
+       2
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

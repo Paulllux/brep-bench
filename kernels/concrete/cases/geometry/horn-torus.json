@@ -1,0 +1,26 @@
+[
+ {
+  "naam": "BB:geometry/horn-torus",
+  "groep": "brepbench geometry",
+  "ops": [
+   [
+    "nurbs"
+   ],
+   [
+    "basis",
+    [
+     "torus",
+     [
+      0,
+      0,
+      0
+     ],
+     5,
+     5,
+     0,
+     360
+    ]
+   ]
+  ]
+ }
+]

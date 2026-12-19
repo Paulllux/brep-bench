@@ -1,0 +1,65 @@
+[
+ {
+  "naam": "BB:chamfer/ball-on-post-two-distances",
+  "groep": "brepbench chamfer",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     3,
+     10,
+     "z"
+    ]
+   ],
+   [
+    "plus",
+    [
+     "bol",
+     [
+      0,
+      0,
+      10
+     ],
+     5
+    ]
+   ],
+   [
+    "afschuin",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -3.0,
+        -3.0,
+        6.0
+       ],
+       [
+        3.0,
+        3.0,
+        6.0
+       ]
+      ]
+     ]
+    },
+    {
+     "afstanden": [
+      2,
+      1
+     ],
+     "vlak": [
+      2.598076211353316,
+      1.4999999999999998,
+      3
+     ]
+    }
+   ]
+  ]
+ }
+]

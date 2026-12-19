@@ -1,0 +1,52 @@
+[
+ {
+  "naam": "BB:shell/drilled-block-open-at-its-bore",
+  "groep": "brepbench shell",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      20,
+      20,
+      10
+     ]
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      10,
+      10,
+      -1
+     ],
+     3,
+     12,
+     "z"
+    ]
+   ],
+   [
+    "schil",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       12.598076211353316,
+       11.5,
+       5.0
+      ]
+     ]
+    },
+    1
+   ]
+  ]
+ }
+]

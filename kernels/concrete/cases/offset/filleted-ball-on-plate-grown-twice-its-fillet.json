@@ -1,0 +1,59 @@
+[
+ {
+  "naam": "BB:offset/filleted-ball-on-plate-grown-twice-its-fillet",
+  "groep": "brepbench offset",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      -2
+     ],
+     8,
+     2,
+     "z"
+    ]
+   ],
+   [
+    "plus",
+    [
+     "bol",
+     [
+      0,
+      0,
+      1
+     ],
+     3
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -2.8284271247461903,
+        -2.8284271247461903,
+        0.0
+       ],
+       [
+        2.8284271247461903,
+        2.8284271247461903,
+        0.0
+       ]
+      ]
+     ]
+    },
+    1.5
+   ],
+   [
+    "offset",
+    3
+   ]
+  ]
+ }
+]

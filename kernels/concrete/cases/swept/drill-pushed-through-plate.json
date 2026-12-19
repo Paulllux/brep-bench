@@ -1,0 +1,67 @@
+[
+ {
+  "naam": "BB:swept/drill-pushed-through-plate",
+  "groep": "brepbench swept",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "unie",
+      [
+       "kegel",
+       [
+        10,
+        0,
+        6
+       ],
+       [
+        10,
+        0,
+        7.2017212380551205
+       ],
+       0,
+       2
+      ],
+      [
+       "cilinder",
+       [
+        10,
+        0,
+        7.2017212380551205
+       ],
+       [
+        10,
+        0,
+        14
+       ],
+       2
+      ]
+     ],
+     "beweging": [
+      "schuif",
+      [
+       0,
+       0,
+       -20
+      ]
+     ],
+     "werkstuk": [
+      "doos",
+      [
+       0,
+       -5,
+       0
+      ],
+      [
+       20,
+       5,
+       4
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

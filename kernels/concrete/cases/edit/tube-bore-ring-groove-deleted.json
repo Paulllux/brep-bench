@@ -1,0 +1,73 @@
+[
+ {
+  "naam": "BB:edit/tube-bore-ring-groove-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     10,
+     20,
+     "z"
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      -1
+     ],
+     4,
+     22,
+     "z"
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      8
+     ],
+     6,
+     4,
+     "z"
+    ]
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       6,
+       0,
+       10
+      ],
+      [
+       5,
+       0,
+       8
+      ],
+      [
+       5,
+       0,
+       12
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

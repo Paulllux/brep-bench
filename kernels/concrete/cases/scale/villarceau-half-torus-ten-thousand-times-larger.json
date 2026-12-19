@@ -1,0 +1,40 @@
+[
+ {
+  "naam": "BB:scale/villarceau-half-torus-ten-thousand-times-larger",
+  "groep": "brepbench scale",
+  "ops": [
+   [
+    "nurbs"
+   ],
+   [
+    "basis",
+    [
+     "torus",
+     [
+      0,
+      0,
+      0
+     ],
+     5,
+     3
+    ]
+   ],
+   [
+    "snij",
+    [
+     "halfruimte",
+     [
+      -3,
+      0,
+      4
+     ],
+     0
+    ]
+   ],
+   [
+    "schaal",
+    10000
+   ]
+  ]
+ }
+]

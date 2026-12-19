@@ -1,0 +1,63 @@
+[
+ {
+  "naam": "BB:edit/rounded-block-top-moved-up",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      40,
+      30,
+      10
+     ]
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        0,
+        30,
+        10
+       ],
+       [
+        40,
+        30,
+        10
+       ]
+      ]
+     ]
+    },
+    3
+   ],
+   [
+    "verplaats",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       20,
+       15,
+       10
+      ]
+     ]
+    },
+    [
+     0,
+     0,
+     6
+    ]
+   ]
+  ]
+ }
+]

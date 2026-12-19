@@ -1,0 +1,71 @@
+[
+ {
+  "naam": "BB:edit/half-torus-outer-rim-round-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "torus",
+     [
+      0,
+      0,
+      0
+     ],
+     6,
+     2,
+     0,
+     360
+    ]
+   ],
+   [
+    "snij",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     9,
+     3,
+     "z"
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -8,
+        -8,
+        0
+       ],
+       [
+        8,
+        8,
+        0
+       ]
+      ]
+     ]
+    },
+    0.5
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       7.794515558701765,
+       0,
+       0.1753919415842729
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

@@ -1,0 +1,51 @@
+[
+ {
+  "naam": "BB:shell/bored-frustum-sealed-below-its-opening",
+  "groep": "brepbench shell",
+  "ops": [
+   [
+    "basis",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      0
+     ],
+     6,
+     3,
+     4,
+     "z"
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      -1
+     ],
+     1,
+     6,
+     "z"
+    ]
+   ],
+   [
+    "schil",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       1.7320508075688774,
+       0.9999999999999999,
+       4.0
+      ]
+     ]
+    },
+    1
+   ]
+  ]
+ }
+]

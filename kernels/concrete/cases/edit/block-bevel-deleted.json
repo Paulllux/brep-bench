@@ -1,0 +1,51 @@
+[
+ {
+  "naam": "BB:edit/block-bevel-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "prism_y",
+     [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       0
+      ],
+      [
+       20,
+       7
+      ],
+      [
+       17,
+       10
+      ],
+      [
+       0,
+       10
+      ]
+     ],
+     0,
+     10
+    ]
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       18.5,
+       5,
+       8.5
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

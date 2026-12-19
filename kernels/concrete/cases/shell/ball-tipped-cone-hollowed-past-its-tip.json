@@ -1,0 +1,43 @@
+[
+ {
+  "naam": "BB:shell/ball-tipped-cone-hollowed-past-its-tip",
+  "groep": "brepbench shell",
+  "ops": [
+   [
+    "basis",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      0
+     ],
+     6,
+     0.8944271909999159,
+     10.211145618000169,
+     "z"
+    ]
+   ],
+   [
+    "plus",
+    [
+     "bol",
+     [
+      0,
+      0,
+      9.76393202250021
+     ],
+     1
+    ]
+   ],
+   [
+    "schil",
+    {
+     "soort": "vlakken",
+     "punten": []
+    },
+    1.5
+   ]
+  ]
+ }
+]

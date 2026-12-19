@@ -1,0 +1,50 @@
+[
+ {
+  "naam": "BB:swept/v-bit-engraving-stopped",
+  "groep": "brepbench swept",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "kegel",
+      [
+       5,
+       0,
+       -2
+      ],
+      [
+       5,
+       0,
+       3
+      ],
+      0,
+      5
+     ],
+     "beweging": [
+      "schuif",
+      [
+       15,
+       0,
+       0
+      ]
+     ],
+     "werkstuk": [
+      "doos",
+      [
+       0,
+       -10,
+       -10
+      ],
+      [
+       30,
+       10,
+       0
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

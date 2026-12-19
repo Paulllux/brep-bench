@@ -1,0 +1,36 @@
+[
+ {
+  "naam": "BB:tangent/inscribed-ball-common",
+  "groep": "brepbench tangent",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      10,
+      10,
+      10
+     ]
+    ]
+   ],
+   [
+    "snij",
+    [
+     "bol",
+     [
+      5,
+      5,
+      5
+     ],
+     5
+    ]
+   ]
+  ]
+ }
+]

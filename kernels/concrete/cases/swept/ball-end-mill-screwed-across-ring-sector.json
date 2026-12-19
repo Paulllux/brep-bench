@@ -1,0 +1,75 @@
+[
+ {
+  "naam": "BB:swept/ball-end-mill-screwed-across-ring-sector",
+  "groep": "brepbench swept",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "unie",
+      [
+       "bol",
+       [
+        10,
+        0,
+        0
+       ],
+       1
+      ],
+      [
+       "cilinder",
+       [
+        10,
+        0,
+        0
+       ],
+       [
+        10,
+        0,
+        3
+       ],
+       1
+      ]
+     ],
+     "beweging": [
+      "schroef",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "van": -60,
+       "tot": 60,
+       "spoed": 3
+      }
+     ],
+     "werkstuk": [
+      "ringsector",
+      [
+       8,
+       12
+      ],
+      [
+       -2,
+       2
+      ],
+      [
+       -30,
+       30
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

@@ -1,0 +1,75 @@
+[
+ {
+  "naam": "BB:edit/block-two-rounds-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      20,
+      10,
+      10
+     ]
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        0,
+        0,
+        10
+       ],
+       [
+        20,
+        0,
+        10
+       ]
+      ],
+      [
+       [
+        0,
+        10,
+        10
+       ],
+       [
+        20,
+        10,
+        10
+       ]
+      ]
+     ]
+    },
+    2
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       10,
+       0.8,
+       9.6
+      ],
+      [
+       10,
+       9.2,
+       9.6
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

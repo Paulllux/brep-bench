@@ -1,0 +1,56 @@
+[
+ {
+  "naam": "BB:fillet/drafted-cross-inside-corners-run-into-its-rounds",
+  "parameters": {},
+  "eisen": [],
+  "ops": [
+   [
+    "nurbs"
+   ],
+   [
+    "blokken",
+    [
+     [
+      -60,
+      -20,
+      0
+     ],
+     [
+      120,
+      40,
+      40
+     ]
+    ],
+    [
+     [
+      -20,
+      -60,
+      0
+     ],
+     [
+      40,
+      120,
+      40
+     ]
+    ]
+   ],
+   [
+    "lossing",
+    2
+   ],
+   [
+    "afrond",
+    "alle",
+    8
+   ],
+   [
+    "verenig"
+   ],
+   [
+    "afrond",
+    "binnen",
+    8
+   ]
+  ]
+ }
+]

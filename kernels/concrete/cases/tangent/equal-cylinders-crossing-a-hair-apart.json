@@ -1,0 +1,36 @@
+[
+ {
+  "naam": "BB:tangent/equal-cylinders-crossing-a-hair-apart",
+  "groep": "brepbench tangent",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      -7,
+      0,
+      0
+     ],
+     3.5,
+     14,
+     "x"
+    ]
+   ],
+   [
+    "snij",
+    [
+     "cyl",
+     [
+      0,
+      -7,
+      0.0002
+     ],
+     3.5,
+     14,
+     "y"
+    ]
+   ]
+  ]
+ }
+]

@@ -1,0 +1,56 @@
+[
+ {
+  "naam": "BB:swept/ball-swung-groove",
+  "parameters": {},
+  "eisen": [],
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "bol",
+      [
+       12,
+       0,
+       0
+      ],
+      3
+     ],
+     "beweging": [
+      "draai",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "van": 0,
+       "tot": 90
+      }
+     ],
+     "werkstuk": [
+      "doos",
+      [
+       -6,
+       -6,
+       -8
+      ],
+      [
+       18,
+       18,
+       0
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

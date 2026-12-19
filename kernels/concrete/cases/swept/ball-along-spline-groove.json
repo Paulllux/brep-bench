@@ -1,0 +1,62 @@
+[
+ {
+  "naam": "BB:swept/ball-along-spline-groove",
+  "parameters": {},
+  "eisen": [],
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "bol",
+      [
+       0,
+       0,
+       0
+      ],
+      3
+     ],
+     "beweging": [
+      "bezier_raaklijn",
+      [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        10,
+        0,
+        0
+       ],
+       [
+        20,
+        20,
+        0
+       ],
+       [
+        30,
+        20,
+        0
+       ]
+      ]
+     ],
+     "werkstuk": [
+      "doos",
+      [
+       -6,
+       -6,
+       -8
+      ],
+      [
+       36,
+       26,
+       0
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

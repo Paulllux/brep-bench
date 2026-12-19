@@ -1,0 +1,32 @@
+[
+ {
+  "naam": "BB:scale/balls-united-a-million-from-the-origin",
+  "groep": "brepbench scale",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      600000,
+      -800000,
+      0
+     ],
+     5
+    ]
+   ],
+   [
+    "plus",
+    [
+     "bol",
+     [
+      600002,
+      -799997,
+      6
+     ],
+     4
+    ]
+   ]
+  ]
+ }
+]

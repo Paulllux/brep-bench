@@ -1,0 +1,32 @@
+[
+ {
+  "naam": "BB:scale/balls-united-tens-of-metres-across",
+  "groep": "brepbench scale",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     50000
+    ]
+   ],
+   [
+    "plus",
+    [
+     "bol",
+     [
+      20000,
+      30000,
+      60000
+     ],
+     40000
+    ]
+   ]
+  ]
+ }
+]

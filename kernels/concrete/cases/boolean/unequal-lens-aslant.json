@@ -1,0 +1,32 @@
+[
+ {
+  "naam": "BB:boolean/unequal-lens-aslant",
+  "groep": "brepbench boolean",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     5.511
+    ]
+   ],
+   [
+    "snij",
+    [
+     "bol",
+     [
+      4.231,
+      3.467,
+      2.653
+     ],
+     3.317
+    ]
+   ]
+  ]
+ }
+]

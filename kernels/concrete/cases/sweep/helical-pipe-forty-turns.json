@@ -1,0 +1,43 @@
+[
+ {
+  "naam": "BB:sweep/helical-pipe-forty-turns",
+  "groep": "brepbench sweep",
+  "ops": [
+   [
+    "basis",
+    [
+     "veeg",
+     {
+      "profiel": [
+       [
+        "cirkel",
+        [
+         10,
+         0,
+         0
+        ],
+        1
+       ]
+      ],
+      "pad": [
+       "schroeflijn",
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ],
+       5,
+       40
+      ],
+      "einde": "vlak"
+     }
+    ]
+   ]
+  ]
+ }
+]

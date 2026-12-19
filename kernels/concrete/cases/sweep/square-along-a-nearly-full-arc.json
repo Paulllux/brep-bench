@@ -1,0 +1,57 @@
+[
+ {
+  "naam": "BB:sweep/square-along-a-nearly-full-arc",
+  "groep": "brepbench sweep",
+  "ops": [
+   [
+    "basis",
+    [
+     "veeg",
+     {
+      "profiel": [
+       [
+        "veelhoek",
+        [
+         [
+          9,
+          0,
+          -1
+         ],
+         [
+          11,
+          0,
+          -1
+         ],
+         [
+          11,
+          0,
+          1
+         ],
+         [
+          9,
+          0,
+          1
+         ]
+        ]
+       ]
+      ],
+      "pad": [
+       "boog",
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ],
+       350
+      ]
+     }
+    ]
+   ]
+  ]
+ }
+]

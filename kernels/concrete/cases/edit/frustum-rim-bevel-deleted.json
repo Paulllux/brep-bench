@@ -1,0 +1,51 @@
+[
+ {
+  "naam": "BB:edit/frustum-rim-bevel-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      0
+     ],
+     6,
+     3.5,
+     5,
+     "z"
+    ]
+   ],
+   [
+    "plus",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      5
+     ],
+     3.5,
+     2,
+     1,
+     "z"
+    ]
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       2.75,
+       0,
+       5.5
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

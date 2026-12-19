@@ -1,0 +1,42 @@
+[
+ {
+  "naam": "BB:offset/drilled-plate-grown-past-its-hole",
+  "groep": "brepbench offset",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      -10,
+      -10,
+      0
+     ],
+     [
+      20,
+      20,
+      4
+     ]
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      -1
+     ],
+     3,
+     6,
+     "z"
+    ]
+   ],
+   [
+    "offset",
+    4
+   ]
+  ]
+ }
+]

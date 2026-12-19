@@ -1,0 +1,34 @@
+[
+ {
+  "naam": "BB:swept/box-slid-aslant",
+  "groep": "brepbench swept",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "doos",
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       10,
+       6,
+       4
+      ]
+     ],
+     "beweging": [
+      "schuif",
+      [
+       8,
+       5,
+       3
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

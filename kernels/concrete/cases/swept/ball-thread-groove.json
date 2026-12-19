@@ -1,0 +1,57 @@
+[
+ {
+  "naam": "BB:swept/ball-thread-groove",
+  "groep": "brepbench swept",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "bol",
+      [
+       5,
+       0,
+       -2
+      ],
+      1
+     ],
+     "beweging": [
+      "schroef",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "van": 0,
+       "tot": 2160,
+       "spoed": 4
+      }
+     ],
+     "werkstuk": [
+      "cilinder",
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       20
+      ],
+      5
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

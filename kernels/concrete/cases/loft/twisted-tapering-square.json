@@ -1,0 +1,23 @@
+[
+ {
+  "naam": "BB:loft/twisted-tapering-square",
+  "ops": [
+   [
+    "spline11",
+    "loft",
+    {
+     "rechthoek_lineair": [
+      30,
+      30,
+      10,
+      10
+     ],
+     "hoogte_draai": [
+      40,
+      180
+     ]
+    }
+   ]
+  ]
+ }
+]

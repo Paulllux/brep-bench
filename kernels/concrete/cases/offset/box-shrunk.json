@@ -1,0 +1,28 @@
+[
+ {
+  "naam": "BB:offset/box-shrunk",
+  "groep": "brepbench offset",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      10,
+      8,
+      6
+     ]
+    ]
+   ],
+   [
+    "offset",
+    -1
+   ]
+  ]
+ }
+]

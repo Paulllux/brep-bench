@@ -1,0 +1,53 @@
+[
+ {
+  "naam": "BB:primitives/revolved-sector",
+  "groep": "brepbench primitives",
+  "ops": [
+   [
+    "basis",
+    [
+     "omw",
+     [
+      [
+       6,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       10,
+       4
+      ],
+      [
+       6,
+       4
+      ]
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   [
+    "snij",
+    [
+     "box",
+     [
+      0,
+      0,
+      -1
+     ],
+     [
+      11,
+      11,
+      6
+     ]
+    ]
+   ]
+  ]
+ }
+]

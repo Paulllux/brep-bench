@@ -1,0 +1,47 @@
+[
+ {
+  "naam": "BB:swept/coin-turned-about-a-line-through-its-rim",
+  "parameters": {},
+  "eisen": [],
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "cilinder",
+      [
+       2,
+       0,
+       0
+      ],
+      [
+       2,
+       0.5,
+       0
+      ],
+      2
+     ],
+     "beweging": [
+      "draai",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "van": 0,
+       "tot": 90
+      }
+     ]
+    }
+   ]
+  ]
+ }
+]

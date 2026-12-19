@@ -1,0 +1,68 @@
+[
+ {
+  "naam": "BB:swept/bull-nose-carried-along-a-spline",
+  "parameters": {},
+  "eisen": [],
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "cilinder_met_voetronding",
+      [
+       0,
+       0,
+       -1
+      ],
+      [
+       1.5,
+       0,
+       1.598076211353316
+      ],
+      2,
+      0.5
+     ],
+     "beweging": [
+      "bezier_raaklijn",
+      [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        10,
+        0,
+        0
+       ],
+       [
+        20,
+        20,
+        0
+       ],
+       [
+        30,
+        20,
+        0
+       ]
+      ]
+     ],
+     "werkstuk": [
+      "doos",
+      [
+       -6,
+       -6,
+       -8
+      ],
+      [
+       36,
+       26,
+       0
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "naam": "BB:tangent/paraboloid-tip-a-ten-thousandth-high",
+  "groep": "brepbench tangent",
+  "ops": [
+   [
+    "nurbs"
+   ],
+   [
+    "basis",
+    [
+     "kwadriek",
+     [
+      1,
+      0,
+      -8,
+      0
+     ],
+     0,
+     8
+    ]
+   ],
+   [
+    "snij",
+    [
+     "onder",
+     0.0001
+    ]
+   ]
+  ]
+ }
+]

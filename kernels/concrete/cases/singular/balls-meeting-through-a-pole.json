@@ -1,0 +1,32 @@
+[
+ {
+  "naam": "BB:singular/balls-meeting-through-a-pole",
+  "groep": "brepbench singular",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     5
+    ]
+   ],
+   [
+    "plus",
+    [
+     "bol",
+     [
+      4.8,
+      0,
+      3.6
+     ],
+     5
+    ]
+   ]
+  ]
+ }
+]

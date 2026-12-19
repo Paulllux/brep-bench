@@ -1,0 +1,62 @@
+[
+ {
+  "naam": "BB:thicken/open-box-outward-sharp",
+  "groep": "brepbench thicken",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      10,
+      10,
+      10
+     ]
+    ]
+   ],
+   [
+    "verdik",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       5.0,
+       5.0,
+       0.0
+      ],
+      [
+       5.0,
+       0.0,
+       5.0
+      ],
+      [
+       10.0,
+       5.0,
+       5.0
+      ],
+      [
+       5.0,
+       10.0,
+       5.0
+      ],
+      [
+       0.0,
+       5.0,
+       5.0
+      ]
+     ]
+    },
+    1,
+    {
+     "zijde": "buiten",
+     "verbinding": "snij"
+    }
+   ]
+  ]
+ }
+]

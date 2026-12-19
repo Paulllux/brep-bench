@@ -1,0 +1,36 @@
+[
+ {
+  "naam": "BB:tangent/pole-cap-a-ten-thousandth-high",
+  "groep": "brepbench tangent",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     5
+    ]
+   ],
+   [
+    "snij",
+    [
+     "box",
+     [
+      -6,
+      -6,
+      4.9999
+     ],
+     [
+      12,
+      12,
+      2
+     ]
+    ]
+   ]
+  ]
+ }
+]

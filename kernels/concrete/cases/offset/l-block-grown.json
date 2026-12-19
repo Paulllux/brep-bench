@@ -1,0 +1,44 @@
+[
+ {
+  "naam": "BB:offset/l-block-grown",
+  "groep": "brepbench offset",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      20,
+      5,
+      8
+     ]
+    ]
+   ],
+   [
+    "plus",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      5,
+      15,
+      8
+     ]
+    ]
+   ],
+   [
+    "offset",
+    1
+   ]
+  ]
+ }
+]

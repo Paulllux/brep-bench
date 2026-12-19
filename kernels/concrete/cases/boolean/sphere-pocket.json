@@ -1,0 +1,36 @@
+[
+ {
+  "naam": "BB:boolean/sphere-pocket",
+  "groep": "brepbench boolean",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      -10,
+      -10,
+      -10
+     ],
+     [
+      20,
+      20,
+      10
+     ]
+    ]
+   ],
+   [
+    "min",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     5
+    ]
+   ]
+  ]
+ }
+]

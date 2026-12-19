@@ -1,0 +1,54 @@
+[
+ {
+  "naam": "BB:thicken/torus-inner-half",
+  "groep": "brepbench thicken",
+  "ops": [
+   [
+    "basis",
+    [
+     "torus",
+     [
+      0,
+      0,
+      0
+     ],
+     6,
+     2,
+     0,
+     360
+    ]
+   ],
+   [
+    "snij",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      -3
+     ],
+     6,
+     6,
+     "z"
+    ]
+   ],
+   [
+    "verdik",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       3.464101615137755,
+       1.9999999999999998,
+       0.0
+      ]
+     ]
+    },
+    1,
+    {
+     "zijde": "buiten"
+    }
+   ]
+  ]
+ }
+]

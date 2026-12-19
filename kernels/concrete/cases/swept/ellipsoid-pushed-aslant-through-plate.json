@@ -1,0 +1,48 @@
+[
+ {
+  "naam": "BB:swept/ellipsoid-pushed-aslant-through-plate",
+  "groep": "brepbench swept",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "ellipsoide",
+      [
+       -2,
+       -1.5,
+       -4
+      ],
+      [
+       3,
+       2,
+       1.5
+      ]
+     ],
+     "beweging": [
+      "schuif",
+      [
+       4,
+       3,
+       12
+      ]
+     ],
+     "werkstuk": [
+      "doos",
+      [
+       -15,
+       -15,
+       0
+      ],
+      [
+       15,
+       15,
+       4
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

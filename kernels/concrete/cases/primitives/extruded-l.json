@@ -1,0 +1,40 @@
+[
+ {
+  "naam": "BB:primitives/extruded-l",
+  "groep": "brepbench primitives",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      20,
+      5,
+      8
+     ]
+    ]
+   ],
+   [
+    "plus",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      5,
+      15,
+      8
+     ]
+    ]
+   ]
+  ]
+ }
+]

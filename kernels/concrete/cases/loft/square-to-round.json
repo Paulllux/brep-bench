@@ -1,0 +1,20 @@
+[
+ {
+  "naam": "BB:loft/square-to-round",
+  "ops": [
+   [
+    "spline11",
+    "loft",
+    {
+     "omhulsel_vierkant": [
+      40
+     ],
+     "cirkel": [
+      15,
+      30
+     ]
+    }
+   ]
+  ]
+ }
+]

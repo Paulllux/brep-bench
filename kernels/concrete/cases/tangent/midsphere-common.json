@@ -1,0 +1,36 @@
+[
+ {
+  "naam": "BB:tangent/midsphere-common",
+  "groep": "brepbench tangent",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      -5,
+      -5,
+      -5
+     ],
+     [
+      10,
+      10,
+      10
+     ]
+    ]
+   ],
+   [
+    "snij",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     7.0710678118654755
+    ]
+   ]
+  ]
+ }
+]

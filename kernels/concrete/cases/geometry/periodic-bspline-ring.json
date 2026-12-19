@@ -1,0 +1,54 @@
+[
+ {
+  "naam": "BB:geometry/periodic-bspline-ring",
+  "groep": "brepbench geometry",
+  "ops": [
+   [
+    "nurbs"
+   ],
+   [
+    "periodiek",
+    [
+     2,
+     [
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     [
+      [
+       13,
+       0,
+       3
+      ],
+      [
+       7,
+       0,
+       3
+      ],
+      [
+       7,
+       0,
+       -3
+      ],
+      [
+       13,
+       0,
+       -3
+      ]
+     ]
+    ]
+   ],
+   [
+    "draai_z",
+    360
+   ]
+  ]
+ }
+]

@@ -1,0 +1,39 @@
+[
+ {
+  "naam": "BB:boolean/half-torus",
+  "groep": "brepbench boolean",
+  "ops": [
+   [
+    "basis",
+    [
+     "torus",
+     [
+      0,
+      0,
+      0
+     ],
+     10,
+     2,
+     0,
+     360
+    ]
+   ],
+   [
+    "snij",
+    [
+     "box",
+     [
+      0,
+      -13,
+      -3
+     ],
+     [
+      13,
+      26,
+      6
+     ]
+    ]
+   ]
+  ]
+ }
+]

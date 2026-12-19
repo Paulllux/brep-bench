@@ -1,0 +1,42 @@
+[
+ {
+  "naam": "BB:offset/recessed-plate-grown-past-its-recess",
+  "groep": "brepbench offset",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      -10,
+      -10,
+      0
+     ],
+     [
+      20,
+      20,
+      4
+     ]
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      3
+     ],
+     3,
+     2,
+     "z"
+    ]
+   ],
+   [
+    "offset",
+    4
+   ]
+  ]
+ }
+]

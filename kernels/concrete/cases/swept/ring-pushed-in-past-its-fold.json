@@ -1,0 +1,51 @@
+[
+ {
+  "naam": "BB:swept/ring-pushed-in-past-its-fold",
+  "groep": "brepbench swept",
+  "parameters": {},
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "torus",
+      [
+       0,
+       0,
+       4
+      ],
+      [
+       0.9063077870366499,
+       0,
+       0.42261826174069944
+      ],
+      3,
+      1
+     ],
+     "beweging": [
+      "schuif",
+      [
+       0,
+       0,
+       -8
+      ]
+     ],
+     "werkstuk": [
+      "doos",
+      [
+       -8,
+       -8,
+       -8
+      ],
+      [
+       8,
+       8,
+       0
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

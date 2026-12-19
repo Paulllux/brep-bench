@@ -1,0 +1,71 @@
+[
+ {
+  "naam": "BB:edit/holes-widened-until-merged",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      40,
+      30,
+      8
+     ]
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      15,
+      15,
+      -1
+     ],
+     3,
+     12,
+     "z"
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      25,
+      15,
+      -1
+     ],
+     3,
+     12,
+     "z"
+    ]
+   ],
+   [
+    "verschuif",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       15,
+       18,
+       4
+      ],
+      [
+       25,
+       18,
+       4
+      ]
+     ]
+    },
+    -3
+   ]
+  ]
+ }
+]

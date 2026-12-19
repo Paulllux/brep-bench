@@ -1,0 +1,53 @@
+[
+ {
+  "naam": "BB:shell/hemisphere-shelled-outward-open-at-its-dome-by-a-half",
+  "groep": "brepbench shell",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     5
+    ]
+   ],
+   [
+    "snij",
+    [
+     "box",
+     [
+      -6,
+      -6,
+      0
+     ],
+     [
+      12,
+      12,
+      6
+     ]
+    ]
+   ],
+   [
+    "schil",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       3.061862178478973,
+       1.7677669529663687,
+       3.5355339059327378
+      ]
+     ]
+    },
+    0.5,
+    {
+     "zijde": "buiten"
+    }
+   ]
+  ]
+ }
+]

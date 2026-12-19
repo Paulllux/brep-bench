@@ -1,0 +1,32 @@
+[
+ {
+  "naam": "BB:chamfer/elliptic-cylinder-rim",
+  "groep": "brepbench chamfer",
+  "ops": [
+   [
+    "nurbs"
+   ],
+   [
+    "basis",
+    [
+     "ellipsprisma",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      10,
+      6
+     ],
+     8
+    ]
+   ],
+   [
+    "afschuin",
+    "boven",
+    2
+   ]
+  ]
+ }
+]

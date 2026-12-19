@@ -1,0 +1,50 @@
+[
+ {
+  "naam": "BB:swept/square-on-a-planet-carrier",
+  "parameters": {},
+  "eisen": [],
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "doos",
+      [
+       4,
+       -1,
+       0
+      ],
+      [
+       6,
+       1,
+       2
+      ]
+     ],
+     "beweging": [
+      "vlakpad",
+      [
+       0,
+       360,
+       [
+        "draai",
+        [
+         5,
+         0
+        ],
+        -3
+       ],
+       [
+        "draai",
+        [
+         0,
+         0
+        ],
+        1
+       ]
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

@@ -1,0 +1,56 @@
+[
+ {
+  "naam": "BB:edit/cylinder-rim-round-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     6,
+     10,
+     "z"
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -6,
+        -6,
+        10
+       ],
+       [
+        6,
+        6,
+        10
+       ]
+      ]
+     ]
+    },
+    2
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       5.414213562373095,
+       0,
+       9.414213562373096
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

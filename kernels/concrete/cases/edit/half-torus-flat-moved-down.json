@@ -1,0 +1,55 @@
+[
+ {
+  "naam": "BB:edit/half-torus-flat-moved-down",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "torus",
+     [
+      0,
+      0,
+      0
+     ],
+     10,
+     4,
+     0,
+     360
+    ]
+   ],
+   [
+    "snij",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     15,
+     5,
+     "z"
+    ]
+   ],
+   [
+    "verplaats",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       10,
+       0,
+       0
+      ]
+     ]
+    },
+    [
+     0,
+     0,
+     -2
+    ]
+   ]
+  ]
+ }
+]

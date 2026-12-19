@@ -1,0 +1,63 @@
+[
+ {
+  "naam": "BB:shell/rounded-puck-hollowed-past-its-rounds",
+  "groep": "brepbench shell",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     6,
+     10,
+     "z"
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -6.0,
+        -6.0,
+        0.0
+       ],
+       [
+        6.0,
+        6.0,
+        0.0
+       ]
+      ],
+      [
+       [
+        -6.0,
+        -6.0,
+        10.0
+       ],
+       [
+        6.0,
+        6.0,
+        10.0
+       ]
+      ]
+     ]
+    },
+    2
+   ],
+   [
+    "schil",
+    {
+     "soort": "vlakken",
+     "punten": []
+    },
+    3
+   ]
+  ]
+ }
+]

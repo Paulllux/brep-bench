@@ -1,0 +1,64 @@
+[
+ {
+  "naam": "BB:swept/drum-leaning-to-a-screw",
+  "groep": "brepbench swept",
+  "parameters": {},
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "cilinder",
+      [
+       10,
+       -0.6339273926110491,
+       -1.3594616805549748
+      ],
+      [
+       10,
+       0.6339273926110491,
+       1.3594616805549748
+      ],
+      0.8
+     ],
+     "beweging": [
+      "schroef",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "van": -140,
+       "tot": 140,
+       "spoed": 1
+      }
+     ],
+     "werkstuk": [
+      "ringsector",
+      [
+       8,
+       12
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       0,
+       60
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]
