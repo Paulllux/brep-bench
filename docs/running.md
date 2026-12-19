@@ -11,7 +11,8 @@ python3 harness/site.py            # board.json, the board's pages and a page pe
 python3 -m http.server -d site     # the board reads board.json, so serve it to open it
 ```
 
-A parameterized case (`offset/blind-bored-block-grown`, `chamfer/sector-rim-distance-angle`,
+A parameterized case (`offset/blind-bored-block-grown`, `chamfer/sector-rim-distance-angle` and
+the others tagged `parameterized`,
 [SPEC.md](../SPEC.md#a-parameterized-case)) is run at its public numbers, then at each of its probes, and, where `BREP_BENCH_SEED` is set, at
 each instance of its secret set; its implementations read their numbers from `BREP_BENCH_PARAMS`.
 `python3 harness/params.py offset/blind-bored-block-grown` prints its probes, their numbers and
@@ -140,7 +141,8 @@ The whole suite also runs nightly, and on a manual dispatch unless its `full` in
 allows 120 s per case, not the 60 s default, so a timeout on the board means more than 120 s. CI
 runs with `--one-core`, which roughly doubles the time spent running cases.
 
-The repository secret `BREP_BENCH_SEED` is the seed of the parameterized cases' secret sets. The
+The repository secret `BREP_BENCH_SEED` is the seed of the parameterized cases' secret sets, the
+board's holdout sets. The
 workflow gives it to the harness, which never gives it to a runner, so every run on `main` (a push,
 nightly or by hand) runs the secret sets; with it unset they are not run and their cells stay
 empty. To rotate it, publish the old seed (in the commit that changes it, say) so that anyone can

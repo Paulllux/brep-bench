@@ -28,7 +28,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import step  # noqa: E402
-from highlight import highlight, loc  # noqa: E402
+from highlight import loc, pieces, render  # noqa: E402
 import likeness  # noqa: E402
 import markdown  # noqa: E402
 from run import FROM_MESH, STEP_KEPT, STEP_SUFFIX, STL_KEPT, keep_file  # noqa: E402
@@ -186,6 +186,8 @@ def board(registry, results, cases, drawings):
       secret set (`secret`, absent where none ran), and, where its public outcome is not wrong,
       each probe it got wrong (`wrong`, each [name, the numbers it moved, why]) and how many
       probes and secret instances it got wrong (`nearby`).
+    - `holdouts`: the parameterized cases in id order, each `[id, n]`, `n` how many instances
+      its secret set has: the board's holdout sets, a bar each for every kernel.
     """
     ids = sorted(cases)
     tags = sorted({t for c in cases.values() for t in c["tags"]})
@@ -292,6 +294,8 @@ def board(registry, results, cases, drawings):
         "cases": [[cid, cases[cid]["title"], [tag_ix[t] for t in cases[cid]["tags"]],
                    int(cases[cid]["expect"] is not None), int(cid in drawings)] for cid in ids],
         "results": out,
+        "holdouts": [[cid, cases[cid]["family"].secret_count] for cid in ids
+                     if cases[cid].get("family")],
         "reasons": list(strings["reasons"]),
         "workarounds": list(strings["workarounds"]),
         "elegance": list(strings["elegance"]),
@@ -743,14 +747,16 @@ def parameters_section(fam):
            "<p>This case is stated over numbers. Its public instance, graded above as any case "
            "is, is one point of them; the case is also run at its <a href='#probes'>probes</a>, "
            "each end of each range and each boundary below with a nudge either side, and at a "
-           "secret set drawn from a seed only the scheduled run holds, each graded against the "
+           "<a href='#secret'>secret set</a>, its holdout set, drawn from a seed only the "
+           "scheduled run holds, each graded against the "
            "closed forms there. An implementation reads them from "
            "<code>BREP_BENCH_PARAMS</code>.</p>",
            "<div class=scroll><table data-nosort><tr><th>name</th><th>public</th><th>range</th>"
            "</tr>"]
     for name, spec in fam.specs.items():
+        whole = ", a whole number" if fam.whole(name) else ""
         out.append(f"<tr><td><code>{e(name)}</code></td><td>{fam.public[name]:g}</td>"
-                   f"<td><code>{e(range_text(spec))}</code></td></tr>")
+                   f"<td><code>{e(range_text(spec))}</code>{whole}</td></tr>")
     out.append("</table></div>")
     if fam.boundaries:
         named = " · ".join(f"<strong>{e(n)}</strong> <code>{e(b['zero'])} = 0</code>"
@@ -857,7 +863,7 @@ def probes_section(fam, entries):
         out.append(f"<tr><th scope=row class=why>{e(n)}</th>{''.join(cells)}</tr>")
     out.append("</table></div>")
     secret = [(en, en["row"]["secret"]) for en in ran if en["row"].get("secret")]
-    out.append("<h2 id=secret>The secret set</h2>")
+    out.append("<h2 id=secret>The secret set, its holdout set</h2>")
     if not secret:
         out.append(f"<p class=muted>{fam.secret_count} instances a kernel, drawn from a seed only "
                    "the scheduled run holds. Not run yet.</p>")
@@ -1249,9 +1255,10 @@ def entry(en, exp):
         out.append("<p class=muted>No implementation yet.</p>")
     else:
         rel = os.path.relpath(src, ROOT)
+        marked, laid = pieces(code, src)
         out.append(f"<p class=muted><a href='{REPO}/blob/main/{e(rel)}'>{e(rel)}</a> · {n} "
-                   f"line{'' if n == 1 else 's'} of code, comments left out</p>"
-                   f"<pre class=code>{highlight(code, src)}</pre>")
+                   f"line{'' if n == 1 else 's'} of code{' as laid out here' if laid else ''}, "
+                   f"comments left out</p><pre class=code>{render(marked)}</pre>")
     out.append("</section>")
     return "\n".join(out)
 

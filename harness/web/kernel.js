@@ -102,11 +102,13 @@ function draw(b) {
     const total = (part) => Object.values(part || {}).reduce((x, y) => x + y, 0);
     const counts = (part) => (part ? `${part.pass || 0} / ${total(part)}${
       words({ ...part, pass: 0 }) ? ` <span class=muted>· ${esc(words({ ...part, pass: 0 }))}</span>` : ''}` : '<span class=muted>not run</span>');
-    out += `<h2 id=across>Across parameters</h2><p class=muted>The parameterized cases: the public
+    out += `<h2 id=across>Holdout sets</h2><p class=muted>The parameterized cases: the public
       instance as graded above, then its probes, the case at numbers on and about the edges of its
-      space, public; and its secret set, of which only the counts are shown until its seed is
-      revealed.</p><div class=scroll><table><tr><th>case</th><th>public</th><th>probes</th>
-      <th>secret</th></tr>${across.map(([id, a]) => {
+      space, public; and its holdout set, the case at numbers drawn from a seed the board does
+      not show, of which only the counts are shown until the seed is revealed. A kernel that
+      passes the first two and not the third was fitted to what is published.</p>
+      <div class=scroll><table><tr><th>case</th><th>public</th><th>probes</th>
+      <th>holdout set</th></tr>${across.map(([id, a]) => {
         const i = index[id];
         return `<tr><td class=case>${link(i)}</td><td class='cell ${k.outcomes[i]}'>${
           k.outcomes[i]}</td><td>${counts(a.probes)}</td><td>${counts(a.secret)}</td></tr>`;

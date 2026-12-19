@@ -1,4 +1,4 @@
-# brep-bench specification, version 1.21
+# brep-bench specification, version 1.22
 
 brep-bench works like Rosetta Code. Each **case** describes a solid in plain words and gives its
 volume and area as closed forms. Each **kernel** has its own **implementation** of each case,
@@ -209,15 +209,20 @@ only to a tolerance, the challenge's is known no closer, and its `tolerance` say
 A case may be stated over numbers: a block's sides, a bore's diameter and depth, how far it is
 grown. Its header names them in `[params]`, in order, each with its public value and its range
 (`range = [low, high]`, each bound a formula of the numbers before it, open at both ends unless
-`closed` says `"low"`, `"high"` or `"both"`); `[let]` names quantities of them; and `[volume]` and
+`closed` says `"low"`, `"high"` or `"both"`; a count, of holes or of sides, is a whole number,
+`whole = true`, its range closed at both ends); `[let]` names quantities of them; and `[volume]` and
 `[area]` each give, beside the public `value`, a `formula` of both, which must hold over the whole
 of the ranges and give the public values at the public numbers. A formula is arithmetic,
 comparisons, `min`, `max`, `sqrt`, the trigonometric functions and `pi`, and nothing else
 (`harness/params.py`). `[boundaries]` may name where the author expects a kernel's choices to
 change, each a formula that is zero there (`zero`), solved by moving one number (`along`), from
 the public numbers or from some set first (`from`). The description says what the numbers are,
-and the solid as a set states it in their letters. A parameterized case is an addition: the case
-it generalizes, its public instance, stays a case of its own.
+and the solid as a set states it in their letters. A parameterized case is an addition: where it
+generalizes a case, that case, its public instance, stays a case of its own.
+
+What a parameterized case is for is to tell a kernel that builds the solid from one that was
+fitted to the published instance: so its numbers move its features against one another (a hole
+off the center, an axis aslant, sizes unequal, a count), and do not only scale it.
 
 The case is graded at three tiers of instances, each as any case is, to 1e-6 against its formulas
 there:
@@ -229,8 +234,9 @@ there:
   where two boundaries meet. Each number is moved as its place in its range, so that the numbers
   ranged by it keep theirs: a block made narrower keeps its bore the same fraction of its width.
   They are generated from the header, public, and run with the case.
-- **its secret set**: sixteen instances (or `[secret] count`) drawn from a seed only the scheduled
-  run holds (`BREP_BENCH_SEED`): half anywhere in the ranges, each number as its `draw` says
+- **its secret set**, the case's **holdout set**: sixteen instances (or `[secret] count`) drawn
+  from a seed only the scheduled run holds (`BREP_BENCH_SEED`), so at numbers no implementation
+  was written against: half anywhere in the ranges, each number as its `draw` says
   (`uniform` or `log` between two formulas, by default uniform over its range; or its public
   value with the chance `keep` gives), half drawn so and then moved to a boundary and a random
   distance off it, between 1e-10 and 1e-2 of the number moved. Every kernel runs the same ones.
@@ -246,7 +252,10 @@ kernel's helper gives a number it does not hold the value the implementation pas
 public one, so that run by hand the implementation builds the public instance. The probes and the
 secret set are counted on the case's page and the board beside the case's grade, and do not change
 it; a kernel wrong at some other numbers of a case where its public outcome is not is marked, the
-answer a user would least expect.
+answer a user would least expect. The board's overview draws each kernel's holdout sets side by
+side, a bar a parameterized case: the set's instances stacked, what the kernel passed and what it
+did not, a case it has no implementation of counted as missing. Passing the public cases and not
+these is what fitting a kernel to the bench looks like.
 
 ## An implementation
 
@@ -543,6 +552,11 @@ One entry per kernel:
 
 ## Versions
 
+- **1.22:** a parameterized case's secret set is its holdout set, and the board draws each
+  kernel's as a bar of its own ("A parameterized case"), in place of one bar of every probe and
+  secret instance together. A number may be a whole one (`whole = true`), so that a case can be
+  stated over a count; and a parameterized case need not generalize a case that exists. No grade
+  changes.
 - **1.21:** a case may be parameterized: stated over numbers, with its measures as formulas of
   them, and graded at its public numbers as any case is, and beside that at probes generated from
   its header and at a secret set drawn from a seed the board does not show ("A parameterized

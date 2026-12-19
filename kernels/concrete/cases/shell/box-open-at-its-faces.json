@@ -1,0 +1,171 @@
+[
+ {
+  "naam": "BB:shell/box-open-at-its-faces",
+  "groep": "brepbench shell",
+  "parameters": {
+   "length": 10,
+   "width": 8,
+   "height": 6,
+   "open": 1,
+   "thickness": 1
+  },
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      "=length",
+      "=width",
+      "=height"
+     ]
+    ]
+   ],
+   [
+    "als",
+    "=open == 1",
+    [
+     "schil",
+     {
+      "soort": "vlakken",
+      "punten": [
+       [
+        "=length/2",
+        "=width/2",
+        "=height"
+       ]
+      ]
+     },
+     "=thickness"
+    ]
+   ],
+   [
+    "als",
+    "=open == 2",
+    [
+     "schil",
+     {
+      "soort": "vlakken",
+      "punten": [
+       [
+        "=length/2",
+        "=width/2",
+        "=height"
+       ],
+       [
+        "=length/2",
+        0,
+        "=height/2"
+       ]
+      ]
+     },
+     "=thickness"
+    ]
+   ],
+   [
+    "als",
+    "=open == 3",
+    [
+     "schil",
+     {
+      "soort": "vlakken",
+      "punten": [
+       [
+        "=length/2",
+        "=width/2",
+        "=height"
+       ],
+       [
+        "=length/2",
+        0,
+        "=height/2"
+       ],
+       [
+        "=length",
+        "=width/2",
+        "=height/2"
+       ]
+      ]
+     },
+     "=thickness"
+    ]
+   ],
+   [
+    "als",
+    "=open == 4",
+    [
+     "schil",
+     {
+      "soort": "vlakken",
+      "punten": [
+       [
+        "=length/2",
+        "=width/2",
+        "=height"
+       ],
+       [
+        "=length/2",
+        0,
+        "=height/2"
+       ],
+       [
+        "=length",
+        "=width/2",
+        "=height/2"
+       ],
+       [
+        "=length/2",
+        "=width",
+        "=height/2"
+       ]
+      ]
+     },
+     "=thickness"
+    ]
+   ],
+   [
+    "als",
+    "=open == 5",
+    [
+     "schil",
+     {
+      "soort": "vlakken",
+      "punten": [
+       [
+        "=length/2",
+        "=width/2",
+        "=height"
+       ],
+       [
+        "=length/2",
+        0,
+        "=height/2"
+       ],
+       [
+        "=length",
+        "=width/2",
+        "=height/2"
+       ],
+       [
+        "=length/2",
+        "=width",
+        "=height/2"
+       ],
+       [
+        0,
+        "=width/2",
+        "=height/2"
+       ]
+      ]
+     },
+     "=thickness"
+    ]
+   ]
+  ]
+ }
+]
