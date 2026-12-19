@@ -28,7 +28,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import step  # noqa: E402
-from highlight import highlight, loc  # noqa: E402
+from highlight import loc, pieces, render  # noqa: E402
 import likeness  # noqa: E402
 import markdown  # noqa: E402
 from run import FROM_MESH, STEP_KEPT, STEP_SUFFIX, STL_KEPT, keep_file  # noqa: E402
@@ -1249,10 +1249,10 @@ def entry(en, exp):
         out.append("<p class=muted>No implementation yet.</p>")
     else:
         rel = os.path.relpath(src, ROOT)
-        laid = " as laid out here" if src.endswith(".json") else ""  # highlight.json_layout
+        marked, laid = pieces(code, src)
         out.append(f"<p class=muted><a href='{REPO}/blob/main/{e(rel)}'>{e(rel)}</a> · {n} "
-                   f"line{'' if n == 1 else 's'} of code{laid}, comments left out</p>"
-                   f"<pre class=code>{highlight(code, src)}</pre>")
+                   f"line{'' if n == 1 else 's'} of code{' as laid out here' if laid else ''}, "
+                   f"comments left out</p><pre class=code>{render(marked)}</pre>")
     out.append("</section>")
     return "\n".join(out)
 
