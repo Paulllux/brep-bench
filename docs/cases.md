@@ -475,3 +475,29 @@ scale them. Beside the two above (a sector's rim chamfered, a blind-bored block 
 - **A spherical cap thickened outward**
   ([`thicken/spherical-cap-outward`](../cases/thicken/spherical-cap-outward.md)): from a shallow
   cap through the hemisphere, where its rim's cone is flat, to most of the sphere.
+
+Six more change the solid's structure and not only its numbers: a whole number says how many
+features there are or which faces or edges an operation takes, so that a kernel whose
+constructions are chosen by a case's shape meets shapes that were not published.
+
+- **A plate with a row of holes and posts, grown**
+  ([`offset/drilled-plate-with-posts-grown`](../cases/offset/drilled-plate-with-posts-grown.md)):
+  from none to three holes and none to three posts, up to a post no higher than the plate is
+  grown, where its grown wall vanishes.
+- **A block drilled by a row of holes, some of them deleted**
+  ([`edit/drilled-block-holes-deleted`](../cases/edit/drilled-block-holes-deleted.md)): one to
+  four holes, and any number of them deleted again, down to the plain block.
+- **A block with any number of its upright edges rounded**
+  ([`fillet/block-upright-edges-rounded`](../cases/fillet/block-upright-edges-rounded.md)): one
+  edge to all four, each round up to where it uses up a face: a half cylinder, a stadium, and on a
+  square block a cylinder.
+- **A box shelled open at any number of its faces**
+  ([`shell/box-open-at-its-faces`](../cases/shell/box-open-at-its-faces.md)): open at its top
+  alone, then at one more side at a time, down to its floor alone.
+- **A box with some of its sides drafted about a level**
+  ([`draft/box-some-sides-drafted`](../cases/draft/box-some-sides-drafted.md)): one side to all
+  four, leaning either way about a neutral plane at any level.
+- **A slot punched by a drum with some of its ends rounded**
+  ([`swept/drum-with-rounded-ends-pushed-through-plate`](../cases/swept/drum-with-rounded-ends-pushed-through-plate.md)):
+  a plain drum, or one or both of its ends rounded, from a small round to a hemisphere, pushed
+  through the plate straight or aslant.

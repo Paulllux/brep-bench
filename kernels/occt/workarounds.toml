@@ -82,6 +82,7 @@
 "swept/drum-pushed-through-plate" = "no sweep of a solid"
 "swept/drum-screwed-across-ring-sector" = "no sweep of a solid"
 "swept/drum-swung-partway-into-ring-sector" = "no sweep of a solid"
+"swept/drum-with-rounded-ends-pushed-through-plate" = "no sweep of a solid"
 "swept/ellipsoid-pushed-aslant-through-plate" = "no sweep of a solid, no ellipsoid"
 "swept/end-mill-slid-across-block" = "no sweep of a solid"
 "swept/end-mill-turned-about-a-line-through-its-end" = "no sweep of a solid"
