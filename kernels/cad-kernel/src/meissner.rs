@@ -143,7 +143,9 @@ fn edge_normals(x: V, y: V, z: V, w: V, d: f64) -> Result<(Brep, Brep), String> 
     let axis = unit(cross(sub(x, m), sub(y, m)));
     let turn = dot(unit(sub(x, m)), unit(sub(y, m))).clamp(-1., 1.).acos();
     let (from_z, from_w) = (unit(sub(x, z)), unit(sub(x, w)));
-    let far = 3. * d.max(1.);
+    // out past the grown solid, `d` along a normal and at least a tenth of the side: a reach in the
+    // side's measure, so a tool stays the body's size whatever its size
+    let far = 3. * d.max(SIDE / 10.);
     let wedge = polygon(&[x, add(x, scale(from_z, far)), add(x, scale(from_w, far))]);
     let normal = unit(cross(from_z, from_w));
     let frame = Frame::new(x, normal, from_z);
@@ -161,7 +163,7 @@ fn edge_normals(x: V, y: V, z: V, w: V, d: f64) -> Result<(Brep, Brep), String> 
 /// solid; and its part within `d` of `v`, a piece of the ball about it.
 fn corner_normals(v: V, others: &[V], d: f64) -> Result<(Brep, Brep), String> {
     let away: Vec<V> = others.iter().map(|&o| unit(sub(v, o))).collect();
-    let far = 4. * d.max(1.);
+    let far = 4. * d.max(SIDE / 10.);
     let mut tips = vec![v];
     tips.extend(away.iter().map(|&a| add(v, scale(a, far))));
     let cone = hull(&tips)?;
@@ -242,7 +244,7 @@ fn tip_normals(v: V, u: V, z: V, w: V, d: f64) -> Result<(Brep, Brep), String> {
     let turn = dot(from, to).clamp(-1., 1.).acos();
     // the sector from `from` to `to`, turned the way round the axis that runs from one to the other
     let first = if dot(cross(from, to), axis) > 0. { from } else { to };
-    let cone = cone_of(v, axis, first, turn, 4. * d.max(1.))?;
+    let cone = cone_of(v, axis, first, turn, 4. * d.max(SIDE / 10.))?;
     let ball = sphere(v, unit(cross(axis, add(from, to))), d)?;
     Ok((cone.clone(), combined(&ball, &cone, Op::Common, 0.)?))
 }
@@ -257,7 +259,7 @@ fn tips_normals(v: V, ends: &[V], d: f64) -> Result<(Brep, Brep), String> {
     for &u in ends {
         let axis = unit(sub(v, u));
         middle = add(middle, axis);
-        let whole = cone_of(v, axis, square(axis), std::f64::consts::TAU, 4. * d.max(1.))?;
+        let whole = cone_of(v, axis, square(axis), std::f64::consts::TAU, 4. * d.max(SIDE / 10.))?;
         cone = Some(match cone { None => whole, Some(c) => combined(&c, &whole, Op::Common, 0.)? });
     }
     let cone = cone.ok_or("no lemon ends at the corner")?;
