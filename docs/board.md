@@ -11,9 +11,14 @@ descending, then back to the order drawn, with blank cells last. It has:
   many it passed or built by a workaround and as a faceted solid (below), how many of its solids
   its STEP files hold as closed B-reps (or that it cannot write STEP, or is not set up to; below),
   each category's outcomes by kernel, and a strip of every case's outcome for every kernel; and,
-  for the parameterized cases (see [SPEC.md](../SPEC.md#a-parameterized-case)), a bar of a
-  kernel's outcomes across their other numbers, its probes and secret instances together, with ⚠
-  and a count where it got some wrong whose public outcome is not wrong.
+  for the parameterized cases (see [SPEC.md](../SPEC.md#a-parameterized-case)), its *holdout
+  sets*, the over-fitting meter: a bar a parameterized case, standing side by side in the same
+  order for every kernel, each the case's secret set (its instances at numbers drawn from a seed
+  the board does not show) stacked from the bottom, what the kernel passed first and above it what
+  it did not (refused; wrong, crashed or timed out; missing, where it has no implementation of the
+  case), with the count of instances passed under them, an empty frame for a set its last run did
+  not draw, and ⚠ and a count where it got some probe or holdout instance wrong whose public
+  outcome is not wrong. A kernel that passes the public cases and not these was fitted to them.
 - **An explorer** of every case, searchable by title, id and tag and filtered by category, tag,
   whether the case is settled (has an expected answer: a closed form or two kernels' agreement; see
   [SPEC.md](../SPEC.md#principles)), whether a kernel shown has an implementation of it flagged
@@ -26,8 +31,8 @@ descending, then back to the order drawn, with blank cells last. It has:
 - **A page for each kernel:** its outcomes by category, its refusals grouped by reason, its wrong
   answers, crashes and timeouts, its workarounds grouped by the missing feature, its elegant
   implementations and what makes each so, its faceted solids, its STEP verdicts tallied with the
-  cases whose STEP is not a closed B-rep and why, its parameterized cases across their numbers
-  (its public outcome, its probes and its secret set counted, and the probes it got wrong where
+  cases whose STEP is not a closed B-rep and why, its holdout sets (each parameterized case's
+  public outcome, its probes and its secret set counted, and the probes it got wrong where
   its public outcome is not), and its times and memory.
 - **A performance page:** every run's time, CPU time or peak memory as a log-scale dot plot, each
   the solid built and written as STEP, not meshed or measured, where its kernel writes STEP; a

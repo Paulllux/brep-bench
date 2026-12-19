@@ -1,0 +1,225 @@
+[
+ {
+  "naam": "BB:swept/drum-with-rounded-ends-pushed-through-plate",
+  "groep": "brepbench swept",
+  "parameters": {
+   "length": 20,
+   "width": 10,
+   "thickness": 4,
+   "tilt": 0,
+   "radius": 2,
+   "rounded": 0,
+   "flat": 0,
+   "span": 8
+  },
+  "ops": [
+   [
+    "als",
+    "=rounded == 0",
+    [
+     "geveegd",
+     {
+      "gereedschap": [
+       "cilinder",
+       [
+        "=(length/2) - span/2",
+        "=(((-2.5*radius - thickness/2)/cosd(tilt))*sind(tilt))",
+        "=(-2.5*radius)"
+       ],
+       [
+        "=(length/2) + span/2",
+        "=(((-2.5*radius - thickness/2)/cosd(tilt))*sind(tilt))",
+        "=(-2.5*radius)"
+       ],
+       "=radius"
+      ],
+      "beweging": [
+       "schuif",
+       [
+        0,
+        "=((thickness + 6*radius)/cosd(tilt))*sind(tilt)",
+        "=((thickness + 6*radius)/cosd(tilt))*cosd(tilt)"
+       ]
+      ],
+      "werkstuk": [
+       "doos",
+       [
+        0,
+        "=-width/2",
+        0
+       ],
+       [
+        "=length",
+        "=width/2",
+        "=thickness"
+       ]
+      ],
+      "bewerking": "verschil"
+     }
+    ]
+   ],
+   [
+    "als",
+    "=rounded == 1",
+    [
+     "geveegd",
+     {
+      "gereedschap": [
+       "staand",
+       [
+        "=(length/2) + span/2",
+        "=(((-2.5*radius - thickness/2)/cosd(tilt))*sind(tilt))",
+        "=(-2.5*radius)"
+       ],
+       [
+        -1,
+        0,
+        0
+       ],
+       [
+        [
+         "boog",
+         [
+          0,
+          "=flat"
+         ],
+         [
+          "=(radius - flat)",
+          "=radius"
+         ],
+         [
+          "=(radius - flat)",
+          "=flat"
+         ],
+         "=(radius - flat)"
+        ],
+        [
+         "lijn",
+         [
+          "=(radius - flat)",
+          "=radius"
+         ],
+         [
+          "=span",
+          "=radius"
+         ]
+        ]
+       ]
+      ],
+      "beweging": [
+       "schuif",
+       [
+        0,
+        "=((thickness + 6*radius)/cosd(tilt))*sind(tilt)",
+        "=((thickness + 6*radius)/cosd(tilt))*cosd(tilt)"
+       ]
+      ],
+      "werkstuk": [
+       "doos",
+       [
+        0,
+        "=-width/2",
+        0
+       ],
+       [
+        "=length",
+        "=width/2",
+        "=thickness"
+       ]
+      ],
+      "bewerking": "verschil"
+     }
+    ]
+   ],
+   [
+    "als",
+    "=rounded == 2",
+    [
+     "geveegd",
+     {
+      "gereedschap": [
+       "staand",
+       [
+        "=(length/2) + span/2",
+        "=(((-2.5*radius - thickness/2)/cosd(tilt))*sind(tilt))",
+        "=(-2.5*radius)"
+       ],
+       [
+        -1,
+        0,
+        0
+       ],
+       [
+        [
+         "boog",
+         [
+          0,
+          "=flat"
+         ],
+         [
+          "=(radius - flat)",
+          "=radius"
+         ],
+         [
+          "=(radius - flat)",
+          "=flat"
+         ],
+         "=(radius - flat)"
+        ],
+        [
+         "lijn",
+         [
+          "=(radius - flat)",
+          "=radius"
+         ],
+         [
+          "=span - (radius - flat)",
+          "=radius"
+         ]
+        ],
+        [
+         "boog",
+         [
+          "=span - (radius - flat)",
+          "=radius"
+         ],
+         [
+          "=span",
+          "=flat"
+         ],
+         [
+          "=span - (radius - flat)",
+          "=flat"
+         ],
+         "=(radius - flat)"
+        ]
+       ]
+      ],
+      "beweging": [
+       "schuif",
+       [
+        0,
+        "=((thickness + 6*radius)/cosd(tilt))*sind(tilt)",
+        "=((thickness + 6*radius)/cosd(tilt))*cosd(tilt)"
+       ]
+      ],
+      "werkstuk": [
+       "doos",
+       [
+        0,
+        "=-width/2",
+        0
+       ],
+       [
+        "=length",
+        "=width/2",
+        "=thickness"
+       ]
+      ],
+      "bewerking": "verschil"
+     }
+    ]
+   ]
+  ]
+ }
+]
