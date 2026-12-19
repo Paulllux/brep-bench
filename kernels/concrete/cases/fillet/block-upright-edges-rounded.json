@@ -1,0 +1,203 @@
+[
+ {
+  "naam": "BB:fillet/block-upright-edges-rounded",
+  "groep": "brepbench fillet",
+  "parameters": {
+   "length": 10,
+   "width": 10,
+   "height": 10,
+   "count": 1,
+   "round": 2
+  },
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      "=length",
+      "=width",
+      "=height"
+     ]
+    ]
+   ],
+   [
+    "als",
+    "=count == 1",
+    [
+     "afrond",
+     {
+      "soort": "randen",
+      "lijst": [
+       [
+        [
+         "=length",
+         "=width",
+         0
+        ],
+        [
+         "=length",
+         "=width",
+         "=height"
+        ]
+       ]
+      ]
+     },
+     "=round"
+    ]
+   ],
+   [
+    "als",
+    "=count == 2",
+    [
+     "afrond",
+     {
+      "soort": "randen",
+      "lijst": [
+       [
+        [
+         "=length",
+         "=width",
+         0
+        ],
+        [
+         "=length",
+         "=width",
+         "=height"
+        ]
+       ],
+       [
+        [
+         0,
+         "=width",
+         0
+        ],
+        [
+         0,
+         "=width",
+         "=height"
+        ]
+       ]
+      ]
+     },
+     "=round"
+    ]
+   ],
+   [
+    "als",
+    "=count == 3",
+    [
+     "afrond",
+     {
+      "soort": "randen",
+      "lijst": [
+       [
+        [
+         "=length",
+         "=width",
+         0
+        ],
+        [
+         "=length",
+         "=width",
+         "=height"
+        ]
+       ],
+       [
+        [
+         0,
+         "=width",
+         0
+        ],
+        [
+         0,
+         "=width",
+         "=height"
+        ]
+       ],
+       [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         "=height"
+        ]
+       ]
+      ]
+     },
+     "=round"
+    ]
+   ],
+   [
+    "als",
+    "=count == 4",
+    [
+     "afrond",
+     {
+      "soort": "randen",
+      "lijst": [
+       [
+        [
+         "=length",
+         "=width",
+         0
+        ],
+        [
+         "=length",
+         "=width",
+         "=height"
+        ]
+       ],
+       [
+        [
+         0,
+         "=width",
+         0
+        ],
+        [
+         0,
+         "=width",
+         "=height"
+        ]
+       ],
+       [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         "=height"
+        ]
+       ],
+       [
+        [
+         "=length",
+         0,
+         0
+        ],
+        [
+         "=length",
+         0,
+         "=height"
+        ]
+       ]
+      ]
+     },
+     "=round"
+    ]
+   ]
+  ]
+ }
+]
