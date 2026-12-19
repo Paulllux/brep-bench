@@ -1,4 +1,7 @@
 # The cases Concrete builds by working around a feature it lacks, and what that is
 # (SPEC.md, "A workaround is flagged").
 
-"integration/benchy" = "no blend of a chain with a kink in one operation: the cargo box's two bodies are rounded apart and cut; no extension of a face: the deck well's inner wall is extended along its own measured net"
+"boolean/meissner-body-round-a-corner" = "no boolean of faces that touch along a curve: the same set is built as (RT - W) + (L * W) instead of RT * (L + not W)"
+"boolean/meissner-body-round-a-face" = "no boolean of faces that touch along a curve: the same set is built as (RT - W) + (L * W) instead of RT * (L + not W)"
+"offset/meissner-body-grown" = "no boolean of faces that touch along a curve: the Meissner body is built as (RT - W) + (L * W) instead of RT * (L + not W)"
+"integration/benchy" = "no blend of a chain over a kink in one operation: the cargo box's two bodies are rounded apart and cut; no extension of a face: the deck well's inner wall is extended along its own measured net; no offset of a free-form patch in the blend route: the name plate's top is the hull moved along its normal at the plate's middle"
