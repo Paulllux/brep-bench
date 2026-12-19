@@ -88,6 +88,8 @@
 "offset/filleted-blind-bore-grown-past-its-fillet" = "no offset past a round's radius (offset in two steps, the first the round's radius)"
 "offset/filleted-post-grown-past-its-fillet" = "no offset past a round's radius (offset in two steps, the first the round's radius)"
 "offset/frustum-top-rounded-shrunk-past-its-round" = "no offset past a round's radius (offset in two steps, the first the round's radius)"
+"offset/meissner-body-grown" = "no growth of a corner where faces meet nearly tangent (`offset::grown` refuses it): the grown faces, edge tubes and corner balls cut and united"
+"offset/reuleaux-tetrahedron-grown" = "no growth of a corner where faces meet nearly tangent (`offset::grown` refuses it): the grown faces, edge tubes and corner balls cut and united"
 "offset/rounded-frustum-shrunk-past-its-rounds" = "no offset past a round's radius (offset in two steps, the first the round's radius)"
 "offset/rounded-frustum-shrunk-to-a-stub" = "no offset past a round's radius (offset in two steps, the first the round's radius)"
 "offset/rounded-hemisphere-shrunk-past-its-round" = "no offset past a round's radius (offset in two steps, the first the round's radius)"
