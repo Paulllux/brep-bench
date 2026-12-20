@@ -1,0 +1,5 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.torus", {"name": "Ring", "major": 10, "minor": 2}],
+  ["feature.planeCut", {"name": "Result", "target": "Ring", "planes": [{"plane": "yz", "side": "above"}]}]
+]

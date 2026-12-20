@@ -1,0 +1,10 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Disk", "plane": "yz"}],
+  ["sketch.circle", {"sketch": "Disk", "center": ["0", "18"], "radius": "20"}],
+  ["feature.revolve", {"name": "Turn", "sketch": "Disk", "axis": "x", "angle": "90 deg"}],
+  ["feature.cylinder", {"name": "LegX", "radius": 20, "height": 40, "position": [-40, 0, 18], "axis": [1, 0, 0]}],
+  ["feature.cylinder", {"name": "LegZ", "radius": 20, "height": 40, "position": [18, 0, -40], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "TurnLegX", "op": "union", "target": "Turn", "tool": "LegX"}],
+  ["feature.boolean", {"name": "Result", "op": "union", "target": "TurnLegX", "tool": "LegZ"}]
+]

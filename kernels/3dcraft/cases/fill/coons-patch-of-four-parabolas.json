@@ -1,0 +1,14 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Edge1", "plane": "zx"}],
+  ["sketch.spline", {"sketch": "Edge1", "control": [[10, 0], [14, 5], [10, 10]], "degree": 2}],
+  ["sketch.create", {"name": "Edge2", "plane": "yz", "offset": 10}],
+  ["sketch.spline", {"sketch": "Edge2", "control": [[0, 10], [5, 6], [10, 10]], "degree": 2}],
+  ["sketch.create", {"name": "Edge3", "plane": "zx", "offset": 10}],
+  ["sketch.spline", {"sketch": "Edge3", "control": [[10, 10], [6, 5], [10, 0]], "degree": 2}],
+  ["sketch.create", {"name": "Edge4", "plane": "yz"}],
+  ["sketch.spline", {"sketch": "Edge4", "control": [[10, 10], [5, 14], [0, 10]], "degree": 2}],
+  ["feature.surface.coons", {"name": "Patch", "curves": ["Edge1", "Edge2", "Edge3", "Edge4"]}],
+  ["feature.block", {"name": "Box", "size": [10, 10, 20], "position": [0, 0, 0]}],
+  ["feature.boolean", {"name": "Result", "op": "intersect", "target": "Box", "tool": "Patch"}]
+]

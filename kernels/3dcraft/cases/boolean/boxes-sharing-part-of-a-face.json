@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "A", "size": [10, 10, 10]}],
+  ["feature.block", {"name": "B", "size": [10, 10, 10], "position": [5, 0, 10]}],
+  ["feature.boolean", {"name": "Result", "op": "union", "target": "A", "tool": "B"}]
+]

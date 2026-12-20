@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: an offset of a solid (every point within a distance of it)",
+  "comment": "No offset of a solid (every point within d): the neck vanishes and the solid splits in two, with arcs where its mouths were; offsetFace refuses faces that cross"
+}

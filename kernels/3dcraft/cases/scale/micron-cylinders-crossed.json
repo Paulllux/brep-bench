@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "A", "radius": 0.003, "height": 0.02, "position": [-0.01, 0, 0], "axis": [1, 0, 0]}],
+  ["feature.cylinder", {"name": "B", "radius": 0.003, "height": 0.02, "position": [0, -0.01, 0], "axis": [0, 1, 0]}],
+  ["feature.boolean", {"name": "Result", "op": "intersect", "target": "A", "tool": "B"}]
+]

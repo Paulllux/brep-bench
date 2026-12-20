@@ -1,0 +1,16 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Disk", "radius": 20, "height": 5, "position": [0, 0, -5]}],
+  ["feature.cylinder", {"name": "Hole0", "radius": 2, "height": 7, "position": ["12 * cos(0 deg)", "12 * sin(0 deg)", -6]}],
+  ["feature.boolean", {"name": "Cut0", "op": "subtract", "target": "Disk", "tool": "Hole0"}],
+  ["feature.cylinder", {"name": "Hole1", "radius": 2, "height": 7, "position": ["12 * cos(60 deg)", "12 * sin(60 deg)", -6]}],
+  ["feature.boolean", {"name": "Cut1", "op": "subtract", "target": "Cut0", "tool": "Hole1"}],
+  ["feature.cylinder", {"name": "Hole2", "radius": 2, "height": 7, "position": ["12 * cos(120 deg)", "12 * sin(120 deg)", -6]}],
+  ["feature.boolean", {"name": "Cut2", "op": "subtract", "target": "Cut1", "tool": "Hole2"}],
+  ["feature.cylinder", {"name": "Hole3", "radius": 2, "height": 7, "position": ["12 * cos(180 deg)", "12 * sin(180 deg)", -6]}],
+  ["feature.boolean", {"name": "Cut3", "op": "subtract", "target": "Cut2", "tool": "Hole3"}],
+  ["feature.cylinder", {"name": "Hole4", "radius": 2, "height": 7, "position": ["12 * cos(240 deg)", "12 * sin(240 deg)", -6]}],
+  ["feature.boolean", {"name": "Cut4", "op": "subtract", "target": "Cut3", "tool": "Hole4"}],
+  ["feature.cylinder", {"name": "Hole5", "radius": 2, "height": 7, "position": ["12 * cos(300 deg)", "12 * sin(300 deg)", -6]}],
+  ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Cut4", "tool": "Hole5"}]
+]

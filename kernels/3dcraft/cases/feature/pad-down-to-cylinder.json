@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Cyl", "radius": 10, "height": 40, "position": [-20, 0, 0], "axis": [1, 0, 0]}],
+  ["sketch.create", {"name": "Pad", "plane": "xy", "offset": 15}],
+  ["sketch.rect", {"sketch": "Pad", "from": [-3, -3], "to": [3, 3]}],
+  ["feature.extrude", {"name": "Result", "sketch": "Pad", "upTo": "F1:face(0)", "reversed": true, "join": "Cyl"}]
+]

@@ -1,0 +1,9 @@
+{
+  "comment": "Workaround: no thicken of a sheet across a crease (feature.plate refuses faces that meet at a crease): the sheet made as faces of a solid; the crease's round by a fillet of the layer's outer edge",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.block", {"name": "Block", "size": [10, 8, 10]}],
+    ["feature.thicken", {"name": "Layer", "faces": ["F1:face(0)", "F1:face(4)"], "thickness": 1, "side": "outside"}],
+    ["feature.fillet", {"name": "Result", "edges": [["F2:copy(0)/F1:face(0)", "F2:copy(0)/F1:face(4)"]], "radius": 1}]
+  ]
+}

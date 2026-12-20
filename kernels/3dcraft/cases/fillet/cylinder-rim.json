@@ -1,0 +1,5 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Rod", "radius": 5, "height": 10}],
+  ["feature.fillet", {"name": "Result", "edges": [["F1:face(0)", "F1:face(2)"]], "radius": 1}]
+]

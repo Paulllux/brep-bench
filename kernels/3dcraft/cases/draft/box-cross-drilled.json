@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Box", "size": [30, 20, 20], "position": [0, 0, 0]}],
+  ["feature.cylinder", {"name": "Drill", "radius": 4, "height": 32, "position": [-1, 10, 10], "axis": [1, 0, 0]}],
+  ["feature.boolean", {"name": "Drilled", "op": "subtract", "target": "Box", "tool": "Drill"}],
+  ["feature.draft", {"name": "Result", "faces": ["F3:copy(0)/F1:face(4)", "F3:copy(0)/F1:face(5)"], "neutral": "xy", "angle": "8 deg"}]
+]

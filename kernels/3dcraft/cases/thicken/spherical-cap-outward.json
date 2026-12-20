@@ -1,0 +1,14 @@
+{
+  "comment": "Workaround: no sheet of revolution (feature.revolve turns closed profiles only, into solids): the sheet made as faces of a solid: the ball cut by the plane of the cap's rim, its sphere face thickened outward by feature.plate, whose rim follows the face's normal, the radius. The case's numbers come from BREP_BENCH_PARAMS into the variables below (`params`, by unit); the document's tolerance is 1e-7 of the least length they give the solid (`tolerance.least`: the radius, the thickness, the cap's height and its rim's radius), not finer than 1e-11 of the outer sphere's diameter.",
+  "params": {"radius": "mm", "half_angle": "deg", "thickness": "mm"},
+  "tolerance": {"factor": 1e-07, "least": "max(min(radius, thickness, 2 * radius * sin(half_angle / 2) ^ 2, radius * sin(half_angle)), 0.0002 * (radius + thickness))"},
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["variable.set", {"name": "radius", "expr": "10 mm"}],
+    ["variable.set", {"name": "half_angle", "expr": "53.13010235415598 deg"}],
+    ["variable.set", {"name": "thickness", "expr": "2 mm"}],
+    ["feature.sphere", {"name": "Ball", "radius": "radius"}],
+    ["feature.planeCut", {"name": "Cap", "target": "Ball", "planes": [{"plane": "xy", "offset": "radius * cos(half_angle)", "side": "above"}]}],
+    ["feature.plate", {"name": "Result", "faces": ["F2:copy(0)/F1:face(0)"], "thickness": "thickness", "side": "out"}]
+  ]
+}

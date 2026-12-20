@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a sweep of a solid (everything a moving solid passes through)",
+  "comment": "No sweep of a solid: the mill, leaning 30° and pushed straight down (along the normal of a level sketch), stops inside, so the hole ends in the mill's own end and round where it stops, and the detour that builds `swept/drum-pushed-aslant-through-plate` (the tool's shadow along the push, sketched on a datum plane square to the push and extruded both ways) would cut through instead. Its wall is the leaning mill's outline seen from above (the projections of its circles and of its round's silhouette) carried down; the case does not give that outline, and no command of 3DCraft draws a body's outline along a direction into a sketch, and working the outline out by hand would be computing the geometry for the kernel, so it is not written."
+}

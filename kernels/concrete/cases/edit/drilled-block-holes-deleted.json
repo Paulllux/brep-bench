@@ -11,6 +11,10 @@
    "radius": 3,
    "pitch": 8
   },
+  "soorten": {
+   "count": "aantal",
+   "deleted": "aantal"
+  },
   "ops": [
    [
     "rond",

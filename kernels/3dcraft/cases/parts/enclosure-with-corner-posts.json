@@ -1,0 +1,22 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Block", "size": [80, 50, 25], "position": [-40, -25, 0]}],
+  ["feature.fillet", {"name": "Rounded", "edges": [["F1:face(2)", "F1:face(4)"], ["F1:face(2)", "F1:face(5)"], ["F1:face(3)", "F1:face(4)"], ["F1:face(3)", "F1:face(5)"]], "radius": 6}],
+  ["feature.shell", {"name": "Shelled", "source": "Rounded", "thickness": 2, "open": ["F1:face(1)"]}],
+  ["feature.cylinder", {"name": "Post0", "radius": 4, "height": 18, "position": [-34, -19, 2]}],
+  ["feature.boolean", {"name": "Posted0", "op": "union", "target": "Shelled", "tool": "Post0"}],
+  ["feature.cylinder", {"name": "Post1", "radius": 4, "height": 18, "position": [34, -19, 2]}],
+  ["feature.boolean", {"name": "Posted1", "op": "union", "target": "Posted0", "tool": "Post1"}],
+  ["feature.cylinder", {"name": "Post2", "radius": 4, "height": 18, "position": [-34, 19, 2]}],
+  ["feature.boolean", {"name": "Posted2", "op": "union", "target": "Posted1", "tool": "Post2"}],
+  ["feature.cylinder", {"name": "Post3", "radius": 4, "height": 18, "position": [34, 19, 2]}],
+  ["feature.boolean", {"name": "Posted3", "op": "union", "target": "Posted2", "tool": "Post3"}],
+  ["feature.cylinder", {"name": "Bore0", "radius": 1.5, "height": 11, "position": [-34, -19, 10]}],
+  ["feature.boolean", {"name": "Bored0", "op": "subtract", "target": "Posted3", "tool": "Bore0"}],
+  ["feature.cylinder", {"name": "Bore1", "radius": 1.5, "height": 11, "position": [34, -19, 10]}],
+  ["feature.boolean", {"name": "Bored1", "op": "subtract", "target": "Bored0", "tool": "Bore1"}],
+  ["feature.cylinder", {"name": "Bore2", "radius": 1.5, "height": 11, "position": [-34, 19, 10]}],
+  ["feature.boolean", {"name": "Bored2", "op": "subtract", "target": "Bored1", "tool": "Bore2"}],
+  ["feature.cylinder", {"name": "Bore3", "radius": 1.5, "height": 11, "position": [34, 19, 10]}],
+  ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Bored2", "tool": "Bore3"}]
+]

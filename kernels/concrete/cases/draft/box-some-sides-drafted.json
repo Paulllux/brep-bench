@@ -10,6 +10,10 @@
    "neutral": 0,
    "slope": 85
   },
+  "soorten": {
+   "count": "aantal",
+   "slope": "hoek"
+  },
   "ops": [
    [
     "basis",

@@ -1,0 +1,14 @@
+{
+  "comment": "The case's numbers come from BREP_BENCH_PARAMS into the variables below (`params`, by unit); the document's tolerance is 1e-7 of the least length they give the solid (`tolerance.least`: the ball's radius, the height, the wall, the inside ball's radius, the cap cut off, and how far the inside sphere's top stands from the plane), not finer than 1e-11 of the ball's diameter.",
+  "params": {"radius": "mm", "height": "mm", "thickness": "mm"},
+  "tolerance": {"factor": 1e-07, "least": "max(min(radius, height, thickness, radius - thickness, height - thickness, 2 * radius - height, abs(2 * radius - height - thickness)), 0.0002 * radius)"},
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["variable.set", {"name": "radius", "expr": "5 mm"}],
+    ["variable.set", {"name": "height", "expr": "8 mm"}],
+    ["variable.set", {"name": "thickness", "expr": "1 mm"}],
+    ["feature.sphere", {"name": "Ball", "radius": "radius"}],
+    ["feature.planeCut", {"name": "Cut", "target": "Ball", "planes": [{"plane": "xy", "offset": "height - radius", "side": "below"}]}],
+    ["feature.shell", {"name": "Result", "source": "Cut", "thickness": "thickness", "open": ["F2:cut(1)"]}]
+  ]
+}

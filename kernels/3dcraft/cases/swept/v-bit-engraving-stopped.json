@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a sweep of a solid (everything a moving solid passes through)",
+  "comment": "No sweep of a solid: the V bit slides level and stops inside the block at both ends, so the groove ends in half of the cone at each end, and the detour that builds `swept/drum-pushed-aslant-through-plate` (the tool's shadow along the push, sketched on a datum plane square to the push and extruded both ways) would cut the block's whole length instead. The case states the groove: a V 4 wide at the top and 2 deep along 15, its flanks planes at 45°, ended at each end by half of the cone; built as the cone where it starts and where it stops joined by the V-shaped prism between them, it would be a flagged workaround, which is not written."
+}

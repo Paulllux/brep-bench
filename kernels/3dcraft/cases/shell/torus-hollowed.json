@@ -1,0 +1,5 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.torus", {"name": "Ring", "major": 6, "minor": 2}],
+  ["feature.shell", {"name": "Result", "source": "Ring", "thickness": 0.5, "open": []}]
+]

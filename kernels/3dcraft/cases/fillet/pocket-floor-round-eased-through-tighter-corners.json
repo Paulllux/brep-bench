@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a round whose radius varies along its edge",
+  "comment": "No round whose radius varies along a chain (6 at each side's middle, linear to 4 at the corners)"
+}

@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cone", {"name": "Cone", "radius": 5, "height": 8, "position": ["8 / sqrt(37.09)", "-2.4 / sqrt(37.09)", "48 / sqrt(37.09)"], "axis": ["-1", "0.3", "-6"]}],
+  ["feature.sphere", {"name": "Ball", "radius": 2, "position": [0, 0, -2]}],
+  ["feature.boolean", {"name": "Result", "op": "union", "target": "Cone", "tool": "Ball"}]
+]

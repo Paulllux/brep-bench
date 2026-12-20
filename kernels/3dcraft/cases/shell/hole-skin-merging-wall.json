@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Block", "size": [20, 20, 10]}],
+  ["feature.cylinder", {"name": "Drill", "radius": 3, "height": 12, "position": [15.5, 10, -1]}],
+  ["feature.boolean", {"name": "Drilled", "op": "subtract", "target": "Block", "tool": "Drill"}],
+  ["feature.shell", {"name": "Result", "source": "Drilled", "thickness": 1, "open": ["F3:copy(0)/F1:face(1)"]}]
+]

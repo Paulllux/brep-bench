@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Cube", "size": [10, 10, 10], "position": [-5, -5, -5]}],
+  ["feature.sphere", {"name": "Ball", "radius": "5 * sqrt(2)"}],
+  ["feature.boolean", {"name": "Result", "op": "intersect", "target": "Cube", "tool": "Ball"}]
+]

@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: an offset of a solid (every point within a distance of it)",
+  "comment": "No offset of a solid (every point within d): a convex round shrunk by its radius or more vanishes and its neighbours run on to a sharp edge or apex; offsetFace moves the round with them"
+}

@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Plate", "radius": 8, "height": 6, "position": [0, 0, -6]}],
+  ["feature.sphere", {"name": "Ball", "radius": 5}],
+  ["feature.boolean", {"name": "Joined", "op": "union", "target": "Plate", "tool": "Ball"}],
+  ["feature.chamfer", {"name": "Result", "edges": [["F3:copy(0)/F1:face(2)", "F3:copy(1)/F2:face(0)"]], "distance": 1, "angle": "50 deg"}]
+]

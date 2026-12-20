@@ -9,6 +9,9 @@
    "neutral": 0,
    "slope": 85
   },
+  "soorten": {
+   "slope": "hoek"
+  },
   "ops": [
    [
     "basis",

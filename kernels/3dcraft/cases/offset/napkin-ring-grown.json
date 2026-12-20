@@ -1,0 +1,11 @@
+{
+  "comment": "Workaround: no offset of a solid: its faces moved by feature.offsetFace (and the edges it rounds rounded by feature.fillet)",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.sphere", {"name": "Ball", "radius": 5}],
+    ["feature.cylinder", {"name": "Bore", "radius": 3, "height": 12, "position": [0, 0, -6]}],
+    ["feature.boolean", {"name": "Ring", "op": "subtract", "target": "Ball", "tool": "Bore"}],
+    ["feature.offsetFace", {"name": "Moved", "faces": ["F3:copy(0)/F1:face(0)", "F3:copy(1)/F2:face(0)"], "distance": 1}],
+    ["feature.fillet", {"name": "Result", "edges": [["F3:copy(0)/F1:face(0)", "F3:copy(1)/F2:face(0)"]], "radius": 1}]
+  ]
+}

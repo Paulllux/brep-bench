@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Section", "plane": "zx"}],
+  ["sketch.path", {"sketch": "Section", "start": ["0", "0"], "segments": [{"line": ["0", "6"]}, {"line": ["12 - 4 / sqrt(5)", "2 / sqrt(5)"]}, {"arc": ["13 - sqrt(5)", "0"], "center": ["12 - sqrt(5)", "0"], "clockwise": true}, {"line": "start"}]}],
+  ["feature.revolve", {"name": "Cone", "sketch": "Section", "axis": "x"}],
+  ["feature.shell", {"name": "Result", "source": "Cone", "thickness": 1.5, "open": ["F2:side(e3)"]}]
+]

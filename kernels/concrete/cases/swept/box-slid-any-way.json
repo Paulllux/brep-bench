@@ -10,6 +10,10 @@
    "lean": 72.35936908636698,
    "turn": 32.005383208083494
   },
+  "soorten": {
+   "lean": "hoek",
+   "turn": "hoek"
+  },
   "ops": [
    [
     "geveegd",

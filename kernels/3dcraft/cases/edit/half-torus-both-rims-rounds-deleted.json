@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Sketch1", "plane": "zx"}],
+  ["sketch.path", {"sketch": "F1", "start": ["0", "4"], "segments": [{"line": ["0", "8"]}, {"arc": ["2", "6"], "center": ["0", "6"], "clockwise": true}, {"arc": ["0", "4"], "center": ["0", "6"], "clockwise": true}]}],
+  ["feature.revolve", {"name": "HalfTorus", "sketch": "F1", "axis": "x"}],
+  ["feature.fillet", {"name": "Round", "edges": [["F2:side(e3)", "F2:side(e6)"], ["F2:side(e3)", "F2:side(e9)"]], "radius": 0.5}],
+  ["feature.deleteFace", {"name": "Result", "faces": ["F3:fillet(0)", "F3:fillet(1)"]}]
+]

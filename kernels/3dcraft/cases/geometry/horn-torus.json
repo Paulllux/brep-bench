@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "M", "plane": "zx"}],
+  ["sketch.circle", {"sketch": "M", "center": [0, 5], "radius": 5}],
+  ["feature.revolve", {"name": "Result", "sketch": "M", "axis": "x"}]
+]

@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Outline", "plane": "xy"}],
+  ["sketch.polyline", {"sketch": "Outline", "closed": true, "points": [["0", "0"], ["20", "0"], ["20", "5"], ["5", "5"], ["5", "15"], ["0", "15"]]}],
+  ["feature.extrude", {"name": "Prism", "sketch": "Outline", "distance": 8}],
+  ["feature.shell", {"name": "Result", "source": "Prism", "thickness": 1, "open": ["F2:endCap(e7,e8,e9,e10,e11,e12)"]}]
+]

@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Rod", "radius": 5, "height": 10}],
+  ["feature.planeCut", {"name": "Half", "target": "Rod", "planes": [{"plane": "zx", "side": "above"}]}],
+  ["feature.fillet", {"name": "Result", "edges": [["F2:copy(0)/F1:face(0)", "F2:copy(0)/F1:face(1)"], ["F2:copy(0)/F1:face(0)", "F2:copy(0)/F1:face(2)"], ["F2:copy(0)/F1:face(0)", "F2:cut(1)"], ["F2:cut(1)", "F2:copy(0)/F1:face(1)"], ["F2:cut(1)", "F2:copy(0)/F1:face(2)"]], "radius": 1}]
+]

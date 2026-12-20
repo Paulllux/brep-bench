@@ -1,0 +1,8 @@
+{
+  "comment": "Workaround: no thicken of a sheet across a crease (feature.plate refuses faces that meet at a crease): the sheet made as faces of a solid",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.block", {"name": "Cube", "size": [10, 10, 10]}],
+    ["feature.thicken", {"name": "Result", "faces": ["F1:face(0)", "F1:face(2)", "F1:face(3)", "F1:face(4)", "F1:face(5)"], "thickness": 1, "side": "inside"}]
+  ]
+}

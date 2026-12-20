@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.sphere", {"name": "Ball", "radius": 10, "position": [0, 0, 0]}],
+  ["feature.cylinder", {"name": "Rod", "radius": 5, "height": 24, "position": [5, 0, -12], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Result", "op": "intersect", "target": "Ball", "tool": "Rod"}]
+]

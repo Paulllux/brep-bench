@@ -1,0 +1,9 @@
+{
+  "comment": "Workaround: no rounded outward shell: the walls by feature.thicken, the rounds by feature.fillet",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.block", {"name": "Box", "size": [10, 8, 6]}],
+    ["feature.thicken", {"name": "Layer", "faces": ["F1:face(0)", "F1:face(2)", "F1:face(3)", "F1:face(4)", "F1:face(5)"], "thickness": 1, "side": "outside"}],
+    ["feature.fillet", {"name": "Result", "edges": [["F2:copy(0)/F1:face(0)", "F2:copy(0)/F1:face(2)"], ["F2:copy(0)/F1:face(0)", "F2:copy(0)/F1:face(3)"], ["F2:copy(0)/F1:face(0)", "F2:copy(0)/F1:face(4)"], ["F2:copy(0)/F1:face(0)", "F2:copy(0)/F1:face(5)"], ["F2:copy(0)/F1:face(2)", "F2:copy(0)/F1:face(4)"], ["F2:copy(0)/F1:face(2)", "F2:copy(0)/F1:face(5)"], ["F2:copy(0)/F1:face(3)", "F2:copy(0)/F1:face(4)"], ["F2:copy(0)/F1:face(3)", "F2:copy(0)/F1:face(5)"]], "radius": 1}]
+  ]
+}

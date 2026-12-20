@@ -1,0 +1,9 @@
+{
+  "comment": "Workaround: no sweep of a solid: a convex tool pushed along a line cuts its shadow along the push",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.block", {"name": "Plate", "size": [20, 10, 4], "position": [0, -5, 0]}],
+    ["feature.cylinder", {"name": "Swept", "radius": 2, "height": 6, "position": [10, 0, -1]}],
+    ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Plate", "tool": "Swept"}]
+  ]
+}

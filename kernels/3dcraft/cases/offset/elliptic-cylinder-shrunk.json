@@ -1,0 +1,10 @@
+{
+  "comment": "Workaround: no offset of a solid: its faces moved by feature.offsetFace (and the edges it rounds rounded by feature.fillet); no exact ellipse in a sketch: a formula curve fitted within half the tolerance",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["sketch.create", {"name": "Ellipse", "plane": "xy"}],
+    ["sketch.curve", {"sketch": "Ellipse", "x": "5 * cos(t)", "y": "3 * sin(t)", "t": ["0", "2 * pi"]}],
+    ["feature.extrude", {"name": "Cylinder", "sketch": "Ellipse", "distance": 10}],
+    ["feature.offsetFace", {"name": "Result", "faces": ["F2:side(e2)", "F2:piece(1)/F2:side(e2)", "F2:startCap(e2)", "F2:endCap(e2)"], "distance": -1}]
+  ]
+}

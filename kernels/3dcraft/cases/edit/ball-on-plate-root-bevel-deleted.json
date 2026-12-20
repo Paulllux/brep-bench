@@ -1,0 +1,11 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Plate", "radius": 8, "height": 2, "position": [0, 0, -2], "axis": [0, 0, 1]}],
+  ["feature.sphere", {"name": "Ball", "radius": 3, "position": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Joined", "op": "union", "target": "F1", "tool": "F2"}],
+  ["sketch.create", {"name": "Sketch4", "plane": "zx"}],
+  ["sketch.path", {"sketch": "F4", "start": ["0", "0"], "segments": [{"line": ["0", "4"]}, {"line": ["1", "3"]}, {"line": ["1", "0"]}, {"line": "start"}]}],
+  ["feature.revolve", {"name": "Frustum", "sketch": "F4", "axis": "x"}],
+  ["feature.boolean", {"name": "Beveled", "op": "union", "target": "F3", "tool": "F5"}],
+  ["feature.deleteFace", {"name": "Result", "faces": ["F6:copy(1)/F5:side(e5)"]}]
+]

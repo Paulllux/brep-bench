@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.torus", {"name": "RingA", "major": 10, "minor": 3}],
+  ["feature.torus", {"name": "RingB", "major": 10, "minor": 3}],
+  ["feature.planeCut", {"name": "Upper", "target": "RingA", "planes": [{"plane": "xy", "side": "above"}]}],
+  ["feature.planeCut", {"name": "Front", "target": "RingB", "planes": [{"plane": "yz", "side": "above"}]}],
+  ["feature.boolean", {"name": "Result", "op": "union", "target": "Upper", "tool": "Front"}]
+]

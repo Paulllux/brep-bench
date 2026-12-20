@@ -1,0 +1,13 @@
+{
+  "comment": "Workaround: no exact parabola in a sketch: the paraboloid revolved from a formula curve fitted within half the tolerance",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.block", {"name": "Block", "size": [20, 20, 10], "position": [-10, -10, 0]}],
+    ["sketch.create", {"name": "ParaMeridian", "plane": "zx"}],
+    ["sketch.curve", {"sketch": "ParaMeridian", "x": "t * t / 8", "y": "t", "t": ["0", "sqrt(8 * 12.5)"]}],
+    ["sketch.line", {"sketch": "ParaMeridian", "from": "e2", "to": ["12.5", "0"]}],
+    ["sketch.line", {"sketch": "ParaMeridian", "from": "e4", "to": "e1"}],
+    ["feature.revolve", {"name": "Para", "sketch": "ParaMeridian", "axis": "x"}],
+    ["feature.boolean", {"name": "Result", "op": "union", "target": "Block", "tool": "Para"}]
+  ]
+}

@@ -1,0 +1,9 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Path", "plane": "xy"}],
+  ["sketch.spline", {"sketch": "Path", "control": [[0, 0], [16, 12], [18, 26], [12, 34]]}],
+  ["datum.plane", {"name": "Square", "through": [[0, 0, 0], [-3, 4, 0], [0, 0, 1]]}],
+  ["sketch.create", {"name": "Section", "plane": "Square"}],
+  ["sketch.rect", {"sketch": "Section", "from": [-10, -10], "to": [10, 10]}],
+  ["feature.sweep", {"name": "Result", "sketch": "Section", "path": "Path"}]
+]

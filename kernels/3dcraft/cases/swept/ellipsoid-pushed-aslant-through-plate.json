@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a sweep of a solid (everything a moving solid passes through)",
+  "comment": "No sweep of a solid: the ellipsoid passes wholly through the plate, so what it cuts at every level is its shadow along the push, and the detour that builds `swept/drum-pushed-aslant-through-plate` (the tool's shadow along the push, sketched on a datum plane square to the push and extruded both ways) would build it. But the case gives that shadow only as an ellipse, not its axes (and 3DCraft has no exact ellipse in a sketch either), and no command of 3DCraft draws a body's outline along a direction into a sketch, and working the outline out by hand would be computing the geometry for the kernel, so it is not written."
+}

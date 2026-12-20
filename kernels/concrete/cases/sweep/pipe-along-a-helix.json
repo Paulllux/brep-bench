@@ -8,6 +8,9 @@
    "turns": 3,
    "section": 1
   },
+  "soorten": {
+   "turns": "verhouding"
+  },
   "ops": [
    [
     "basis",

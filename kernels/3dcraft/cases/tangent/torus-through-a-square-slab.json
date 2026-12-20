@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.torus", {"name": "Ring", "major": 10, "minor": 3}],
+  ["feature.block", {"name": "Slab", "size": [26, 26, 2], "position": [-13, -13, -1]}],
+  ["feature.boolean", {"name": "Result", "op": "union", "target": "Ring", "tool": "Slab"}]
+]

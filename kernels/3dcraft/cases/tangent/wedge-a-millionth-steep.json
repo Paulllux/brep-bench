@@ -1,0 +1,8 @@
+{
+  "comment": "The case's sizes call for a finer tolerance than 3DCraft's default of 1e-6 mm: the document's is 1e-7 of the least length the case's numbers give the solid (its thinnest wall, gap, overlap or height), but not finer than 1e-11 of the largest extent of a body the script builds (finer, the kernel refuses: rounding cannot tell it apart at that size), nor than 1e-12 mm; here 1e-10 mm.",
+  "steps": [
+    ["file.new", {"units": "mm", "tolerance": 1e-10}],
+    ["feature.block", {"name": "Cube", "size": [10, 10, 10], "position": [-5, -5, -10]}],
+    ["feature.planeCut", {"name": "Result", "target": "Cube", "planes": [{"point": [0, 0, 0], "normal": [0, "-1e-6", 1], "side": "above"}]}]
+  ]
+}

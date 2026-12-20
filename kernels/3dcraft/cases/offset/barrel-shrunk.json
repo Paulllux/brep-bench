@@ -1,0 +1,9 @@
+{
+  "comment": "Workaround: no offset of a solid: its faces moved by feature.offsetFace (and the edges it rounds rounded by feature.fillet)",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.sphere", {"name": "Ball", "radius": 5}],
+    ["feature.planeCut", {"name": "Barrel", "target": "Ball", "planes": [{"plane": "xy", "offset": 3, "side": "below"}, {"plane": "xy", "offset": -3, "side": "above"}]}],
+    ["feature.offsetFace", {"name": "Result", "faces": ["F2:copy(0)/F1:face(0)", "F2:cut(1)", "F2:cut(2)"], "distance": -1}]
+  ]
+}

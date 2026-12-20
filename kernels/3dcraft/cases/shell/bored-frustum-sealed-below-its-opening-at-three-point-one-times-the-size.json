@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Section", "plane": "zx"}],
+  ["sketch.path", {"sketch": "Section", "start": ["0", "3.1"], "segments": [{"line": ["0", "18.6"]}, {"line": ["12.4", "9.3"]}, {"line": ["12.4", "3.1"]}, {"line": "start"}]}],
+  ["feature.revolve", {"name": "Frustum", "sketch": "Section", "axis": "x"}],
+  ["feature.shell", {"name": "Result", "source": "Frustum", "thickness": 3.1, "open": ["F2:side(e7)"]}]
+]

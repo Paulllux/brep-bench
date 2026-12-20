@@ -1,0 +1,9 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Plate", "radius": 8, "height": 11, "position": [0, 0, -6]}],
+  ["feature.cone", {"name": "Hollow", "radius": 10, "height": 5, "position": [0, 0, 6], "axis": [0, 0, -1]}],
+  ["feature.boolean", {"name": "Seat", "op": "subtract", "target": "Plate", "tool": "Hollow"}],
+  ["feature.sphere", {"name": "Ball", "radius": 5}],
+  ["feature.boolean", {"name": "Joined", "op": "union", "target": "Seat", "tool": "Ball"}],
+  ["feature.chamfer", {"name": "Result", "edges": [["F5:copy(0)/F3:copy(1)/F2:face(0)", "F5:copy(1)/F4:face(0)"]], "distance": 2, "angle": "30 deg"}]
+]

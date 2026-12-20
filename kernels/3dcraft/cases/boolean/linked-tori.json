@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.torus", {"name": "RingA", "major": 3, "minor": 0.5}],
+  ["feature.torus", {"name": "RingB", "major": 3, "minor": 0.5, "position": [3, 0, 0], "axis": [0, 1, 0]}],
+  ["feature.boolean", {"name": "Result", "op": "union", "target": "RingA", "tool": "RingB"}]
+]

@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Bar", "radius": 6, "height": 40, "position": [-20, 0, 0], "axis": [1, 0, 0]}],
+  ["feature.cylinder", {"name": "Stem", "radius": 3, "height": 15}],
+  ["feature.boolean", {"name": "Tee", "op": "union", "target": "Bar", "tool": "Stem"}],
+  ["feature.fillet", {"name": "Result", "edges": [["F3:copy(0)/F1:face(0)", "F3:copy(1)/F2:face(0)"]], "radius": 1}]
+]

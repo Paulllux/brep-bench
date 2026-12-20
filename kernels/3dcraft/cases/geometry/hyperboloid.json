@@ -1,0 +1,12 @@
+{
+  "comment": "Workaround: no exact hyperbola in a sketch: the hyperboloid revolved from a formula curve fitted within half the tolerance",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["sketch.create", {"name": "M", "plane": "zx"}],
+    ["sketch.curve", {"sketch": "M", "x": "t", "y": "4 * sqrt(1 + t * t / 36)", "t": ["-6", "6"]}],
+    ["sketch.line", {"sketch": "M", "from": "e2", "to": [6, 0]}],
+    ["sketch.line", {"sketch": "M", "from": "e4", "to": [-6, 0]}],
+    ["sketch.line", {"sketch": "M", "from": "e6", "to": "e1"}],
+    ["feature.revolve", {"name": "Result", "sketch": "M", "axis": "x"}]
+  ]
+}

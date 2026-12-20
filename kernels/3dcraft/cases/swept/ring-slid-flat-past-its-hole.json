@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a sweep of a solid (everything a moving solid passes through)",
+  "comment": "No sweep of a solid: a ring slid in its own plane, farther than its hole is wide. Its solid is everything within 2 of the flat region its tube's centre circle sweeps (within 6 of the slide, the case's flat faces); 3DCraft has no command for it, and that solid composed of its commands (a slab over the region, its rim a pipe of radius 2 swept round the region's outline) was not written."
+}

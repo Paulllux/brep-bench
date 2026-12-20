@@ -1,0 +1,9 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Plate", "size": [100, 100, 20], "position": [-50, -50, 0]}],
+  ["feature.cylinder", {"name": "Post", "radius": 15, "height": 40, "position": [45, 0, 0]}],
+  ["feature.boolean", {"name": "Joined", "op": "union", "target": "Plate", "tool": "Post"}],
+  ["feature.cylinder", {"name": "Drill", "radius": 6, "height": 42, "position": [45, 0, -1]}],
+  ["feature.boolean", {"name": "Drilled", "op": "subtract", "target": "Joined", "tool": "Drill"}],
+  ["feature.chamfer", {"name": "Result", "edges": [["F5:copy(0)/F3:copy(0)/F1:face(0)", "F5:copy(1)/F4:face(0)"], ["F5:copy(0)/F3:copy(1)/F2:face(2)", "F5:copy(1)/F4:face(0)"]], "distance": 1.5}]
+]

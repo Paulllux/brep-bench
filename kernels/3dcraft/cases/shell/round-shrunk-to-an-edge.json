@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Outline", "plane": "xy"}],
+  ["sketch.path", {"sketch": "Outline", "start": ["2", "0"], "segments": [{"line": ["18", "0"]}, {"arc": ["20", "2"], "center": ["18", "2"]}, {"line": ["20", "12"]}, {"arc": ["18", "14"], "center": ["18", "12"]}, {"line": ["2", "14"]}, {"arc": ["0", "12"], "center": ["2", "12"]}, {"line": ["0", "2"]}, {"arc": "start", "center": ["2", "2"]}]}],
+  ["feature.extrude", {"name": "Tray", "sketch": "Outline", "distance": 10}],
+  ["feature.shell", {"name": "Result", "source": "Tray", "thickness": 2, "open": ["F2:endCap(e3,e6,e8,e11,e13,e16,e18,e20)"]}]
+]

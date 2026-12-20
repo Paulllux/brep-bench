@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "M", "plane": "zx"}],
+  ["sketch.spline", {"sketch": "M", "control": [[0, 9], [4, 12], [10, 9], [10, 0]]}],
+  ["sketch.line", {"sketch": "M", "from": "e4", "to": [0, 0]}],
+  ["sketch.line", {"sketch": "M", "from": "e6", "to": "e1"}],
+  ["feature.revolve", {"name": "Result", "sketch": "M", "axis": "x"}]
+]

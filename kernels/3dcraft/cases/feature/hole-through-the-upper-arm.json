@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "C", "plane": "zx", "offset": -10}],
+  ["sketch.polyline", {"sketch": "C", "points": [[0, 0], [0, 40], [6, 40], [6, 6], [24, 6], [24, 40], [30, 40], [30, 0]], "closed": true}],
+  ["feature.extrude", {"name": "Bracket", "sketch": "C", "distance": 20}],
+  ["feature.cylinder", {"name": "Drill", "radius": 4, "height": 8, "position": [28, 0, 23], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Bracket", "tool": "Drill"}]
+]

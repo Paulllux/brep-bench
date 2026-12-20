@@ -1,0 +1,10 @@
+{
+  "comment": "Workaround: no sheet of revolution (feature.revolve turns closed profiles only, into solids): the sheet made as faces of a solid",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["sketch.create", {"name": "Section", "plane": "zx"}],
+    ["sketch.path", {"sketch": "Section", "start": ["0", "0"], "segments": [{"line": ["0", "6"]}, {"line": ["4", "3"]}, {"line": ["4", "0"]}, {"line": "start"}]}],
+    ["feature.revolve", {"name": "Frustum", "sketch": "Section", "axis": "x"}],
+    ["feature.plate", {"name": "Result", "faces": ["F2:side(e5)"], "thickness": 1, "side": "out"}]
+  ]
+}

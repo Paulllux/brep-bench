@@ -1,0 +1,13 @@
+{
+  "comment": "The case's numbers come from BREP_BENCH_PARAMS into the variables below (`params`, by unit; `round` into `round_radius`, since in 3DCraft's expressions round is a function); the document's tolerance is 1e-7 of the least length they give the solid (`tolerance.least`: the cylinder's radius and height and the round's radius), not finer than 1e-11 of the cylinder's diameter or height.",
+  "params": {"radius": "mm", "height": "mm", "round": {"unit": "mm", "variable": "round_radius"}},
+  "tolerance": {"factor": 1e-07, "least": "max(min(radius, height, round_radius), 0.0001 * max(2 * radius, height))"},
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["variable.set", {"name": "radius", "expr": "5 mm"}],
+    ["variable.set", {"name": "height", "expr": "10 mm"}],
+    ["variable.set", {"name": "round_radius", "expr": "1 mm"}],
+    ["feature.cylinder", {"name": "Rod", "radius": "radius", "height": "height"}],
+    ["feature.fillet", {"name": "Result", "edges": [["F1:face(0)", "F1:face(2)"]], "radius": "round_radius"}]
+  ]
+}

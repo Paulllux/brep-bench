@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Bar", "size": [80, 16, 10], "position": [-40, -8, -5]}],
+  ["feature.cylinder", {"name": "Eye", "radius": 14, "height": 16, "position": [0, -8, 0], "axis": [0, 1, 0]}],
+  ["feature.boolean", {"name": "Joined", "op": "union", "target": "Bar", "tool": "Eye"}],
+  ["feature.fillet", {"name": "Result", "edges": [["F3:copy(0)/F1:face(1)", "F3:copy(1)/F2:face(0)"], ["F3:copy(0)/F1:face(0)", "F3:copy(1)/F2:face(0)"]], "radius": 3}]
+]

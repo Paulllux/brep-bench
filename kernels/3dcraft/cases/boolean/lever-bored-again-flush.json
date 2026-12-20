@@ -1,0 +1,10 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Hub", "radius": 12, "height": 20}],
+  ["feature.cylinder", {"name": "Bore", "radius": 8, "height": 24, "position": [0, 0, -2]}],
+  ["feature.boolean", {"name": "Tube", "op": "subtract", "target": "Hub", "tool": "Bore"}],
+  ["feature.block", {"name": "Arm", "size": [40, 10, 10], "position": [0, -5, 5]}],
+  ["feature.boolean", {"name": "Lever", "op": "union", "target": "Tube", "tool": "Arm"}],
+  ["feature.cylinder", {"name": "Rebore", "radius": 8, "height": 24, "position": [0, 0, -2]}],
+  ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Lever", "tool": "Rebore"}]
+]

@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "M", "plane": "zx"}],
+  ["sketch.polyline", {"sketch": "M", "points": [[0, 0], [0, 5], [6, 2], [6, 0]], "closed": true}],
+  ["feature.revolve", {"name": "Result", "sketch": "M", "axis": "x"}]
+]

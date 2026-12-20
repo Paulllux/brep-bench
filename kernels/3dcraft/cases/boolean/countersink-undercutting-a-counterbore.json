@@ -1,0 +1,10 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Disc", "radius": 100, "height": 40, "position": [0, 0, -20]}],
+  ["feature.cylinder", {"name": "Counterbore", "radius": 60, "height": 25, "position": [0, 0, 0]}],
+  ["feature.boolean", {"name": "Bored", "op": "subtract", "target": "Disc", "tool": "Counterbore"}],
+  ["feature.cylinder", {"name": "Hole", "radius": 3.5, "height": 15, "position": [59.9, 0, -15]}],
+  ["feature.boolean", {"name": "Drilled", "op": "subtract", "target": "Bored", "tool": "Hole"}],
+  ["feature.cone", {"name": "Sink", "radius": 4, "height": 4, "position": [59.9, 0, 0], "axis": [0, 0, -1]}],
+  ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Drilled", "tool": "Sink"}]
+]

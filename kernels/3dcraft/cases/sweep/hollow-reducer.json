@@ -1,0 +1,17 @@
+{
+  "comment": "Workaround: a loft takes one loop per section: the hole as a second loft, subtracted",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["sketch.create", {"name": "OutA", "plane": "zx", "offset": 0}],
+    ["sketch.rect", {"sketch": "OutA", "from": ["-12", "-12"], "to": ["12", "12"]}],
+    ["sketch.create", {"name": "OutB", "plane": "zx", "offset": 40}],
+    ["sketch.rect", {"sketch": "OutB", "from": ["-6", "-6"], "to": ["6", "6"]}],
+    ["sketch.create", {"name": "InA", "plane": "zx", "offset": 0}],
+    ["sketch.rect", {"sketch": "InA", "from": ["-10", "-10"], "to": ["10", "10"]}],
+    ["sketch.create", {"name": "InB", "plane": "zx", "offset": 40}],
+    ["sketch.rect", {"sketch": "InB", "from": ["-4", "-4"], "to": ["4", "4"]}],
+    ["feature.loft", {"name": "Outer", "sections": ["OutA", "OutB"], "ruled": true}],
+    ["feature.loft", {"name": "Inner", "sections": ["InA", "InB"], "ruled": true}],
+    ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Outer", "tool": "Inner"}]
+  ]
+}

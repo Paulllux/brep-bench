@@ -1,0 +1,14 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Edge1", "plane": "zx"}],
+  ["sketch.line", {"sketch": "Edge1", "from": [5, 0], "to": [5, 10]}],
+  ["sketch.create", {"name": "Edge2", "plane": "yz", "offset": 10}],
+  ["sketch.line", {"sketch": "Edge2", "from": [0, 5], "to": [10, 15]}],
+  ["sketch.create", {"name": "Edge3", "plane": "zx", "offset": 10}],
+  ["sketch.line", {"sketch": "Edge3", "from": [15, 10], "to": [5, 0]}],
+  ["sketch.create", {"name": "Edge4", "plane": "yz"}],
+  ["sketch.line", {"sketch": "Edge4", "from": [10, 5], "to": [0, 5]}],
+  ["feature.surface.coons", {"name": "Patch", "curves": ["Edge1", "Edge2", "Edge3", "Edge4"]}],
+  ["feature.block", {"name": "Box", "size": [10, 10, 20], "position": [0, 0, 0]}],
+  ["feature.boolean", {"name": "Result", "op": "intersect", "target": "Box", "tool": "Patch"}]
+]

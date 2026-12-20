@@ -1,0 +1,14 @@
+{
+  "comment": "The case's numbers come from BREP_BENCH_PARAMS into the variables below (`params`, by unit); the document's tolerance is 1e-7 of the least length they give the solid (`tolerance.least`: the radius, and how far each cylinder's ends stand beyond the common part), not finer than 1e-11 of the cylinders' length.",
+  "params": {"radius": "mm", "angle": "deg", "length": "mm"},
+  "tolerance": {"factor": 1e-07, "least": "max(min(radius, length / 2 - radius * max(tan(angle / 2), 1 / tan(angle / 2))), 0.0001 * length)"},
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["variable.set", {"name": "radius", "expr": "5 mm"}],
+    ["variable.set", {"name": "angle", "expr": "90 deg"}],
+    ["variable.set", {"name": "length", "expr": "30 mm"}],
+    ["feature.cylinder", {"name": "AlongX", "radius": "radius", "height": "length", "position": ["-length / 2", 0, 0], "axis": [1, 0, 0]}],
+    ["feature.cylinder", {"name": "AtAngle", "radius": "radius", "height": "length", "position": ["-length / 2 * cos(angle)", "-length / 2 * sin(angle)", 0], "axis": ["cos(angle)", "sin(angle)", 0]}],
+    ["feature.boolean", {"name": "Result", "op": "intersect", "target": "AlongX", "tool": "AtAngle"}]
+  ]
+}

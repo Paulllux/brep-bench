@@ -11,6 +11,10 @@
    "lean": 90,
    "span": 8
   },
+  "soorten": {
+   "tilt": "hoek",
+   "lean": "hoek"
+  },
   "ops": [
    [
     "geveegd",

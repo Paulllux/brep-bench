@@ -1,0 +1,11 @@
+{
+  "comment": "Workaround: no sweep of a solid: a convex tool pushed along a line cuts its shadow along the push (the wheel's, along x, the hexagon of its section; the wheels at the ends lie clear of the block)",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.block", {"name": "Block", "size": [20, 10, 10], "position": [0, -5, 0]}],
+    ["sketch.create", {"name": "Shadow", "plane": "yz", "offset": -8}],
+    ["sketch.polyline", {"sketch": "Shadow", "closed": true, "points": [["0", "8"], ["sqrt(3)", "11"], ["sqrt(3)", "17"], ["0", "20"], ["-sqrt(3)", "17"], ["-sqrt(3)", "11"]]}],
+    ["feature.extrude", {"name": "Swept", "sketch": "Shadow", "distance": 36}],
+    ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Block", "tool": "Swept"}]
+  ]
+}

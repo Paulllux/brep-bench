@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a sweep of a solid (everything a moving solid passes through)",
+  "comment": "No sweep of a solid: the envelope of a solid tool turned about an axis (feature.revolve turns a planar profile; the tool's silhouette under the turn would have to be computed)"
+}

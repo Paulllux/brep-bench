@@ -1,0 +1,12 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.sphere", {"name": "B10", "radius": 10}],
+  ["feature.sphere", {"name": "B8", "radius": 8, "position": [1, 0, 0]}],
+  ["feature.sphere", {"name": "B6", "radius": 6, "position": [1, 1, 0]}],
+  ["feature.sphere", {"name": "B4", "radius": 4, "position": [1, 1, 1]}],
+  ["feature.sphere", {"name": "B2", "radius": 2, "position": [1, 1.5, 1.5]}],
+  ["feature.boolean", {"name": "Outer", "op": "subtract", "target": "B10", "tool": "B8"}],
+  ["feature.boolean", {"name": "Middle", "op": "subtract", "target": "B6", "tool": "B4"}],
+  ["feature.boolean", {"name": "Two", "op": "union", "target": "Outer", "tool": "Middle"}],
+  ["feature.boolean", {"name": "Result", "op": "union", "target": "Two", "tool": "B2"}]
+]

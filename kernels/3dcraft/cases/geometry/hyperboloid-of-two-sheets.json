@@ -1,0 +1,11 @@
+{
+  "comment": "Workaround: no exact hyperbola in a sketch: the sheet revolved from a formula curve fitted within half the tolerance",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["sketch.create", {"name": "M", "plane": "zx"}],
+    ["sketch.curve", {"sketch": "M", "x": "3 * sqrt(1 + t * t / 16)", "y": "t", "t": ["0", "4 * sqrt(3)"]}],
+    ["sketch.line", {"sketch": "M", "from": "e2", "to": [6, 0]}],
+    ["sketch.line", {"sketch": "M", "from": "e4", "to": "e1"}],
+    ["feature.revolve", {"name": "Result", "sketch": "M", "axis": "x"}]
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "ShankOutline", "plane": "zx"}],
+  ["sketch.polyline", {"sketch": "ShankOutline", "closed": true, "points": [["0", "0"], ["0", "4"], ["7.5", "4"], ["10.625", "4 - 5 * sqrt(3) * 1.25 / 16"], ["18.125", "4 - 5 * sqrt(3) * 1.25 / 16"], ["18.125", "0"]]}],
+  ["feature.revolve", {"name": "Shank", "sketch": "ShankOutline", "axis": "x"}],
+  ["datum.helix", {"name": "Helix", "axis": "z", "start": [4, 0, 5], "pitch": 1.25, "turns": 9.5}],
+  ["sketch.create", {"name": "RidgeProfile", "plane": "zx"}],
+  ["sketch.polyline", {"sketch": "RidgeProfile", "closed": true, "points": [["5 - (1.25 / 8 + 5 * sqrt(3) * 1.25 / 16 * 2 / sqrt(3)) / 2", "4 - 5 * sqrt(3) * 1.25 / 16"], ["5 + (1.25 / 8 + 5 * sqrt(3) * 1.25 / 16 * 2 / sqrt(3)) / 2", "4 - 5 * sqrt(3) * 1.25 / 16"], ["5 + 1.25 / 16", "4"], ["5 - 1.25 / 16", "4"]]}],
+  ["feature.sweep", {"name": "Ridge", "sketch": "RidgeProfile", "path": "Helix"}],
+  ["feature.planeCut", {"name": "RidgeCut", "target": "Ridge", "planes": [{"plane": "xy", "offset": 6.25, "side": "above"}, {"plane": "xy", "offset": 15.625, "side": "below"}]}],
+  ["feature.boolean", {"name": "Result", "op": "union", "target": "Shank", "tool": "RidgeCut"}]
+]

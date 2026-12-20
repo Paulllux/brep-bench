@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Box", "size": [30, 20, 10], "position": [0, 0, 0]}],
+  ["feature.fillet", {"name": "Rounded", "radius": 4, "edges": [["F1:face(2)", "F1:face(4)"], ["F1:face(2)", "F1:face(5)"], ["F1:face(3)", "F1:face(4)"], ["F1:face(3)", "F1:face(5)"]]}],
+  ["feature.draft", {"name": "Result", "faces": ["F2:copy(0)/F1:face(2)", "F2:copy(0)/F1:face(3)", "F2:copy(0)/F1:face(4)", "F2:copy(0)/F1:face(5)", "F2:fillet(0)", "F2:fillet(1)", "F2:fillet(2)", "F2:fillet(3)"], "neutral": "xy", "angle": "5 deg"}]
+]
