@@ -81,25 +81,18 @@ plan's inside corner closes to the point (3, 3).
 **The volume.** Over the h = 3 between z = 1 and z = 4 the section is constant, and over each end
 it is integrated in t, with ∫ρ dt = πr²/4 and ∫ρ² dt = 2r³/3 from 0 to r:
 
-$$
-\begin{aligned}
-V &= h\left(A + Pr + \pi r^2\right) + 2\int_0^r \left(A + P\rho + \pi\rho^2\right)dt \\
-  &= h\left(A + Pr + \pi r^2\right) + 2\left(Ar + \tfrac{\pi}{4}Pr^2 + \tfrac{2}{3}\pi r^3\right) \\
-  &= 3\left(34 + \tfrac{5\pi}{4}\right) + 2\left(12 + \tfrac{71\pi}{12} + \tfrac{\pi^2}{8}\right)
-   = 126 + \tfrac{187\pi}{12} + \tfrac{\pi^2}{4}
-\end{aligned}
-$$
+$$V = h\left(A + Pr + \pi r^2\right) + 2\int_0^r \left(A + P\rho + \pi\rho^2\right)dt$$
+
+$$= h\left(A + Pr + \pi r^2\right) + 2\left(Ar + \tfrac{\pi}{4}Pr^2 + \tfrac{2}{3}\pi r^3\right)$$
+
+$$= 3\left(34 + \tfrac{5\pi}{4}\right) + 2\left(12 + \tfrac{71\pi}{12} + \tfrac{\pi^2}{8}\right) = 126 + \tfrac{187\pi}{12} + \tfrac{\pi^2}{4}$$
 
 **The area.** With the plan's prism held and r left free, V(r) is the volume within r of it, and
 its derivative in r is the area of the surface at the distance r:
 
-$$
-\begin{aligned}
-S &= h\left(P + 2\pi r\right) + 2\left(A + \tfrac{\pi}{2}Pr + 2\pi r^2\right) \\
-  &= 3\left(22 + \tfrac{5\pi}{2}\right) + 2\left(12 + \tfrac{51\pi}{4} + \tfrac{\pi^2}{4}\right)
-   = 90 + 33\pi + \tfrac{\pi^2}{2}
-\end{aligned}
-$$
+$$S = h\left(P + 2\pi r\right) + 2\left(A + \tfrac{\pi}{2}Pr + 2\pi r^2\right)$$
+
+$$= 3\left(22 + \tfrac{5\pi}{2}\right) + 2\left(12 + \tfrac{51\pi}{4} + \tfrac{\pi^2}{4}\right) = 90 + 33\pi + \tfrac{\pi^2}{2}$$
 
 **The miter, for comparison.** Take the hexagon alone as the plan and its section is
 
