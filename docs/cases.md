@@ -8,7 +8,9 @@ a case is written and graded is in [SPEC.md](../SPEC.md).
 Many descriptions end by stating the solid once more as a set of points, under **As a set:**, in
 [a notation the specification defines](../SPEC.md#the-solid-as-a-set): the napkin ring is
 `B₅ ∖ { ρ ≤ 3 }`, a box grown by 1 is the box `⊕ B₁`. It is optional, it is not graded, and the
-words stay the definition.
+words stay the definition. A description may also end with
+[a derivation of its closed forms](../SPEC.md#a-derivation), folded until it is opened, as
+`fillet/l-prism-convex-edges` does.
 
 ## Textbook solids (`primitives/`, `boolean/`, `sweep/`, `fillet/`)
 
