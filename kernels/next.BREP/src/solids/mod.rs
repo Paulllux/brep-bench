@@ -19,6 +19,7 @@ pub mod gear;
 pub mod draft;
 pub mod fillet;
 pub mod geometry;
+pub mod meissner;
 pub mod nurbs;
 pub mod offset;
 pub mod outline;
