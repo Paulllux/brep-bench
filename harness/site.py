@@ -1990,7 +1990,7 @@ def applications(registry):
         if a.get("board") and a["board"] not in registry:
             raise SystemExit(f"{where}: no kernel {a['board']!r} in kernels.json")
         for field in a.get("unconfirmed", []):
-            if field not in ("license", "maker", "kernel", "solver") or field not in a:
+            if field not in ("license", "maker", "kernel", "solver", "scripting") or field not in a:
                 raise SystemExit(f"{where}: unconfirmed {field!r} is none of its fields")
     return apps
 
@@ -1998,8 +1998,9 @@ def applications(registry):
 def applications_page(apps, v=""):
     """site/applications.html: the applications, open source and then commercial, each a table
     sortable by any column (sort.js): its name linked to its home page, its license or maker, its
-    kernel with a chevron to the kernel's page where it is on the board, and its solver; a field
-    marked unconfirmed carries a ? that leads to what that means."""
+    kernel with a chevron to the kernel's page where it is on the board, its solver, and the
+    languages it is scripted in, starred where it is script-native (its model is its script); a
+    field marked unconfirmed carries a ? that leads to what that means."""
     e = html.escape
     out = head("Applications · brep-bench", "The solid modelling applications, open source and "
                "commercial, and the B-rep kernel and the constraint solver each is built on.",
@@ -2007,7 +2008,8 @@ def applications_page(apps, v=""):
     out.append("<h1>Applications</h1>")
     out.append("<p class=lede>The solid modelling programs people design in, and the two pieces "
                "under each that a drawing passes through: the constraint solver that settles its "
-               "sketches and assemblies, and the B-rep kernel that builds its solids. A kernel on "
+               "sketches and assemblies, and the B-rep kernel that builds its solids; and the "
+               "languages it can be scripted in. A kernel on "
                "the board has a chevron to its results. Most commercial kernels and solvers are "
                "licensed, not sold, and none of those is on the board.</p>")
 
@@ -2022,10 +2024,11 @@ def applications_page(apps, v=""):
                                  ("Commercial", "maker", "Maker")):
         rows = sorted((a for a in apps if second in a), key=lambda a: a["name"].casefold())
         out.append(f"<h2>{title}</h2><div class=scroll><table class=apps><thead><tr>"
-                   f"<th scope=col style='width: 22%'>Application</th>"
-                   f"<th scope=col style='width: 20%'>{label}</th>"
-                   "<th scope=col style='width: 29%'>B-rep kernel</th>"
-                   "<th scope=col style='width: 29%'>Constraint solver</th></tr></thead><tbody>")
+                   f"<th scope=col style='width: 19%'>Application</th>"
+                   f"<th scope=col style='width: 17%'>{label}</th>"
+                   "<th scope=col style='width: 24%'>B-rep kernel</th>"
+                   "<th scope=col style='width: 24%'>Constraint solver</th>"
+                   "<th scope=col style='width: 16%'>Scripting</th></tr></thead><tbody>")
         for a in rows:
             name = e(a["name"])
             if a.get("url"):
@@ -2042,11 +2045,20 @@ def applications_page(apps, v=""):
                            "<td class=none data-v=''>not yet known</td>")
             if solver and solver.startswith("none"):
                 solver_cell = solver_cell.replace("<td ", "<td class=none ", 1)
+            script = a.get("scripting")
+            native = ("<span class=native title='script-native: its model is its script'>*</span>"
+                      if a.get("script_native") else "")
+            script_cell = (f"<td data-v='{e(script)}'{' class=none' if script == 'none' else ''}>"
+                           f"{e(script)}{native}{unsure(a, 'scripting')}</td>" if script else
+                           "<td class=none data-v=''>not yet known</td>")
             out.append(f"<tr><th scope=row data-v='{e(a['name'])}'>{name}</th>"
                        f"<td data-v='{e(a[second])}'>{e(a[second])}{unsure(a, second)}</td>"
                        f"<td data-v='{e(a['kernel'])}'>{e(a['kernel'])}{unsure(a, 'kernel')}"
-                       f"{board}{note(a.get('kernel_note'))}</td>{solver_cell}</tr>")
+                       f"{board}{note(a.get('kernel_note'))}</td>{solver_cell}{script_cell}</tr>")
         out.append("</tbody></table></div>")
+    out.append("<p class=muted><span class=native>*</span> script-native: the application is an "
+               "editor or a library of code CAD, whose model is a program written in that "
+               "language, not a drawing that a script can also reach.</p>")
     out.append("<p id=unsure class=muted><span class=unsure>?</span> not yet confirmed from a "
                "public source: a maker's documentation, a licensing announcement or a credits "
                "page. An open-source application's license so marked is its kernel's, until its "

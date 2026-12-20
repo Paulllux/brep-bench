@@ -44,7 +44,8 @@ descending, then back to the order drawn, with blank cells last. It has:
   not measured, with the start-up estimated from the kernel's fastest run and marked `*`.
 - **An applications page:** the solid modelling applications, open source and then commercial,
   each with the B-rep kernel that builds its solids and the constraint solver that settles its
-  sketches; an application's name links to its home page, and its kernel, where the kernel is
+  sketches, and the languages it can be scripted in, starred where it is script-native (code
+  CAD, whose model is its script); an application's name links to its home page, and its kernel, where the kernel is
   on the board, has a chevron to the kernel's page. A field not yet confirmed from a public
   source is marked `?`. It is written from `applications.json` (see
   [kernels](kernels.md#applications)).

@@ -309,3 +309,4 @@ a.to-board { display: inline-grid; place-items: center; width: 1.3em; height: 1.
              color: var(--accent); vertical-align: -0.12em; }
 a.to-board:hover, a.to-board:focus-visible { background: var(--accent); color: var(--bg); }
 a.to-board svg { width: 0.65em; height: 0.65em; display: block; }
+.native { color: var(--accent); font-weight: 600; margin-left: 2px; cursor: help; }

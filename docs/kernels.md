@@ -37,7 +37,8 @@ kernel's authors above all.
 ## Applications
 
 The board's applications page lists the solid modellers people design in, whatever their kernel,
-each with its kernel and its constraint solver, from `applications.json`. An entry is:
+each with its kernel, its constraint solver and the languages it is scripted in, from
+`applications.json`. An entry is:
 
 | field | meaning |
 |---|---|
@@ -48,7 +49,9 @@ each with its kernel and its constraint solver, from `applications.json`. An ent
 | `kernel`, `kernel_note` | the B-rep kernel that builds its solids, and a line under it (whose it is) |
 | `board` | the kernel's `name` in `kernels.json`, where it is on the board: a chevron links to its page |
 | `solver`, `solver_note` | the constraint solver that settles its sketches (`none: …` where it has none), and a line under it; left out where not yet known |
-| `unconfirmed` | the fields among `license`, `maker`, `kernel` and `solver` not yet confirmed from a public source (a maker's documentation, a licensing announcement, a credits page), marked `?` on the page |
+| `scripting` | the languages it can be scripted in, most used first (`none` where it has none); left out where not yet known |
+| `script_native` | `true` where its model is its script: an editor or a library of code CAD (build123d, geomsolver), not a drawing a script can also reach; starred on the page |
+| `unconfirmed` | the fields among `license`, `maker`, `kernel`, `solver` and `scripting` not yet confirmed from a public source (a maker's documentation, a licensing announcement, a credits page), marked `?` on the page |
 
 An open-source application whose own license is not yet known gives its kernel's, unconfirmed.
 `harness/site.py` stops on an entry that names a kernel not in `kernels.json`, is listed twice,
