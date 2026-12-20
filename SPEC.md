@@ -1,4 +1,4 @@
-# brep-bench specification, version 1.22
+# brep-bench specification, version 1.23
 
 brep-bench works like Rosetta Code. Each **case** describes a solid in plain words and gives its
 volume and area as closed forms. Each **kernel** has its own **implementation** of each case,
@@ -72,7 +72,8 @@ The description is Markdown, which the case's page renders (`harness/markdown.py
 `$$S(u, v) = \sum_i \sum_j B_i(u) B_j(v) P_{ij}$$` standing alone, which KaTeX typesets as it does
 the closed forms. A dollar meant as a dollar is written `\$`. Plain words and Unicode (πr², x ≤ 3)
 are as good where they read clearly; math is for what they cannot say well, such as sums and
-subscripts.
+subscripts. HTML is not read, and is shown as written, but for the lines that fold a derivation
+("A derivation").
 
 How a description is written:
 
@@ -161,6 +162,31 @@ What a formula may use, written in LaTeX in the case and shown here in plain sym
   `⋃ M_t T` over t in an interval is everything T passes through as it moves.
 - A letter may stand for a set or a line the description has named (K the solid started from, A
   and B two axes), given after the formula or left to the words where they are plain.
+
+### A derivation
+
+After everything else, a description may show how its closed forms are reached, in a part the
+case's page keeps folded until the reader opens it:
+
+```
+<details>
+<summary>Derivation</summary>
+
+The section at height z is the plan grown by ρ, of area A + Pρ + πρ² …
+
+</details>
+```
+
+Those three lines, each alone on its line, are the only HTML a description may use, and they are
+written so because GitHub folds the part as the case's page does. What lies between them is
+Markdown like the rest, a blank line after the summary and one before the end.
+
+It is optional and not graded, and it is no part of the definition: an implementation is built
+from the words above it, which must say everything a builder needs. It is worth writing where the
+closed form is not plain from the description, so that a reader checking the answer need not find
+the argument again; and where a solid near the case's is easily built in its place (a corner closed
+another way), it may give that solid's measures, so that whoever gets them knows which solid they
+have.
 
 ### A reference shape
 
@@ -552,6 +578,9 @@ One entry per kernel:
 
 ## Versions
 
+- **1.23:** a description may end with a derivation of its closed forms, between `<details>` and
+  `</details>`, which the case's page and GitHub keep folded until it is opened ("A derivation").
+  It is optional, not graded, and no part of the definition. No grade changes.
 - **1.22:** a parameterized case's secret set is its holdout set, and the board draws each
   kernel's as a bar of its own ("A parameterized case"), in place of one bar of every probe and
   secret instance together. A number may be a whole one (`whole = true`), so that a case can be

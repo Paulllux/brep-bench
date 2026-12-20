@@ -4,8 +4,10 @@ The subset a description needs, after CommonMark:
 
 - blocks: paragraphs, headings (`#` as the page's h2, since the case's title is its h1), lists,
   ordered (`1.`) and not (`-`, `*`, `+`), nested by indentation, tables (GitHub's pipes, with
-  `:---:` alignment), fenced code, block quotes, rules (`---`) and display math, a block opened
-  and closed by `$$`;
+  `:---:` alignment), fenced code, block quotes, rules (`---`), display math, a block opened
+  and closed by `$$`, and a part folded until the reader opens it, the lines between `<details>`
+  and `</details>`, each alone on its line, the first of them `<summary>its heading</summary>`
+  (how GitHub folds one too);
 - inline: `code`, $math$ and $$display math$$, **strong**, *emphasis* (and the same with `_`,
   only at a word's edge, so snake_case stays as written), [links](https://…), <https://…>, and a
   backslash escaping any punctuation (`\\$` for a dollar).
@@ -13,10 +15,10 @@ The subset a description needs, after CommonMark:
 `$…$` is math where its first character is not a space and its last neither a space nor followed by
 a digit (pandoc's rule), so "$5 to $6" stays prose. Math is left as its TeX, in an element of
 class `math` with the TeX in `data-tex` (and `display` where it stands alone), for KaTeX to typeset
-in the page; until then, or without script, the reader sees the TeX itself. Raw HTML is escaped,
-not passed through, and a link goes only to http(s), mailto, a fragment or a relative path. A
-relative link to a `.md`, another case's description where GitHub shows this one, goes to that
-case's page here, its `.html` (the pages stand as the descriptions do, cases/<case>.md).
+in the page; until then, or without script, the reader sees the TeX itself. Any other raw HTML is
+escaped, not passed through, and a link goes only to http(s), mailto, a fragment or a relative
+path. A relative link to a `.md`, another case's description where GitHub shows this one, goes to
+that case's page here, its `.html` (the pages stand as the descriptions do, cases/<case>.md).
 Standard library only."""
 import html
 import re
@@ -30,6 +32,10 @@ LIST_ITEM = re.compile(r"^( {0,3})([-*+]|\d{1,9}[.)])( +|$)(.*)$")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 HEADING = re.compile(r"^ {0,3}(#{1,6})(?: +(.*?))?(?: +#+)? *$")
 RULE = re.compile(r"^ {0,3}([-*_])( *\1){2,} *$")
+# a folded part's three lines; nothing else of HTML is read
+FOLD = re.compile(r"^ {0,3}<details> *$")
+FOLD_HEAD = re.compile(r"^ {0,3}<summary>(.*)</summary> *$")
+FOLD_END = re.compile(r"^ {0,3}</details> *$")
 DELIMITER = re.compile(r"^ *\|? *:?-+:? *(\| *:?-+:? *)*\|? *$")
 SAFE_URL = re.compile(r"^(https?:|mailto:|#|/|\.{0,2}/|[\w\-.~/]+(#.*)?$)", re.I)
 # a relative path to a Markdown file, up to its fragment or query: no scheme, and not from the root
@@ -54,7 +60,7 @@ def starts_block(line):
     # a list breaks into a paragraph only with a bullet or a 1, so "5) sweeps" wrapped onto a line
     # of its own is still prose (CommonMark's rule)
     item = m and m.group(4).strip() and m.group(2) in ("-", "*", "+", "1.", "1)")
-    return bool(FENCE.match(line) or HEADING.match(line) or RULE.match(line)
+    return bool(FENCE.match(line) or HEADING.match(line) or RULE.match(line) or FOLD.match(line)
                 or line.lstrip().startswith((">", "$$")) or item)
 
 
@@ -89,6 +95,24 @@ def blocks(lines):
             out.append(f"<p class=display>{math(tex.strip(), True)}</p>")
             if rest.strip():
                 out.append(f"<p>{inline(rest.strip())}</p>")
+            continue
+        if FOLD.match(line):
+            # a folded part: its heading, then Markdown up to the line that closes it (one folded
+            # inside it closes first), or to the end where none does
+            i += 1
+            head = FOLD_HEAD.match(lines[i]) if i < len(lines) else None
+            i += bool(head)
+            body, depth = [], 1
+            while i < len(lines):
+                depth += bool(FOLD.match(lines[i])) - bool(FOLD_END.match(lines[i]))
+                if not depth:
+                    break
+                body.append(lines[i])
+                i += 1
+            i += 1
+            label = inline(head.group(1).strip()) if head else "More"
+            out.append(f"<details><summary>{label}</summary>\n" + "\n".join(blocks(body))
+                       + "\n</details>")
             continue
         if m := HEADING.match(line):
             n = min(len(m.group(1)) + 1, 6)
