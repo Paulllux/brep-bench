@@ -79,30 +79,6 @@
       "binary": ["kernels/arris/target/release/brep-bench-arris"]
     },
     {
-      "name": "kentron",
-      "kernel": "https://github.com/rsz269/kentron",
-      "license": "AGPL-3.0-or-later",
-      "backend": "Rust",
-      "frontend": "Rust",
-      "build": [
-        "cargo",
-        "build",
-        "--release",
-        "--manifest-path",
-        "kernels/kentron/Cargo.toml"
-      ],
-      "command": [
-        "kernels/kentron/target/release/brep-bench-kentron"
-      ],
-      "version": [
-        "kernels/kentron/target/release/brep-bench-kentron",
-        "--version"
-      ],
-      "source": "kernels/kentron/src/cases/{category}/{name_snake}.rs",
-      "step": true,
-      "binary": ["kernels/kentron/target/release/brep-bench-kentron"]
-    },
-    {
       "name": "vcad",
       "kernel": "https://github.com/ecto/vcad",
       "license": "MIT",
