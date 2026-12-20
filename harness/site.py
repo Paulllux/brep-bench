@@ -15,6 +15,7 @@
 
 Kernels are listed in kernels.json's order, everywhere: the board ranks nothing. Run
 harness/draw first for the drawings. Standard library only."""
+import datetime
 import hashlib
 import html
 import json
@@ -25,7 +26,9 @@ import shutil
 import statistics
 import sys
 import tomllib
+import urllib.error
 import urllib.parse
+import urllib.request
 from decimal import ROUND_HALF_UP, Decimal
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -1973,8 +1976,8 @@ CHEVRON = ("<svg viewBox='0 0 16 16' aria-hidden=true><path d='M6 3l5 5-5 5' fil
 
 def applications(registry):
     """applications.json's entries, checked: each open source (a `license`) or commercial (a
-    `maker`), named once, its `board` a kernel of kernels.json and its `unconfirmed` fields its
-    own.  Exits on the first that is not, since the page would link nowhere or misfile it."""
+    `maker`), named once, its `board` a kernel of kernels.json, its `repo` an owner/name and its
+    `unconfirmed` fields its own.  Exits on the first that is not, since the page would link nowhere or misfile it."""
     with open(APPLICATIONS, encoding="utf-8") as f:
         apps = json.load(f)["applications"]
     seen = set()
@@ -1989,18 +1992,78 @@ def applications(registry):
             raise SystemExit(f"{where}: give a license (open source) or a maker (commercial)")
         if a.get("board") and a["board"] not in registry:
             raise SystemExit(f"{where}: no kernel {a['board']!r} in kernels.json")
+        if "repo" in a and not re.fullmatch(r"[\w.-]+/[\w.-]+", a["repo"]):
+            raise SystemExit(f"{where}: repo {a['repo']!r} is not owner/name on GitHub")
         for field in a.get("unconfirmed", []):
             if field not in ("license", "maker", "kernel", "solver", "scripting") or field not in a:
                 raise SystemExit(f"{where}: unconfirmed {field!r} is none of its fields")
     return apps
 
 
-def applications_page(apps, v=""):
+def stars(repos, batch=30):
+    """GitHub's star count of each repository in `repos` (owner/name), by the lower-cased name;
+    a repository GitHub does not answer for is left out, and the page shows it blank.  Asked of
+    GitHub's search, which names many repositories in one call (`repo:a/b repo:c/d`), so a build
+    needs a few calls where one a repository would spend an unauthenticated caller's hour; with
+    `GITHUB_TOKEN` set (CI's site job) the calls are the workflow's.  A batch GitHub refuses (422:
+    a repository renamed or gone) is halved until the one it refuses is found and named.  A
+    build with no network, or with GitHub down, says so and goes on: the stars are blank."""
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "brep-bench-site"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    found, missing = {}, []
+
+    def ask(names):
+        q = " ".join("repo:" + n for n in names) + " fork:true"
+        url = ("https://api.github.com/search/repositories?"
+               + urllib.parse.urlencode({"q": q, "per_page": 100}))
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers),
+                                        timeout=20) as r:
+                items = json.load(r)["items"]
+        except urllib.error.HTTPError as err:
+            if err.code != 422:
+                raise
+            if len(names) == 1:
+                missing.append(names[0])
+            else:
+                ask(names[:len(names) // 2])
+                ask(names[len(names) // 2:])
+            return
+        for item in items:
+            found[item["full_name"].lower()] = item["stargazers_count"]
+        missing.extend(n for n in names if n.lower() not in found)
+
+    names = sorted(set(repos), key=str.lower)
+    try:
+        for i in range(0, len(names), batch):
+            ask(names[i:i + batch])
+    except (OSError, ValueError, KeyError) as err:
+        print(f"applications: GitHub stars not read, from here on ({err})", file=sys.stderr)
+    if missing:
+        print("applications: GitHub has no repository " + ", ".join(missing), file=sys.stderr)
+    return found
+
+
+def starcount(n):
+    """A star count as it is read at a glance: 742, 2k, 4.3k, 36.7k, 122k."""
+    if n < 1000:
+        return str(n)
+    k = (Decimal(n) / 1000).quantize(Decimal("0.1"), ROUND_HALF_UP)
+    if k >= 100:
+        k = k.quantize(Decimal("1"), ROUND_HALF_UP)
+    return f"{k}k".replace(".0k", "k")
+
+
+def applications_page(apps, v="", starred=None):
     """site/applications.html: the applications, open source and then commercial, each a table
     sortable by any column (sort.js): its name linked to its home page, its license or maker, its
     kernel with a chevron to the kernel's page where it is on the board, its solver, and the
     languages it is scripted in, starred where it is script-native (its model is its script); a
-    field marked unconfirmed carries a ? that leads to what that means."""
+    field marked unconfirmed carries a ? that leads to what that means.  An open-source one has its
+    repository's GitHub stars, from `starred` (stars()'s answer, read when the page is built), a
+    link to the repository and blank (last, sorted) where GitHub gave none."""
+    starred = starred or {}
     e = html.escape
     out = head("Applications · brep-bench", "The solid modelling applications, open source and "
                "commercial, and the B-rep kernel and the constraint solver each is built on.",
@@ -2023,12 +2086,17 @@ def applications_page(apps, v=""):
     for title, second, label in (("Open source", "license", "License"),
                                  ("Commercial", "maker", "Maker")):
         rows = sorted((a for a in apps if second in a), key=lambda a: a["name"].casefold())
+        # the open-source table gives its stars column room from the name's and the kernel's
+        open_ = second == "license"
+        widths = (17, 8, 16, 22, 23, 14) if open_ else (19, 0, 17, 24, 24, 16)
         out.append(f"<h2>{title}</h2><div class=scroll><table class=apps><thead><tr>"
-                   f"<th scope=col style='width: 19%'>Application</th>"
-                   f"<th scope=col style='width: 17%'>{label}</th>"
-                   "<th scope=col style='width: 24%'>B-rep kernel</th>"
-                   "<th scope=col style='width: 24%'>Constraint solver</th>"
-                   "<th scope=col style='width: 16%'>Scripting</th></tr></thead><tbody>")
+                   f"<th scope=col style='width: {widths[0]}%'>Application</th>"
+                   + (f"<th scope=col class=num style='width: {widths[1]}%' title='its "
+                      "repository&#39;s stars on GitHub'>Stars</th>" if open_ else "") +
+                   f"<th scope=col style='width: {widths[2]}%'>{label}</th>"
+                   f"<th scope=col style='width: {widths[3]}%'>B-rep kernel</th>"
+                   f"<th scope=col style='width: {widths[4]}%'>Constraint solver</th>"
+                   f"<th scope=col style='width: {widths[5]}%'>Scripting</th></tr></thead><tbody>")
         for a in rows:
             name = e(a["name"])
             if a.get("url"):
@@ -2051,11 +2119,22 @@ def applications_page(apps, v=""):
             script_cell = (f"<td data-v='{e(script)}'{' class=none' if script == 'none' else ''}>"
                            f"{e(script)}{native}{unsure(a, 'scripting')}</td>" if script else
                            "<td class=none data-v=''>not yet known</td>")
-            out.append(f"<tr><th scope=row data-v='{e(a['name'])}'>{name}</th>"
+            star_cell = ""
+            if open_:
+                n = starred.get(a.get("repo", "").lower())
+                star_cell = ("<td class='num none' data-v=''>–</td>" if n is None else
+                             f"<td class=num data-v='{n}'><a href='https://github.com/"
+                             f"{e(a['repo'])}' title='{n:,} stars: {e(a['repo'])} on GitHub'>"
+                             f"{starcount(n)}</a></td>")
+            out.append(f"<tr><th scope=row data-v='{e(a['name'])}'>{name}</th>{star_cell}"
                        f"<td data-v='{e(a[second])}'>{e(a[second])}{unsure(a, second)}</td>"
                        f"<td data-v='{e(a['kernel'])}'>{e(a['kernel'])}{unsure(a, 'kernel')}"
                        f"{board}{note(a.get('kernel_note'))}</td>{solver_cell}{script_cell}</tr>")
         out.append("</tbody></table></div>")
+    if starred:
+        out.append("<p class=muted>Stars are each repository's on GitHub, read when this page "
+                   f"was built ({datetime.datetime.now(datetime.timezone.utc):%Y-%m-%d}); "
+                   "the site is built every night.</p>")
     out.append("<p class=muted><span class=native>*</span> script-native: the application is an "
                "editor or a library of code CAD, whose model is a program written in that "
                "language, not a drawing that a script can also reach.</p>")
@@ -2123,7 +2202,7 @@ def main():
     with open(os.path.join(SITE, "board.json"), "wb") as f:
         f.write(data)
     v = web(data)
-    applications_page(apps, v)
+    applications_page(apps, v, stars(a['repo'] for a in apps if 'repo' in a))
     ids = sorted(cases)
     for i, cid in enumerate(ids):
         category = cid.rpartition("/")[0]

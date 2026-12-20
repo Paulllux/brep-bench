@@ -335,6 +335,9 @@ jobs:
           key: ${{ needs.plan.outputs.key }}
           restore-keys: bench-results-
       - name: Render the scoreboard and the case pages
+        # the token is for the applications page's GitHub stars, read through GitHub's search
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 harness/site.py
       # named for the attempt: a re-run's artifact sits beside the earlier attempts' in the same
       # run, and deploy-pages refuses a name that more than one artifact has

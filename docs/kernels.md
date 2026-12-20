@@ -43,6 +43,7 @@ each with its kernel, its constraint solver and the languages it is scripted in,
 |---|---|
 | `name` | the application's name; shown once |
 | `url` | its home page, which its name links to; left out where none answers |
+| `repo` | its repository on GitHub, `owner/name`, for an open-source application: its stars are read from it when the site is built |
 | `license` | its license, for an open-source application |
 | `maker` | who makes it, for a commercial one (an entry has one of `license` and `maker`) |
 | `kernel`, `kernel_note` | the B-rep kernel that builds its solids, and a line under it (whose it is) |
@@ -54,6 +55,10 @@ each with its kernel, its constraint solver and the languages it is scripted in,
 
 An open-source application whose own license is not yet known gives its kernel's, unconfirmed.
 `harness/site.py` stops on an entry that names a kernel not in `kernels.json`, is listed twice,
-or has neither or both of `license` and `maker`. Mesh modellers are left out: what they make is
+has neither or both of `license` and `maker`, or a `repo` that is not `owner/name`. It reads the
+repositories' stars from GitHub's search when it builds the page, a few repositories a call
+(with `GITHUB_TOKEN` where it is set, as in CI's nightly build); a repository GitHub does not
+find is named on its output and its stars left blank, and a build with no network leaves them
+all blank. Mesh modellers are left out: what they make is
 not a B-rep. A pull request that adds an application, or confirms a field, is welcome, with the
 public source it rests on.

@@ -46,7 +46,8 @@ descending, then back to the order drawn, with blank cells last. It has:
   each with the B-rep kernel that builds its solids and the constraint solver that settles its
   sketches, and the languages it can be scripted in, starred where it is script-native (code
   CAD, whose model is its script); an application's name links to its home page, and its kernel, where the kernel is
-  on the board, has a chevron to the kernel's page. A field not yet confirmed from a public
+  on the board, has a chevron to the kernel's page. An open-source application has its
+  repository's GitHub stars, read when the site is built. A field not yet confirmed from a public
   source is marked `?`. It is written from `applications.json` (see
   [kernels](kernels.md#applications)).
 - **A page for each case:** the description; its expected volume and area with their closed
