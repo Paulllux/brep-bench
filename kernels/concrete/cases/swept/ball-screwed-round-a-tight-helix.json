@@ -1,0 +1,43 @@
+[
+ {
+  "naam": "BB:swept/ball-screwed-round-a-tight-helix",
+  "parameters": {},
+  "eisen": [],
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "bol",
+      [
+       1.5,
+       0,
+       0
+      ],
+      2
+     ],
+     "beweging": [
+      "schroef",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "van": 0,
+       "tot": 720,
+       "spoed": 3
+      }
+     ]
+    }
+   ]
+  ]
+ }
+]

@@ -1,0 +1,36 @@
+[
+ {
+  "naam": "BB:tangent/cylinder-bored-to-a-ten-thousandth-wall",
+  "groep": "brepbench tangent",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     5,
+     10,
+     "z"
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     4.9999,
+     10,
+     "z"
+    ]
+   ]
+  ]
+ }
+]

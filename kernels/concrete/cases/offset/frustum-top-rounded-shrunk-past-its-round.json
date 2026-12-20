@@ -1,0 +1,48 @@
+[
+ {
+  "naam": "BB:offset/frustum-top-rounded-shrunk-past-its-round",
+  "groep": "brepbench offset",
+  "ops": [
+   [
+    "basis",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      0
+     ],
+     6,
+     3,
+     6,
+     "z"
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -3.0,
+        -3.0,
+        6.0
+       ],
+       [
+        3.0,
+        3.0,
+        6.0
+       ]
+      ]
+     ]
+    },
+    1.5
+   ],
+   [
+    "offset",
+    -2
+   ]
+  ]
+ }
+]

@@ -1,0 +1,40 @@
+[
+ {
+  "naam": "BB:boolean/skew-cylinders-united",
+  "groep": "brepbench boolean",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      -15
+     ],
+     7.5,
+     30,
+     "z"
+    ]
+   ],
+   [
+    "plus",
+    [
+     "cyl",
+     [
+      -10,
+      -8,
+      5
+     ],
+     7.5,
+     30,
+     [
+      6,
+      3,
+      -1
+     ]
+    ]
+   ]
+  ]
+ }
+]

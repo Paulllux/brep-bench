@@ -1,0 +1,68 @@
+[
+ {
+  "naam": "BB:swept/bull-nose-along-a-looping-spline",
+  "parameters": {},
+  "eisen": [],
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "cilinder_met_voetronding",
+      [
+       0,
+       0,
+       -1.5
+      ],
+      [
+       0,
+       0,
+       5
+      ],
+      2,
+      0.5
+     ],
+     "beweging": [
+      "bezier_raaklijn",
+      [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        30,
+        20,
+        0
+       ],
+       [
+        -10,
+        20,
+        0
+       ],
+       [
+        20,
+        0,
+        0
+       ]
+      ]
+     ],
+     "werkstuk": [
+      "doos",
+      [
+       -10,
+       -10,
+       -8
+      ],
+      [
+       30,
+       25,
+       0
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

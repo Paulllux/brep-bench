@@ -1,0 +1,61 @@
+[
+ {
+  "naam": "BB:offset/filleted-blind-bore-grown-past-its-fillet",
+  "groep": "brepbench offset",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     10,
+     8,
+     "z"
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      2
+     ],
+     5,
+     7,
+     "z"
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -5.0,
+        -5.0,
+        2.0
+       ],
+       [
+        5.0,
+        5.0,
+        2.0
+       ]
+      ]
+     ]
+    },
+    2
+   ],
+   [
+    "offset",
+    3
+   ]
+  ]
+ }
+]

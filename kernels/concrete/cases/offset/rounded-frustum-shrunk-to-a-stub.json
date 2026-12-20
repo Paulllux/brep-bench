@@ -1,0 +1,60 @@
+[
+ {
+  "naam": "BB:offset/rounded-frustum-shrunk-to-a-stub",
+  "groep": "brepbench offset",
+  "ops": [
+   [
+    "basis",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      0
+     ],
+     6,
+     3,
+     6,
+     "z"
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -6.0,
+        -6.0,
+        0.0
+       ],
+       [
+        6.0,
+        6.0,
+        0.0
+       ]
+      ],
+      [
+       [
+        -3.0,
+        -3.0,
+        6.0
+       ],
+       [
+        3.0,
+        3.0,
+        6.0
+       ]
+      ]
+     ]
+    },
+    1.5
+   ],
+   [
+    "offset",
+    -2.5
+   ]
+  ]
+ }
+]

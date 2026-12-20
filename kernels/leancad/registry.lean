@@ -18,6 +18,8 @@ import cases.boolean.half_torus
 import cases.boolean.hemisphere
 import cases.boolean.indexed_pattern
 import cases.boolean.linked_tori
+import cases.boolean.meissner_body_round_a_corner
+import cases.boolean.meissner_body_round_a_face
 import cases.boolean.napkin_ring
 import cases.boolean.nested_shells
 import cases.boolean.offset_hole_sphere
@@ -220,6 +222,7 @@ import cases.geometry.lemon
 import cases.geometry.nurbs_cone
 import cases.geometry.nurbs_sphere
 import cases.geometry.oblate_spheroid
+import cases.geometry.oloid
 import cases.geometry.paraboloid
 import cases.geometry.periodic_bspline_prism
 import cases.geometry.periodic_bspline_ring
@@ -289,6 +292,7 @@ import cases.offset.l_block_grown
 import cases.offset.l_block_grown_sharp
 import cases.offset.l_block_rounded_inside_grown_past_its_round
 import cases.offset.l_block_shrunk
+import cases.offset.meissner_body_grown
 import cases.offset.napkin_ring_grown
 import cases.offset.nurbs_ball_grown
 import cases.offset.oblate_spheroid_grown
@@ -297,6 +301,7 @@ import cases.offset.plus_shaped_plate_grown
 import cases.offset.plus_shaped_plate_shrunk
 import cases.offset.pocketed_block_grown_past_its_corners
 import cases.offset.recessed_plate_grown_past_its_recess
+import cases.offset.reuleaux_tetrahedron_grown
 import cases.offset.rounded_frustum_shrunk_past_its_rounds
 import cases.offset.rounded_frustum_shrunk_to_a_stub
 import cases.offset.rounded_hemisphere_shrunk_past_its_round
@@ -347,6 +352,7 @@ import cases.scale.drilled_plate_grown_by_its_hole_ten_times_larger
 import cases.scale.micro_cylinder_rim_rounded_unequally
 import cases.scale.micron_balls_united
 import cases.scale.micron_cylinders_crossed
+import cases.scale.plate_drilled_with_ten_thousand_holes
 import cases.scale.spline_bar_screwed_through_rod_ten_times_larger
 import cases.scale.villarceau_half_torus_ten_thousand_times_larger
 import cases.scale.viviani_common_a_thousand_times_larger
@@ -632,6 +638,8 @@ def registry : List (String × (Unit → LeanKernel.Res LeanKernel.Solid)) := [
   ("boolean/hemisphere", Bench.boolean.hemisphere.solid),
   ("boolean/indexed-pattern", Bench.boolean.indexed_pattern.solid),
   ("boolean/linked-tori", Bench.boolean.linked_tori.solid),
+  ("boolean/meissner-body-round-a-corner", Bench.boolean.meissner_body_round_a_corner.solid),
+  ("boolean/meissner-body-round-a-face", Bench.boolean.meissner_body_round_a_face.solid),
   ("boolean/napkin-ring", Bench.boolean.napkin_ring.solid),
   ("boolean/nested-shells", Bench.boolean.nested_shells.solid),
   ("boolean/offset-hole-sphere", Bench.boolean.offset_hole_sphere.solid),
@@ -818,6 +826,7 @@ def registry : List (String × (Unit → LeanKernel.Res LeanKernel.Solid)) := [
   ("geometry/nurbs-cone", Bench.geometry.nurbs_cone.solid),
   ("geometry/nurbs-sphere", Bench.geometry.nurbs_sphere.solid),
   ("geometry/oblate-spheroid", Bench.geometry.oblate_spheroid.solid),
+  ("geometry/oloid", Bench.geometry.oloid.solid),
   ("geometry/paraboloid", Bench.geometry.paraboloid.solid),
   ("geometry/periodic-bspline-prism", Bench.geometry.periodic_bspline_prism.solid),
   ("geometry/periodic-bspline-ring", Bench.geometry.periodic_bspline_ring.solid),
@@ -870,6 +879,7 @@ def registry : List (String × (Unit → LeanKernel.Res LeanKernel.Solid)) := [
   ("offset/l-block-grown-sharp", Bench.offset.l_block_grown_sharp.solid),
   ("offset/l-block-rounded-inside-grown-past-its-round", Bench.offset.l_block_rounded_inside_grown_past_its_round.solid),
   ("offset/l-block-shrunk", Bench.offset.l_block_shrunk.solid),
+  ("offset/meissner-body-grown", Bench.offset.meissner_body_grown.solid),
   ("offset/napkin-ring-grown", Bench.offset.napkin_ring_grown.solid),
   ("offset/nurbs-ball-grown", Bench.offset.nurbs_ball_grown.solid),
   ("offset/oblate-spheroid-grown", Bench.offset.oblate_spheroid_grown.solid),
@@ -878,6 +888,7 @@ def registry : List (String × (Unit → LeanKernel.Res LeanKernel.Solid)) := [
   ("offset/plus-shaped-plate-shrunk", Bench.offset.plus_shaped_plate_shrunk.solid),
   ("offset/pocketed-block-grown-past-its-corners", Bench.offset.pocketed_block_grown_past_its_corners.solid),
   ("offset/recessed-plate-grown-past-its-recess", Bench.offset.recessed_plate_grown_past_its_recess.solid),
+  ("offset/reuleaux-tetrahedron-grown", Bench.offset.reuleaux_tetrahedron_grown.solid),
   ("offset/rounded-frustum-shrunk-past-its-rounds", Bench.offset.rounded_frustum_shrunk_past_its_rounds.solid),
   ("offset/rounded-frustum-shrunk-to-a-stub", Bench.offset.rounded_frustum_shrunk_to_a_stub.solid),
   ("offset/rounded-hemisphere-shrunk-past-its-round", Bench.offset.rounded_hemisphere_shrunk_past_its_round.solid),
@@ -922,6 +933,7 @@ def registry : List (String × (Unit → LeanKernel.Res LeanKernel.Solid)) := [
   ("scale/micro-cylinder-rim-rounded-unequally", Bench.scale.micro_cylinder_rim_rounded_unequally.solid),
   ("scale/micron-balls-united", Bench.scale.micron_balls_united.solid),
   ("scale/micron-cylinders-crossed", Bench.scale.micron_cylinders_crossed.solid),
+  ("scale/plate-drilled-with-ten-thousand-holes", Bench.scale.plate_drilled_with_ten_thousand_holes.solid),
   ("scale/villarceau-half-torus-ten-thousand-times-larger", Bench.scale.villarceau_half_torus_ten_thousand_times_larger.solid),
   ("scale/viviani-common-a-thousand-times-larger", Bench.scale.viviani_common_a_thousand_times_larger.solid),
   ("scale/viviani-cut-a-thousand-times-larger", Bench.scale.viviani_cut_a_thousand_times_larger.solid),

@@ -1,0 +1,78 @@
+[
+ {
+  "naam": "BB:fillet/variable-radius-semicircular-rim",
+  "groep": "brepbench fillet",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     5,
+     6,
+     "z"
+    ]
+   ],
+   [
+    "snij",
+    [
+     "box",
+     [
+      0,
+      -6,
+      -1
+     ],
+     [
+      6,
+      12,
+      8
+     ]
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        0.0,
+        -5.0,
+        6.0
+       ],
+       [
+        5.0,
+        5.0,
+        6.0
+       ]
+      ]
+     ]
+    },
+    {
+     "verloop": [
+      [
+       [
+        0,
+        -5,
+        6
+       ],
+       1
+      ],
+      [
+       [
+        0,
+        5,
+        6
+       ],
+       2
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

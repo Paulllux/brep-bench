@@ -1,0 +1,62 @@
+[
+ {
+  "naam": "BB:edit/ball-on-plate-root-bevel-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      -2
+     ],
+     8,
+     2,
+     "z"
+    ]
+   ],
+   [
+    "plus",
+    [
+     "bol",
+     [
+      0,
+      0,
+      1
+     ],
+     3
+    ]
+   ],
+   [
+    "plus",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      0
+     ],
+     4,
+     3,
+     1,
+     "z"
+    ]
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       3.5,
+       0,
+       0.5
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

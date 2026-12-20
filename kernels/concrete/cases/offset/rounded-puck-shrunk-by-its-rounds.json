@@ -1,0 +1,59 @@
+[
+ {
+  "naam": "BB:offset/rounded-puck-shrunk-by-its-rounds",
+  "groep": "brepbench offset",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     6,
+     10,
+     "z"
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -6.0,
+        -6.0,
+        0.0
+       ],
+       [
+        6.0,
+        6.0,
+        0.0
+       ]
+      ],
+      [
+       [
+        -6.0,
+        -6.0,
+        10.0
+       ],
+       [
+        6.0,
+        6.0,
+        10.0
+       ]
+      ]
+     ]
+    },
+    2
+   ],
+   [
+    "offset",
+    -2
+   ]
+  ]
+ }
+]

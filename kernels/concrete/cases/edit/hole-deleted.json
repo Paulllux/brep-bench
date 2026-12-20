@@ -1,0 +1,51 @@
+[
+ {
+  "naam": "BB:edit/hole-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      20,
+      10,
+      10
+     ]
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      10,
+      5,
+      -1
+     ],
+     3,
+     12,
+     "z"
+    ]
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       13,
+       5,
+       5
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

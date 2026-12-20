@@ -1,0 +1,42 @@
+[
+ {
+  "naam": "BB:swept/ball-swung-across-its-own-center-line",
+  "parameters": {},
+  "eisen": [],
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "bol",
+      [
+       1,
+       0,
+       0
+      ],
+      2
+     ],
+     "beweging": [
+      "draai",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "van": 0,
+       "tot": 120
+      }
+     ]
+    }
+   ]
+  ]
+ }
+]

@@ -1,0 +1,65 @@
+[
+ {
+  "naam": "BB:shell/rounded-hemisphere-hollowed-past-its-round",
+  "groep": "brepbench shell",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     5
+    ]
+   ],
+   [
+    "snij",
+    [
+     "box",
+     [
+      -6,
+      -6,
+      0
+     ],
+     [
+      12,
+      12,
+      6
+     ]
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -5.0,
+        -5.0,
+        0.0
+       ],
+       [
+        5.0,
+        5.0,
+        0.0
+       ]
+      ]
+     ]
+    },
+    1
+   ],
+   [
+    "schil",
+    {
+     "soort": "vlakken",
+     "punten": []
+    },
+    2
+   ]
+  ]
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "naam": "BB:swept/ball-turned-while-slid",
+  "parameters": {},
+  "eisen": [],
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "bol",
+      [
+       5,
+       0,
+       0
+      ],
+      1
+     ],
+     "beweging": [
+      "gelijktijdig",
+      [
+       "draai",
+       [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       180
+      ],
+      [
+       "schuif",
+       [
+        25,
+        0,
+        0
+       ]
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

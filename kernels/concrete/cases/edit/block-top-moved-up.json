@@ -1,0 +1,56 @@
+[
+ {
+  "naam": "BB:edit/block-top-moved-up",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      40,
+      30,
+      10
+     ]
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      20,
+      15,
+      -1
+     ],
+     5,
+     12,
+     "z"
+    ]
+   ],
+   [
+    "verplaats",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       10,
+       15,
+       10
+      ]
+     ]
+    },
+    [
+     0,
+     0,
+     6
+    ]
+   ]
+  ]
+ }
+]

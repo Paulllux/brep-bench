@@ -1,0 +1,63 @@
+[
+ {
+  "naam": "BB:swept/square-thread-with-a-run-out",
+  "parameters": {},
+  "eisen": [],
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "doos",
+      [
+       4,
+       -8,
+       -1
+      ],
+      [
+       12,
+       8,
+       1
+      ]
+     ],
+     "beweging": [
+      "schroef",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "van": -90,
+       "tot": 900,
+       "spoed": 6,
+       "uitloop": 3
+      }
+     ],
+     "werkstuk": [
+      "cilinder",
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       20
+      ],
+      5
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

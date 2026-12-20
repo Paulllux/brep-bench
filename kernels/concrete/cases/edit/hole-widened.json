@@ -1,0 +1,52 @@
+[
+ {
+  "naam": "BB:edit/hole-widened",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      40,
+      30,
+      8
+     ]
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      20,
+      15,
+      -1
+     ],
+     5,
+     12,
+     "z"
+    ]
+   ],
+   [
+    "verschuif",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       25,
+       15,
+       4
+      ]
+     ]
+    },
+    -2
+   ]
+  ]
+ }
+]

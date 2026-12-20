@@ -1,0 +1,64 @@
+[
+ {
+  "naam": "BB:swept/frustum-screwed-across-ring-sector",
+  "groep": "brepbench swept",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "kegel",
+      [
+       10,
+       0,
+       -0.6
+      ],
+      [
+       10,
+       0,
+       1.4
+      ],
+      0.4,
+      1
+     ],
+     "beweging": [
+      "schroef",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "van": -140,
+       "tot": 140,
+       "spoed": 2
+      }
+     ],
+     "werkstuk": [
+      "ringsector",
+      [
+       8,
+       12
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       0,
+       60
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

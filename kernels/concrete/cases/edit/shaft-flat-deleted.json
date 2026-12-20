@@ -1,0 +1,51 @@
+[
+ {
+  "naam": "BB:edit/shaft-flat-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     5,
+     20,
+     "z"
+    ]
+   ],
+   [
+    "min",
+    [
+     "box",
+     [
+      -7,
+      -7,
+      -1
+     ],
+     [
+      14,
+      3,
+      22
+     ]
+    ]
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       0,
+       -4,
+       10
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

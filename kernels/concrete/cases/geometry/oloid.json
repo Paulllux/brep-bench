@@ -1,0 +1,41 @@
+[
+ {
+  "naam": "BB:geometry/oloid",
+  "groep": "brepbench geometry",
+  "ops": [
+   [
+    "rond",
+    {
+     "omhulsel": [
+      {
+       "middelpunt": [
+        0,
+        0,
+        0
+       ],
+       "normaal": [
+        0,
+        0,
+        1
+       ],
+       "straal": 10
+      },
+      {
+       "middelpunt": [
+        10,
+        0,
+        0
+       ],
+       "normaal": [
+        0,
+        1,
+        0
+       ],
+       "straal": 10
+      }
+     ]
+    }
+   ]
+  ]
+ }
+]

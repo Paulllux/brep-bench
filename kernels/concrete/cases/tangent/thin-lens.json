@@ -1,0 +1,32 @@
+[
+ {
+  "naam": "BB:tangent/thin-lens",
+  "groep": "brepbench tangent",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     5
+    ]
+   ],
+   [
+    "snij",
+    [
+     "bol",
+     [
+      9.999999,
+      0,
+      0
+     ],
+     5
+    ]
+   ]
+  ]
+ }
+]

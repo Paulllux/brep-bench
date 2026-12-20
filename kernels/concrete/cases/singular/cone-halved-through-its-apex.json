@@ -1,0 +1,39 @@
+[
+ {
+  "naam": "BB:singular/cone-halved-through-its-apex",
+  "groep": "brepbench singular",
+  "ops": [
+   [
+    "basis",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      0
+     ],
+     5,
+     0,
+     10,
+     "z"
+    ]
+   ],
+   [
+    "snij",
+    [
+     "box",
+     [
+      0,
+      -6,
+      -1
+     ],
+     [
+      6,
+      12,
+      12
+     ]
+    ]
+   ]
+  ]
+ }
+]

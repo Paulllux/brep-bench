@@ -1,0 +1,47 @@
+[
+ {
+  "naam": "BB:edit/ball-flat-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     5
+    ]
+   ],
+   [
+    "snij",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      -6
+     ],
+     6,
+     9,
+     "z"
+    ]
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       2,
+       0,
+       3
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

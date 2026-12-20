@@ -1,0 +1,44 @@
+[
+ {
+  "naam": "BB:offset/square-pocketed-block-grown",
+  "groep": "brepbench offset",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      20,
+      20,
+      6
+     ]
+    ]
+   ],
+   [
+    "min",
+    [
+     "box",
+     [
+      6,
+      6,
+      3
+     ],
+     [
+      8,
+      8,
+      4
+     ]
+    ]
+   ],
+   [
+    "offset",
+    1
+   ]
+  ]
+ }
+]

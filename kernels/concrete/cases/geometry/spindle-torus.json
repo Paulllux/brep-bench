@@ -1,0 +1,23 @@
+[
+ {
+  "naam": "BB:geometry/spindle-torus",
+  "groep": "brepbench geometry",
+  "ops": [
+   [
+    "basis",
+    [
+     "torus",
+     [
+      0,
+      0,
+      0
+     ],
+     3,
+     5,
+     0,
+     360
+    ]
+   ]
+  ]
+ }
+]

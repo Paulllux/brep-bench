@@ -1,0 +1,53 @@
+[
+ {
+  "naam": "BB:sweep/mitered-pipe-on-cube-edges",
+  "groep": "brepbench sweep",
+  "ops": [
+   [
+    "basis",
+    [
+     "veeg",
+     {
+      "profiel": [
+       [
+        "cirkel",
+        [
+         0,
+         0,
+         0
+        ],
+        2
+       ]
+      ],
+      "pad": [
+       "veelhoekpad",
+       [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         30,
+         0,
+         0
+        ],
+        [
+         30,
+         30,
+         0
+        ],
+        [
+         30,
+         30,
+         30
+        ]
+       ],
+       "verstek"
+      ]
+     }
+    ]
+   ]
+  ]
+ }
+]

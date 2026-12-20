@@ -1,0 +1,34 @@
+[
+ {
+  "naam": "BB:tangent/ball-in-band",
+  "groep": "brepbench tangent",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     5
+    ]
+   ],
+   [
+    "plus",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      -3
+     ],
+     5,
+     6,
+     "z"
+    ]
+   ]
+  ]
+ }
+]

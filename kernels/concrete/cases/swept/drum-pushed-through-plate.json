@@ -1,0 +1,49 @@
+[
+ {
+  "naam": "BB:swept/drum-pushed-through-plate",
+  "groep": "brepbench swept",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "cilinder",
+      [
+       6,
+       0,
+       -5
+      ],
+      [
+       14,
+       0,
+       -5
+      ],
+      2
+     ],
+     "beweging": [
+      "schuif",
+      [
+       0,
+       0,
+       16
+      ]
+     ],
+     "werkstuk": [
+      "doos",
+      [
+       0,
+       -5,
+       0
+      ],
+      [
+       20,
+       5,
+       4
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

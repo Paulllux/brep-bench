@@ -1,0 +1,62 @@
+[
+ {
+  "naam": "BB:swept/box-screwed-inside-a-rod",
+  "parameters": {},
+  "eisen": [],
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "doos",
+      [
+       2.5,
+       -0.5,
+       2
+      ],
+      [
+       3.5,
+       0.5,
+       3
+      ]
+     ],
+     "beweging": [
+      "schroef",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "van": 0,
+       "tot": 720,
+       "spoed": 4
+      }
+     ],
+     "werkstuk": [
+      "cilinder",
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       20
+      ],
+      5
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

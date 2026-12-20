@@ -1,0 +1,25 @@
+[
+ {
+  "naam": "BB:geometry/hyperboloid",
+  "groep": "brepbench geometry",
+  "ops": [
+   [
+    "nurbs"
+   ],
+   [
+    "basis",
+    [
+     "kwadriek",
+     [
+      9,
+      -4,
+      0,
+      -144
+     ],
+     -6,
+     6
+    ]
+   ]
+  ]
+ }
+]

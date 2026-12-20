@@ -1,0 +1,41 @@
+[
+ {
+  "naam": "BB:thicken/rectangle",
+  "groep": "brepbench thicken",
+  "ops": [
+   [
+    "basis",
+    [
+     "box",
+     [
+      0,
+      0,
+      -1
+     ],
+     [
+      10,
+      8,
+      1
+     ]
+    ]
+   ],
+   [
+    "verdik",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       5.0,
+       4.0,
+       0.0
+      ]
+     ]
+    },
+    2,
+    {
+     "zijde": "buiten"
+    }
+   ]
+  ]
+ }
+]

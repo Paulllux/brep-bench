@@ -1,0 +1,34 @@
+[
+ {
+  "naam": "BB:geometry/ellipsoid-half",
+  "groep": "brepbench geometry",
+  "ops": [
+   [
+    "nurbs"
+   ],
+   [
+    "basis",
+    [
+     "ellipsoide",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      6,
+      4,
+      3
+     ]
+    ]
+   ],
+   [
+    "snij",
+    [
+     "boven",
+     0
+    ]
+   ]
+  ]
+ }
+]

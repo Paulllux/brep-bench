@@ -1,0 +1,74 @@
+[
+ {
+  "naam": "BB:swept/rack-cut-tooth-space",
+  "parameters": {},
+  "eisen": [],
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "prisma_y",
+      -2,
+      8,
+      [
+       [
+        18,
+        -0.842856
+       ],
+       [
+        24,
+        -3.026666
+       ],
+       [
+        24,
+        3.026666
+       ],
+       [
+        18,
+        0.842856
+       ]
+      ]
+     ],
+     "beweging": [
+      "vlakpad",
+      [
+       -60,
+       60,
+       [
+        "schuif_per_radiaal",
+        [
+         0,
+         -20
+        ]
+       ],
+       [
+        "draai",
+        [
+         0,
+         0
+        ],
+        1
+       ]
+      ]
+     ],
+     "werkstuk": [
+      "cilinder",
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       6,
+       0
+      ],
+      22
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

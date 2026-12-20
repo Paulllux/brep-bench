@@ -1,0 +1,63 @@
+[
+ {
+  "naam": "BB:swept/torus-turned-across-block",
+  "groep": "brepbench swept",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "torus",
+      [
+       5,
+       0,
+       0
+      ],
+      [
+       0,
+       0.42261826174069944,
+       0.9063077870366499
+      ],
+      2.5,
+      2
+     ],
+     "beweging": [
+      "draai",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "van": -140,
+       "tot": 140
+      }
+     ],
+     "werkstuk": [
+      "ringsector",
+      [
+       8,
+       12
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       0,
+       60
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

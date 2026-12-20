@@ -1,0 +1,64 @@
+[
+ {
+  "naam": "BB:shell/rounded-frustum-hollowed-past-its-rounds",
+  "groep": "brepbench shell",
+  "ops": [
+   [
+    "basis",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      0
+     ],
+     6,
+     3,
+     6,
+     "z"
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -6.0,
+        -6.0,
+        0.0
+       ],
+       [
+        6.0,
+        6.0,
+        0.0
+       ]
+      ],
+      [
+       [
+        -3.0,
+        -3.0,
+        6.0
+       ],
+       [
+        3.0,
+        3.0,
+        6.0
+       ]
+      ]
+     ]
+    },
+    1.5
+   ],
+   [
+    "schil",
+    {
+     "soort": "vlakken",
+     "punten": []
+    },
+    2
+   ]
+  ]
+ }
+]

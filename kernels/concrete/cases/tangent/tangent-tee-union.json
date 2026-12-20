@@ -1,0 +1,36 @@
+[
+ {
+  "naam": "BB:tangent/tangent-tee-union",
+  "groep": "brepbench tangent",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      -15,
+      0,
+      0
+     ],
+     5,
+     30,
+     "x"
+    ]
+   ],
+   [
+    "plus",
+    [
+     "cyl",
+     [
+      0,
+      -15,
+      2
+     ],
+     3,
+     30,
+     "y"
+    ]
+   ]
+  ]
+ }
+]

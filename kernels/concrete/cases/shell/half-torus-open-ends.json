@@ -1,0 +1,42 @@
+[
+ {
+  "naam": "BB:shell/half-torus-open-ends",
+  "groep": "brepbench shell",
+  "ops": [
+   [
+    "basis",
+    [
+     "torus",
+     [
+      0,
+      0,
+      0
+     ],
+     6,
+     2,
+     0,
+     180
+    ]
+   ],
+   [
+    "schil",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       6.5,
+       0.0,
+       0.5
+      ],
+      [
+       -6.5,
+       0.0,
+       0.5
+      ]
+     ]
+    },
+    0.5
+   ]
+  ]
+ }
+]

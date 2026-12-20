@@ -1496,4 +1496,36 @@ mod tests {
             assert!((number(&out, "\"area\": ") / area - 1.0).abs() < 1e-9, "{}", out);
         }
     }
+
+    /// A surface of revolution whose profile meets its axis, the axis askew of every coordinate
+    /// plane, as OCCT writes it: the profile, a circle the axis turned, passes the axis a
+    /// rounding off, so that its rate turns half about it at the pole, in no length. The
+    /// half-lemon is the segment of a circle of radius 10 cut by a chord 10 long, turned half
+    /// about the chord along (1, 2, 3); the Meissner body is boolean/meissner-body-round-a-corner
+    /// as the OCCT runner builds it, its three lemons turned about edges AB, AC and AD of the
+    /// Reuleaux tetrahedron, two of them askew. The rate's integral by such a pole took whatever
+    /// part of the turn its points fell on (the half-lemon's volume 1.7e-3 off, the Meissner
+    /// body's 8e-4), and a mean of H over it, which changes with u for every measure but the
+    /// area, mended it no nearer than 5e-6: the inverted path alone is followed there.
+    #[test]
+    fn a_pole_the_profile_passes_a_rounding_off() {
+        let s3 = 3f64.sqrt();
+        let theta = (1.0f64 / 3.0).acos();
+        for (text, volume, area) in [
+            (
+                include_str!("../fixtures/half-lemon-turned-about-a-skew-axis.step"),
+                15.3419434543078080667971463845,
+                47.3655422119924152062639198382,
+            ),
+            (
+                include_str!("../fixtures/meissner-body-round-a-corner-by-occt.step"),
+                (2.0 / 3.0 - s3 / 4.0 * theta) * PI * 1000.0,
+                (2.0 - s3 / 2.0 * theta) * PI * 100.0,
+            ),
+        ] {
+            let (out, _) = answer(text, 1);
+            assert!((number(&out, "\"volume\": ") / volume - 1.0).abs() < 1e-8, "{}", out);
+            assert!((number(&out, "\"area\": ") / area - 1.0).abs() < 1e-8, "{}", out);
+        }
+    }
 }

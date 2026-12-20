@@ -1,0 +1,43 @@
+[
+ {
+  "naam": "BB:swept/ball-screwed-round-a-tight-helix-on-a-tilted-axis",
+  "parameters": {},
+  "eisen": [],
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "bol",
+      [
+       1,
+       -1,
+       0.5
+      ],
+      2
+     ],
+     "beweging": [
+      "schroef",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.3333333333333333,
+         0.6666666666666666,
+         0.6666666666666666
+        ]
+       ],
+       "van": 0,
+       "tot": 720,
+       "spoed": 3
+      }
+     ]
+    }
+   ]
+  ]
+ }
+]

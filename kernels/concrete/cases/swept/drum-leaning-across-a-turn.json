@@ -1,0 +1,62 @@
+[
+ {
+  "naam": "BB:swept/drum-leaning-across-a-turn",
+  "groep": "brepbench swept",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "cilinder",
+      [
+       4.366072607388951,
+       1.2,
+       -1.3594616805549748
+      ],
+      [
+       5.633927392611049,
+       1.2,
+       1.3594616805549748
+      ],
+      1
+     ],
+     "beweging": [
+      "draai",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "van": 0,
+       "tot": 100
+      }
+     ],
+     "werkstuk": [
+      "buis",
+      [
+       0,
+       0,
+       -2.5
+      ],
+      [
+       0,
+       0,
+       2.5
+      ],
+      3,
+      8
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

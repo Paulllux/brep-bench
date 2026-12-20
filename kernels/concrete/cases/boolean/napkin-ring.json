@@ -1,0 +1,34 @@
+[
+ {
+  "naam": "BB:boolean/napkin-ring",
+  "groep": "brepbench boolean",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     5
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      -6
+     ],
+     3,
+     12,
+     "z"
+    ]
+   ]
+  ]
+ }
+]

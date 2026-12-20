@@ -1,0 +1,65 @@
+[
+ {
+  "naam": "BB:swept/key-carried-along-a-spline",
+  "parameters": {},
+  "eisen": [],
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "doos",
+      [
+       -1.5,
+       -0.8,
+       -1.5
+      ],
+      [
+       1.5,
+       0.8,
+       2.5
+      ]
+     ],
+     "beweging": [
+      "vlakpad",
+      [
+       "bezier_raaklijn",
+       [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         20,
+         20
+        ],
+        [
+         30,
+         20
+        ]
+       ]
+      ]
+     ],
+     "werkstuk": [
+      "doos",
+      [
+       -6,
+       -6,
+       -8
+      ],
+      [
+       36,
+       26,
+       0
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

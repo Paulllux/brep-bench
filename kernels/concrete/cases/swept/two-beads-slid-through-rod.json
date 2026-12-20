@@ -1,0 +1,69 @@
+[
+ {
+  "naam": "BB:swept/two-beads-slid-through-rod",
+  "groep": "brepbench swept",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "unie",
+      [
+       "torus",
+       [
+        11.5,
+        0,
+        -9
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       6,
+       2
+      ],
+      [
+       "torus",
+       [
+        11.5,
+        1.5,
+        -9
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       6,
+       1.5
+      ]
+     ],
+     "beweging": [
+      "schuif",
+      [
+       0,
+       0,
+       40
+      ]
+     ],
+     "werkstuk": [
+      "cilinder",
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       20
+      ],
+      5
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

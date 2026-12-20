@@ -1,0 +1,11 @@
+[
+ {
+  "naam": "BB:swept/tumbling-benchy",
+  "ops": [
+   [
+    "ontbreekt",
+    "the sweep of a body of free-form faces under a compound tumbling motion is not built yet (the general solid sweep handles polyhedra and tori)"
+   ]
+  ]
+ }
+]

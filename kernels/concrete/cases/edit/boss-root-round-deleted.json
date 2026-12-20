@@ -1,0 +1,70 @@
+[
+ {
+  "naam": "BB:edit/boss-root-round-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      -4
+     ],
+     8,
+     4,
+     "z"
+    ]
+   ],
+   [
+    "plus",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     3,
+     8,
+     "z"
+    ]
+   ],
+   [
+    "afrond",
+    {
+     "soort": "randen",
+     "lijst": [
+      [
+       [
+        -3,
+        -3,
+        0
+       ],
+       [
+        3,
+        3,
+        0
+       ]
+      ]
+     ]
+    },
+    1
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       3.2928932188134525,
+       0,
+       0.29289321881345254
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

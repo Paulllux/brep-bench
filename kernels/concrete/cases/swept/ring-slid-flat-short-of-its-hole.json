@@ -1,0 +1,36 @@
+[
+ {
+  "naam": "BB:swept/ring-slid-flat-short-of-its-hole",
+  "groep": "brepbench swept",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "torus",
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ],
+      6,
+      2
+     ],
+     "beweging": [
+      "schuif",
+      [
+       6,
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]

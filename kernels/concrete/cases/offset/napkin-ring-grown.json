@@ -1,0 +1,38 @@
+[
+ {
+  "naam": "BB:offset/napkin-ring-grown",
+  "groep": "brepbench offset",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     5
+    ]
+   ],
+   [
+    "min",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      -6
+     ],
+     3,
+     12,
+     "z"
+    ]
+   ],
+   [
+    "offset",
+    1
+   ]
+  ]
+ }
+]

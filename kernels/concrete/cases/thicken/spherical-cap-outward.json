@@ -1,0 +1,58 @@
+[
+ {
+  "naam": "BB:thicken/spherical-cap-outward",
+  "groep": "brepbench thicken",
+  "parameters": {
+   "radius": 10,
+   "half_angle": 53.13010235415598,
+   "thickness": 2
+  },
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     "=radius"
+    ]
+   ],
+   [
+    "snij",
+    [
+     "box",
+     [
+      "=-radius - 1",
+      "=-radius - 1",
+      "=radius*cosd(half_angle)"
+     ],
+     [
+      "=2*radius + 2",
+      "=2*radius + 2",
+      "=radius - radius*cosd(half_angle) + 1"
+     ]
+    ]
+   ],
+   [
+    "verdik",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       "=radius*sind(half_angle/2)*cosd(30)",
+       "=radius*sind(half_angle/2)*sind(30)",
+       "=radius*cosd(half_angle/2)"
+      ]
+     ]
+    },
+    "=thickness",
+    {
+     "zijde": "buiten"
+    }
+   ]
+  ]
+ }
+]

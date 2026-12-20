@@ -1,0 +1,39 @@
+[
+ {
+  "naam": "BB:tangent/cone-tip-on-a-ball-aslant",
+  "groep": "brepbench tangent",
+  "ops": [
+   [
+    "basis",
+    [
+     "kegel",
+     [
+      0,
+      0,
+      0
+     ],
+     0,
+     5,
+     8,
+     [
+      1,
+      -0.3,
+      6
+     ]
+    ]
+   ],
+   [
+    "plus",
+    [
+     "bol",
+     [
+      0,
+      0,
+      -2
+     ],
+     2
+    ]
+   ]
+  ]
+ }
+]

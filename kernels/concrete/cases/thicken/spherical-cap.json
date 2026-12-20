@@ -1,0 +1,53 @@
+[
+ {
+  "naam": "BB:thicken/spherical-cap",
+  "groep": "brepbench thicken",
+  "ops": [
+   [
+    "basis",
+    [
+     "bol",
+     [
+      0,
+      0,
+      0
+     ],
+     10
+    ]
+   ],
+   [
+    "snij",
+    [
+     "box",
+     [
+      -11,
+      -11,
+      6
+     ],
+     [
+      22,
+      22,
+      5
+     ]
+    ]
+   ],
+   [
+    "verdik",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       3.464101615137755,
+       1.9999999999999998,
+       9.16515138991168
+      ]
+     ]
+    },
+    2,
+    {
+     "zijde": "buiten"
+    }
+   ]
+  ]
+ }
+]

@@ -1,0 +1,83 @@
+[
+ {
+  "naam": "BB:swept/bull-nose-along-line-arc-line",
+  "parameters": {},
+  "eisen": [],
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "cilinder_met_voetronding",
+      [
+       0,
+       0,
+       -1.5
+      ],
+      [
+       0,
+       0,
+       5
+      ],
+      2,
+      0.5
+     ],
+     "beweging": [
+      "pad",
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       "schuif",
+       [
+        20,
+        0,
+        0
+       ]
+      ],
+      [
+       "draai",
+       [
+        [
+         20,
+         10,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       90
+      ],
+      [
+       "schuif",
+       [
+        0,
+        20,
+        0
+       ]
+      ]
+     ],
+     "werkstuk": [
+      "doos",
+      [
+       -10,
+       -10,
+       -10
+      ],
+      [
+       40,
+       40,
+       0
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

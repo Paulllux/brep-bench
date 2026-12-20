@@ -1,0 +1,36 @@
+[
+ {
+  "naam": "BB:scale/micron-cylinders-crossed",
+  "groep": "brepbench scale",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      -0.01,
+      0,
+      0
+     ],
+     0.003,
+     0.02,
+     "x"
+    ]
+   ],
+   [
+    "snij",
+    [
+     "cyl",
+     [
+      0,
+      -0.01,
+      0
+     ],
+     0.003,
+     0.02,
+     "y"
+    ]
+   ]
+  ]
+ }
+]

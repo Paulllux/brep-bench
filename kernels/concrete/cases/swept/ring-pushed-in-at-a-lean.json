@@ -1,0 +1,50 @@
+[
+ {
+  "naam": "BB:swept/ring-pushed-in-at-a-lean",
+  "groep": "brepbench swept",
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "torus",
+      [
+       0,
+       0,
+       4
+      ],
+      [
+       0.573576436351046,
+       0,
+       0.8191520442889918
+      ],
+      3,
+      1
+     ],
+     "beweging": [
+      "schuif",
+      [
+       0,
+       0,
+       -8
+      ]
+     ],
+     "werkstuk": [
+      "doos",
+      [
+       -8,
+       -8,
+       -8
+      ],
+      [
+       8,
+       8,
+       0
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

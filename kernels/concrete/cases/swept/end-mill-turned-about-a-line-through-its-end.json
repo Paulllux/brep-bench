@@ -1,0 +1,61 @@
+[
+ {
+  "naam": "BB:swept/end-mill-turned-about-a-line-through-its-end",
+  "parameters": {},
+  "eisen": [],
+  "ops": [
+   [
+    "geveegd",
+    {
+     "gereedschap": [
+      "cilinder",
+      [
+       1.5,
+       0,
+       -2
+      ],
+      [
+       1.5,
+       0,
+       4
+      ],
+      3
+     ],
+     "beweging": [
+      "draai",
+      {
+       "as": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "van": 0,
+       "tot": 120
+      }
+     ],
+     "werkstuk": [
+      "doos",
+      [
+       -10,
+       -10,
+       -5
+      ],
+      [
+       10,
+       10,
+       0
+      ]
+     ],
+     "bewerking": "verschil"
+    }
+   ]
+  ]
+ }
+]

@@ -1,0 +1,56 @@
+[
+ {
+  "naam": "BB:edit/shaft-two-flats-deleted",
+  "groep": "brepbench edit",
+  "ops": [
+   [
+    "basis",
+    [
+     "cyl",
+     [
+      0,
+      0,
+      0
+     ],
+     5,
+     20,
+     "z"
+    ]
+   ],
+   [
+    "snij",
+    [
+     "box",
+     [
+      -4,
+      -6,
+      -1
+     ],
+     [
+      8,
+      12,
+      22
+     ]
+    ]
+   ],
+   [
+    "verwijder",
+    {
+     "soort": "vlakken",
+     "punten": [
+      [
+       -4,
+       0,
+       10
+      ],
+      [
+       4,
+       0,
+       10
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+]
