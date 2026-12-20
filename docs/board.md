@@ -42,6 +42,14 @@ descending, then back to the order drawn, with blank cells last. It has:
   default: the kernel's own time is the runner's own account of it, else timed between the
   runner's pauses (its warm start, SPEC.md), else the run's less its start-up, and a switch counts it again. Results recorded before these measurements show as
   not measured, with the start-up estimated from the kernel's fastest run and marked `*`.
+- **An applications page:** the solid modelling applications, open source and then commercial,
+  each with the B-rep kernel that builds its solids and the constraint solver that settles its
+  sketches, and the languages it can be scripted in, starred where it is script-native (code
+  CAD, whose model is its script); an application's name links to its home page, and its kernel, where the kernel is
+  on the board, has a chevron to the kernel's page. An open-source application has its
+  repository's GitHub stars, read when the site is built. A field not yet confirmed from a public
+  source is marked `?`. It is written from `applications.json` (see
+  [kernels](kernels.md#applications)).
 - **A page for each case:** the description; its expected volume and area with their closed
   forms (or, for an unsettled case, a note that it has none yet); a drawing of the expected solid
   (three views and an isometric); a table of every kernel's entry at a glance, a column each (its

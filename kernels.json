@@ -385,20 +385,6 @@
       "binary": ["kernels/workpiece/target/release/brep-bench-workpiece"]
     },
     {
-      "name": "sculta",
-      "kernel": "https://github.com/wrong-nebula/sculta",
-      "license": "GPL-3.0-or-later",
-      "backend": "Rust",
-      "frontend": "Sculta-Pipe (Sculta's modeling language)",
-      "build": ["cargo", "build", "--release", "--manifest-path", "kernels/sculta/Cargo.toml"],
-      "command": ["kernels/sculta/target/release/brep-bench-sculta"],
-      "version": ["kernels/sculta/target/release/brep-bench-sculta", "--version"],
-      "measured": "mesh",
-      "source": "kernels/sculta/cases/{category}/{name_snake}.sculta",
-      "step": true,
-      "binary": ["kernels/sculta/target/release/brep-bench-sculta"]
-    },
-    {
       "name": "Concrete",
       "kernel": "https://github.com/Paulllux/concrete",
       "license": "MIT",

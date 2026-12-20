@@ -5,6 +5,8 @@
 - the board's pages, harness/web/ copied, the addresses of their scripts and of board.json
   versioned: the overview (index.html), the explorer of every case (explore.html) and a kernel's
   page (kernel.html?k=NAME), which read board.json;
+- the applications page (applications.html), written here from applications.json: the solid
+  modellers, open source and commercial, each with its kernel and its constraint solver;
 - a page for each case (cases/<case>.html), written here: its description (Markdown with LaTeX
   math, harness/markdown.py), its closed forms, its drawing, a table of every kernel's entry at a
   glance (outcome, errors, time and lines of code), and the entry picked (#k=NAME in the address picks one): its result in 3D, its time, its notes,
@@ -13,6 +15,7 @@
 
 Kernels are listed in kernels.json's order, everywhere: the board ranks nothing. Run
 harness/draw first for the drawings. Standard library only."""
+import datetime
 import hashlib
 import html
 import json
@@ -23,7 +26,9 @@ import shutil
 import statistics
 import sys
 import tomllib
+import urllib.error
 import urllib.parse
+import urllib.request
 from decimal import ROUND_HALF_UP, Decimal
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -45,8 +50,16 @@ THREE = "https://cdn.jsdelivr.net/npm/three@0.161.0"
 OCCT_JS = "https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist"
 KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist"
 
-def head(title, description, depth, v=""):
+# the board's pages, in its nav, each (address, name); Source is the repository's
+PAGES = [("index.html", "brep-bench"), ("explore.html", "Cases"),
+         ("performance.html", "Performance"), ("applications.html", "Applications")]
+
+
+def head(title, description, depth, v="", here=None):
+    """A page's head and its nav; `here` the address of the board's page it is, marked current."""
     up = "../" * depth
+    nav = "".join(f"<a href='{up}{page}'{' aria-current=page' if page == here else ''}>{name}</a>"
+                  for page, name in PAGES)
     return [
         "<!doctype html><html lang=en><head><meta charset=utf-8>",
         "<meta name=viewport content='width=device-width, initial-scale=1'>",
@@ -56,9 +69,7 @@ def head(title, description, depth, v=""):
         f"<link rel=icon href='{up}favicon.ico' sizes=32x32>",
         f"<link rel=icon href='{up}favicon.svg' type='image/svg+xml'>",
         f"<link rel=apple-touch-icon href='{up}apple-touch-icon.png'></head><body>",
-        f"<nav class=top><a href='{up}index.html'>brep-bench</a>"
-        f"<a href='{up}explore.html'>Cases</a><a href='{up}performance.html'>Performance</a>"
-        f"<a href='{REPO}'>Source</a></nav>",
+        f"<nav class=top>{nav}<a href='{REPO}'>Source</a></nav>",
     ]
 
 
@@ -1956,6 +1967,191 @@ picked(first && { ...first.dataset });
 </script>"""
 
 
+# the solid modellers people design in, each with its kernel and constraint solver (docs/kernels.md)
+APPLICATIONS = os.path.join(ROOT, "applications.json")
+# a chevron, the link from an application's kernel to its page on the board
+CHEVRON = ("<svg viewBox='0 0 16 16' aria-hidden=true><path d='M6 3l5 5-5 5' fill=none "
+           "stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round/></svg>")
+
+
+def applications(registry):
+    """applications.json's entries, checked: each open source (a `license`) or commercial (a
+    `maker`), named once, its `board` a kernel of kernels.json, its `repo` an owner/name and its
+    `unconfirmed` fields its own.  Exits on the first that is not, since the page would link nowhere or misfile it."""
+    with open(APPLICATIONS, encoding="utf-8") as f:
+        apps = json.load(f)["applications"]
+    seen = set()
+    for a in apps:
+        where = f"applications.json: {a.get('name')!r}"
+        if not a.get("name") or not a.get("kernel"):
+            raise SystemExit(f"{where}: an application needs a name and a kernel")
+        if a["name"] in seen:
+            raise SystemExit(f"{where}: listed twice")
+        seen.add(a["name"])
+        if ("license" in a) == ("maker" in a):
+            raise SystemExit(f"{where}: give a license (open source) or a maker (commercial)")
+        if a.get("board") and a["board"] not in registry:
+            raise SystemExit(f"{where}: no kernel {a['board']!r} in kernels.json")
+        if "repo" in a and not re.fullmatch(r"[\w.-]+/[\w.-]+", a["repo"]):
+            raise SystemExit(f"{where}: repo {a['repo']!r} is not owner/name on GitHub")
+        for field in a.get("unconfirmed", []):
+            if field not in ("license", "maker", "kernel", "solver", "scripting") or field not in a:
+                raise SystemExit(f"{where}: unconfirmed {field!r} is none of its fields")
+    return apps
+
+
+def stars(repos, batch=30):
+    """GitHub's star count of each repository in `repos` (owner/name), by the lower-cased name;
+    a repository GitHub does not answer for is left out, and the page shows it blank.  Asked of
+    GitHub's search, which names many repositories in one call (`repo:a/b repo:c/d`), so a build
+    needs a few calls where one a repository would spend an unauthenticated caller's hour; with
+    `GITHUB_TOKEN` set (CI's site job) the calls are the workflow's.  A batch GitHub refuses (422:
+    a repository renamed or gone) is halved until the one it refuses is found and named.  A
+    build with no network, or with GitHub down, says so and goes on: the stars are blank."""
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "brep-bench-site"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    found, missing = {}, []
+
+    def ask(names):
+        q = " ".join("repo:" + n for n in names) + " fork:true"
+        url = ("https://api.github.com/search/repositories?"
+               + urllib.parse.urlencode({"q": q, "per_page": 100}))
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers),
+                                        timeout=20) as r:
+                items = json.load(r)["items"]
+        except urllib.error.HTTPError as err:
+            if err.code != 422:
+                raise
+            if len(names) == 1:
+                missing.append(names[0])
+            else:
+                ask(names[:len(names) // 2])
+                ask(names[len(names) // 2:])
+            return
+        for item in items:
+            found[item["full_name"].lower()] = item["stargazers_count"]
+        missing.extend(n for n in names if n.lower() not in found)
+
+    names = sorted(set(repos), key=str.lower)
+    try:
+        for i in range(0, len(names), batch):
+            ask(names[i:i + batch])
+    except (OSError, ValueError, KeyError) as err:
+        print(f"applications: GitHub stars not read, from here on ({err})", file=sys.stderr)
+    if missing:
+        print("applications: GitHub has no repository " + ", ".join(missing), file=sys.stderr)
+    return found
+
+
+def starcount(n):
+    """A star count as it is read at a glance: 742, 2k, 4.3k, 36.7k, 122k."""
+    if n < 1000:
+        return str(n)
+    k = (Decimal(n) / 1000).quantize(Decimal("0.1"), ROUND_HALF_UP)
+    if k >= 100:
+        k = k.quantize(Decimal("1"), ROUND_HALF_UP)
+    return f"{k}k".replace(".0k", "k")
+
+
+def applications_page(apps, v="", starred=None):
+    """site/applications.html: the applications, open source and then commercial, each a table
+    sortable by any column (sort.js): its name linked to its home page, its license or maker, its
+    kernel with a chevron to the kernel's page where it is on the board, its solver, and the
+    languages it is scripted in, starred where it is script-native (its model is its script); a
+    field marked unconfirmed carries a ? that leads to what that means.  An open-source one has its
+    repository's GitHub stars, from `starred` (stars()'s answer, read when the page is built), a
+    link to the repository and blank (last, sorted) where GitHub gave none."""
+    starred = starred or {}
+    e = html.escape
+    out = head("Applications · brep-bench", "The solid modelling applications, open source and "
+               "commercial, and the B-rep kernel and the constraint solver each is built on.",
+               0, v, here="applications.html")
+    out.append("<h1>Applications</h1>")
+    out.append("<p class=lede>The solid modelling programs people design in, and the two pieces "
+               "under each that a drawing passes through: the constraint solver that settles its "
+               "sketches and assemblies, and the B-rep kernel that builds its solids; and the "
+               "languages it can be scripted in. A kernel on "
+               "the board has a chevron to its results. Most commercial kernels and solvers are "
+               "licensed, not sold, and none of those is on the board.</p>")
+
+    def unsure(a, field):
+        return ("<a class=unsure href='#unsure' title='not yet confirmed'>?</a>"
+                if field in a.get("unconfirmed", []) else "")
+
+    def note(text):
+        return f"<small>{e(text)}</small>" if text else ""
+
+    for title, second, label in (("Open source", "license", "License"),
+                                 ("Commercial", "maker", "Maker")):
+        rows = sorted((a for a in apps if second in a), key=lambda a: a["name"].casefold())
+        # the open-source table gives its stars column room from the name's and the kernel's
+        open_ = second == "license"
+        widths = (17, 8, 16, 22, 23, 14) if open_ else (19, 0, 17, 24, 24, 16)
+        out.append(f"<h2>{title}</h2><div class=scroll><table class=apps><thead><tr>"
+                   f"<th scope=col style='width: {widths[0]}%'>Application</th>"
+                   + (f"<th scope=col class=num style='width: {widths[1]}%' title='its "
+                      "repository&#39;s stars on GitHub'>Stars</th>" if open_ else "") +
+                   f"<th scope=col style='width: {widths[2]}%'>{label}</th>"
+                   f"<th scope=col style='width: {widths[3]}%'>B-rep kernel</th>"
+                   f"<th scope=col style='width: {widths[4]}%'>Constraint solver</th>"
+                   f"<th scope=col style='width: {widths[5]}%'>Scripting</th></tr></thead><tbody>")
+        for a in rows:
+            name = e(a["name"])
+            if a.get("url"):
+                name = f"<a href='{e(a['url'])}'>{name}</a>"
+            board = ""
+            if a.get("board"):
+                board = (f"<a class=to-board href='kernel.html?k={urllib.parse.quote(a['board'])}' "
+                         f"aria-label='{e(a['board'])} on the board' "
+                         f"title='{e(a['board'])} on the board'>{CHEVRON}</a>")
+            solver = a.get("solver")
+            # a solver not yet known is blank to sort.js, so last whichever the order
+            solver_cell = (f"<td data-v='{e(solver)}'>{e(solver)}{unsure(a, 'solver')}"
+                           f"{note(a.get('solver_note'))}</td>" if solver else
+                           "<td class=none data-v=''>not yet known</td>")
+            if solver and solver.startswith("none"):
+                solver_cell = solver_cell.replace("<td ", "<td class=none ", 1)
+            script = a.get("scripting")
+            native = ("<span class=native title='script-native: its model is its script'>*</span>"
+                      if a.get("script_native") else "")
+            script_cell = (f"<td data-v='{e(script)}'{' class=none' if script == 'none' else ''}>"
+                           f"{e(script)}{native}{unsure(a, 'scripting')}</td>" if script else
+                           "<td class=none data-v=''>not yet known</td>")
+            star_cell = ""
+            if open_:
+                n = starred.get(a.get("repo", "").lower())
+                star_cell = ("<td class='num none' data-v=''>–</td>" if n is None else
+                             f"<td class=num data-v='{n}'><a href='https://github.com/"
+                             f"{e(a['repo'])}' title='{n:,} stars: {e(a['repo'])} on GitHub'>"
+                             f"{starcount(n)}</a></td>")
+            out.append(f"<tr><th scope=row data-v='{e(a['name'])}'>{name}</th>{star_cell}"
+                       f"<td data-v='{e(a[second])}'>{e(a[second])}{unsure(a, second)}</td>"
+                       f"<td data-v='{e(a['kernel'])}'>{e(a['kernel'])}{unsure(a, 'kernel')}"
+                       f"{board}{note(a.get('kernel_note'))}</td>{solver_cell}{script_cell}</tr>")
+        out.append("</tbody></table></div>")
+    if starred:
+        out.append("<p class=muted>Stars are each repository's on GitHub, read when this page "
+                   f"was built ({datetime.datetime.now(datetime.timezone.utc):%Y-%m-%d}); "
+                   "the site is built every night.</p>")
+    out.append("<p class=muted><span class=native>*</span> script-native: the application is an "
+               "editor or a library of code CAD, whose model is a program written in that "
+               "language, not a drawing that a script can also reach.</p>")
+    out.append("<p id=unsure class=muted><span class=unsure>?</span> not yet confirmed from a "
+               "public source: a maker's documentation, a licensing announcement or a credits "
+               "page. An open-source application's license so marked is its kernel's, until its "
+               "own is known. Mesh modellers (OpenSCAD, SketchUp) are left out: what they make is "
+               "not a B-rep. The list is <a href='" + REPO + "/blob/main/applications.json'>"
+               "applications.json</a>; a pull request that adds an application or confirms one "
+               "is welcome.</p>")
+    out.append(f"<script type=module>import {{ sortable }} from './sort.js{v}'; "
+               "sortable(document);</script>")
+    out.append("</body></html>")
+    with open(os.path.join(SITE, "applications.html"), "w", encoding="utf-8") as f:
+        f.write("\n".join(out))
+
+
 def web(data):
     """Copy harness/web/ into site/, each address of a script, of the style sheet or of
     board.json given a version (`?v=` and a hash of harness/web/'s files and of `data`,
@@ -1988,6 +2184,7 @@ def web(data):
 
 def main():
     registry, results, cases, drawings = load()
+    apps = applications(registry)
     for k in registry.values():
         for name in (WORKAROUNDS, ELEGANCE):
             for cid in sorted(set(flags(k, name)) - set(cases)):
@@ -2005,6 +2202,7 @@ def main():
     with open(os.path.join(SITE, "board.json"), "wb") as f:
         f.write(data)
     v = web(data)
+    applications_page(apps, v, stars(a['repo'] for a in apps if 'repo' in a))
     ids = sorted(cases)
     for i, cid in enumerate(ids):
         category = cid.rpartition("/")[0]

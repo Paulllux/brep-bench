@@ -22,7 +22,6 @@ live; [SPEC.md](../SPEC.md#kernelsjson) describes the fields. The `name` there (
 | [geomsolver](https://github.com/bmander/geomsolver) | `kernels/geomsolver` (Solvent, geomsolver's declarative constraint language: each case a `.sv` document naming its solid `part`, compiled by geomsolver's own `solventc`, built from its source at the release tag `build.py` pins; its solids are built and written as STEP by the core's B-rep kernel, a newer cad-kernel than the one listed above) |
 | [AnvilCAD](https://github.com/swperb/anvilcad) | `kernels/anvilcad` (Rust, on AnvilCAD's exact kernel, `anvil-brep`, and its STEP writer, `anvil-step`, from AnvilCAD's repository at a commit pinned in its `Cargo.toml`); measured from its mesh where it writes no STEP |
 | [Workpiece](https://workpiece.dev/) | `kernels/workpiece` (Rust, on Workpiece's kernel crates, `workpiece-boolean` and `workpiece-shape`, and the operations of its editor, from its repository at a release tag pinned in its `Cargo.toml`) |
-| [Sculta](https://github.com/wrong-nebula/sculta) | `kernels/sculta` (Sculta-Pipe, Sculta's modeling language: each case a `.sculta` script whose last part is the solid, evaluated in a strict scene by a Rust runner on Sculta's crates, `sculta-lang` and `sculta-core`, from its repository at the commit its `Cargo.lock` pins; Sculta is a polyhedral kernel whose STEP writer lifts its mesh's faces onto planes, cylinders, cones, spheres and tori); measured from its mesh where it writes no STEP |
 | [3DCraft](https://github.com/johancoppens/3dcraft) | `kernels/3dcraft` (3DCraft's command scripts, JSON, run by a Rust runner on its engine crate, `craft3d-engine`, from its repository at a release tag pinned in its `Cargo.toml`) |
 | [monstertruck](https://github.com/virtualritz/monstertruck) | listed, with no runner yet: wanted |
 
@@ -33,3 +32,33 @@ The **software built on** a kernel (its `software` in `kernels.json`) is linked 
 board and on its page: the CAD applications that model with it, and the libraries others model
 through. A kernel with none known lists none; a pull request adding one is welcome, from the
 kernel's authors above all.
+
+## Applications
+
+The board's applications page lists the solid modellers people design in, whatever their kernel,
+each with its kernel, its constraint solver and the languages it is scripted in, from
+`applications.json`. An entry is:
+
+| field | meaning |
+|---|---|
+| `name` | the application's name; shown once |
+| `url` | its home page, which its name links to; left out where none answers |
+| `repo` | its repository on GitHub, `owner/name`, for an open-source application: its stars are read from it when the site is built |
+| `license` | its license, for an open-source application |
+| `maker` | who makes it, for a commercial one (an entry has one of `license` and `maker`) |
+| `kernel`, `kernel_note` | the B-rep kernel that builds its solids, and a line under it (whose it is) |
+| `board` | the kernel's `name` in `kernels.json`, where it is on the board: a chevron links to its page |
+| `solver`, `solver_note` | the constraint solver that settles its sketches (`none: …` where it has none), and a line under it; left out where not yet known |
+| `scripting` | the languages it can be scripted in, most used first (`none` where it has none); left out where not yet known |
+| `script_native` | `true` where its model is its script: an editor or a library of code CAD (build123d, geomsolver), not a drawing a script can also reach; starred on the page |
+| `unconfirmed` | the fields among `license`, `maker`, `kernel`, `solver` and `scripting` not yet confirmed from a public source (a maker's documentation, a licensing announcement, a credits page), marked `?` on the page |
+
+An open-source application whose own license is not yet known gives its kernel's, unconfirmed.
+`harness/site.py` stops on an entry that names a kernel not in `kernels.json`, is listed twice,
+has neither or both of `license` and `maker`, or a `repo` that is not `owner/name`. It reads the
+repositories' stars from GitHub's search when it builds the page, a few repositories a call
+(with `GITHUB_TOKEN` where it is set, as in CI's nightly build); a repository GitHub does not
+find is named on its output and its stars left blank, and a build with no network leaves them
+all blank. Mesh modellers are left out: what they make is
+not a B-rep. A pull request that adds an application, or confirms a field, is welcome, with the
+public source it rests on.
