@@ -1,0 +1,15 @@
+{
+  "comment": "Workaround: no sweep along a path that leaves a plane: the third run a rod, the second corner mitred by its bisecting plane on both",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["sketch.create", {"name": "Section", "plane": "yz"}],
+    ["sketch.circle", {"sketch": "Section", "center": ["0", "0"], "radius": "2"}],
+    ["sketch.create", {"name": "Path", "plane": "xy"}],
+    ["sketch.polyline", {"sketch": "Path", "points": [["0", "0"], ["30", "0"], ["30", "35"]]}],
+    ["feature.sweep", {"name": "Runs", "sketch": "Section", "path": "Path"}],
+    ["feature.planeCut", {"name": "RunsCut", "target": "Runs", "planes": [{"point": [30, 30, 0], "normal": [0, 1, 1], "side": "below"}]}],
+    ["feature.cylinder", {"name": "Up", "radius": 2, "height": 35, "position": [30, 30, -5]}],
+    ["feature.planeCut", {"name": "UpCut", "target": "Up", "planes": [{"point": [30, 30, 0], "normal": [0, 1, 1], "side": "above"}]}],
+    ["feature.boolean", {"name": "Result", "op": "union", "target": "RunsCut", "tool": "UpCut"}]
+  ]
+}

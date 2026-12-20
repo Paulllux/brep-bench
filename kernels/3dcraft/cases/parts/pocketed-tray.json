@@ -1,0 +1,22 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Block", "size": [72, 16, 48], "position": [-36, 0, -24]}],
+  ["feature.block", {"name": "Pocket", "size": [66, 13, 42], "position": [-33, 0, -21]}],
+  ["feature.boolean", {"name": "Tray", "op": "subtract", "target": "Block", "tool": "Pocket"}],
+  ["feature.cylinder", {"name": "Tube0", "radius": 5, "height": 8, "position": [26, 5, 14], "axis": [0, 1, 0]}],
+  ["feature.cylinder", {"name": "Hole0", "radius": 2, "height": 8, "position": [26, 5, 14], "axis": [0, 1, 0]}],
+  ["feature.boolean", {"name": "Standoff0", "op": "subtract", "target": "Tube0", "tool": "Hole0"}],
+  ["feature.boolean", {"name": "Joined0", "op": "union", "target": "Tray", "tool": "Standoff0"}],
+  ["feature.cylinder", {"name": "Tube1", "radius": 5, "height": 8, "position": [-26, 5, 14], "axis": [0, 1, 0]}],
+  ["feature.cylinder", {"name": "Hole1", "radius": 2, "height": 8, "position": [-26, 5, 14], "axis": [0, 1, 0]}],
+  ["feature.boolean", {"name": "Standoff1", "op": "subtract", "target": "Tube1", "tool": "Hole1"}],
+  ["feature.boolean", {"name": "Joined1", "op": "union", "target": "Joined0", "tool": "Standoff1"}],
+  ["feature.cylinder", {"name": "Tube2", "radius": 5, "height": 8, "position": [-26, 5, -14], "axis": [0, 1, 0]}],
+  ["feature.cylinder", {"name": "Hole2", "radius": 2, "height": 8, "position": [-26, 5, -14], "axis": [0, 1, 0]}],
+  ["feature.boolean", {"name": "Standoff2", "op": "subtract", "target": "Tube2", "tool": "Hole2"}],
+  ["feature.boolean", {"name": "Joined2", "op": "union", "target": "Joined1", "tool": "Standoff2"}],
+  ["feature.cylinder", {"name": "Tube3", "radius": 5, "height": 8, "position": [26, 5, -14], "axis": [0, 1, 0]}],
+  ["feature.cylinder", {"name": "Hole3", "radius": 2, "height": 8, "position": [26, 5, -14], "axis": [0, 1, 0]}],
+  ["feature.boolean", {"name": "Standoff3", "op": "subtract", "target": "Tube3", "tool": "Hole3"}],
+  ["feature.boolean", {"name": "Result", "op": "union", "target": "Joined2", "tool": "Standoff3"}]
+]

@@ -1,0 +1,13 @@
+{
+  "comment": "Workaround: no sweep of a solid: the ball's sweep is the tube about its centre's path and a ball at each end",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["sketch.create", {"name": "Section", "plane": "zx"}],
+    ["sketch.circle", {"sketch": "Section", "center": ["0", "1"], "radius": "2"}],
+    ["feature.revolve", {"name": "Tube", "sketch": "Section", "axis": "x", "angle": "120 deg"}],
+    ["feature.sphere", {"name": "Start", "radius": 2, "position": [1, 0, 0]}],
+    ["feature.sphere", {"name": "End", "radius": 2, "position": [-0.4999999999999998, 0.8660254037844387, 0]}],
+    ["feature.boolean", {"name": "T1", "op": "union", "target": "Tube", "tool": "Start"}],
+    ["feature.boolean", {"name": "Result", "op": "union", "target": "T1", "tool": "End"}]
+  ]
+}

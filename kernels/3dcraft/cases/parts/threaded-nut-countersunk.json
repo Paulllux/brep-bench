@@ -1,0 +1,17 @@
+{
+  "comment": "Workaround: feature.thread runs its groove out after its length (0.75 here): the nut made longer at each end (1.5 below, 2.5 above), threaded so that its ridge lies where the case puts it, then cut to its faces by planes",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["sketch.create", {"name": "Hex", "plane": "xy", "offset": -1.5}],
+    ["sketch.polyline", {"sketch": "Hex", "points": [["10 / sqrt(3)", "0"], ["5 / sqrt(3)", "5"], ["-5 / sqrt(3)", "5"], ["-10 / sqrt(3)", "0"], ["-5 / sqrt(3)", "-5"], ["5 / sqrt(3)", "-5"]], "closed": true}],
+    ["feature.extrude", {"name": "Blank", "sketch": "Hex", "distance": 9.2}],
+    ["feature.cylinder", {"name": "Bore", "radius": "(3 - 5 * sqrt(3) / 16)", "height": 11.2, "position": [0, 0, -3], "axis": [0, 0, 1]}],
+    ["feature.boolean", {"name": "Bored", "op": "subtract", "target": "Blank", "tool": "Bore"}],
+    ["feature.thread", {"name": "Threaded", "face": "F4:copy(1)/F3:face(0)", "start": "F4:copy(0)/F2:startCap(e7,e8,e9,e10,e11,e12)", "size": "M6", "pitch": 1, "length": 8, "modeled": true}],
+    ["feature.planeCut", {"name": "Nut", "target": "Threaded", "planes": [{"plane": "xy", "side": "above"}, {"plane": "xy", "offset": 5.2, "side": "below"}]}],
+    ["feature.cone", {"name": "SinkTop", "radius": "3.24 + sqrt(3)", "height": "1 + 3.24 / sqrt(3)", "position": [0, 0, 6.2], "axis": [0, 0, -1]}],
+    ["feature.boolean", {"name": "Sunk1", "op": "subtract", "target": "Nut", "tool": "SinkTop"}],
+    ["feature.cone", {"name": "SinkBottom", "radius": "3.24 + sqrt(3)", "height": "1 + 3.24 / sqrt(3)", "position": [0, 0, -1]}],
+    ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Sunk1", "tool": "SinkBottom"}]
+  ]
+}

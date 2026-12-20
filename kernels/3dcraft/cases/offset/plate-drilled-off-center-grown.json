@@ -1,0 +1,20 @@
+{
+  "comment": "Workaround: no offset of a solid: its faces moved by feature.offsetFace (and the edges it rounds rounded by feature.fillet); where the growth reaches the hole's radius the hole closes and the grown face dips over it in a torus dimple, which moving faces and rounding edges cannot make, and 3DCraft refuses. The case's numbers come from BREP_BENCH_PARAMS into the variables below (`params`, by unit); the document's tolerance is 1e-7 of the least length they give the solid (`tolerance.least`: the plate's sides, the radius, the growth, what is left of the hole and the walls beside it), not finer than 1e-11 of the grown plate's size.",
+  "params": {"length": "mm", "width": "mm", "thickness": "mm", "radius": "mm", "x": "mm", "y": "mm", "growth": "mm"},
+  "tolerance": {"factor": 1e-07, "least": "max(min(length, width, thickness, radius, growth, abs(radius - growth), length / 2 - radius - abs(x), width / 2 - radius - abs(y)), 0.0001 * (max(length, width, thickness) + 2 * growth))"},
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["variable.set", {"name": "length", "expr": "20 mm"}],
+    ["variable.set", {"name": "width", "expr": "20 mm"}],
+    ["variable.set", {"name": "thickness", "expr": "4 mm"}],
+    ["variable.set", {"name": "radius", "expr": "3 mm"}],
+    ["variable.set", {"name": "x", "expr": "0 mm"}],
+    ["variable.set", {"name": "y", "expr": "0 mm"}],
+    ["variable.set", {"name": "growth", "expr": "1 mm"}],
+    ["feature.block", {"name": "Plate", "size": ["length", "width", "thickness"], "position": ["-length / 2", "-width / 2", 0]}],
+    ["feature.cylinder", {"name": "Drill", "radius": "radius", "height": "2 * thickness", "position": ["x", "y", "-thickness / 2"]}],
+    ["feature.boolean", {"name": "Drilled", "op": "subtract", "target": "Plate", "tool": "Drill"}],
+    ["feature.offsetFace", {"name": "Moved", "faces": ["F1:face(0)", "F1:face(1)", "F1:face(2)", "F1:face(3)", "F1:face(4)", "F1:face(5)", "F2:face(0)"], "distance": "growth"}],
+    ["feature.fillet", {"name": "Result", "edges": [["F1:face(0)", "F1:face(2)"], ["F1:face(0)", "F1:face(3)"], ["F1:face(0)", "F1:face(4)"], ["F1:face(0)", "F1:face(5)"], ["F1:face(1)", "F1:face(2)"], ["F1:face(1)", "F1:face(3)"], ["F1:face(1)", "F1:face(4)"], ["F1:face(1)", "F1:face(5)"], ["F1:face(2)", "F1:face(4)"], ["F1:face(2)", "F1:face(5)"], ["F1:face(3)", "F1:face(4)"], ["F1:face(3)", "F1:face(5)"], ["F1:face(1)", "F2:face(0)"], ["F1:face(0)", "F2:face(0)"]], "radius": "growth"}]
+  ]
+}

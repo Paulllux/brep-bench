@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a sweep of a solid (everything a moving solid passes through)",
+  "comment": "No sweep of a solid: a ball-end mill moved along 944 aslant straight moves (its swept solid per move is the convex hull of the mill at the move's two ends: no convex hull, and no sweep of a solid)"
+}

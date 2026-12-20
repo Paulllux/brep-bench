@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Plate", "size": [40, 40, 5], "position": [-20, -20, 0]}],
+  ["feature.cylinder", {"name": "Boss", "radius": 8, "height": 12, "position": [0, 0, 5], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Joined", "op": "union", "target": "Plate", "tool": "Boss"}],
+  ["datum.plane", {"name": "Neutral", "from": "xy", "distance": 5}],
+  ["feature.draft", {"name": "Result", "faces": ["F3:copy(1)/F2:face(0)"], "neutral": "Neutral", "angle": "4 deg"}]
+]

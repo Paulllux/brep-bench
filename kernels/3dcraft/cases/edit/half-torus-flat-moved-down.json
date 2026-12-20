@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.torus", {"name": "Torus", "major": 10, "minor": 4}],
+  ["feature.planeCut", {"name": "Half", "target": "Torus", "planes": [{"plane": "xy", "side": "above"}]}],
+  ["feature.moveFace", {"name": "Result", "faces": ["F2:cut(1)"], "translate": [0, 0, -2]}]
+]

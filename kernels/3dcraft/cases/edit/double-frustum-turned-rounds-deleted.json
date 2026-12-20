@@ -1,0 +1,13 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Sketch1", "plane": "zx"}],
+  ["sketch.path", {"sketch": "F1", "start": ["0", "0"], "segments": [{"line": ["0", "3"]}, {"line": ["4", "5"]}, {"line": ["4", "0"]}, {"line": "start"}]}],
+  ["feature.revolve", {"name": "Lower", "sketch": "F1", "axis": "x"}],
+  ["sketch.create", {"name": "Sketch3", "plane": "zx"}],
+  ["sketch.path", {"sketch": "F3", "start": ["4", "0"], "segments": [{"line": ["4", "5"]}, {"line": ["8", "2"]}, {"line": ["8", "0"]}, {"line": "start"}]}],
+  ["feature.revolve", {"name": "Upper", "sketch": "F3", "axis": "x"}],
+  ["feature.transform", {"name": "Turned", "source": "F4", "angle": "1 rad", "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Joined", "op": "union", "target": "F2", "tool": "F5"}],
+  ["feature.fillet", {"name": "Round", "edges": [["F6:copy(0)/F2:side(e5)", "F6:copy(1)/F5:copy(0)/F4:side(e5)"]], "radius": 1}],
+  ["feature.deleteFace", {"name": "Result", "faces": ["F7:fillet(0)"]}]
+]

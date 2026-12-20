@@ -1,0 +1,22 @@
+[package]
+name = "brep-bench-3dcraft"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "The brep-bench runner for 3DCraft: it runs each case's command script in a 3DCraft session and writes the solid as STEP."
+publish = false
+
+# 3DCraft is not on crates.io: its engine comes from its public repository, at the release tag
+# below (the commit Cargo.lock holds). The runner calls nothing of 3DCraft's but its engine's
+# command interface, the one the program `craft3d-cli` runs scripts through.
+[dependencies]
+craft3d-engine = { git = "https://github.com/johancoppens/3dcraft", tag = "v0.4.1" }
+serde_json = "1"
+# SIGSTOP for the harness's pauses (SPEC.md, "A runner"), through a safe interface
+rustix = { version = "1", features = ["process"] }
+
+# as 3DCraft's own release builds
+[profile.release]
+lto = "thin"
+codegen-units = 1
+debug = 0

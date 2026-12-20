@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Puck", "radius": 6, "height": 10}],
+  ["feature.fillet", {"name": "Rounded", "edges": [["F1:face(0)", "F1:face(1)"]], "radius": 2}],
+  ["feature.shell", {"name": "Result", "source": "Rounded", "thickness": 3, "open": ["F1:face(2)"]}]
+]

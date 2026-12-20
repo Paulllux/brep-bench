@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Cube", "size": [10, 10, 10]}],
+  ["feature.cylinder", {"name": "Drill", "radius": 3, "height": 12, "position": [5, 5, -1]}],
+  ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Cube", "tool": "Drill"}]
+]

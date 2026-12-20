@@ -1,0 +1,20 @@
+{
+  "comment": "The case's numbers come from BREP_BENCH_PARAMS into the variables below (`params`, by unit); the document's tolerance is 1e-7 of the least length they give the solid (`tolerance.least`: the block's sides, the hole's radius and the four walls beside its mouths), not finer than 1e-11 of the block's largest side. The drill runs along the hole's axis from half the block's height below its floor to as far above its top.",
+  "params": {"length": "mm", "width": "mm", "height": "mm", "tilt": "deg", "turn": "deg", "radius": "mm", "x": "mm", "y": "mm"},
+  "tolerance": {"factor": 1e-07, "least": "max(min(length, width, height, radius, x - (height / 2 * tan(tilt) + radius / cos(tilt)), length - x - (height / 2 * tan(tilt) + radius / cos(tilt)), y - (height / 2 * tan(tilt) + radius / cos(tilt)), width - y - (height / 2 * tan(tilt) + radius / cos(tilt))), 0.0001 * max(length, width, height))"},
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["variable.set", {"name": "length", "expr": "10 mm"}],
+    ["variable.set", {"name": "width", "expr": "10 mm"}],
+    ["variable.set", {"name": "height", "expr": "10 mm"}],
+    ["variable.set", {"name": "tilt", "expr": "0 deg"}],
+    ["variable.set", {"name": "turn", "expr": "0 deg"}],
+    ["variable.set", {"name": "radius", "expr": "3 mm"}],
+    ["variable.set", {"name": "x", "expr": "5 mm"}],
+    ["variable.set", {"name": "y", "expr": "5 mm"}],
+    ["variable.set", {"name": "reach", "expr": "(height + radius * sin(tilt)) / cos(tilt)"}],
+    ["feature.block", {"name": "Block", "size": ["length", "width", "height"]}],
+    ["feature.cylinder", {"name": "Drill", "radius": "radius", "height": "2 * reach", "position": ["x - reach * sin(tilt) * cos(turn)", "y - reach * sin(tilt) * sin(turn)", "height / 2 - reach * cos(tilt)"], "axis": ["sin(tilt) * cos(turn)", "sin(tilt) * sin(turn)", "cos(tilt)"]}],
+    ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Block", "tool": "Drill"}]
+  ]
+}

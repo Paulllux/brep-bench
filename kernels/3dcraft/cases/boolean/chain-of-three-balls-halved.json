@@ -1,0 +1,9 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.sphere", {"name": "Ball5", "radius": 5}],
+  ["feature.sphere", {"name": "Ball4", "radius": 4, "position": [7, 0, 0]}],
+  ["feature.sphere", {"name": "Ball3", "radius": 3, "position": [10, 4, 0]}],
+  ["feature.boolean", {"name": "Pair", "op": "union", "target": "Ball5", "tool": "Ball4"}],
+  ["feature.boolean", {"name": "Chain", "op": "union", "target": "Pair", "tool": "Ball3"}],
+  ["feature.planeCut", {"name": "Result", "target": "Chain", "planes": [{"plane": "xy", "side": "above"}]}]
+]

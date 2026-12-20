@@ -1,0 +1,5 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Rib", "size": [4, 8, 5], "position": [0, 0, 0]}],
+  ["feature.fillet", {"name": "Result", "edges": [["F1:face(3)", "F1:face(4)"], ["F1:face(3)", "F1:face(5)"]], "radius": "1.99999995"}]
+]

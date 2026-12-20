@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["datum.plane", {"name": "XZ", "through": [[0, 0, 0], [1, 0, 0], [0, 0, 1]]}],
+  ["sketch.create", {"name": "Section", "plane": "XZ"}],
+  ["sketch.path", {"sketch": "Section", "start": [0, 0], "segments": [{"line": [20, 0]}, {"line": [20, 60]}, {"line": [16, 60]}, {"arc": [12, 64], "center": [16, 64], "clockwise": true}, {"line": [12, 160]}, {"line": [0, 160]}, {"line": "start"}]}],
+  ["feature.revolve", {"name": "Result", "sketch": "Section", "axis": "y"}]
+]

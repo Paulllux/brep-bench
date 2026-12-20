@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Block", "size": [30, 30, 20], "position": [-15, -15, 0]}],
+  ["feature.cylinder", {"name": "Bore", "radius": 6, "height": 22, "position": [0, 0, -1], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Bored", "op": "subtract", "target": "Block", "tool": "Bore"}],
+  ["feature.draft", {"name": "Result", "faces": ["F3:copy(1)/F2:face(0)"], "neutral": "xy", "angle": "3 deg"}]
+]

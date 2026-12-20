@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a round whose radius varies along its edge",
+  "comment": "No round whose radius falls linearly to nothing (fade exists but its radius falls smoothly, not linearly: a different solid)"
+}

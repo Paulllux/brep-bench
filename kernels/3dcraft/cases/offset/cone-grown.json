@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: an offset of a solid (every point within a distance of it)",
+  "comment": "No offset of a solid (every point within d): the apex becomes a cap of a ball about it; moving faces and rounding edges cannot round a vertex"
+}

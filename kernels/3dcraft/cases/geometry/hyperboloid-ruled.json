@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Lower", "plane": "xy", "offset": -5}],
+  ["sketch.path", {"sketch": "Lower", "start": [5, 0], "segments": [{"arc": [-5, 0], "center": [0, 0]}, {"arc": "start", "center": [0, 0]}]}],
+  ["sketch.create", {"name": "Upper", "plane": "xy", "offset": 5}],
+  ["sketch.path", {"sketch": "Upper", "start": [0, 5], "segments": [{"arc": [0, -5], "center": [0, 0]}, {"arc": "start", "center": [0, 0]}]}],
+  ["feature.loft", {"name": "Result", "ruled": true, "sections": [{"sketch": "Lower", "start": "e4"}, {"sketch": "Upper", "start": "e4"}]}]
+]

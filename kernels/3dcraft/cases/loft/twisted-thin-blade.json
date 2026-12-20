@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a solid loft along guide curves",
+  "comment": "No solid loft along guide curves: feature.loft with guides takes open sections and makes a sheet (the network surface)"
+}

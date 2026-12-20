@@ -1,0 +1,11 @@
+{
+  "comment": "Workaround: no offset of a solid: its faces moved by feature.offsetFace (and the edges it rounds rounded by feature.fillet)",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["sketch.create", {"name": "Outline", "plane": "xy"}],
+    ["sketch.polyline", {"sketch": "Outline", "closed": true, "points": [["0", "0"], ["9", "0"], ["9", "9"], ["6", "9"], ["6", "3"], ["3", "3"], ["3", "9"], ["0", "9"]]}],
+    ["feature.extrude", {"name": "Prism", "sketch": "Outline", "distance": 2}],
+    ["feature.offsetFace", {"name": "Moved", "faces": ["F2:side(e9)", "F2:side(e10)", "F2:side(e11)", "F2:side(e12)", "F2:side(e13)", "F2:side(e14)", "F2:side(e15)", "F2:side(e16)", "F2:startCap(e9,e10,e11,e12,e13,e14,e15,e16)", "F2:endCap(e9,e10,e11,e12,e13,e14,e15,e16)"], "distance": 1}],
+    ["feature.fillet", {"name": "Result", "edges": [["F2:side(e9)", "F2:side(e10)"], ["F2:side(e10)", "F2:side(e11)"], ["F2:side(e11)", "F2:side(e12)"], ["F2:side(e14)", "F2:side(e15)"], ["F2:side(e15)", "F2:side(e16)"], ["F2:side(e16)", "F2:side(e9)"], ["F2:startCap(e9,e10,e11,e12,e13,e14,e15,e16)", "F2:side(e9)"], ["F2:startCap(e9,e10,e11,e12,e13,e14,e15,e16)", "F2:side(e10)"], ["F2:startCap(e9,e10,e11,e12,e13,e14,e15,e16)", "F2:side(e11)"], ["F2:startCap(e9,e10,e11,e12,e13,e14,e15,e16)", "F2:side(e12)"], ["F2:startCap(e9,e10,e11,e12,e13,e14,e15,e16)", "F2:side(e13)"], ["F2:startCap(e9,e10,e11,e12,e13,e14,e15,e16)", "F2:side(e14)"], ["F2:startCap(e9,e10,e11,e12,e13,e14,e15,e16)", "F2:side(e15)"], ["F2:startCap(e9,e10,e11,e12,e13,e14,e15,e16)", "F2:side(e16)"], ["F2:endCap(e9,e10,e11,e12,e13,e14,e15,e16)", "F2:side(e9)"], ["F2:endCap(e9,e10,e11,e12,e13,e14,e15,e16)", "F2:side(e10)"], ["F2:endCap(e9,e10,e11,e12,e13,e14,e15,e16)", "F2:side(e11)"], ["F2:endCap(e9,e10,e11,e12,e13,e14,e15,e16)", "F2:side(e12)"], ["F2:endCap(e9,e10,e11,e12,e13,e14,e15,e16)", "F2:side(e13)"], ["F2:endCap(e9,e10,e11,e12,e13,e14,e15,e16)", "F2:side(e14)"], ["F2:endCap(e9,e10,e11,e12,e13,e14,e15,e16)", "F2:side(e15)"], ["F2:endCap(e9,e10,e11,e12,e13,e14,e15,e16)", "F2:side(e16)"]], "radius": 1}]
+  ]
+}

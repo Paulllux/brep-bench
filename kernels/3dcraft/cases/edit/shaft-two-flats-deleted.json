@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Shaft", "radius": 5, "height": 20, "position": [0, 0, 0], "axis": [0, 0, 1]}],
+  ["feature.planeCut", {"name": "Milled", "target": "F1", "planes": [{"plane": "yz", "offset": 4, "side": "below"}, {"plane": "yz", "offset": -4, "side": "above"}]}],
+  ["feature.deleteFace", {"name": "Result", "faces": ["F2:cut(1)", "F2:cut(2)"]}]
+]

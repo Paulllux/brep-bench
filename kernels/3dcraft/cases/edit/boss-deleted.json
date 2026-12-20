@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Plate", "radius": 8, "height": 4, "position": [0, 0, -4], "axis": [0, 0, 1]}],
+  ["feature.cylinder", {"name": "Boss", "radius": 3, "height": 8, "position": [0, 0, 0], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Joined", "op": "union", "target": "F1", "tool": "F2"}],
+  ["feature.deleteFace", {"name": "Result", "faces": ["F3:copy(1)/F2:face(0)", "F3:copy(1)/F2:face(2)"]}]
+]

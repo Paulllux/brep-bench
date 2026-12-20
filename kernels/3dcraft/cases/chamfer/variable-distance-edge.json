@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a chamfer whose distance varies along its edge",
+  "comment": "No chamfer whose distance varies along the edge (feature.chamfer takes constant distances)"
+}

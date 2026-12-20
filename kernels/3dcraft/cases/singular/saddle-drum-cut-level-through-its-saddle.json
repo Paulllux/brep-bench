@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Drum", "radius": 8, "height": 20, "position": [0, 0, 0], "axis": [0, 0, 1]}],
+  ["feature.surface.grid", {"name": "Saddle", "points": [[[-10, -10, 22.5], [10, -10, -2.5]], [[-10, 10, -2.5], [10, 10, 22.5]]]}],
+  ["feature.boolean", {"name": "Topped", "op": "intersect", "target": "Drum", "tool": "Saddle"}],
+  ["feature.planeCut", {"name": "Result", "target": "Topped", "planes": [{"plane": "xy", "offset": 10, "side": "below"}]}]
+]

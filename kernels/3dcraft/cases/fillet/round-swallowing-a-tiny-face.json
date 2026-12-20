@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Pentagon", "plane": "xy"}],
+  ["sketch.polyline", {"sketch": "Pentagon", "closed": true, "points": [["0", "0"], ["10", "0"], ["10", "9.9999"], ["9.9999", "10"], ["0", "10"]]}],
+  ["feature.extrude", {"name": "Prism", "sketch": "Pentagon", "distance": 5}],
+  ["feature.fillet", {"name": "Result", "edges": [["F2:side(e7)", "F2:side(e8)"], ["F2:side(e8)", "F2:side(e9)"]], "radius": 1}]
+]

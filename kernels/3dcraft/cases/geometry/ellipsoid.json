@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a non-uniform scale (an ellipsoid of three unequal semi-axes)",
+  "comment": "No ellipsoid: no non-uniform scale of a body (feature.transform turns and moves only) and no primitive or surface with three unequal semi-axes"
+}

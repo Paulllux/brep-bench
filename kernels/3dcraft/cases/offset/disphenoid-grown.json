@@ -1,0 +1,20 @@
+{
+  "comment": "Workaround: no offset of a solid: its faces moved by feature.offsetFace (and the edges it rounds rounded by feature.fillet). The case's numbers come from BREP_BENCH_PARAMS into the variables below (`params`, by unit); the document's tolerance is 1e-7 of the least length they give the solid (`tolerance.least`: the box's half sides and the growth), not finer than 1e-11 of the grown solid's size. The tetrahedron is a block cut by the four planes of its faces, each through a corner of the face, its normal (1/a, 1/b, 1/c) with one or three signs turned, written times a.",
+  "params": {"half_length": "mm", "half_width": "mm", "half_height": "mm", "growth": "mm"},
+  "tolerance": {"factor": 1e-07, "least": "max(min(half_length, half_width, half_height, growth), 0.0002 * (max(half_length, half_width, half_height) + growth))"},
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["variable.set", {"name": "half_length", "expr": "3 mm"}],
+    ["variable.set", {"name": "half_width", "expr": "3 mm"}],
+    ["variable.set", {"name": "half_height", "expr": "3 mm"}],
+    ["variable.set", {"name": "growth", "expr": "1 mm"}],
+    ["feature.block", {"name": "Block", "size": ["4 * half_length", "4 * half_width", "4 * half_height"], "position": ["-2 * half_length", "-2 * half_width", "-2 * half_height"]}],
+    ["feature.planeCut", {"name": "Disphenoid", "target": "Block", "planes": [
+      {"point": ["half_length", "-half_width", "-half_height"], "normal": [-1, "-half_length / half_width", "-half_length / half_height"]},
+      {"point": ["-half_length", "half_width", "-half_height"], "normal": [-1, "half_length / half_width", "half_length / half_height"]},
+      {"point": ["half_length", "half_width", "half_height"], "normal": [1, "-half_length / half_width", "half_length / half_height"]},
+      {"point": ["half_length", "half_width", "half_height"], "normal": [1, "half_length / half_width", "-half_length / half_height"]}]}],
+    ["feature.offsetFace", {"name": "Moved", "faces": ["F2:cut(1)", "F2:cut(2)", "F2:cut(3)", "F2:cut(4)"], "distance": "growth"}],
+    ["feature.fillet", {"name": "Result", "edges": [["F2:cut(1)", "F2:cut(2)"], ["F2:cut(1)", "F2:cut(3)"], ["F2:cut(1)", "F2:cut(4)"], ["F2:cut(2)", "F2:cut(3)"], ["F2:cut(2)", "F2:cut(4)"], ["F2:cut(3)", "F2:cut(4)"]], "radius": "growth"}]
+  ]
+}

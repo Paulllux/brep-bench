@@ -1,0 +1,10 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Plate", "size": [14, 8, 4]}],
+  ["feature.cylinder", {"name": "Hole1", "radius": 1.25, "height": 6, "position": [3.5, 4, -1]}],
+  ["feature.cylinder", {"name": "Hole2", "radius": 1.25, "height": 6, "position": [10.5, 4, -1]}],
+  ["feature.cylinder", {"name": "Bore", "radius": 1.4, "height": 16, "position": [-1, 4.5, 2], "axis": [1, 0, 0]}],
+  ["feature.boolean", {"name": "Drilled1", "op": "subtract", "target": "Plate", "tool": "Hole1"}],
+  ["feature.boolean", {"name": "Drilled2", "op": "subtract", "target": "Drilled1", "tool": "Hole2"}],
+  ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Drilled2", "tool": "Bore"}]
+]

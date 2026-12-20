@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Section", "plane": "zx"}],
+  ["sketch.circle", {"sketch": "Section", "center": ["0", "10"], "radius": "2"}],
+  ["sketch.create", {"name": "Path", "plane": "xy"}],
+  ["sketch.path", {"sketch": "Path", "start": ["10", "0"], "segments": [{"arc": ["10 * cos(350 deg)", "10 * sin(350 deg)"], "center": ["0", "0"]}]}],
+  ["feature.sweep", {"name": "Result", "sketch": "Section", "path": "Path"}]
+]

@@ -1,0 +1,12 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.sphere", {"name": "Outer", "radius": 20, "position": [0, 0, 0]}],
+  ["feature.planeCut", {"name": "OuterHalf", "target": "Outer", "planes": [{"plane": "xy", "side": "above"}]}],
+  ["feature.sphere", {"name": "Inner", "radius": 18, "position": [0, 0, 0]}],
+  ["feature.boolean", {"name": "Shell", "op": "subtract", "target": "OuterHalf", "tool": "Inner"}],
+  ["feature.cylinder", {"name": "Plate", "radius": 20, "height": 2, "position": [0, 0, -2], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Dome", "op": "union", "target": "Shell", "tool": "Plate"}],
+  ["sketch.create", {"name": "Post", "plane": "xy"}],
+  ["sketch.circle", {"sketch": "Post", "center": [0, 0], "radius": 3}],
+  ["feature.extrude", {"name": "Result", "sketch": "Post", "upTo": "F6:copy(0)/F4:copy(1)/F3:face(0)", "join": "Dome"}]
+]

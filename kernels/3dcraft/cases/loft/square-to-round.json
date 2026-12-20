@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a loft that joins a corner to an arc",
+  "comment": "No loft that joins a corner to an arc: the case joins each corner of the square to a quarter of the circle by a piece of an oblique cone with its apex at the corner, and each side to a point of the circle by a flat triangle. 3DCraft's loft matches the curves of the two sections by length (a square to a circle is cut where the other has its corners), which makes another surface; its developable sheet between two curves (feature.developable), from which such a solid could be closed, refuses the square and the circle (\"the rulings would cross\" at a corner of the square)"
+}

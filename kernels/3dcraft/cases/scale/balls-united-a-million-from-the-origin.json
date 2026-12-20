@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.sphere", {"name": "A", "radius": 5, "position": [600000, -800000, 0]}],
+  ["feature.sphere", {"name": "B", "radius": 4, "position": [600002, -799997, 6]}],
+  ["feature.boolean", {"name": "Result", "op": "union", "target": "A", "tool": "B"}]
+]

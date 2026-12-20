@@ -1,0 +1,11 @@
+{
+  "comment": "Workaround: no exact ellipse in a sketch: the spheroid revolved from a formula curve fitted within half the tolerance",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["sketch.create", {"name": "Meridian", "plane": "zx"}],
+    ["sketch.curve", {"sketch": "Meridian", "x": "3 * cos(t)", "y": "6 * sin(t)", "t": ["0", "pi"]}],
+    ["sketch.line", {"sketch": "Meridian", "from": "e2", "to": "e1"}],
+    ["feature.revolve", {"name": "Spheroid", "sketch": "Meridian", "axis": "x"}],
+    ["feature.shell", {"name": "Result", "source": "Spheroid", "thickness": 1, "open": []}]
+  ]
+}

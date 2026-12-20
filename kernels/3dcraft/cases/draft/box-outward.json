@@ -1,0 +1,5 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Box", "size": [20, 12, 10], "position": [0, 0, 0]}],
+  ["feature.draft", {"name": "Result", "faces": ["F1:face(2)", "F1:face(3)", "F1:face(4)", "F1:face(5)"], "neutral": "xy", "angle": "-5 deg"}]
+]

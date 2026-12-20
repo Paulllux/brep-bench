@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a sweep of a solid (everything a moving solid passes through)",
+  "comment": "No sweep of a solid: the envelope of a solid tool under a screw motion (feature.sweep along a helix carries a planar profile, not a solid)"
+}

@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Outline", "plane": "xy"}],
+  ["sketch.path", {"sketch": "Outline", "start": [5, 0], "segments": [{"line": [55, 0]}, {"arc": [60, 5], "center": [55, 5]}, {"line": [60, 15]}, {"arc": [55, 20], "center": [55, 15]}, {"line": [25, 20]}, {"arc": [20, 25], "center": [25, 25], "clockwise": true}, {"line": [20, 35]}, {"arc": [15, 40], "center": [15, 35]}, {"line": [5, 40]}, {"arc": [0, 35], "center": [5, 35]}, {"line": [0, 5]}, {"arc": "start", "center": [5, 5]}]}],
+  ["feature.extrude", {"name": "Block", "sketch": "Outline", "distance": 20}],
+  ["feature.fillet", {"name": "Rounded", "edges": [["F2:startCap(e3,e6,e8,e11,e13,e16,e18,e21,e23,e26,e28,e30)", "F2:side(e3)"]], "radius": 4, "chain": true}],
+  ["feature.shell", {"name": "Result", "source": "Rounded", "thickness": 2, "open": ["F2:endCap(e3,e6,e8,e11,e13,e16,e18,e21,e23,e26,e28,e30)"]}]
+]

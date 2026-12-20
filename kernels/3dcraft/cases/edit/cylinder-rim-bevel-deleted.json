@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Rod", "radius": 6, "height": 10, "position": [0, 0, 0], "axis": [0, 0, 1]}],
+  ["feature.chamfer", {"name": "Bevel", "edges": [["F1:face(2)", "F1:face(0)"]], "distance": 2}],
+  ["feature.deleteFace", {"name": "Result", "faces": ["F2:chamfer(0)"]}]
+]

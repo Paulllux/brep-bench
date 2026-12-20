@@ -1,0 +1,19 @@
+{
+  "comment": "The case's numbers come from BREP_BENCH_PARAMS into the variables below (`params`, by unit); the document's tolerance is 1e-7 of the least length they give the solid (`tolerance.least`: the box's sides, the wall and the cavity), not finer than 1e-11 of the box's largest side. The box is shelled once, open at the first `open` of its top, front, right, back and left: one shell for each count, switched on by its count (feature.when), each from the one before, so that a shell switched off passes the box on.",
+  "params": {"length": "mm", "width": "mm", "height": "mm", "open": "", "thickness": "mm"},
+  "tolerance": {"factor": 1e-07, "least": "max(min(length, width, height, thickness, min(length, width, height) - 2 * thickness), 0.0001 * max(length, width, height))"},
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["variable.set", {"name": "length", "expr": "10 mm"}],
+    ["variable.set", {"name": "width", "expr": "8 mm"}],
+    ["variable.set", {"name": "height", "expr": "6 mm"}],
+    ["variable.set", {"name": "open", "expr": "1"}],
+    ["variable.set", {"name": "thickness", "expr": "1 mm"}],
+    ["feature.block", {"name": "Box", "size": ["length", "width", "height"]}],
+    ["feature.shell", {"name": "OpenFive", "source": "Box", "thickness": "thickness", "open": ["F1:face(1)", "F1:face(2)", "F1:face(5)", "F1:face(3)", "F1:face(4)"], "when": "open == 5"}],
+    ["feature.shell", {"name": "OpenFour", "source": "OpenFive", "thickness": "thickness", "open": ["F1:face(1)", "F1:face(2)", "F1:face(5)", "F1:face(3)"], "when": "open == 4"}],
+    ["feature.shell", {"name": "OpenThree", "source": "OpenFour", "thickness": "thickness", "open": ["F1:face(1)", "F1:face(2)", "F1:face(5)"], "when": "open == 3"}],
+    ["feature.shell", {"name": "OpenTwo", "source": "OpenThree", "thickness": "thickness", "open": ["F1:face(1)", "F1:face(2)"], "when": "open == 2"}],
+    ["feature.shell", {"name": "Result", "source": "OpenTwo", "thickness": "thickness", "open": ["F1:face(1)"], "when": "open == 1"}]
+  ]
+}

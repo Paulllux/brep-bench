@@ -1,0 +1,9 @@
+{
+  "comment": "Workaround: no offset of a solid: its faces moved by feature.offsetFace (and the edges it rounds rounded by feature.fillet)",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.cylinder", {"name": "Rod", "radius": 5, "height": 10}],
+    ["feature.offsetFace", {"name": "Moved", "faces": ["F1:face(0)", "F1:face(1)", "F1:face(2)"], "distance": 1}],
+    ["feature.fillet", {"name": "Result", "edges": [["F1:face(0)", "F1:face(1)"], ["F1:face(0)", "F1:face(2)"]], "radius": 1}]
+  ]
+}

@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Upright", "radius": 7.5, "height": 30, "position": [0, 0, -15]}],
+  ["feature.cylinder", {"name": "Skew", "radius": 7.5, "height": 30, "position": [-10, -8, 5], "axis": [6, 3, -1]}],
+  ["feature.boolean", {"name": "Result", "op": "union", "target": "Upright", "tool": "Skew"}]
+]

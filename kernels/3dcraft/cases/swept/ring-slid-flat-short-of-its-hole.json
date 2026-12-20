@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a sweep of a solid (everything a moving solid passes through)",
+  "comment": "No sweep of a solid: a ring slid in its own plane by less than its hole is wide, so the hole is never filled: what is left of it is the lens the hole shares where the ring starts and where it stops, walled by the inner halves of the torus at those two places, which meet along two curves. 3DCraft has no command for it, and no composition of its commands that gives those walls was written."
+}

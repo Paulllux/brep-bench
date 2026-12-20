@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.torus", {"name": "Low", "major": 5, "minor": 2, "position": [0, 0, -1]}],
+  ["feature.torus", {"name": "High", "major": 5, "minor": 2, "position": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Result", "op": "intersect", "target": "Low", "tool": "High"}]
+]

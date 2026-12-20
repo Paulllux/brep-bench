@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Shaft", "radius": 5, "height": 20, "position": [0, 0, 0], "axis": [0, 0, 1]}],
+  ["feature.torus", {"name": "Ring", "major": 5, "minor": 1.5, "position": [0, 0, 10]}],
+  ["feature.boolean", {"name": "Grooved", "op": "subtract", "target": "F1", "tool": "F2"}],
+  ["feature.deleteFace", {"name": "Result", "faces": ["F3:copy(1)/F2:face(0)"]}]
+]

@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Bean", "plane": "xy"}],
+  ["sketch.spline", {"sketch": "Bean", "closed": true, "control": [[-10, -5], [0, -7], [10, -5], [12, 4], [4, 7], [0, 3], [-4, 7], [-12, 4]]}],
+  ["feature.extrude", {"name": "Boss", "sketch": "Bean", "distance": 6}],
+  ["feature.chamfer", {"name": "Result", "edges": [["F2:endCap(e11)", "F2:side(e11)"]], "distance": 1, "chain": true}]
+]

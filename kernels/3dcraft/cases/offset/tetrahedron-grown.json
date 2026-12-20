@@ -1,0 +1,10 @@
+{
+  "comment": "Workaround: no offset of a solid: its faces moved by feature.offsetFace (and the edges it rounds rounded by feature.fillet)",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.block", {"name": "Block", "size": [8, 8, 8], "position": [-4, -4, -4]}],
+    ["feature.planeCut", {"name": "Tetrahedron", "target": "Block", "planes": [{"point": [3, -3, -3], "normal": [-3, -3, -3]}, {"point": [-3, 3, -3], "normal": [-3, 3, 3]}, {"point": [-3, -3, 3], "normal": [3, -3, 3]}, {"point": [3, 3, 3], "normal": [3, 3, -3]}]}],
+    ["feature.offsetFace", {"name": "Moved", "faces": ["F2:cut(1)", "F2:cut(2)", "F2:cut(3)", "F2:cut(4)"], "distance": 1}],
+    ["feature.fillet", {"name": "Result", "edges": [["F2:cut(1)", "F2:cut(2)"], ["F2:cut(1)", "F2:cut(3)"], ["F2:cut(1)", "F2:cut(4)"], ["F2:cut(2)", "F2:cut(3)"], ["F2:cut(2)", "F2:cut(4)"], ["F2:cut(3)", "F2:cut(4)"]], "radius": 1}]
+  ]
+}

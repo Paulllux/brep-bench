@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.sphere", {"name": "Large", "radius": 5.511}],
+  ["feature.sphere", {"name": "Small", "radius": 3.317, "position": [4.231, 3.467, 2.653]}],
+  ["feature.boolean", {"name": "Result", "op": "intersect", "target": "Large", "tool": "Small"}]
+]

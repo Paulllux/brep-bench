@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a sweep of a solid (everything a moving solid passes through)",
+  "comment": "No sweep of a solid: a box slid level, along the plane of its top and bottom. The case states the solid: the prism 4 high over the hexagon through (0, 0), (10, 0), (18, 5), (18, 11), (8, 11) and (0, 6); that hexagon sketched and extruded 4 along the sketch's normal would build it, a flagged workaround, which is not written."
+}

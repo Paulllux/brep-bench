@@ -1,0 +1,17 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["datum.plane", {"name": "XZ", "through": [[0, 0, 0], [1, 0, 0], [0, 0, 1]]}],
+  ["sketch.create", {"name": "Star", "plane": "XZ"}],
+  ["sketch.path", {"sketch": "Star", "start": [33.8409, -3.9308], "segments": [{"arc": [33.8409, 3.9308], "center": ["33.1", "0"]}, {"line": [10.6873, 8.2949], "tangent": true}, {"arc": [8.2949, 10.6873], "center": ["15.9 / sqrt(2)", "15.9 / sqrt(2)"], "clockwise": true, "tangent": true}, {"line": [3.9308, 33.8409], "tangent": true}, {"arc": [-3.9308, 33.8409], "center": ["0", "33.1"], "tangent": true}, {"line": [-8.2949, 10.6873], "tangent": true}, {"arc": [-10.6873, 8.2949], "center": ["-15.9 / sqrt(2)", "15.9 / sqrt(2)"], "clockwise": true, "tangent": true}, {"line": [-33.8409, 3.9308], "tangent": true}, {"arc": [-33.8409, -3.9308], "center": ["-33.1", "0"], "tangent": true}, {"line": [-10.6873, -8.2949], "tangent": true}, {"arc": [-8.2949, -10.6873], "center": ["-15.9 / sqrt(2)", "-15.9 / sqrt(2)"], "clockwise": true, "tangent": true}, {"line": [-3.9308, -33.8409], "tangent": true}, {"arc": [3.9308, -33.8409], "center": ["0", "-33.1"], "tangent": true}, {"line": [8.2949, -10.6873], "tangent": true}, {"arc": [10.6873, -8.2949], "center": ["15.9 / sqrt(2)", "-15.9 / sqrt(2)"], "clockwise": true, "tangent": true}, {"line": "start", "tangent": true}]}],
+  ["sketch.constrain", {"sketch": "Star", "type": "radius", "entities": ["e4"], "value": 4}],
+  ["sketch.constrain", {"sketch": "Star", "type": "radius", "entities": ["e14"], "value": 4}],
+  ["sketch.constrain", {"sketch": "Star", "type": "radius", "entities": ["e24"], "value": 4}],
+  ["sketch.constrain", {"sketch": "Star", "type": "radius", "entities": ["e34"], "value": 4}],
+  ["sketch.constrain", {"sketch": "Star", "type": "radius", "entities": ["e9"], "value": 3}],
+  ["sketch.constrain", {"sketch": "Star", "type": "radius", "entities": ["e19"], "value": 3}],
+  ["sketch.constrain", {"sketch": "Star", "type": "radius", "entities": ["e29"], "value": 3}],
+  ["sketch.constrain", {"sketch": "Star", "type": "radius", "entities": ["e39"], "value": 3}],
+  ["sketch.constrain", {"sketch": "Star", "type": "tangent", "entities": ["e40", "e4"]}],
+  ["feature.extrude", {"name": "Handle", "sketch": "Star", "distance": 12, "reversed": true}],
+  ["feature.draft", {"name": "Result", "faces": ["F3:side(e4)", "F3:side(e6)", "F3:side(e9)", "F3:side(e11)", "F3:side(e14)", "F3:side(e16)", "F3:side(e19)", "F3:side(e21)", "F3:side(e24)", "F3:side(e26)", "F3:side(e29)", "F3:side(e31)", "F3:side(e34)", "F3:side(e36)", "F3:side(e39)", "F3:side(e40)"], "neutral": "zx", "angle": "2 deg"}]
+]

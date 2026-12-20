@@ -1,0 +1,9 @@
+{
+  "comment": "Workaround: no sheet of revolution (feature.revolve turns closed profiles only, into solids): the sheet made as faces of a solid",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.sphere", {"name": "Ball", "radius": 5}],
+    ["feature.planeCut", {"name": "Half", "target": "Ball", "planes": [{"plane": "xy", "side": "above"}]}],
+    ["feature.plate", {"name": "Result", "faces": ["F2:copy(0)/F1:face(0)"], "thickness": 5, "side": "in"}]
+  ]
+}

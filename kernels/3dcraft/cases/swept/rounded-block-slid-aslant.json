@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a sweep of a solid (everything a moving solid passes through)",
+  "comment": "No sweep of a solid: the case's solid is everything within 1 of the box from (1, 1, 1) to (9, 5, 3) slid along (8, 5, 3), so it needs that box's slide, which is `swept/box-slid-aslant` (refused: its ends are not flat, and 3DCraft has no extrusion oblique to its sketch and no convex hull), and then everything within 1 of it, an offset of a solid, which 3DCraft has no command for either."
+}

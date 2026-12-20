@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Outline", "plane": "xy"}],
+  ["sketch.path", {"sketch": "Outline", "start": ["-7", "-6"], "segments": [{"line": ["7", "-6"]}, {"arc": ["10", "-3"], "center": ["7", "-3"]}, {"line": ["10", "3"]}, {"arc": ["7", "6"], "center": ["7", "3"]}, {"line": ["-7", "6"]}, {"arc": ["-10", "3"], "center": ["-7", "3"]}, {"line": ["-10", "-3"]}, {"arc": "start", "center": ["-7", "-3"]}]}],
+  ["feature.extrude", {"name": "Block", "sketch": "Outline", "distance": 5}],
+  ["feature.fillet", {"name": "Result", "edges": [["F2:endCap(e3,e6,e8,e11,e13,e16,e18,e20)", "F2:side(e3)"]], "radius": 1, "chain": true}]
+]

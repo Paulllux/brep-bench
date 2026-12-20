@@ -1,0 +1,16 @@
+{
+  "comment": "The case's numbers come from BREP_BENCH_PARAMS into the variables below (`params`, by unit); the document's tolerance is 1e-7 of the least length they give the solid (`tolerance.least`: the two radii, how deep the balls overlap, and how far the smaller one's sphere is from touching the larger's from inside), not finer than 1e-11 of the larger ball's diameter.",
+  "params": {"radius": "mm", "other": "mm", "x": "mm", "y": "mm", "z": "mm"},
+  "tolerance": {"factor": 1e-07, "least": "max(min(radius, other, radius + other - sqrt(x^2 + y^2 + z^2), abs(sqrt(x^2 + y^2 + z^2) - abs(radius - other))), 0.0002 * max(radius, other))"},
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["variable.set", {"name": "radius", "expr": "5.511 mm"}],
+    ["variable.set", {"name": "other", "expr": "3.317 mm"}],
+    ["variable.set", {"name": "x", "expr": "4.231 mm"}],
+    ["variable.set", {"name": "y", "expr": "3.467 mm"}],
+    ["variable.set", {"name": "z", "expr": "2.653 mm"}],
+    ["feature.sphere", {"name": "First", "radius": "radius"}],
+    ["feature.sphere", {"name": "Second", "radius": "other", "position": ["x", "y", "z"]}],
+    ["feature.boolean", {"name": "Result", "op": "intersect", "target": "First", "tool": "Second"}]
+  ]
+}

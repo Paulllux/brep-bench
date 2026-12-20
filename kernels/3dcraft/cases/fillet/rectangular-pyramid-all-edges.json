@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Block", "size": [20, 12, 12], "position": [-10, -6, 0]}],
+  ["feature.planeCut", {"name": "Pyramid", "target": "Block", "planes": [{"point": [0, 0, 12], "normal": [6, 0, 5]}, {"point": [0, 0, 12], "normal": [-6, 0, 5]}, {"point": [0, 0, 12], "normal": [0, 2, 1]}, {"point": [0, 0, 12], "normal": [0, -2, 1]}]}],
+  ["feature.fillet", {"name": "Result", "edges": [["F2:cut(1)", "F2:cut(3)"], ["F2:cut(1)", "F2:cut(4)"], ["F2:cut(2)", "F2:cut(3)"], ["F2:cut(2)", "F2:cut(4)"], ["F2:cut(1)", "F2:copy(0)/F1:face(0)"], ["F2:cut(2)", "F2:copy(0)/F1:face(0)"], ["F2:cut(3)", "F2:copy(0)/F1:face(0)"], ["F2:cut(4)", "F2:copy(0)/F1:face(0)"]], "radius": 1.5}]
+]

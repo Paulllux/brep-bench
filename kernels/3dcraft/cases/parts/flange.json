@@ -1,0 +1,20 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Plate", "radius": 32, "height": 6, "position": [0, 0, 0], "axis": [0, 0, 1]}],
+  ["feature.cylinder", {"name": "Hub", "radius": 15, "height": 10, "position": [0, 0, 6], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Body", "op": "union", "target": "Plate", "tool": "Hub"}],
+  ["feature.cylinder", {"name": "Bore", "radius": 8, "height": 18, "position": [0, 0, -1], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Bored", "op": "subtract", "target": "Body", "tool": "Bore"}],
+  ["feature.cylinder", {"name": "Hole0", "radius": 3, "height": 8, "position": ["24", "0", -1], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Drilled0", "op": "subtract", "target": "Bored", "tool": "Hole0"}],
+  ["feature.cylinder", {"name": "Hole1", "radius": 3, "height": 8, "position": ["12", "12 * sqrt(3)", -1], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Drilled1", "op": "subtract", "target": "Drilled0", "tool": "Hole1"}],
+  ["feature.cylinder", {"name": "Hole2", "radius": 3, "height": 8, "position": ["-12", "12 * sqrt(3)", -1], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Drilled2", "op": "subtract", "target": "Drilled1", "tool": "Hole2"}],
+  ["feature.cylinder", {"name": "Hole3", "radius": 3, "height": 8, "position": ["-24", "0", -1], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Drilled3", "op": "subtract", "target": "Drilled2", "tool": "Hole3"}],
+  ["feature.cylinder", {"name": "Hole4", "radius": 3, "height": 8, "position": ["-12", "-12 * sqrt(3)", -1], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Drilled4", "op": "subtract", "target": "Drilled3", "tool": "Hole4"}],
+  ["feature.cylinder", {"name": "Hole5", "radius": 3, "height": 8, "position": ["12", "-12 * sqrt(3)", -1], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Drilled4", "tool": "Hole5"}]
+]

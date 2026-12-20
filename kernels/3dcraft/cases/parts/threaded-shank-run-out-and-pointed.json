@@ -1,0 +1,15 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["datum.plane", {"name": "XZ", "through": [[0, 0, 0], [1, 0, 0], [0, 0, 1]]}],
+  ["sketch.create", {"name": "Outline", "plane": "XZ"}],
+  ["sketch.polyline", {"sketch": "Outline", "points": [[0, 0], [3, 0], [3, 0.5], ["(3 - 5 * sqrt(3) / 16)", 3], ["(3 - 5 * sqrt(3) / 16)", 15.8], ["(3 - 5 * sqrt(3) / 16) - 0.2", 16], [0, 16]], "closed": true}],
+  ["feature.revolve", {"name": "Shank", "sketch": "Outline", "axis": "y"}],
+  ["datum.helix", {"name": "Helix", "axis": "z", "start": [3, 0, -0.5], "pitch": 1, "turns": 17.5}],
+  ["sketch.create", {"name": "Ridge", "plane": "XZ"}],
+  ["sketch.polyline", {"sketch": "Ridge", "points": [["(3 - 5 * sqrt(3) / 16) - 0.1", "-0.5 - (3 / 8 + 0.1 / sqrt(3))"], [3, "-0.5 - 1 / 16"], [3, "-0.5 + 1 / 16"], ["(3 - 5 * sqrt(3) / 16) - 0.1", "-0.5 + (3 / 8 + 0.1 / sqrt(3))"]], "closed": true}],
+  ["feature.sweep", {"name": "Thread", "sketch": "Ridge", "path": "Helix"}],
+  ["feature.planeCut", {"name": "ThreadSpan", "target": "Thread", "planes": [{"plane": "xy", "offset": 0.5, "side": "above"}, {"plane": "xy", "offset": 16, "side": "below"}]}],
+  ["feature.cone", {"name": "Point", "radius": "(3 - 5 * sqrt(3) / 16) + 15.8", "height": "(3 - 5 * sqrt(3) / 16) + 15.8"}],
+  ["feature.boolean", {"name": "ThreadPointed", "op": "intersect", "target": "ThreadSpan", "tool": "Point"}],
+  ["feature.boolean", {"name": "Result", "op": "union", "target": "Shank", "tool": "ThreadPointed"}]
+]

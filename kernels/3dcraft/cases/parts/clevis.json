@@ -1,0 +1,12 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Base", "size": [40, 24, 8], "position": [-20, -12, 0]}],
+  ["sketch.create", {"name": "EarOutline", "plane": "yz", "offset": -12}],
+  ["sketch.path", {"sketch": "EarOutline", "start": [-12, 8], "segments": [{"line": [12, 8]}, {"line": [12, 30]}, {"arc": [-12, 30], "center": [0, 30]}, {"line": "start"}]}],
+  ["feature.extrude", {"name": "EarLeft", "sketch": "EarOutline", "distance": 6, "join": "Base"}],
+  ["sketch.create", {"name": "EarOutline2", "plane": "yz", "offset": 6}],
+  ["sketch.path", {"sketch": "EarOutline2", "start": [-12, 8], "segments": [{"line": [12, 8]}, {"line": [12, 30]}, {"arc": [-12, 30], "center": [0, 30]}, {"line": "start"}]}],
+  ["feature.extrude", {"name": "Ears", "sketch": "EarOutline2", "distance": 6, "join": "EarLeft"}],
+  ["feature.cylinder", {"name": "Pin", "radius": 5, "height": 30, "position": [-15, 0, 30], "axis": [1, 0, 0]}],
+  ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Ears", "tool": "Pin"}]
+]

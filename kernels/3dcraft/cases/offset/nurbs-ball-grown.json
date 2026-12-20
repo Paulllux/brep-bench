@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a rational B-spline (NURBS) surface from its control points and weights",
+  "comment": "No rational B-spline (weights) in any command: the ball bounded by one NURBS face cannot be made"
+}

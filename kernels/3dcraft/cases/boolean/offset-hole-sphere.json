@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.sphere", {"name": "Ball", "radius": 20}],
+  ["feature.cylinder", {"name": "Bore", "radius": 6, "height": 50, "position": [5, -25, 0], "axis": [0, 1, 0]}],
+  ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Ball", "tool": "Bore"}]
+]

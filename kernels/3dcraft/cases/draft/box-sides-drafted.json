@@ -1,0 +1,16 @@
+{
+  "comment": "The case's numbers come from BREP_BENCH_PARAMS into the variables below (`params`, by unit); the document's tolerance is 1e-7 of the least length they give the solid (`tolerance.least`: the box's sides, and what is left across the top and the floor once the sides lean), not finer than 1e-11 of the box's largest side. The draft angle is 90 deg less the slope, about the neutral plane z = neutral (a datum plane).",
+  "params": {"length": "mm", "width": "mm", "height": "mm", "neutral": "mm", "slope": "deg"},
+  "tolerance": {"factor": 1e-07, "least": "max(min(length, width, height, min(length, width) - 2 * (height - neutral) * cos(slope) / sin(slope), min(length, width) + 2 * neutral * cos(slope) / sin(slope)), 0.0001 * max(length, width, height))"},
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["variable.set", {"name": "length", "expr": "20 mm"}],
+    ["variable.set", {"name": "width", "expr": "12 mm"}],
+    ["variable.set", {"name": "height", "expr": "10 mm"}],
+    ["variable.set", {"name": "neutral", "expr": "0 mm"}],
+    ["variable.set", {"name": "slope", "expr": "85 deg"}],
+    ["feature.block", {"name": "Box", "size": ["length", "width", "height"]}],
+    ["datum.plane", {"name": "Neutral", "from": "xy", "distance": "neutral"}],
+    ["feature.draft", {"name": "Result", "faces": ["F1:face(2)", "F1:face(3)", "F1:face(4)", "F1:face(5)"], "neutral": "Neutral", "angle": "90 deg - slope"}]
+  ]
+}

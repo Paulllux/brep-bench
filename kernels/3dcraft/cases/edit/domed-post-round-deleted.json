@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Sketch1", "plane": "zx"}],
+  ["sketch.path", {"sketch": "F1", "start": ["0", "0"], "segments": [{"line": ["0", "4"]}, {"line": ["6", "4"]}, {"arc": ["8", "0"], "center": ["3", "0"], "clockwise": true}, {"line": "start"}]}],
+  ["feature.revolve", {"name": "Post", "sketch": "F1", "axis": "x"}],
+  ["feature.fillet", {"name": "Round", "edges": [["F2:side(e5)", "F2:side(e8)"]], "radius": 1}],
+  ["feature.deleteFace", {"name": "Result", "faces": ["F3:fillet(0)"]}]
+]

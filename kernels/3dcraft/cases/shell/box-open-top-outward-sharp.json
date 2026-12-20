@@ -1,0 +1,5 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Box", "size": [10, 8, 6]}],
+  ["feature.thicken", {"name": "Result", "faces": ["F1:face(0)", "F1:face(2)", "F1:face(3)", "F1:face(4)", "F1:face(5)"], "thickness": 1, "side": "outside"}]
+]

@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a round with two distances (an elliptic section)",
+  "comment": "No round with two distances (elliptic section); feature.fillet takes one radius"
+}

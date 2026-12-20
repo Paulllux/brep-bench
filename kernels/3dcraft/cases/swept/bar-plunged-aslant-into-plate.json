@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a sweep of a solid (everything a moving solid passes through)",
+  "comment": "No sweep of a solid: the bar, pushed aslant up into the plate, stops inside, so the hole ends in the bar's own faces where it stops, and the detour that builds `swept/drum-pushed-aslant-through-plate` (the tool's shadow along the push, sketched on a datum plane square to the push and extruded both ways) would cut through instead. The bar is convex, so the pocket is the plate's part of the convex hull of the bar where it starts and where it stops: 3DCraft has no convex hull, and that hull built as a block cut by its faces' planes, as `loft/square-to-octagon` is made, was not written."
+}

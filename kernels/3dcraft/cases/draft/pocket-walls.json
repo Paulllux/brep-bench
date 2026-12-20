@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Block", "size": [40, 30, 15], "position": [0, 0, 0]}],
+  ["feature.block", {"name": "Pocket", "size": [24, 14, 11], "position": [8, 8, 5]}],
+  ["feature.boolean", {"name": "Pocketed", "op": "subtract", "target": "Block", "tool": "Pocket"}],
+  ["datum.plane", {"name": "Floor", "from": "xy", "distance": 5}],
+  ["feature.draft", {"name": "Result", "faces": ["F3:copy(1)/F2:face(2)", "F3:copy(1)/F2:face(3)", "F3:copy(1)/F2:face(4)", "F3:copy(1)/F2:face(5)"], "neutral": "Floor", "angle": "5 deg"}]
+]

@@ -1,0 +1,12 @@
+{
+  "comment": "Workaround: no command splits a face along a parting line: the cylinder made as its two halves, each drafted from the parting plane its own way, then united",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["datum.plane", {"name": "Parting", "from": "xy", "distance": 10}],
+    ["feature.cylinder", {"name": "Upper", "radius": 10, "height": 10, "position": [0, 0, 10], "axis": [0, 0, 1]}],
+    ["feature.draft", {"name": "UpperDrafted", "faces": ["F2:face(0)"], "neutral": "Parting", "angle": "3 deg"}],
+    ["feature.cylinder", {"name": "Lower", "radius": 10, "height": 10, "position": [0, 0, 0], "axis": [0, 0, 1]}],
+    ["feature.draft", {"name": "LowerDrafted", "faces": ["F4:face(0)"], "neutral": "Parting", "angle": "3 deg", "reversed": true}],
+    ["feature.boolean", {"name": "Result", "op": "union", "target": "UpperDrafted", "tool": "LowerDrafted"}]
+  ]
+}

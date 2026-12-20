@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "T", "plane": "xy"}],
+  ["sketch.polyline", {"sketch": "T", "points": [[0, 0], [20, 0], [20, 4], [13, 4], [13, 16], [7, 16], [7, 4], [0, 4]], "closed": true}],
+  ["feature.extrude", {"name": "Block", "sketch": "T", "distance": 8}],
+  ["feature.draft", {"name": "Result", "faces": ["F2:side(e9)", "F2:side(e10)", "F2:side(e11)", "F2:side(e12)", "F2:side(e13)", "F2:side(e14)", "F2:side(e15)", "F2:side(e16)"], "neutral": "xy", "angle": "45 deg"}]
+]

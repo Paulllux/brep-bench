@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "L", "plane": "xy"}],
+  ["sketch.polyline", {"sketch": "L", "closed": true, "points": [["0", "0"], ["9", "0"], ["9", "3"], ["3", "3"], ["3", "7"], ["0", "7"]]}],
+  ["feature.extrude", {"name": "Prism", "sketch": "L", "distance": 5}],
+  ["feature.fillet", {"name": "Result", "edges": [["F2:side(e7)", "F2:side(e8)"], ["F2:side(e8)", "F2:side(e9)"], ["F2:side(e10)", "F2:side(e11)"], ["F2:side(e11)", "F2:side(e12)"], ["F2:side(e12)", "F2:side(e7)"], ["F2:endCap(e7,e8,e9,e10,e11,e12)", "F2:side(e7)"], ["F2:endCap(e7,e8,e9,e10,e11,e12)", "F2:side(e8)"], ["F2:endCap(e7,e8,e9,e10,e11,e12)", "F2:side(e9)"], ["F2:endCap(e7,e8,e9,e10,e11,e12)", "F2:side(e10)"], ["F2:endCap(e7,e8,e9,e10,e11,e12)", "F2:side(e11)"], ["F2:endCap(e7,e8,e9,e10,e11,e12)", "F2:side(e12)"], ["F2:startCap(e7,e8,e9,e10,e11,e12)", "F2:side(e7)"], ["F2:startCap(e7,e8,e9,e10,e11,e12)", "F2:side(e8)"], ["F2:startCap(e7,e8,e9,e10,e11,e12)", "F2:side(e9)"], ["F2:startCap(e7,e8,e9,e10,e11,e12)", "F2:side(e10)"], ["F2:startCap(e7,e8,e9,e10,e11,e12)", "F2:side(e11)"], ["F2:startCap(e7,e8,e9,e10,e11,e12)", "F2:side(e12)"]], "radius": 1}]
+]

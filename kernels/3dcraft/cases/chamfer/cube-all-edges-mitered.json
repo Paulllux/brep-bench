@@ -1,0 +1,16 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Cube", "size": [10, 10, 10], "position": [0, 0, 0]}],
+  ["feature.chamfer", {"name": "Chamfer0", "edges": [["F1:face(0)", "F1:face(2)"]], "distance": 2}],
+  ["feature.chamfer", {"name": "Chamfer1", "edges": [["F1:face(0)", "F1:face(3)"]], "distance": 2}],
+  ["feature.chamfer", {"name": "Chamfer2", "edges": [["F1:face(0)", "F1:face(4)"]], "distance": 2}],
+  ["feature.chamfer", {"name": "Chamfer3", "edges": [["F1:face(0)", "F1:face(5)"]], "distance": 2}],
+  ["feature.chamfer", {"name": "Chamfer4", "edges": [["F1:face(1)", "F1:face(2)"]], "distance": 2}],
+  ["feature.chamfer", {"name": "Chamfer5", "edges": [["F1:face(1)", "F1:face(3)"]], "distance": 2}],
+  ["feature.chamfer", {"name": "Chamfer6", "edges": [["F1:face(1)", "F1:face(4)"]], "distance": 2}],
+  ["feature.chamfer", {"name": "Chamfer7", "edges": [["F1:face(1)", "F1:face(5)"]], "distance": 2}],
+  ["feature.chamfer", {"name": "Chamfer8", "edges": [["F1:face(2)", "F1:face(4)"]], "distance": 2}],
+  ["feature.chamfer", {"name": "Chamfer9", "edges": [["F1:face(2)", "F1:face(5)"]], "distance": 2}],
+  ["feature.chamfer", {"name": "Chamfer10", "edges": [["F1:face(3)", "F1:face(4)"]], "distance": 2}],
+  ["feature.chamfer", {"name": "Result", "edges": [["F1:face(3)", "F1:face(5)"]], "distance": 2}]
+]

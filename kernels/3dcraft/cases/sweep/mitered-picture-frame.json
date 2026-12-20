@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Section", "plane": "yz"}],
+  ["sketch.polyline", {"sketch": "Section", "closed": true, "points": [["-20", "2"], ["-23", "2"], ["-23", "0"], ["-28", "0"], ["-28", "6"], ["-20", "6"]]}],
+  ["sketch.create", {"name": "Path", "plane": "xy"}],
+  ["sketch.polyline", {"sketch": "Path", "closed": true, "points": [["-30", "-20"], ["30", "-20"], ["30", "20"], ["-30", "20"]]}],
+  ["feature.sweep", {"name": "Result", "sketch": "Section", "path": "Path"}]
+]

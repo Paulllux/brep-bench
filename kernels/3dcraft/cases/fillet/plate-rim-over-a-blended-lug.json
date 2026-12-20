@@ -1,0 +1,10 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Outline", "plane": "xy"}],
+  ["sketch.path", {"sketch": "Outline", "start": ["-30", "-25"], "segments": [{"line": ["30", "-25"]}, {"arc": ["40", "-15"], "center": ["30", "-15"]}, {"line": ["40", "15"]}, {"arc": ["30", "25"], "center": ["30", "15"]}, {"line": ["-30", "25"]}, {"arc": ["-40", "15"], "center": ["-30", "15"]}, {"line": ["-40", "-15"]}, {"arc": "start", "center": ["-30", "-15"]}]}],
+  ["feature.extrude", {"name": "Plate", "sketch": "Outline", "distance": 13}],
+  ["feature.cylinder", {"name": "Lug", "radius": 9, "height": 13, "position": [0, 25, 0]}],
+  ["feature.boolean", {"name": "Joined", "op": "union", "target": "Plate", "tool": "Lug"}],
+  ["feature.fillet", {"name": "Blends", "edges": [["F4:copy(0)/F2:side(e13)", "F4:copy(1)/F3:face(0)"]], "radius": 8}],
+  ["feature.fillet", {"name": "Result", "edges": [["F4:copy(0)/F2:startCap(e3,e6,e8,e11,e13,e16,e18,e20)", "F4:copy(0)/F2:side(e3)"]], "radius": 2, "chain": true}]
+]

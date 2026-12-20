@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Section", "plane": "zx"}],
+  ["sketch.path", {"sketch": "Section", "start": ["0", "0"], "segments": [{"line": ["0", "6"]}, {"line": ["6", "3"]}, {"line": ["6", "0"]}, {"line": "start"}]}],
+  ["feature.revolve", {"name": "Frustum", "sketch": "Section", "axis": "x"}],
+  ["feature.fillet", {"name": "Rounded", "edges": [["F2:side(e3)", "F2:side(e5)"], ["F2:side(e7)", "F2:side(e5)"]], "radius": 1.5}],
+  ["feature.shell", {"name": "Result", "source": "Rounded", "thickness": 2, "open": []}]
+]

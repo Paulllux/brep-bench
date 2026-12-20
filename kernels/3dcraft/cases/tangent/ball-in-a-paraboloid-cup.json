@@ -1,0 +1,13 @@
+{
+  "comment": "Workaround: no exact parabola in a sketch: the paraboloid revolved from a formula curve fitted within half the tolerance",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["sketch.create", {"name": "CupMeridian", "plane": "zx"}],
+    ["sketch.curve", {"sketch": "CupMeridian", "x": "t * t / 10", "y": "t", "t": ["0", "sqrt(10 * 5)"]}],
+    ["sketch.line", {"sketch": "CupMeridian", "from": "e2", "to": ["5", "0"]}],
+    ["sketch.line", {"sketch": "CupMeridian", "from": "e4", "to": "e1"}],
+    ["feature.revolve", {"name": "Cup", "sketch": "CupMeridian", "axis": "x"}],
+    ["feature.sphere", {"name": "Ball", "radius": 5, "position": [0, 0, 5]}],
+    ["feature.boolean", {"name": "Result", "op": "union", "target": "Cup", "tool": "Ball"}]
+  ]
+}

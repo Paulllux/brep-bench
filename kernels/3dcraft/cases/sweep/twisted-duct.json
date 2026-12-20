@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Square", "plane": "zx"}],
+  ["sketch.polyline", {"sketch": "Square", "closed": true, "points": [["-10", "10"], ["-10", "-10"], ["10", "-10"], ["10", "10"]]}],
+  ["sketch.create", {"name": "Diamond", "plane": "zx", "offset": 40}],
+  ["sketch.polyline", {"sketch": "Diamond", "closed": true, "points": [["-12", "0"], ["0", "-12"], ["12", "0"], ["0", "12"]]}],
+  ["feature.loft", {"name": "Result", "sections": [{"sketch": "Square", "start": "e5"}, {"sketch": "Diamond", "start": "e5"}], "ruled": true}]
+]
