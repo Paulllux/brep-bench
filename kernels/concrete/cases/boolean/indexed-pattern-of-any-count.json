@@ -9,6 +9,9 @@
    "circle": 12,
    "hole": 2
   },
+  "soorten": {
+   "count": "aantal"
+  },
   "ops": [
    [
     "basis",

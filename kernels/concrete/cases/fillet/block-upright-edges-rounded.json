@@ -9,6 +9,9 @@
    "count": 1,
    "round": 2
   },
+  "soorten": {
+   "count": "aantal"
+  },
   "ops": [
    [
     "basis",

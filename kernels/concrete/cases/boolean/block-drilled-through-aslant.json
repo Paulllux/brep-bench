@@ -12,6 +12,10 @@
    "x": 5,
    "y": 5
   },
+  "soorten": {
+   "tilt": "hoek",
+   "turn": "hoek"
+  },
   "ops": [
    [
     "basis",

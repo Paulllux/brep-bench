@@ -9,6 +9,9 @@
    "open": 1,
    "thickness": 1
   },
+  "soorten": {
+   "open": "aantal"
+  },
   "ops": [
    [
     "basis",

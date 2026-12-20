@@ -8,6 +8,10 @@
    "distance": 2,
    "angle": 45
   },
+  "soorten": {
+   "half_angle": "hoek",
+   "angle": "hoek"
+  },
   "eisen": [
    [
     "=half_angle < 90",

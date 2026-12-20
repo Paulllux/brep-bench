@@ -7,6 +7,9 @@
    "angle": 90,
    "length": 30
   },
+  "soorten": {
+   "angle": "hoek"
+  },
   "ops": [
    [
     "basis",

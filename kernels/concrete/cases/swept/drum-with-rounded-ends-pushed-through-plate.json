@@ -12,6 +12,10 @@
    "flat": 0,
    "span": 8
   },
+  "soorten": {
+   "tilt": "hoek",
+   "rounded": "aantal"
+  },
   "ops": [
    [
     "als",
