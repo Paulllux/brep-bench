@@ -13,92 +13,99 @@
   },
   "ops": [
    [
-    "basis",
-    [
-     "box",
-     [
-      0,
-      0,
-      0
-     ],
-     [
-      "=length",
-      "=width",
-      "=height"
-     ]
-    ]
-   ],
-   [
-    "als",
-    "=count >= 1",
-    [
-     "min",
-     [
-      "cyl",
+    "rond",
+    {
+     "lichaam": [
       [
-       "=length/2 + (0 - (count - 1)/2)*pitch",
-       "=width/2",
-       -1
+       "basis",
+       [
+        "box",
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         "=length",
+         "=width",
+         "=height"
+        ]
+       ]
       ],
-      "=radius",
-      "=height + 2",
-      "z"
-     ]
-    ]
-   ],
-   [
-    "als",
-    "=count >= 2",
-    [
-     "min",
-     [
-      "cyl",
       [
-       "=length/2 + (1 - (count - 1)/2)*pitch",
-       "=width/2",
-       -1
+       "als",
+       "=count >= 1",
+       [
+        "min",
+        [
+         "cyl",
+         [
+          "=length/2 + (0 - (count - 1)/2)*pitch",
+          "=width/2",
+          -1
+         ],
+         "=radius",
+         "=height + 2",
+         "z"
+        ]
+       ]
       ],
-      "=radius",
-      "=height + 2",
-      "z"
-     ]
-    ]
-   ],
-   [
-    "als",
-    "=count >= 3",
-    [
-     "min",
-     [
-      "cyl",
       [
-       "=length/2 + (2 - (count - 1)/2)*pitch",
-       "=width/2",
-       -1
+       "als",
+       "=count >= 2",
+       [
+        "min",
+        [
+         "cyl",
+         [
+          "=length/2 + (1 - (count - 1)/2)*pitch",
+          "=width/2",
+          -1
+         ],
+         "=radius",
+         "=height + 2",
+         "z"
+        ]
+       ]
       ],
-      "=radius",
-      "=height + 2",
-      "z"
-     ]
-    ]
-   ],
-   [
-    "als",
-    "=count >= 4",
-    [
-     "min",
-     [
-      "cyl",
       [
-       "=length/2 + (3 - (count - 1)/2)*pitch",
-       "=width/2",
-       -1
+       "als",
+       "=count >= 3",
+       [
+        "min",
+        [
+         "cyl",
+         [
+          "=length/2 + (2 - (count - 1)/2)*pitch",
+          "=width/2",
+          -1
+         ],
+         "=radius",
+         "=height + 2",
+         "z"
+        ]
+       ]
       ],
-      "=radius",
-      "=height + 2",
-      "z"
+      [
+       "als",
+       "=count >= 4",
+       [
+        "min",
+        [
+         "cyl",
+         [
+          "=length/2 + (3 - (count - 1)/2)*pitch",
+          "=width/2",
+          -1
+         ],
+         "=radius",
+         "=height + 2",
+         "z"
+        ]
+       ]
+      ]
      ]
-    ]
+    }
    ],
    [
     "als",

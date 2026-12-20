@@ -14,75 +14,82 @@
   },
   "ops": [
    [
-    "basis",
-    [
-     "box",
-     [
-      0,
-      0,
-      0
-     ],
-     [
-      "=length",
-      "=width",
-      "=height"
-     ]
-    ]
-   ],
-   [
-    "als",
-    "=tilt == 0",
-    [
-     "min",
-     [
-      "cyl",
+    "rond",
+    {
+     "lichaam": [
       [
-       "=x",
-       "=y",
-       -1
-      ],
-      "=radius",
-      "=height + 2",
-      "z"
-     ]
-    ]
-   ],
-   [
-    "als",
-    "=tilt > 0",
-    [
-     "min",
-     [
-      "draai",
-      [
-       "cyl",
+       "basis",
        [
-        "=x",
-        "=y",
-        "=height/2 - ((height/2 + radius*sind(tilt))/cosd(tilt) + 1)"
-       ],
-       "=radius",
-       "=2*((height/2 + radius*sind(tilt))/cosd(tilt) + 1)",
-       "z"
+        "box",
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         "=length",
+         "=width",
+         "=height"
+        ]
+       ]
       ],
       [
-       "=-sind(turn)",
-       "=cosd(turn)",
-       0
+       "als",
+       "=tilt == 0",
+       [
+        "min",
+        [
+         "cyl",
+         [
+          "=x",
+          "=y",
+          -1
+         ],
+         "=radius",
+         "=height + 2",
+         "z"
+        ]
+       ]
       ],
-      "=tilt",
       [
-       "=x",
-       "=y",
-       "=height/2"
-      ],
-      [
-       0,
-       0,
-       0
+       "als",
+       "=tilt > 0",
+       [
+        "min",
+        [
+         "draai",
+         [
+          "cyl",
+          [
+           "=x",
+           "=y",
+           "=height/2 - ((height/2 + radius*sind(tilt))/cosd(tilt) + 1)"
+          ],
+          "=radius",
+          "=2*((height/2 + radius*sind(tilt))/cosd(tilt) + 1)",
+          "z"
+         ],
+         [
+          "=-sind(turn)",
+          "=cosd(turn)",
+          0
+         ],
+         "=tilt",
+         [
+          "=x",
+          "=y",
+          "=height/2"
+         ],
+         [
+          0,
+          0,
+          0
+         ]
+        ]
+       ]
       ]
      ]
-    ]
+    }
    ],
    [
     "verwijder",
@@ -90,8 +97,8 @@
      "soort": "vlakken",
      "punten": [
       [
-       "=x + radius",
-       "=y",
+       "=x - radius*sind(turn)",
+       "=y + radius*cosd(turn)",
        "=height/2"
       ]
      ]
