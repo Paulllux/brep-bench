@@ -28,11 +28,11 @@
 //! the hawse pipes, each with its ring 0.3 proud (a cylinder split by the hull's offset, drafted 5°
 //! into the hull), are the reference's own;
 //! the lettering (`letters`) is the reference's own outlines, cut in the keel and the wheelhouse's
-//! back wall and through a plaque on the transom. Not built: the hawse pipes' mouths' lips sharp
-//! where the well's floor's round rolls on onto them (the pipes are cut before the rounds, as
-//! the reference's are, and each lip rounded to 0.003 for the ball to roll on), and the inner
-//! rim's corner patches over the transom's sides' rounds and the bow's (the rim rolls on over them
-//! as one canal, within 0.05 of the reference's patches).
+//! back wall and through a plaque on the transom; the hawse pipes' mouths' lips are sharp, the
+//! well's floor's round rolling on against them (the pipes cut before the rounds, as the
+//! reference's are). Not built: the
+//! inner rim's corner patches over the transom's sides' rounds and the bow's (the rim rolls on
+//! over them as one canal, within 0.05 of the reference's patches).
 use crate::sketch::{block, named, rolled};
 use cad_kernel::boolean::{combined, split, Op};
 use cad_kernel::fillet::roll;
@@ -568,7 +568,6 @@ fn band() -> Result<Brep, String> {
     let band = op(section, &[within], Op::Common)?;
     let band = op(band, &[support], Op::Common).map_err(|e| format!("support cut: {e}"))?;
     let band = op(band, &carriers, Op::Common).map_err(|e| format!("carriers cut: {e}"))?;
-    if stage("band0") { return Ok(band); }
     // each side's half, its rims rounded but along the carriers, the two sewn along y = 0
     let on_carrier = |p: V| centres.iter().any(|&c| {
         let d = sub(p, c);
@@ -598,7 +597,6 @@ fn band() -> Result<Brep, String> {
         for p in runs.into_iter().rev() {
             half = rolled(&half, &[p], 0.2)?;
         }
-        if stage("bandhalf") { return Ok(half); }
         // (sewn at y = 0: each half's cut there taken off, its rounds' facets and other planes kept)
         halves.push(half.filter_faces(|_, f| {
             !matches!(f.surface, cad_kernel::geom::Surface::Plane(fr) if fr.z[1].abs() > 1. - 1e-12)
@@ -814,13 +812,10 @@ fn deck_from(floor: f64) -> Result<Brep, String> {
 fn rounded_well(t: Brep, sides: [Brep; 2], aft: &Brep) -> Result<Brep, String> {
     let tol = tolerance(60.);
     // the hawse pipes' bores cut before the rounds, as the reference cuts them: beneath each pipe's
-    // mouth the wall is narrower than the floor's round's ball can touch, and the ball rolls on onto
-    // the mouth's lip, rounded to 0.003 for it to roll on (the reference's lip is sharp, the ball
-    // touching the edge itself)
-    let lips = [[24.1034, 4.4168, 18.8761], [24.1034, -4.4168, 18.8761]];
+    // mouth the wall is narrower than the floor's round's ball can touch, and the ball rolls on
+    // against the mouth's lip, the edge itself, as the reference's does
     let bored = |x: Brep| -> Result<Brep, String> {
-        let x = op(x, &hawse_bores()?, Op::Union).map_err(|e| format!("the hawse pipes' bores in the well: {e}"))?;
-        rolled(&x, &lips, 0.003).map_err(|e| format!("the hawse pipes' mouths' lips: {e}"))
+        op(x, &hawse_bores()?, Op::Union).map_err(|e| format!("the hawse pipes' bores in the well: {e}"))
     };
     let t = bored(t)?;
     let t = named(t);
@@ -919,8 +914,6 @@ fn rod_holder() -> Result<Brep, String> {
     Ok(holder)
 }
 
-fn stage(s: &str) -> bool { std::env::var("BENCHY_STAGE").is_ok_and(|v| v == s) }
-
 pub fn build() -> Result<Brep, String> {
     // the hull, its stem and its transom's corners rounded to 2, under the band's underside
     let deck = deck()?;
@@ -928,20 +921,15 @@ pub fn build() -> Result<Brep, String> {
                    hull_edge(0, 0.4, -1.)];
     let hull = rolled(&hull()?, &corners, 2.)?;
     let hull = op(hull, &[above_band()?], Op::Cut)?;
-    if stage("hull") { return Ok(hull); }
     let rail = band()?;
-    if std::env::var("BENCHY_STAGE").is_ok_and(|v| v.starts_with("band")) { return Ok(rail); }
     let [port, starboard] = well_halves().map_err(|e| format!("well: {e}"))?;
     let aft = stern()?;
     let well = op(op(port.clone(), &[starboard.clone()], Op::Union)?, &[deck.clone()], Op::Common)
         .map_err(|e| format!("well kept above the deck: {e}"))?;
     let well = op(well, &[aft.clone()], Op::Cut)?;
     let well = rounded_well(well, [port, starboard], &aft)?;
-    if stage("well") { return Ok(well); }
     let joined = op(hull, &[rail], Op::Union).map_err(|e| format!("hull with the band: {e}"))?;
-    if stage("joined") { return Ok(joined); }
     let boat = op(joined, &[well], Op::Cut).map_err(|e| format!("the well cut: {e}"))?;
-    if stage("boat") { return Ok(boat); }
     // the gunwale's outer rim, between the hull and the band's underside, rounded to 0.2 round
     // the whole boat in one run; where the underside is narrower than the ball's touch, the ball
     // rolls on onto the band's rounded rim
@@ -949,7 +937,6 @@ pub fn build() -> Result<Brep, String> {
     // the well's bow, where its walls meet at the stem, rounded to 0.6: run on down between the
     // floor's rounds, narrowing to a point there
     let boat = rolled(&boat, &[[27.67, 0., 23.16]], 0.6).map_err(|e| format!("the well's bow: {e}"))?;
-    if stage("bow") { return Ok(boat); }
     // the gunwale's inner rim, where its top meets the well's walls and the transom's inside,
     // rounded to 0.2: after the bow's round and the transom's side rounds, so it runs round them,
     // one smooth crease closing round the well
@@ -979,10 +966,8 @@ pub fn build() -> Result<Brep, String> {
         let roof = rolled(&slab, &ROOF_EDGES[..8], 0.4)?;
         let body = op(house, &[roof], Op::Union)?;
         let body = rolled(&body, &[EAVE_EDGES[1]], 0.75).map_err(|e| format!("the eaves: {e}"))?;
-        if stage("eaves") { return Ok(body); }
         let body = rolled(&body, &ROOF_EDGES[8..], 0.4)
             .map_err(|e| format!("the roof's underside rim: {e}"))?;
-        if stage("house") { return Ok(body); }
         vec![body]
     };
     // the doors and their frames, each the prism of its outline in the plane of its side, the
