@@ -1,0 +1,10 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Stock", "size": [4, 4, 1], "position": [-2, -2, 0]}],
+  ["feature.block", {"name": "Bore", "size": [2, 2, 3], "position": [-1, -1, -1]}],
+  ["feature.boolean", {"name": "Bored", "op": "subtract", "target": "Stock", "tool": "Bore"}],
+  ["sketch.create", {"name": "Diamond", "plane": "xy"}],
+  ["sketch.polyline", {"sketch": "Diamond", "closed": true, "points": [["1.5", "0"], ["0", "1.5"], ["-1.5", "0"], ["0", "-1.5"]]}],
+  ["feature.extrude", {"name": "Plug", "sketch": "Diamond", "distance": 1}],
+  ["feature.boolean", {"name": "Result", "op": "union", "target": "Bored", "tool": "Plug"}]
+]

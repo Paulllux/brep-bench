@@ -1,0 +1,16 @@
+{
+  "comment": "Workaround: no sweep of a solid: the ball's sweep is the tube about its centre's path and a ball at each end",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["datum.helix", {"name": "Helix", "axis": "z", "start": [1.5, 0, 0], "pitch": 3, "turns": 2}],
+    ["datum.plane", {"name": "Square", "through": [[1.5, 0, 0], [2.5, 0, 0], [1.5, 3, -9.42477796076938]]}],
+    ["sketch.create", {"name": "Section", "plane": "Square"}],
+    ["sketch.circle", {"sketch": "Section", "center": ["0", "0"], "radius": "2"}],
+    ["feature.sweep", {"name": "Tube", "sketch": "Section", "path": "Helix"}],
+    ["feature.sphere", {"name": "Start", "radius": 2, "position": [1.5, 0, 0]}],
+    ["feature.sphere", {"name": "End", "radius": 2, "position": [1.5, 0, 6]}],
+    ["feature.boolean", {"name": "T1", "op": "union", "target": "Tube", "tool": "Start"}],
+    ["feature.boolean", {"name": "Tight", "op": "union", "target": "T1", "tool": "End"}],
+    ["feature.transform", {"name": "Result", "source": "Tight", "angle": "70.52877936550931 deg", "axis": [-1.3333333333333333, 0.0, -1.3333333333333333]}]
+  ]
+}

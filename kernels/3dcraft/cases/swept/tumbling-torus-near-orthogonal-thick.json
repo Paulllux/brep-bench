@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a sweep of a solid (everything a moving solid passes through)",
+  "comment": "No sweep of a solid: a solid tumbled along a general rigid motion (turn and slide at once)"
+}

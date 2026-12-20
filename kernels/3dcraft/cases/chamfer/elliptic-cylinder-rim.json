@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Ellipse", "plane": "xy", "offset": 0}],
+  ["sketch.curve", {"sketch": "Ellipse", "x": "10 * cos(t)", "y": "6 * sin(t)", "t": ["0", "2 * pi"]}],
+  ["feature.extrude", {"name": "Cylinder", "sketch": "Ellipse", "distance": 8}],
+  ["feature.chamfer", {"name": "Result", "edges": [["F2:endCap(e2)", "F2:side(e2)"]], "distance": 2, "chain": true}]
+]

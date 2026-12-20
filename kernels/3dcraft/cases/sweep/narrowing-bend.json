@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a sweep whose section changes along a curved path",
+  "comment": "No sweep whose section changes along a curved path but by a uniform scale between two rails: this wall stays 2 thick while the square narrows, and the rails are spirals to compute"
+}

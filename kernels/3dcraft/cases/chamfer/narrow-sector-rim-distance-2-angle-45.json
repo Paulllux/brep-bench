@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Section", "plane": "zx"}],
+  ["sketch.path", {"sketch": "Section", "start": ["0", "0"], "segments": [{"line": ["4", "3"]}, {"arc": ["5", "0"], "center": ["0", "0"], "clockwise": true}, {"line": "start"}]}],
+  ["feature.revolve", {"name": "Sector", "sketch": "Section", "axis": "x"}],
+  ["feature.chamfer", {"name": "Result", "edges": [["F2:side(e3)", "F2:side(e6)"]], "distance": 2, "angle": "45 deg"}]
+]

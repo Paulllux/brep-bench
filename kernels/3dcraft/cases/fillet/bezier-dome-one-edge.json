@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a B-spline surface from its control points",
+  "comment": "No surface from control points (feature.surface.grid only interpolates points; a sheet through points of the patch computed outside would be geometry made outside the kernel)"
+}

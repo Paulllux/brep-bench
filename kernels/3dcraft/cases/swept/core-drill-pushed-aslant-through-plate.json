@@ -1,0 +1,13 @@
+{
+  "comment": "Workaround: no sweep of a solid: a convex tool pushed along a line cuts its shadow along the push (the tube's, an annulus: the plate less the outer cylinder, and the core inside the inner one)",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.block", {"name": "Plate", "size": [20, 20, 4], "position": [-10, -10, 0]}],
+    ["feature.block", {"name": "Plate2", "size": [20, 20, 4], "position": [-10, -10, 0]}],
+    ["feature.cylinder", {"name": "Outer", "radius": 2.5, "height": 20, "position": [-4.999999999999999, 0, -6.660254037844387], "axis": ["sin(30 deg)", 0, "cos(30 deg)"]}],
+    ["feature.cylinder", {"name": "Inner", "radius": 1.5, "height": 20, "position": [-4.999999999999999, 0, -6.660254037844387], "axis": ["sin(30 deg)", 0, "cos(30 deg)"]}],
+    ["feature.boolean", {"name": "Holed", "op": "subtract", "target": "Plate", "tool": "Outer"}],
+    ["feature.boolean", {"name": "Core", "op": "intersect", "target": "Plate2", "tool": "Inner"}],
+    ["feature.boolean", {"name": "Result", "op": "union", "target": "Holed", "tool": "Core"}]
+  ]
+}

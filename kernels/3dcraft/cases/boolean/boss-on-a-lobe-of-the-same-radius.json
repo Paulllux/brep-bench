@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Outline", "plane": "xy"}],
+  ["sketch.path", {"sketch": "Outline", "start": ["30 - 1.25 * sqrt(39)", "-6.25"], "segments": [{"arc": ["30 - 1.25 * sqrt(39)", "6.25"], "center": ["30", "0"]}, {"arc": ["30 - 2 * sqrt(39)", "4"], "center": ["30 - 2 * sqrt(39)", "10"], "clockwise": true}, {"line": ["-30 + 2 * sqrt(39)", "4"]}, {"arc": ["-30 + 1.25 * sqrt(39)", "6.25"], "center": ["-30 + 2 * sqrt(39)", "10"], "clockwise": true}, {"arc": ["-30 + 1.25 * sqrt(39)", "-6.25"], "center": ["-30", "0"]}, {"arc": ["-30 + 2 * sqrt(39)", "-4"], "center": ["-30 + 2 * sqrt(39)", "-10"], "clockwise": true}, {"line": ["30 - 2 * sqrt(39)", "-4"]}, {"arc": "start", "center": ["30 - 2 * sqrt(39)", "-10"], "clockwise": true}]}],
+  ["feature.extrude", {"name": "Plate", "sketch": "Outline", "distance": 10}],
+  ["feature.cylinder", {"name": "Boss", "radius": 10, "height": 30, "position": [30, 0, 0]}],
+  ["feature.boolean", {"name": "Result", "op": "union", "target": "Plate", "tool": "Boss"}]
+]

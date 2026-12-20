@@ -1,0 +1,12 @@
+{
+  "comment": "Workaround: no exact ellipse in a sketch: a formula curve, fitted within half the tolerance",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.block", {"name": "Plate", "size": [40, 30, 4], "position": [-20, -15, 0]}],
+    ["sketch.create", {"name": "Ellipse", "plane": "xy", "offset": 4}],
+    ["sketch.curve", {"sketch": "Ellipse", "x": "10 * cos(t)", "y": "6 * sin(t)", "t": ["0", "2 * pi"]}],
+    ["feature.extrude", {"name": "Boss", "sketch": "Ellipse", "distance": 6}],
+    ["feature.boolean", {"name": "Joined", "op": "union", "target": "Plate", "tool": "Boss"}],
+    ["feature.fillet", {"name": "Result", "edges": [["F4:copy(0)/F1:face(1)", "F4:copy(1)/F3:side(e2)"]], "radius": 2, "chain": true}]
+  ]
+}

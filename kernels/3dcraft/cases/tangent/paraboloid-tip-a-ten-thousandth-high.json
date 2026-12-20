@@ -1,0 +1,12 @@
+{
+  "comment": "Workaround: no exact parabola in a sketch: the paraboloid revolved from a formula curve fitted within half the tolerance. The case's sizes call for a finer tolerance than 3DCraft's default of 1e-6 mm: the document's is 1e-7 of the least length the case's numbers give the solid (its thinnest wall, gap, overlap or height), but not finer than 1e-11 of the largest extent of a body the script builds (finer, the kernel refuses: rounding cannot tell it apart at that size), nor than 1e-12 mm; here 1.6e-10 mm.",
+  "steps": [
+    ["file.new", {"units": "mm", "tolerance": 1.6e-10}],
+    ["sketch.create", {"name": "ParaMeridian", "plane": "zx"}],
+    ["sketch.curve", {"sketch": "ParaMeridian", "x": "t * t / 8", "y": "t", "t": ["0", "sqrt(8 * 8)"]}],
+    ["sketch.line", {"sketch": "ParaMeridian", "from": "e2", "to": ["8", "0"]}],
+    ["sketch.line", {"sketch": "ParaMeridian", "from": "e4", "to": "e1"}],
+    ["feature.revolve", {"name": "Para", "sketch": "ParaMeridian", "axis": "x"}],
+    ["feature.planeCut", {"name": "Result", "target": "Para", "planes": [{"plane": "xy", "offset": 0.0001, "side": "below"}]}]
+  ]
+}

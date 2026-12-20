@@ -1,0 +1,20 @@
+{
+  "comment": "The case's numbers come from BREP_BENCH_PARAMS into the variables below (`params`, by unit); the document's tolerance is 1e-7 of the least length they give the solid (`tolerance.least`: the box's sides, and what is left across the top and the floor once the drafted sides lean), not finer than 1e-11 of the box's largest side. The first `count` sides (front, right, back, left) are drafted about the neutral plane z = neutral (a datum plane), by 90 deg less the slope, a side at a time: the left is drafted while `count` is 4, the back from 3, the right from 2 (feature.when; a draft switched off passes the box on), the front always, last.",
+  "params": {"length": "mm", "width": "mm", "height": "mm", "count": "", "neutral": "mm", "slope": "deg"},
+  "tolerance": {"factor": 1e-07, "least": "max(min(length, width, height, length - ((count >= 2) + (count >= 4)) * (height - neutral) * cos(slope) / sin(slope), width - ((count >= 1) + (count >= 3)) * (height - neutral) * cos(slope) / sin(slope), length + ((count >= 2) + (count >= 4)) * neutral * cos(slope) / sin(slope), width + ((count >= 1) + (count >= 3)) * neutral * cos(slope) / sin(slope)), 0.0001 * max(length, width, height))"},
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["variable.set", {"name": "length", "expr": "20 mm"}],
+    ["variable.set", {"name": "width", "expr": "12 mm"}],
+    ["variable.set", {"name": "height", "expr": "10 mm"}],
+    ["variable.set", {"name": "count", "expr": "4"}],
+    ["variable.set", {"name": "neutral", "expr": "0 mm"}],
+    ["variable.set", {"name": "slope", "expr": "85 deg"}],
+    ["feature.block", {"name": "Box", "size": ["length", "width", "height"]}],
+    ["datum.plane", {"name": "Neutral", "from": "xy", "distance": "neutral"}],
+    ["feature.draft", {"name": "Left", "faces": ["F1:face(4)"], "neutral": "Neutral", "angle": "90 deg - slope", "when": "count >= 4"}],
+    ["feature.draft", {"name": "Back", "faces": ["F1:face(3)"], "neutral": "Neutral", "angle": "90 deg - slope", "when": "count >= 3"}],
+    ["feature.draft", {"name": "Right", "faces": ["F1:face(5)"], "neutral": "Neutral", "angle": "90 deg - slope", "when": "count >= 2"}],
+    ["feature.draft", {"name": "Result", "faces": ["F1:face(2)"], "neutral": "Neutral", "angle": "90 deg - slope"}]
+  ]
+}

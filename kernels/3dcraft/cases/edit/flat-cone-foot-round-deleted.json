@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cone", {"name": "Cone", "radius": 6.5, "height": 3.5}],
+  ["feature.fillet", {"name": "Round", "edges": [["F1:face(0)", "F1:face(1)"]], "radius": 0.15}],
+  ["feature.deleteFace", {"name": "Result", "faces": ["F2:fillet(0)"]}]
+]

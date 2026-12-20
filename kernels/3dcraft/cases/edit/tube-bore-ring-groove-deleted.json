@@ -1,0 +1,11 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Tube", "radius": 10, "height": 20, "position": [0, 0, 0], "axis": [0, 0, 1]}],
+  ["feature.cylinder", {"name": "Bore", "radius": 4, "height": 22, "position": [0, 0, -1], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Bored", "op": "subtract", "target": "F1", "tool": "F2"}],
+  ["sketch.create", {"name": "Sketch4", "plane": "zx"}],
+  ["sketch.path", {"sketch": "F4", "start": ["8", "3"], "segments": [{"line": ["8", "6"]}, {"line": ["12", "6"]}, {"line": ["12", "3"]}, {"line": "start"}]}],
+  ["feature.revolve", {"name": "Ring", "sketch": "F4", "axis": "x"}],
+  ["feature.boolean", {"name": "Grooved", "op": "subtract", "target": "F3", "tool": "F5"}],
+  ["feature.deleteFace", {"name": "Result", "faces": ["F6:copy(1)/F5:side(e5)", "F6:copy(1)/F5:side(e3)", "F6:copy(1)/F5:side(e7)"]}]
+]

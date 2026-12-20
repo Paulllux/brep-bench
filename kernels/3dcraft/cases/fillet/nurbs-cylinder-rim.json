@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a rational B-spline (NURBS) surface from its control points and weights",
+  "comment": "No rational B-spline (weights) in sketch.spline or any surface command, and the case forbids a cylinder for the side"
+}

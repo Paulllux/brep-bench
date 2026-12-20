@@ -434,6 +434,20 @@
       "source": "kernels/concrete/cases/{category}/{name}.json",
       "step": true,
       "binary": ["kernels/concrete/bin/brep-bench-concrete"]
+    },
+    {
+      "name": "3dcraft",
+      "kernel": "https://github.com/johancoppens/3dcraft",
+      "license": "MIT",
+      "software": [{"name": "3DCraft", "url": "https://3dcraft.dev/"}],
+      "backend": "Rust",
+      "frontend": "3DCraft command scripts (JSON, as its command line, control channel and MCP server run them)",
+      "build": ["cargo", "build", "--release", "--manifest-path", "kernels/3dcraft/Cargo.toml"],
+      "command": ["kernels/3dcraft/target/release/brep-bench-3dcraft"],
+      "version": ["kernels/3dcraft/target/release/brep-bench-3dcraft", "--version"],
+      "source": "kernels/3dcraft/cases/{category}/{name}.json",
+      "step": true,
+      "binary": ["kernels/3dcraft/target/release/brep-bench-3dcraft"]
     }
   ]
 }

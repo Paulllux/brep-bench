@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.sphere", {"name": "BallA", "radius": 5, "position": [0, 0, 0]}],
+  ["feature.sphere", {"name": "BallB", "radius": 5, "position": [0, 0, 0]}],
+  ["feature.planeCut", {"name": "Upper", "target": "BallA", "planes": [{"plane": "xy", "side": "above"}]}],
+  ["feature.planeCut", {"name": "Front", "target": "BallB", "planes": [{"plane": "yz", "side": "above"}]}],
+  ["feature.boolean", {"name": "Result", "op": "union", "target": "Upper", "tool": "Front"}]
+]

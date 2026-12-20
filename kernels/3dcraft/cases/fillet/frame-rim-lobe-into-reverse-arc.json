@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Plan", "plane": "xy"}],
+  ["sketch.path", {"sketch": "Plan", "start": ["5", "0"], "segments": [{"line": ["30", "0"]}, {"arc": ["35", "-5"], "center": ["30", "-5"], "clockwise": true}, {"arc": ["55", "-5"], "center": ["45", "-5"]}, {"line": ["55", "0"]}, {"arc": ["60", "5"], "center": ["60", "0"], "clockwise": true}, {"line": ["75", "5"]}, {"arc": ["80", "10"], "center": ["75", "10"]}, {"line": ["80", "35"]}, {"arc": ["75", "40"], "center": ["75", "35"]}, {"line": ["5", "40"]}, {"arc": ["0", "35"], "center": ["5", "35"]}, {"line": ["0", "5"]}, {"arc": "start", "center": ["5", "5"]}]}],
+  ["feature.extrude", {"name": "Frame", "sketch": "Plan", "distance": 10}],
+  ["feature.fillet", {"name": "Result", "edges": [["F2:endCap(e3,e6,e9,e11,e14,e16,e19,e21,e24,e26,e29,e31,e33)", "F2:side(e3)"]], "radius": 2, "chain": true}]
+]

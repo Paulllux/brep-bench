@@ -1,0 +1,10 @@
+{
+  "comment": "Workaround: no offset of a solid: its faces moved by feature.offsetFace (and the edges it rounds rounded by feature.fillet)",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.cylinder", {"name": "Rod", "radius": 3, "height": 14.0, "position": [0, 0, -10]}],
+    ["feature.planeCut", {"name": "Slanted", "target": "Rod", "planes": [{"point": [0, 0, 0], "normal": ["-tan(45 deg)", 0, 1], "side": "below"}]}],
+    ["feature.offsetFace", {"name": "Moved", "faces": ["F2:copy(0)/F1:face(0)", "F2:copy(0)/F1:face(1)", "F2:cut(1)"], "distance": 0.5}],
+    ["feature.fillet", {"name": "Result", "edges": [["F2:copy(0)/F1:face(0)", "F2:copy(0)/F1:face(1)"], ["F2:copy(0)/F1:face(0)", "F2:cut(1)"]], "radius": 0.5}]
+  ]
+}

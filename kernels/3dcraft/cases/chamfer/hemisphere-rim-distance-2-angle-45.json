@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.sphere", {"name": "Ball", "radius": 5}],
+  ["feature.planeCut", {"name": "Half", "target": "Ball", "planes": [{"plane": "xy", "side": "above"}]}],
+  ["feature.chamfer", {"name": "Result", "edges": [["F2:cut(1)", "F2:copy(0)/F1:face(0)"]], "distance": 2, "angle": "45 deg"}]
+]

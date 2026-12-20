@@ -1,0 +1,9 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Shaft", "radius": 5, "height": 20, "position": [0, 0, 0], "axis": [0, 0, 1]}],
+  ["sketch.create", {"name": "Sketch2", "plane": "zx"}],
+  ["sketch.path", {"sketch": "F2", "start": ["7.5", "5.5"], "segments": [{"line": ["10", "3"]}, {"line": ["12.5", "5.5"]}, {"line": "start"}]}],
+  ["feature.revolve", {"name": "Vee", "sketch": "F2", "axis": "x"}],
+  ["feature.boolean", {"name": "Grooved", "op": "subtract", "target": "F1", "tool": "F3"}],
+  ["feature.deleteFace", {"name": "Result", "faces": ["F4:copy(1)/F3:side(e3)", "F4:copy(1)/F3:side(e5)"]}]
+]

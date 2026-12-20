@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Sketch1", "plane": "zx"}],
+  ["sketch.polyline", {"sketch": "F1", "closed": true, "points": [["0", "0"], ["0", "40"], ["10", "40"], ["10", "15"], ["30", "15"], ["30", "0"]]}],
+  ["feature.extrude", {"name": "L", "sketch": "F1", "distance": 20}],
+  ["feature.moveFace", {"name": "Result", "faces": ["F2:side(e10)"], "translate": [10, 0, 0]}]
+]

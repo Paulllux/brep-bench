@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.sphere", {"name": "Ball", "radius": 5, "position": [0, 0, 0]}],
+  ["feature.cylinder", {"name": "Band", "radius": 5, "height": 6, "position": [0, 0, -3], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Result", "op": "union", "target": "Ball", "tool": "Band"}]
+]

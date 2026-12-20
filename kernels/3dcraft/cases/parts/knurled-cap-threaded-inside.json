@@ -1,0 +1,18 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Outer", "radius": 14.75, "height": 11.6, "position": [0, 0, 0], "axis": [0, 0, 1]}],
+  ["feature.cylinder", {"name": "Inside", "radius": 13.85, "height": 11.4, "position": [0, 0, -1], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Shell", "op": "subtract", "target": "Outer", "tool": "Inside"}],
+  ["sketch.create", {"name": "Tooth", "plane": "xy", "offset": 1}],
+  ["sketch.polyline", {"sketch": "Tooth", "points": [["14.75 * cos(2 deg)", "14.75 * sin(2 deg)"], ["15.05 * cos(2.5 deg)", "15.05 * sin(2.5 deg)"], ["15.05 * cos(3.5 deg)", "15.05 * sin(3.5 deg)"], ["14.75 * cos(4 deg)", "14.75 * sin(4 deg)"]], "closed": true}],
+  ["feature.extrude", {"name": "Tooth0", "sketch": "Tooth", "distance": 9.2}],
+  ["feature.pattern", {"name": "Knurl", "source": "Tooth0", "count": 90, "angle": "4 deg"}],
+  ["feature.boolean", {"name": "Knurled", "op": "union", "target": "Shell", "tool": "Knurl"}],
+  ["datum.helix", {"name": "Helix", "axis": "z", "start": [13.85, 0, -0.7], "pitch": 2.7, "turns": 4.5}],
+  ["datum.plane", {"name": "XZ", "through": [[0, 0, 0], [1, 0, 0], [0, 0, 1]]}],
+  ["sketch.create", {"name": "Ridge", "plane": "XZ"}],
+  ["sketch.polyline", {"sketch": "Ridge", "points": [[12.8, "-0.7 - 0.3375"], [14.1, "-0.7 - (0.3375 + 1.3 / sqrt(3))"], [14.1, "-0.7 + (0.3375 + 1.3 / sqrt(3))"], [12.8, "-0.7 + 0.3375"]], "closed": true}],
+  ["feature.sweep", {"name": "Thread", "sketch": "Ridge", "path": "Helix"}],
+  ["feature.planeCut", {"name": "ThreadSpan", "target": "Thread", "planes": [{"plane": "xy", "offset": 2, "side": "above"}, {"plane": "xy", "offset": 8.8, "side": "below"}]}],
+  ["feature.boolean", {"name": "Result", "op": "union", "target": "Knurled", "tool": "ThreadSpan"}]
+]

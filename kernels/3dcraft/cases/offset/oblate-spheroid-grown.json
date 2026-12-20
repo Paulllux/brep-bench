@@ -1,0 +1,11 @@
+{
+  "comment": "Workaround: no offset of a solid: its faces moved by feature.offsetFace (and the edges it rounds rounded by feature.fillet); no exact ellipse in a sketch: a formula curve fitted within half the tolerance",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["sketch.create", {"name": "Meridian", "plane": "zx"}],
+    ["sketch.curve", {"sketch": "Meridian", "x": "3 * cos(t)", "y": "6 * sin(t)", "t": ["0", "pi"]}],
+    ["sketch.line", {"sketch": "Meridian", "from": "e2", "to": "e1"}],
+    ["feature.revolve", {"name": "Spheroid", "sketch": "Meridian", "axis": "x"}],
+    ["feature.offsetFace", {"name": "Result", "faces": ["F2:side(e3)", "F2:piece(1)/F2:side(e3)"], "distance": 1}]
+  ]
+}

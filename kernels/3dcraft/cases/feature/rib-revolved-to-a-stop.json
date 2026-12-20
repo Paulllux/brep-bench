@@ -1,0 +1,10 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Hub", "radius": 10, "height": 10, "position": [0, 0, 0], "axis": [0, 0, 1]}],
+  ["sketch.create", {"name": "Wedge", "plane": "xy"}],
+  ["sketch.path", {"sketch": "Wedge", "start": [0, 0], "segments": [{"line": ["25 * cos(120 deg)", "25 * sin(120 deg)"]}, {"arc": ["25 * cos(135 deg)", "25 * sin(135 deg)"], "center": [0, 0]}, {"line": "start"}]}],
+  ["feature.extrude", {"name": "Stop", "sketch": "Wedge", "distance": 10, "join": "Hub"}],
+  ["sketch.create", {"name": "RibSection", "plane": "zx"}],
+  ["sketch.rect", {"sketch": "RibSection", "from": [0, 5], "to": [4, 20]}],
+  ["feature.revolve", {"name": "Result", "sketch": "RibSection", "axis": "x", "angle": "120 deg", "join": "Stop"}]
+]

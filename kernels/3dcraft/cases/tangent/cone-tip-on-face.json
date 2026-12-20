@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Block", "size": [20, 20, 10], "position": [-10, -10, 0]}],
+  ["feature.cone", {"name": "Cone", "radius": 5, "height": 15, "position": [0, 0, 15], "axis": [0, 0, -1]}],
+  ["feature.boolean", {"name": "Result", "op": "union", "target": "Block", "tool": "Cone"}]
+]

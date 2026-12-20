@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: an offset of a solid (every point within a distance of it)",
+  "comment": "No offset of a solid (every point within d): a hole or recess closes and the grown face dips over it in a torus dimple, which moving faces and rounding edges cannot make"
+}

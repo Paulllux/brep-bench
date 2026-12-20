@@ -1,0 +1,5 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Cube", "size": [10, 10, 10], "position": [0, 0, 0]}],
+  ["feature.fillet", {"name": "Result", "edges": [["F1:face(0)", "F1:face(2)"], ["F1:face(0)", "F1:face(3)"], ["F1:face(0)", "F1:face(4)"], ["F1:face(0)", "F1:face(5)"], ["F1:face(1)", "F1:face(2)"], ["F1:face(1)", "F1:face(3)"], ["F1:face(1)", "F1:face(4)"], ["F1:face(1)", "F1:face(5)"], ["F1:face(2)", "F1:face(4)"], ["F1:face(2)", "F1:face(5)"], ["F1:face(3)", "F1:face(4)"], ["F1:face(3)", "F1:face(5)"]], "radius": 1}]
+]

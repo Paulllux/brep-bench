@@ -1,0 +1,11 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Post", "radius": 5, "height": 6, "position": [0, 0, 0], "axis": [0, 0, 1]}],
+  ["sketch.create", {"name": "Sketch2", "plane": "zx"}],
+  ["sketch.path", {"sketch": "F2", "start": ["6", "0"], "segments": [{"line": ["6", "5"]}, {"line": ["10", "2"]}, {"line": ["10", "0"]}, {"line": "start"}]}],
+  ["feature.revolve", {"name": "Cone", "sketch": "F2", "axis": "x"}],
+  ["feature.transform", {"name": "Turned", "source": "F3", "angle": "1 rad", "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Joined", "op": "union", "target": "F1", "tool": "F4"}],
+  ["feature.fillet", {"name": "Round", "edges": [["F5:copy(0)/F1:face(0)", "F5:copy(1)/F4:copy(0)/F3:side(e5)"]], "radius": 1}],
+  ["feature.deleteFace", {"name": "Result", "faces": ["F6:fillet(0)"]}]
+]

@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Section", "plane": "zx"}],
+  ["sketch.polyline", {"sketch": "Section", "closed": true, "points": [["0", "0"], ["0", "10"], ["3", "10"], ["3", "3"], ["10", "3"], ["10", "0"]]}],
+  ["feature.extrude", {"name": "L", "sketch": "Section", "distance": 10}],
+  ["feature.fillet", {"name": "Result", "edges": [["F2:side(e9)", "F2:side(e10)"]], "radius": 7}]
+]

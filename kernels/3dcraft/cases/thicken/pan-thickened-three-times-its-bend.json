@@ -1,0 +1,10 @@
+{
+  "comment": "Workaround: no sheet of revolution (feature.revolve turns closed profiles only, into solids): the sheet made as faces of a solid",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["sketch.create", {"name": "Section", "plane": "zx"}],
+    ["sketch.path", {"sketch": "Section", "start": ["0", "0"], "segments": [{"line": ["0", "5"]}, {"arc": ["1", "6"], "center": ["1", "5"], "clockwise": true}, {"line": ["8", "6"]}, {"line": ["8", "0"]}, {"line": "start"}]}],
+    ["feature.revolve", {"name": "Cup", "sketch": "Section", "axis": "x"}],
+    ["feature.plate", {"name": "Result", "faces": ["F2:side(e3)", "F2:side(e6)", "F2:side(e8)"], "thickness": 3, "side": "in"}]
+  ]
+}

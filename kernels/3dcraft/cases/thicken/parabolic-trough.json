@@ -1,0 +1,8 @@
+{
+  "comment": "Workaround: the parabolic sheet as a grid surface through three points of each of its two parabolas (exact for a quadratic at even spacing); no surface from control points",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.surface.grid", {"name": "Trough", "spacing": "even", "points": [[[-4, 0, 2], [0, 0, 0], [4, 0, 2]], [[-4, 10, 2], [0, 10, 0], [4, 10, 2]]]}],
+    ["feature.plate", {"name": "Result", "faces": ["F1:face(0)"], "thickness": 1, "side": "out"}]
+  ]
+}

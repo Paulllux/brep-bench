@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["datum.plane", {"name": "XZ", "through": [[0, 0, 0], [1, 0, 0], [0, 0, 1]]}],
+  ["sketch.create", {"name": "Outline", "plane": "XZ"}],
+  ["sketch.path", {"sketch": "Outline", "start": [0, 0], "segments": [{"line": [20, 0]}, {"line": [20, 92]}, {"arc": [28, 100], "center": [28, 92], "clockwise": true}, {"line": [100, 100]}, {"line": [100, 120]}, {"line": [0, 120]}, {"line": "start"}]}],
+  ["feature.extrude", {"name": "Result", "sketch": "Outline", "distance": 10, "symmetric": true}]
+]

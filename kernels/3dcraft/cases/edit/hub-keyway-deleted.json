@@ -1,0 +1,9 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Hub", "radius": 10, "height": 20, "position": [0, 0, 0], "axis": [0, 0, 1]}],
+  ["feature.cylinder", {"name": "Bore", "radius": 4, "height": 22, "position": [0, 0, -1], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Tube", "op": "subtract", "target": "F1", "tool": "F2"}],
+  ["feature.block", {"name": "Key", "size": [2, 5, 22], "position": [-1, -5, -1]}],
+  ["feature.boolean", {"name": "Keyed", "op": "subtract", "target": "F3", "tool": "F4"}],
+  ["feature.deleteFace", {"name": "Result", "faces": ["F5:copy(1)/F4:face(2)", "F5:copy(1)/F4:face(4)", "F5:copy(1)/F4:face(5)"]}]
+]

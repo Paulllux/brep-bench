@@ -1,0 +1,12 @@
+{
+  "comment": "Workaround: one of two rims between the same two faces cannot be named: chamfered while the bore is blind, then bored through",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.sphere", {"name": "Ball", "radius": 5}],
+    ["feature.cylinder", {"name": "BoreHigh", "radius": 2, "height": 6, "position": [0, 0, 0]}],
+    ["feature.boolean", {"name": "Blind", "op": "subtract", "target": "Ball", "tool": "BoreHigh"}],
+    ["feature.chamfer", {"name": "Chamfered", "edges": [["F3:copy(1)/F2:face(0)", "F3:copy(0)/F1:face(0)"]], "distance": 2, "second": 1}],
+    ["feature.cylinder", {"name": "BoreLow", "radius": 2, "height": 6, "position": [0, 0, -6]}],
+    ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Chamfered", "tool": "BoreLow"}]
+  ]
+}

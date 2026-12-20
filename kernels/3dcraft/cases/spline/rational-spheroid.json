@@ -1,0 +1,10 @@
+{
+  "comment": "Workaround: no rational spline (weights) in a sketch, no exact ellipse: the two rational quadratic segments built as the half ellipse x^2/36 + z^2/100 = 1 the case says they are, a formula curve fitted within half the tolerance",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["sketch.create", {"name": "M", "plane": "zx"}],
+    ["sketch.curve", {"sketch": "M", "x": "-10 * cos(t)", "y": "6 * sin(t)", "t": ["0", "pi"]}],
+    ["sketch.line", {"sketch": "M", "from": "e2", "to": "e1"}],
+    ["feature.revolve", {"name": "Result", "sketch": "M", "axis": "x"}]
+  ]
+}

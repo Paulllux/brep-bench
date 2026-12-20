@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "AlongX", "radius": 5, "height": 30, "position": [-15, 0, 0], "axis": [1, 0, 0]}],
+  ["feature.cylinder", {"name": "AlongY", "radius": 5, "height": 30, "position": [0, -15, 0], "axis": [0, 1, 0]}],
+  ["feature.boolean", {"name": "Result", "op": "intersect", "target": "AlongX", "tool": "AlongY"}]
+]

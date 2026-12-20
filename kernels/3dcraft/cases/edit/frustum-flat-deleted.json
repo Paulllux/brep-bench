@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Sketch1", "plane": "zx"}],
+  ["sketch.path", {"sketch": "F1", "start": ["0", "0"], "segments": [{"line": ["0", "6"]}, {"line": ["20", "3"]}, {"line": ["20", "0"]}, {"line": "start"}]}],
+  ["feature.revolve", {"name": "Frustum", "sketch": "F1", "axis": "x"}],
+  ["feature.planeCut", {"name": "Milled", "target": "F2", "planes": [{"plane": "zx", "offset": -4, "side": "above"}]}],
+  ["feature.deleteFace", {"name": "Result", "faces": ["F3:cut(1)"]}]
+]

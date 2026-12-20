@@ -1,0 +1,16 @@
+{
+  "comment": "The case's numbers come from BREP_BENCH_PARAMS into the variables below (`params`, by unit); the document's tolerance is 1e-7 of the least length they give the solid (`tolerance.least`).",
+  "params": {"radius": "mm", "half_angle": "deg", "distance": "mm", "angle": "deg"},
+  "tolerance": {"factor": 1e-07, "least": "min(radius, radius * sin(half_angle), distance)"},
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["variable.set", {"name": "radius", "expr": "5 mm"}],
+    ["variable.set", {"name": "half_angle", "expr": "36.869897645844021 deg"}],
+    ["variable.set", {"name": "distance", "expr": "2 mm"}],
+    ["variable.set", {"name": "angle", "expr": "45 deg"}],
+    ["sketch.create", {"name": "Section", "plane": "zx"}],
+    ["sketch.path", {"sketch": "Section", "start": ["0 mm", "0 mm"], "segments": [{"line": ["radius * cos(half_angle)", "radius * sin(half_angle)"]}, {"arc": ["radius", "0 mm"], "center": ["0 mm", "0 mm"], "clockwise": true}, {"line": "start"}]}],
+    ["feature.revolve", {"name": "Sector", "sketch": "Section", "axis": "x"}],
+    ["feature.chamfer", {"name": "Result", "edges": [["F2:side(e3)", "F2:side(e6)"]], "distance": "distance", "angle": "angle"}]
+  ]
+}

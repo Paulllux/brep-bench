@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a round whose radius varies along its edge",
+  "comment": "No round whose radius varies linearly along the edge (feature.fillet takes one radius; fade falls smoothly to nothing only at a vertex)"
+}

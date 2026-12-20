@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Sketch1", "plane": "xy"}],
+  ["sketch.path", {"sketch": "F1", "start": ["3", "0"], "segments": [{"line": ["17", "0"]}, {"arc": ["20", "3"], "center": ["17", "3"]}, {"line": ["20", "9"]}, {"arc": ["17", "12"], "center": ["17", "9"]}, {"line": ["3", "12"]}, {"arc": ["0", "9"], "center": ["3", "9"]}, {"line": ["0", "3"]}, {"arc": "start", "center": ["3", "3"]}]}],
+  ["feature.extrude", {"name": "Box", "sketch": "F1", "distance": 8}],
+  ["feature.fillet", {"name": "Round", "edges": [["F2:endCap(e3,e6,e8,e11,e13,e16,e18,e20)", "F2:side(e3)"]], "radius": 1, "chain": true}],
+  ["feature.deleteFace", {"name": "Result", "faces": ["F3:fillet(0,0)", "F3:fillet(0,1)", "F3:fillet(0,2)", "F3:fillet(0,3)", "F3:fillet(0,4)", "F3:fillet(0,5)", "F3:fillet(0,6)", "F3:fillet(0,7)"]}]
+]

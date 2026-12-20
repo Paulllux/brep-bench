@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a rational B-spline (NURBS) surface from its control points and weights",
+  "comment": "No surface from a control net: no command makes a B-spline or rational B-spline surface from its control points and weights (feature.surface.grid passes through points, it takes no control net)"
+}

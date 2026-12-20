@@ -1,0 +1,11 @@
+{
+  "comment": "Workaround: no sweep of a solid: a cylinder slid square to its axis sweeps its shadow (a stadium) extruded along the axis",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.block", {"name": "Block", "size": [20, 10, 10], "position": [0, -5, 0]}],
+    ["sketch.create", {"name": "Shadow", "plane": "xy", "offset": 7}],
+    ["sketch.path", {"sketch": "Shadow", "start": ["-5", "-2"], "segments": [{"line": ["25", "-2"]}, {"arc": ["25", "2"], "center": ["25", "0"]}, {"line": ["-5", "2"]}, {"arc": "start", "center": ["-5", "0"]}]}],
+    ["feature.extrude", {"name": "Swept", "sketch": "Shadow", "distance": 8}],
+    ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Block", "tool": "Swept"}]
+  ]
+}

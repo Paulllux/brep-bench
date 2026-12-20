@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.torus", {"name": "Ring", "major": 10, "minor": 3}],
+  ["feature.cylinder", {"name": "Drum", "radius": 13, "height": 2, "position": [0, 0, -1], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Result", "op": "union", "target": "Ring", "tool": "Drum"}]
+]

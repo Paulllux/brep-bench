@@ -1,0 +1,10 @@
+{
+  "comment": "Workaround: no round that runs across the mouth of a hole: the edge rounded first, then the square hole cut, the result the case gives (the block with that edge rounded, less the square hole)",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.block", {"name": "Block", "size": [40, 30, 20]}],
+    ["feature.fillet", {"name": "Rounded", "edges": [["F1:face(2)", "F1:face(1)"]], "radius": 6}],
+    ["feature.block", {"name": "Punch", "size": [8, 8, 22], "position": [16, 2, -1]}],
+    ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Rounded", "tool": "Punch"}]
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a sweep of a solid (everything a moving solid passes through)",
+  "comment": "No sweep of a solid: the drum, pushed aslant up into the plate, stops inside, so the hole ends in the drum's own side where it stops, and the detour that builds `swept/drum-pushed-aslant-through-plate` (the tool's shadow along the push, sketched on a datum plane square to the push and extruded both ways) would cut through instead. The drum is convex, so the pocket is the plate's part of the convex hull of the drum where it starts and where it stops: 3DCraft has no convex hull, and that hull's walls are curved (the oblique cylinders its rims sweep, the drum's side where it stops), so no block cut by planes gives it; it was not written."
+}

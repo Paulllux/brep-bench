@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Section", "plane": "zx"}],
+  ["sketch.path", {"sketch": "Section", "start": ["0", "0"], "segments": [{"line": ["0", "5"]}, {"line": ["10", "5"]}, {"arc": ["15", "0"], "center": ["10", "0"], "clockwise": true}, {"line": "start"}]}],
+  ["feature.revolve", {"name": "Capsule", "sketch": "Section", "axis": "x"}],
+  ["feature.shell", {"name": "Result", "source": "Capsule", "thickness": 1, "open": ["F2:side(e8)"]}]
+]

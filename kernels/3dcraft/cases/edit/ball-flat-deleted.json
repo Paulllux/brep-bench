@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.sphere", {"name": "Ball", "radius": 5}],
+  ["feature.planeCut", {"name": "Cut", "target": "F1", "planes": [{"plane": "xy", "offset": 3, "side": "below"}]}],
+  ["feature.deleteFace", {"name": "Result", "faces": ["F2:cut(1)"]}]
+]

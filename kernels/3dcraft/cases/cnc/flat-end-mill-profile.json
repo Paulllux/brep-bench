@@ -1,0 +1,27 @@
+{
+  "comment": "Workaround: no sweep of a solid: an upright cutter sliding along a level path of lines and arcs sweeps its axial section carried square to the path (feature.sweep), and its plunges and rises the cutter at its lowest point stretched up",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.block", {"name": "Plate", "size": [120, 90, 15], "position": [0, 0, -15]}],
+    ["sketch.create", {"name": "Lap0", "plane": "xy", "offset": -3}],
+    ["sketch.path", {"sketch": "Lap0", "start": [60, 10], "segments": [{"line": [69, 10]}, {"arc": [75, 16], "center": [69, 16]}, {"line": [75, 24]}, {"arc": [81, 30], "center": [81, 24], "clockwise": true}, {"line": [94, 30]}, {"arc": [100, 36], "center": [94, 36]}, {"line": [100, 54]}, {"arc": [94, 60], "center": [94, 54]}, {"line": [81, 60]}, {"arc": [75, 66], "center": [81, 66], "clockwise": true}, {"line": [75, 74]}, {"arc": [69, 80], "center": [69, 74]}, {"line": [51, 80]}, {"arc": [45, 74], "center": [51, 74]}, {"line": [45, 66]}, {"arc": [39, 60], "center": [39, 66], "clockwise": true}, {"line": [26, 60]}, {"arc": [20, 54], "center": [26, 54]}, {"line": [20, 36]}, {"arc": [26, 30], "center": [26, 36]}, {"line": [39, 30]}, {"arc": [45, 24], "center": [39, 24], "clockwise": true}, {"line": [45, 16]}, {"arc": [51, 10], "center": [51, 16]}, {"line": "start"}]}],
+    ["sketch.create", {"name": "Section0", "plane": "yz", "offset": 60}],
+    ["sketch.rect", {"sketch": "Section0", "from": [7, -3], "to": [13, 17]}],
+    ["feature.sweep", {"name": "Swept0", "sketch": "Section0", "path": "Lap0"}],
+    ["feature.boolean", {"name": "Cut0", "op": "subtract", "target": "Plate", "tool": "Swept0"}],
+    ["sketch.create", {"name": "Lap1", "plane": "xy", "offset": -6}],
+    ["sketch.path", {"sketch": "Lap1", "start": [60, 10], "segments": [{"line": [69, 10]}, {"arc": [75, 16], "center": [69, 16]}, {"line": [75, 24]}, {"arc": [81, 30], "center": [81, 24], "clockwise": true}, {"line": [94, 30]}, {"arc": [100, 36], "center": [94, 36]}, {"line": [100, 54]}, {"arc": [94, 60], "center": [94, 54]}, {"line": [81, 60]}, {"arc": [75, 66], "center": [81, 66], "clockwise": true}, {"line": [75, 74]}, {"arc": [69, 80], "center": [69, 74]}, {"line": [51, 80]}, {"arc": [45, 74], "center": [51, 74]}, {"line": [45, 66]}, {"arc": [39, 60], "center": [39, 66], "clockwise": true}, {"line": [26, 60]}, {"arc": [20, 54], "center": [26, 54]}, {"line": [20, 36]}, {"arc": [26, 30], "center": [26, 36]}, {"line": [39, 30]}, {"arc": [45, 24], "center": [39, 24], "clockwise": true}, {"line": [45, 16]}, {"arc": [51, 10], "center": [51, 16]}, {"line": "start"}]}],
+    ["sketch.create", {"name": "Section1", "plane": "yz", "offset": 60}],
+    ["sketch.rect", {"sketch": "Section1", "from": [7, -6], "to": [13, 14]}],
+    ["feature.sweep", {"name": "Swept1", "sketch": "Section1", "path": "Lap1"}],
+    ["feature.boolean", {"name": "Cut1", "op": "subtract", "target": "Cut0", "tool": "Swept1"}],
+    ["sketch.create", {"name": "Lap2", "plane": "xy", "offset": -9}],
+    ["sketch.path", {"sketch": "Lap2", "start": [60, 10], "segments": [{"line": [69, 10]}, {"arc": [75, 16], "center": [69, 16]}, {"line": [75, 24]}, {"arc": [81, 30], "center": [81, 24], "clockwise": true}, {"line": [94, 30]}, {"arc": [100, 36], "center": [94, 36]}, {"line": [100, 54]}, {"arc": [94, 60], "center": [94, 54]}, {"line": [81, 60]}, {"arc": [75, 66], "center": [81, 66], "clockwise": true}, {"line": [75, 74]}, {"arc": [69, 80], "center": [69, 74]}, {"line": [51, 80]}, {"arc": [45, 74], "center": [51, 74]}, {"line": [45, 66]}, {"arc": [39, 60], "center": [39, 66], "clockwise": true}, {"line": [26, 60]}, {"arc": [20, 54], "center": [26, 54]}, {"line": [20, 36]}, {"arc": [26, 30], "center": [26, 36]}, {"line": [39, 30]}, {"arc": [45, 24], "center": [39, 24], "clockwise": true}, {"line": [45, 16]}, {"arc": [51, 10], "center": [51, 16]}, {"line": "start"}]}],
+    ["sketch.create", {"name": "Section2", "plane": "yz", "offset": 60}],
+    ["sketch.rect", {"sketch": "Section2", "from": [7, -9], "to": [13, 11]}],
+    ["feature.sweep", {"name": "Swept2", "sketch": "Section2", "path": "Lap2"}],
+    ["feature.boolean", {"name": "Cut2", "op": "subtract", "target": "Cut1", "tool": "Swept2"}],
+    ["feature.cylinder", {"name": "Plunge", "radius": 3, "height": 34, "position": [60, 10, -9], "axis": [0, 0, 1]}],
+    ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Cut2", "tool": "Plunge"}]
+  ]
+}

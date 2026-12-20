@@ -1,0 +1,10 @@
+{
+  "comment": "Workaround: no chamfer that runs across the mouth of a hole: the edge chamfered first, then the block bored, the result the case gives (the block with that edge chamfered, less the bore)",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.block", {"name": "Block", "size": [40, 30, 20]}],
+    ["feature.chamfer", {"name": "Chamfered", "edges": [["F1:face(2)", "F1:face(1)"]], "distance": 5}],
+    ["feature.cylinder", {"name": "Drill", "radius": 4, "height": 22, "position": [20, 6, -1]}],
+    ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Chamfered", "tool": "Drill"}]
+  ]
+}

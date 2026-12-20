@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "M", "plane": "zx"}],
+  ["sketch.path", {"sketch": "M", "start": [-4, 0], "segments": [{"line": [4, 0]}, {"arc": "start", "through": [0, 8]}]}],
+  ["feature.revolve", {"name": "Result", "sketch": "M", "axis": "x"}]
+]

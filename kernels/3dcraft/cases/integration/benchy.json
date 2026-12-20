@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a B-spline surface from its control points",
+  "comment": "The reference's 361 B-spline surfaces and 506 surfaces of extrusion would have to be made from their control nets (no surface from a control net); reading the reference at run time is not allowed"
+}

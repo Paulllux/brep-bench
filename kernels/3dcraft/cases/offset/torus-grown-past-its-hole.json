@@ -1,0 +1,8 @@
+{
+  "comment": "Workaround: no offset of a solid: its faces moved by feature.offsetFace (and the edges it rounds rounded by feature.fillet)",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.torus", {"name": "Ring", "major": 4, "minor": 2}],
+    ["feature.offsetFace", {"name": "Result", "faces": ["F1:face(0)"], "distance": 3}]
+  ]
+}

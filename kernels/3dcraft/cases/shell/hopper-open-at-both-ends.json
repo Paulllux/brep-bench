@@ -1,0 +1,9 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Mouth", "plane": "xy"}],
+  ["sketch.rect", {"sketch": "Mouth", "from": ["-20", "-20"], "to": ["20", "20"]}],
+  ["sketch.create", {"name": "Spout", "plane": "xy", "offset": 30}],
+  ["sketch.rect", {"sketch": "Spout", "from": ["-15", "-5"], "to": ["15", "5"]}],
+  ["feature.loft", {"name": "Hopper", "sections": ["Mouth", "Spout"], "ruled": true}],
+  ["feature.shell", {"name": "Result", "source": "Hopper", "thickness": 2, "open": ["F3:startCap", "F3:endCap"]}]
+]

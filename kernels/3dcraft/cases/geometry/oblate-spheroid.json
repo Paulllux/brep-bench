@@ -1,0 +1,10 @@
+{
+  "comment": "Workaround: no exact ellipse in a sketch: a formula curve, fitted within half the tolerance",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["sketch.create", {"name": "M", "plane": "zx"}],
+    ["sketch.curve", {"sketch": "M", "x": "-3 * cos(t)", "y": "6 * sin(t)", "t": ["0", "pi"]}],
+    ["sketch.line", {"sketch": "M", "from": "e2", "to": "e1"}],
+    ["feature.revolve", {"name": "Result", "sketch": "M", "axis": "x"}]
+  ]
+}

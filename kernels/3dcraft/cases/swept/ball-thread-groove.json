@@ -1,0 +1,13 @@
+{
+  "comment": "Workaround: no sweep of a solid: the ball's sweep is the tube about its centre's path and a ball at each end",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.cylinder", {"name": "Rod", "radius": 5, "height": 20}],
+    ["datum.helix", {"name": "Helix", "axis": "z", "start": [5, 0, -2], "pitch": 4, "turns": 6}],
+    ["datum.plane", {"name": "Square", "through": [[5, 0, -2], [6, 0, -2], [5, 4, -33.41592653589793]]}],
+    ["sketch.create", {"name": "Section", "plane": "Square"}],
+    ["sketch.circle", {"sketch": "Section", "center": ["0", "0"], "radius": "1"}],
+    ["feature.sweep", {"name": "Tube", "sketch": "Section", "path": "Helix"}],
+    ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Rod", "tool": "Tube"}]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "comment": "Workaround: no sweep of a solid: the ball's sweep is the tube about its centre's path and a ball at each end",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.block", {"name": "Block", "size": [42, 32, 8], "position": [-6, -6, -8]}],
+    ["sketch.create", {"name": "Path", "plane": "xy"}],
+    ["sketch.spline", {"sketch": "Path", "control": [["0", "0"], ["10", "0"], ["20", "20"], ["30", "20"]]}],
+    ["sketch.create", {"name": "Section", "plane": "yz"}],
+    ["sketch.circle", {"sketch": "Section", "center": ["0", "0"], "radius": "3"}],
+    ["feature.sweep", {"name": "Tube", "sketch": "Section", "path": "Path"}],
+    ["feature.sphere", {"name": "Start", "radius": 3, "position": [0, 0, 0]}],
+    ["feature.sphere", {"name": "End", "radius": 3, "position": [30, 20, 0]}],
+    ["feature.boolean", {"name": "T1", "op": "union", "target": "Tube", "tool": "Start"}],
+    ["feature.boolean", {"name": "Tool", "op": "union", "target": "T1", "tool": "End"}],
+    ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Block", "tool": "Tool"}]
+  ]
+}

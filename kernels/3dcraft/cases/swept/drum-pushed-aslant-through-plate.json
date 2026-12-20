@@ -1,0 +1,41 @@
+{
+  "comment": "Workaround: no sweep of a solid: a convex tool pushed along a line cuts its shadow along the push; no exact ellipse in a sketch: the shadow's ends are half ellipses, formula curves fitted within half the tolerance. The drum's shadow on the plane square to the push through the plate's middle (the case states it: square to the push each end's rim is an ellipse `radius` by `radius` |cos `lean`|) is the rectangle `span` sin `lean` by 2 `radius`, the drum's axis seen along the push, with half that ellipse at each end, its semi-axis `radius` |cos `lean`| along the axis; it is drawn on that plane (a datum plane through the plate's middle and two points one millimetre from it, along the axis as seen from the push and across it), extruded through the plate both ways and cut from it. Where `lean` is 90 the ends are flat: that form is drawn as a rectangle and used under its condition (feature.when), the elliptic one under the opposite, and a cut whose tool is switched off passes the plate on; the form not used is drawn with its half ellipses `radius` / 2 deep (`bulge`), so that it never draws a curve of no width. The case's numbers come from BREP_BENCH_PARAMS into the variables below (`params`, by unit); the document's tolerance is 1e-7 of the least length they give the solid (`tolerance.least`: the plate's sides, the drum's radius and span, the half ellipse's short semi-axis where the push leans, and the walls beside the slot's mouths), not finer than 1e-11 of the plate's largest side.",
+  "params": {
+    "length": "mm",
+    "width": "mm",
+    "thickness": "mm",
+    "tilt": "deg",
+    "radius": "mm",
+    "lean": "deg",
+    "span": "mm"
+  },
+  "tolerance": {
+    "factor": 1e-07,
+    "least": "max(min(length, width, thickness, radius, span, if(lean == 90 deg, radius, radius * abs(cos(lean))), length / 2 - abs(cos(lean)) * thickness / (2 * sin(lean) * cos(tilt)) - span / 2 - radius * abs(cos(lean)) / (sin(lean) * cos(tilt)), width / 2 - radius / cos(tilt) - thickness * abs(tan(tilt)) / 2), 0.0001 * max(length, width, thickness))"
+  },
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["variable.set", {"name": "length", "expr": "20 mm"}],
+    ["variable.set", {"name": "width", "expr": "10 mm"}],
+    ["variable.set", {"name": "thickness", "expr": "4 mm"}],
+    ["variable.set", {"name": "tilt", "expr": "0 deg"}],
+    ["variable.set", {"name": "radius", "expr": "2 mm"}],
+    ["variable.set", {"name": "lean", "expr": "90 deg"}],
+    ["variable.set", {"name": "span", "expr": "8 mm"}],
+    ["variable.set", {"name": "run_half", "expr": "span * sin(lean) / 2"}],
+    ["variable.set", {"name": "bulge", "expr": "if(lean == 90 deg, radius / 2, radius * abs(cos(lean)))"}],
+    ["feature.block", {"name": "Plate", "size": ["length", "width", "thickness"], "position": [0, "-width / 2", 0]}],
+    ["datum.plane", {"name": "SquareToPush", "through": [["length / 2", 0, "thickness / 2"], ["length / 2 + sin(lean) * 1 mm", "-cos(lean) * sin(tilt) * 1 mm", "thickness / 2 - cos(lean) * cos(tilt) * 1 mm"], ["length / 2", "cos(tilt) * 1 mm", "thickness / 2 - sin(tilt) * 1 mm"]]}],
+    ["sketch.create", {"name": "ShadowFlat", "plane": "SquareToPush"}],
+    ["sketch.path", {"sketch": "ShadowFlat", "start": ["-run_half", "-radius"], "segments": [{"line": ["run_half", "-radius"]}, {"line": ["run_half", "radius"]}, {"line": ["-run_half", "radius"]}, {"line": "start"}]}],
+    ["feature.extrude", {"name": "SlotFlat", "sketch": "ShadowFlat", "throughAll": true, "symmetric": true, "when": "lean == 90 deg"}],
+    ["feature.boolean", {"name": "PunchedFlat", "op": "subtract", "target": "Plate", "tool": "SlotFlat"}],
+    ["sketch.create", {"name": "ShadowElliptic", "plane": "SquareToPush"}],
+    ["sketch.curve", {"sketch": "ShadowElliptic", "x": "run_half + bulge * sin(t)", "y": "-radius * cos(t)", "t": ["0", "pi"]}],
+    ["sketch.curve", {"sketch": "ShadowElliptic", "x": "-run_half - bulge * sin(t)", "y": "radius * cos(t)", "t": ["0", "pi"]}],
+    ["sketch.line", {"sketch": "ShadowElliptic", "from": "e2", "to": "e4"}],
+    ["sketch.line", {"sketch": "ShadowElliptic", "from": "e5", "to": "e1"}],
+    ["feature.extrude", {"name": "SlotElliptic", "sketch": "ShadowElliptic", "throughAll": true, "symmetric": true, "when": "lean != 90 deg"}],
+    ["feature.boolean", {"name": "Result", "op": "subtract", "target": "PunchedFlat", "tool": "SlotElliptic"}]
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "comment": "The case's numbers come from BREP_BENCH_PARAMS into the variables below (`params`, by unit; `round` into `round_radius`, since in 3DCraft's expressions round is a function); the document's tolerance is 1e-7 of the least length they give the solid (`tolerance.least`: the block's sides and the rounds' radius), not finer than 1e-11 of the block's largest side. The first `count` upright edges, in the case's order, are rounded an edge at a time: the one at (length, 0) while `count` is 4, at (0, 0) from 3, at (0, width) from 2 (feature.when; a fillet switched off passes the block on), and the one at (length, width) always, last.",
+  "params": {"length": "mm", "width": "mm", "height": "mm", "count": "", "round": {"unit": "mm", "variable": "round_radius"}},
+  "tolerance": {"factor": 1e-07, "least": "max(min(length, width, height, round_radius), 0.0001 * max(length, width, height))"},
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["variable.set", {"name": "length", "expr": "10 mm"}],
+    ["variable.set", {"name": "width", "expr": "10 mm"}],
+    ["variable.set", {"name": "height", "expr": "10 mm"}],
+    ["variable.set", {"name": "count", "expr": "1"}],
+    ["variable.set", {"name": "round_radius", "expr": "2 mm"}],
+    ["feature.block", {"name": "Block", "size": ["length", "width", "height"]}],
+    ["feature.fillet", {"name": "Fourth", "edges": [["F1:face(5)", "F1:face(2)"]], "radius": "round_radius", "when": "count >= 4"}],
+    ["feature.fillet", {"name": "Third", "edges": [["F1:face(4)", "F1:face(2)"]], "radius": "round_radius", "when": "count >= 3"}],
+    ["feature.fillet", {"name": "Second", "edges": [["F1:face(4)", "F1:face(3)"]], "radius": "round_radius", "when": "count >= 2"}],
+    ["feature.fillet", {"name": "Result", "edges": [["F1:face(5)", "F1:face(3)"]], "radius": "round_radius"}]
+  ]
+}

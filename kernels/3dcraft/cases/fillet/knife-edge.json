@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Wedge", "plane": "xy"}],
+  ["sketch.polyline", {"sketch": "Wedge", "closed": true, "points": [["0", "0"], ["10", "0"], ["10", "10 * tan(5 deg)"]]}],
+  ["feature.extrude", {"name": "Blade", "sketch": "Wedge", "distance": 6}],
+  ["feature.fillet", {"name": "Result", "edges": [["F2:side(e4)", "F2:side(e6)"]], "radius": 0.1}]
+]

@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "L", "plane": "xy"}],
+  ["sketch.polyline", {"sketch": "L", "points": [[0, 0], [20, 0], [20, 5], [5, 5], [5, 15], [0, 15]], "closed": true}],
+  ["feature.extrude", {"name": "Result", "sketch": "L", "distance": 8}]
+]

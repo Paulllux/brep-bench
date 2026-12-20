@@ -1,0 +1,11 @@
+{
+  "comment": "Workaround: no sweep that turns its section about a sharp corner: the two runs and the ball the turned disk fills, united",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.cylinder", {"name": "RunX", "radius": 3, "height": 30, "position": [-30, 0, 0], "axis": [1, 0, 0]}],
+    ["feature.cylinder", {"name": "RunY", "radius": 3, "height": 30, "position": [0, 0, 0], "axis": [0, 1, 0]}],
+    ["feature.sphere", {"name": "Corner", "radius": 3, "position": [0, 0, 0]}],
+    ["feature.boolean", {"name": "U1", "op": "union", "target": "RunX", "tool": "RunY"}],
+    ["feature.boolean", {"name": "Result", "op": "union", "target": "U1", "tool": "Corner"}]
+  ]
+}

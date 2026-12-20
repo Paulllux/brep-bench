@@ -1,0 +1,5 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cone", {"name": "Cone", "radius": 6, "height": 8}],
+  ["feature.shell", {"name": "Result", "source": "Cone", "thickness": 1, "open": ["F1:face(1)"]}]
+]

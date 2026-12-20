@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "M", "plane": "zx"}],
+  ["sketch.path", {"sketch": "M", "start": [0, 0], "segments": [{"line": ["10 * cos(45 deg)", "10 * cos(45 deg)"]}, {"arc": [10, 0], "center": [0, 0], "clockwise": true}, {"line": "start"}]}],
+  ["feature.revolve", {"name": "First", "sketch": "M", "axis": "x"}],
+  ["feature.transform", {"name": "Second", "source": "First", "angle": "60 deg", "axis": [0, 1, 0], "keep": true}],
+  ["feature.boolean", {"name": "Result", "op": "intersect", "target": "First", "tool": "Second"}]
+]

@@ -1,0 +1,9 @@
+{
+  "comment": "Workaround: no rational spline (weights) in a sketch: the rational quadratic Bezier built as the circular arc of radius 10 the case says it is",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["sketch.create", {"name": "M", "plane": "zx"}],
+    ["sketch.path", {"sketch": "M", "start": [-5, 0], "segments": [{"line": [-5, "5 * sqrt(3)"]}, {"arc": [10, 0], "center": [0, 0], "clockwise": true}, {"line": "start"}]}],
+    ["feature.revolve", {"name": "Result", "sketch": "M", "axis": "x"}]
+  ]
+}

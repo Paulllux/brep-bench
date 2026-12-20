@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a B-spline surface from its control points",
+  "comment": "No surface from a control net: no command makes a B-spline surface from its control points (feature.surface.grid passes through points; it takes no control net)"
+}

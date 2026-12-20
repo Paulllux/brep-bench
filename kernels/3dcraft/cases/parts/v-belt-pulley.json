@@ -1,0 +1,13 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Hub", "radius": 12, "height": 28, "position": [0, 0, -14], "axis": [0, 0, 1]}],
+  ["feature.cylinder", {"name": "Rim", "radius": 28, "height": 18, "position": [0, 0, -9], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Body", "op": "union", "target": "Hub", "tool": "Rim"}],
+  ["feature.cylinder", {"name": "Bore", "radius": 6, "height": 30, "position": [0, 0, -15], "axis": [0, 0, 1]}],
+  ["feature.boolean", {"name": "Bored", "op": "subtract", "target": "Body", "tool": "Bore"}],
+  ["datum.plane", {"name": "XZ", "through": [[0, 0, 0], [1, 0, 0], [0, 0, 1]]}],
+  ["sketch.create", {"name": "Groove", "plane": "XZ"}],
+  ["sketch.polyline", {"sketch": "Groove", "points": [[22, 0], [29, -5], [29, 5]], "closed": true}],
+  ["feature.revolve", {"name": "GrooveRing", "sketch": "Groove", "axis": "y"}],
+  ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Bored", "tool": "GrooveRing"}]
+]

@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Cube", "size": [20, 20, 20], "position": [-10, -10, -10]}],
+  ["feature.planeCut", {"name": "Octahedron", "target": "Cube", "planes": [{"point": [10, 0, 0], "normal": [1, 1, 1]}, {"point": [10, 0, 0], "normal": [1, 1, -1]}, {"point": [10, 0, 0], "normal": [1, -1, 1]}, {"point": [10, 0, 0], "normal": [1, -1, -1]}, {"point": [-10, 0, 0], "normal": [-1, 1, 1]}, {"point": [-10, 0, 0], "normal": [-1, 1, -1]}, {"point": [-10, 0, 0], "normal": [-1, -1, 1]}, {"point": [-10, 0, 0], "normal": [-1, -1, -1]}]}],
+  ["feature.fillet", {"name": "Result", "edges": [["F2:cut(1)", "F2:cut(2)"], ["F2:cut(1)", "F2:cut(3)"], ["F2:cut(1)", "F2:cut(5)"], ["F2:cut(2)", "F2:cut(4)"], ["F2:cut(2)", "F2:cut(6)"], ["F2:cut(3)", "F2:cut(4)"], ["F2:cut(3)", "F2:cut(7)"], ["F2:cut(4)", "F2:cut(8)"], ["F2:cut(5)", "F2:cut(6)"], ["F2:cut(5)", "F2:cut(7)"], ["F2:cut(6)", "F2:cut(8)"], ["F2:cut(7)", "F2:cut(8)"]], "radius": 2}]
+]

@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Block", "size": [10, 10, 10], "position": [0, 0, 0]}],
+  ["feature.fillet", {"name": "Round", "edges": [["F1:face(1)", "F1:face(3)"], ["F1:face(1)", "F1:face(5)"], ["F1:face(3)", "F1:face(5)"]], "radius": 2}],
+  ["feature.deleteFace", {"name": "Result", "faces": ["F2:fillet(0)", "F2:fillet(1)", "F2:fillet(2)", "F2:filletCorner(0,1,2)"]}]
+]

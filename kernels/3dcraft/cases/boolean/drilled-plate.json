@@ -1,0 +1,22 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Plate", "size": [100, 20, 10]}],
+  ["feature.cylinder", {"name": "Hole1", "radius": 2, "height": 12, "position": [10, 10, -1]}],
+  ["feature.boolean", {"name": "Drilled1", "op": "subtract", "target": "Plate", "tool": "Hole1"}],
+  ["feature.cylinder", {"name": "Hole2", "radius": 2, "height": 12, "position": [20, 10, -1]}],
+  ["feature.boolean", {"name": "Drilled2", "op": "subtract", "target": "Drilled1", "tool": "Hole2"}],
+  ["feature.cylinder", {"name": "Hole3", "radius": 2, "height": 12, "position": [30, 10, -1]}],
+  ["feature.boolean", {"name": "Drilled3", "op": "subtract", "target": "Drilled2", "tool": "Hole3"}],
+  ["feature.cylinder", {"name": "Hole4", "radius": 2, "height": 12, "position": [40, 10, -1]}],
+  ["feature.boolean", {"name": "Drilled4", "op": "subtract", "target": "Drilled3", "tool": "Hole4"}],
+  ["feature.cylinder", {"name": "Hole5", "radius": 2, "height": 12, "position": [50, 10, -1]}],
+  ["feature.boolean", {"name": "Drilled5", "op": "subtract", "target": "Drilled4", "tool": "Hole5"}],
+  ["feature.cylinder", {"name": "Hole6", "radius": 2, "height": 12, "position": [60, 10, -1]}],
+  ["feature.boolean", {"name": "Drilled6", "op": "subtract", "target": "Drilled5", "tool": "Hole6"}],
+  ["feature.cylinder", {"name": "Hole7", "radius": 2, "height": 12, "position": [70, 10, -1]}],
+  ["feature.boolean", {"name": "Drilled7", "op": "subtract", "target": "Drilled6", "tool": "Hole7"}],
+  ["feature.cylinder", {"name": "Hole8", "radius": 2, "height": 12, "position": [80, 10, -1]}],
+  ["feature.boolean", {"name": "Drilled8", "op": "subtract", "target": "Drilled7", "tool": "Hole8"}],
+  ["feature.cylinder", {"name": "Hole9", "radius": 2, "height": 12, "position": [90, 10, -1]}],
+  ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Drilled8", "tool": "Hole9"}]
+]

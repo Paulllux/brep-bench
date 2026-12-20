@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Block", "size": [40, 40, 8], "position": [-20, -20, 0]}],
+  ["sketch.create", {"name": "Pocket", "plane": "xy", "offset": 8}],
+  ["sketch.path", {"sketch": "Pocket", "start": ["-11", "-12"], "segments": [{"line": ["11", "-12"]}, {"arc": ["12", "-11"], "center": ["11", "-11"]}, {"line": ["12", "-1"]}, {"arc": ["11", "0"], "center": ["11", "-1"]}, {"line": ["3", "0"]}, {"arc": ["0", "3"], "center": ["3", "3"], "clockwise": true}, {"line": ["0", "11"]}, {"arc": ["-1", "12"], "center": ["-1", "11"]}, {"line": ["-11", "12"]}, {"arc": ["-12", "11"], "center": ["-11", "11"]}, {"line": ["-12", "-11"]}, {"arc": "start", "center": ["-11", "-11"]}]}],
+  ["feature.extrude", {"name": "Cut", "sketch": "Pocket", "distance": 5, "reversed": true, "cut": "Block"}],
+  ["feature.fillet", {"name": "Result", "edges": [["F4:copy(1)/F3:endCap(e3,e6,e8,e11,e13,e16,e18,e21,e23,e26,e28,e30)", "F4:copy(1)/F3:side(e3)"]], "radius": 1, "chain": true}]
+]

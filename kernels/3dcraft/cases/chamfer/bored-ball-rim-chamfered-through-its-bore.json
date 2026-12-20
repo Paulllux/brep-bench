@@ -1,0 +1,7 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.sphere", {"name": "Ball", "radius": 5}],
+  ["feature.cylinder", {"name": "Bore", "radius": 2, "height": 12, "position": [0, 0, -6]}],
+  ["feature.boolean", {"name": "Bored", "op": "subtract", "target": "Ball", "tool": "Bore"}],
+  ["feature.chamfer", {"name": "Result", "edges": [["F3:between[F3:copy(0)/F1:face(0),F3:copy(1)/F2:face(0)](1)", "F3:copy(1)/F2:face(0)"]], "distance": "2 * sqrt(21)", "second": 1}]
+]

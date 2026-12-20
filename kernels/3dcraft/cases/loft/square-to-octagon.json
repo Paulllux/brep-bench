@@ -1,0 +1,16 @@
+{
+  "comment": "Workaround: no loft pairing a corner with a whole side: 3DCraft's loft matches the curves of two sections by length, not a corner to a side. The case's walls are all flat (four trapezoids, each through a side of the square and the side of the octagon parallel to it, and four triangles, each through a corner of the square and the cut side of the octagon facing it), so the solid is the block 40 by 40 by 30 cut by those eight planes: each a datum plane through three of the case's corners (two of the square's and one of the octagon's for a trapezoid, the square's corner and the ends of the octagon's side for a triangle), taken in the order that turns its normal outward, and the block kept below each.",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.block", {"name": "Block", "size": [40, 40, 30], "position": [-20, -20, 0]}],
+    ["datum.plane", {"name": "WallFront", "through": [[-20, -20, 0], [20, -20, 0], [6, -14, 30]]}],
+    ["datum.plane", {"name": "WallRight", "through": [[20, -20, 0], [20, 20, 0], [14, 6, 30]]}],
+    ["datum.plane", {"name": "WallBack", "through": [[20, 20, 0], [-20, 20, 0], [-6, 14, 30]]}],
+    ["datum.plane", {"name": "WallLeft", "through": [[-20, 20, 0], [-20, -20, 0], [-14, -6, 30]]}],
+    ["datum.plane", {"name": "CornerFrontRight", "through": [[20, -20, 0], [14, -6, 30], [6, -14, 30]]}],
+    ["datum.plane", {"name": "CornerBackRight", "through": [[20, 20, 0], [6, 14, 30], [14, 6, 30]]}],
+    ["datum.plane", {"name": "CornerBackLeft", "through": [[-20, 20, 0], [-14, 6, 30], [-6, 14, 30]]}],
+    ["datum.plane", {"name": "CornerFrontLeft", "through": [[-20, -20, 0], [-6, -14, 30], [-14, -6, 30]]}],
+    ["feature.planeCut", {"name": "Result", "target": "Block", "planes": [{"plane": "WallFront", "side": "below"}, {"plane": "WallRight", "side": "below"}, {"plane": "WallBack", "side": "below"}, {"plane": "WallLeft", "side": "below"}, {"plane": "CornerFrontRight", "side": "below"}, {"plane": "CornerBackRight", "side": "below"}, {"plane": "CornerBackLeft", "side": "below"}, {"plane": "CornerFrontLeft", "side": "below"}]}]
+  ]
+}

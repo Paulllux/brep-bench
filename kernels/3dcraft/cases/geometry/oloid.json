@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a convex hull",
+  "comment": "No convex hull: the oloid is the hull of two circles. Its surface is developable, and feature.developable between a half of each circle's 240-degree arc builds the rulings the case describes, but refuses at the end rulings, which run along a circle's tangent (\"the ruling and its curves' tangents there are not in one plane\"); a loft or ruled surface between the circles is another surface"
+}

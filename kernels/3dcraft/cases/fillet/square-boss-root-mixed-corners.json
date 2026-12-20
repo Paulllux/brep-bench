@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Plate", "size": [40, 30, 5], "position": [0, 0, 0]}],
+  ["feature.block", {"name": "Boss", "size": [16, 16, 10], "position": [12, 7, 5]}],
+  ["feature.boolean", {"name": "Joined", "op": "union", "target": "Plate", "tool": "Boss"}],
+  ["feature.fillet", {"name": "Uprights", "edges": [["F3:copy(1)/F2:face(2)", "F3:copy(1)/F2:face(4)"], ["F3:copy(1)/F2:face(2)", "F3:copy(1)/F2:face(5)"], ["F3:copy(1)/F2:face(3)", "F3:copy(1)/F2:face(4)"], ["F3:copy(1)/F2:face(3)", "F3:copy(1)/F2:face(5)"]], "radius": 3}],
+  ["feature.fillet", {"name": "Result", "edges": [["F3:copy(0)/F1:face(1)", "F3:copy(1)/F2:face(2)"]], "radius": 2, "chain": true}]
+]

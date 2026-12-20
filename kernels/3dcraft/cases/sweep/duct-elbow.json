@@ -1,0 +1,9 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Section", "plane": "zx"}],
+  ["sketch.rect", {"sketch": "Section", "from": ["-9", "21"], "to": ["9", "39"]}],
+  ["sketch.rect", {"sketch": "Section", "from": ["-7", "23"], "to": ["7", "37"]}],
+  ["sketch.create", {"name": "Path", "plane": "xy"}],
+  ["sketch.path", {"sketch": "Path", "start": ["30", "0"], "segments": [{"arc": ["0", "30"], "center": ["0", "0"]}]}],
+  ["feature.sweep", {"name": "Result", "sketch": "Section", "path": "Path"}]
+]

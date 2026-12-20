@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Low", "radius": 5, "height": 10, "position": [0, 0, 0], "axis": [0, 0, 1]}],
+  ["feature.cylinder", {"name": "High", "radius": 5, "height": 10, "position": [0, 0, 6], "axis": [0, 0, 1], "angle": "90 deg"}],
+  ["feature.boolean", {"name": "Result", "op": "union", "target": "Low", "tool": "High"}]
+]

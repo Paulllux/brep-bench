@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Peanut", "plane": "xy"}],
+  ["sketch.spline", {"sketch": "Peanut", "closed": true, "degree": 3, "control": [[14, 0], [12, 8], [4, 6], [0, -2.625], [-4, 6], [-12, 8], [-14, 0], [-12, -8], [-4, -6], [0, 2.625], [4, -6], [12, -8]]}],
+  ["feature.extrude", {"name": "Result", "sketch": "Peanut", "distance": 10}]
+]

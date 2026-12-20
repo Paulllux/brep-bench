@@ -1,0 +1,5 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cone", {"name": "Cone", "radius": 5, "height": 10, "position": [0, 0, 0]}],
+  ["feature.planeCut", {"name": "Result", "target": "Cone", "planes": [{"plane": "yz", "side": "above"}]}]
+]

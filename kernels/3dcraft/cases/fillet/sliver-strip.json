@@ -1,0 +1,5 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Plate", "size": [20, 10, 2], "position": [0, 0, 0]}],
+  ["feature.fillet", {"name": "Result", "edges": [["F1:face(3)", "F1:face(0)"], ["F1:face(3)", "F1:face(1)"]], "radius": 0.9999}]
+]

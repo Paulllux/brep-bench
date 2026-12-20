@@ -1,0 +1,9 @@
+{
+  "comment": "Workaround: no sheet of extrusion (feature.extrude sweeps closed profiles only, into solids): the sheet made as faces of a solid",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["feature.cylinder", {"name": "Rod", "radius": 5, "height": 10}],
+    ["feature.planeCut", {"name": "Half", "target": "Rod", "planes": [{"plane": "zx", "side": "above"}]}],
+    ["feature.plate", {"name": "Result", "faces": ["F2:copy(0)/F1:face(0)"], "thickness": 2, "side": "in"}]
+  ]
+}

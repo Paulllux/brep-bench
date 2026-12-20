@@ -1,0 +1,5 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Box", "size": [20, 10, 6], "position": [0, 0, 0]}],
+  ["feature.chamfer", {"name": "Result", "edges": [["F1:face(1)", "F1:face(2)"], ["F1:face(1)", "F1:face(3)"], ["F1:face(1)", "F1:face(4)"], ["F1:face(1)", "F1:face(5)"]], "distance": 1, "second": 2}]
+]

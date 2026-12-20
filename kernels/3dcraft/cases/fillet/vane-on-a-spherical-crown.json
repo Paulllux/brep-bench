@@ -1,0 +1,11 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Profile", "plane": "zx"}],
+  ["sketch.path", {"sketch": "Profile", "start": ["0", "0"], "segments": [{"line": ["0", "100"]}, {"line": ["3", "100"]}, {"arc": ["803 - 100 * sqrt(63)", "0"], "center": ["3 - 100 * sqrt(63)", "0"], "clockwise": true}, {"line": "start"}]}],
+  ["feature.revolve", {"name": "Disc", "sketch": "Profile", "axis": "x"}],
+  ["sketch.create", {"name": "Obround", "plane": "xy", "offset": 1}],
+  ["sketch.path", {"sketch": "Obround", "start": ["22", "-2"], "segments": [{"line": ["88", "-2"]}, {"arc": ["88", "2"], "center": ["88", "0"]}, {"line": ["22", "2"]}, {"arc": "start", "center": ["22", "0"]}]}],
+  ["feature.extrude", {"name": "Vane", "sketch": "Obround", "distance": 30}],
+  ["feature.boolean", {"name": "Joined", "op": "union", "target": "Disc", "tool": "Vane"}],
+  ["feature.fillet", {"name": "Result", "edges": [["F5:copy(0)/F2:side(e8)", "F5:copy(1)/F4:side(e3)"]], "radius": 2, "chain": true}]
+]

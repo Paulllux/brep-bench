@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["datum.helix", {"name": "Helix", "axis": "z", "start": [10, 0, 0], "pitch": 5, "turns": 3}],
+  ["datum.plane", {"name": "Square", "through": [[10, 0, 0], [11, 0, 0], [10, 5.0, -62.83185307179586]]}],
+  ["sketch.create", {"name": "Section", "plane": "Square"}],
+  ["sketch.circle", {"sketch": "Section", "center": ["0", "0"], "radius": "1"}],
+  ["feature.sweep", {"name": "Result", "sketch": "Section", "path": "Helix"}]
+]

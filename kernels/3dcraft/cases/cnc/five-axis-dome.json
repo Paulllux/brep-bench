@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a sweep of a solid (everything a moving solid passes through)",
+  "comment": "No sweep of a solid: cutters that tilt as they move (five-axis passes square to the dome): the envelope of a solid under a general rigid motion"
+}

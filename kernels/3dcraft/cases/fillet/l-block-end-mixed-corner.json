@@ -1,0 +1,8 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.block", {"name": "Foot", "size": [20, 10, 6], "position": [0, 0, 0]}],
+  ["feature.block", {"name": "Upright", "size": [6, 10, 20], "position": [0, 0, 0]}],
+  ["feature.boolean", {"name": "L", "op": "union", "target": "Foot", "tool": "Upright"}],
+  ["feature.fillet", {"name": "Concave", "edges": [["F3:copy(0)/F1:face(1)", "F3:copy(1)/F2:face(5)"]], "radius": 2}],
+  ["feature.fillet", {"name": "Result", "edges": [["F3:copy(0)/F1:face(2)", "F3:copy(1)/F2:face(5)"]], "radius": 2, "chain": true}]
+]

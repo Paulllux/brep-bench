@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a sweep along a space curve (a path that leaves a plane)",
+  "comment": "No sweep along a space curve: feature.sweep's path is a planar sketch or a datum helix, and no command makes a curve that leaves a plane from its control points"
+}

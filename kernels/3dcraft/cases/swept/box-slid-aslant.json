@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a sweep of a solid (everything a moving solid passes through)",
+  "comment": "No sweep of a solid: a box slid along a line fills the convex solid of the box where it starts, the box where it stops and the prisms its faces sweep, oblique to them. 3DCraft has no extrusion oblique to its sketch (feature.extrude goes along the sketch's normal; feature.sweep wants its path square to the profile) and no convex hull to make that solid from them. The box's shadow along the slide extruded square to a datum plane, as the pushes through a plate are made, is not this solid, whose ends are not flat; cutting a block by the planes of the solid's faces, as `loft/square-to-octagon` is made, was not written."
+}

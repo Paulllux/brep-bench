@@ -1,0 +1,17 @@
+{
+  "comment": "The case's numbers come from BREP_BENCH_PARAMS into the variables below (`params`, by unit); the document's tolerance is 1e-7 of the least length they give the solid (`tolerance.least`: the helix's radius and pitch, the section's radius and the room left between turns and inside the curvature), not finer than 1e-11 of the pipe's size. The section is drawn on the plane through the helix's start square to it: through the start, a point beside it along x, and one along (0, pitch, -2 pi radius), square to the helix's tangent (0, 2 pi radius, pitch) there.",
+  "params": {"radius": "mm", "pitch": "mm", "turns": "", "section": "mm"},
+  "tolerance": {"factor": 1e-07, "least": "max(min(radius, pitch, section, 0.98 * pitch * radius / sqrt(radius ^ 2 + (pitch / (2 * pi)) ^ 2) - 2 * section, radius + (pitch / (2 * pi)) ^ 2 / radius - section), 0.0001 * max(2 * (radius + section), pitch * turns + 2 * section))"},
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["variable.set", {"name": "radius", "expr": "10 mm"}],
+    ["variable.set", {"name": "pitch", "expr": "5 mm"}],
+    ["variable.set", {"name": "turns", "expr": "3"}],
+    ["variable.set", {"name": "section", "expr": "1 mm"}],
+    ["datum.helix", {"name": "Helix", "axis": "z", "start": ["radius", 0, 0], "pitch": "pitch", "turns": "turns"}],
+    ["datum.plane", {"name": "Square", "through": [["radius", 0, 0], ["radius + 1 mm", 0, 0], ["radius", "pitch", "-2 * pi * radius"]]}],
+    ["sketch.create", {"name": "Section", "plane": "Square"}],
+    ["sketch.circle", {"sketch": "Section", "center": ["0", "0"], "radius": "section"}],
+    ["feature.sweep", {"name": "Result", "sketch": "Section", "path": "Helix"}]
+  ]
+}

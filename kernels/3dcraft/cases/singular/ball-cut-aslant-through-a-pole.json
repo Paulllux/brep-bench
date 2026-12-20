@@ -1,0 +1,5 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.sphere", {"name": "Ball", "radius": 5, "position": [0, 0, 0]}],
+  ["feature.planeCut", {"name": "Result", "target": "Ball", "planes": [{"point": [5, 0, 0], "normal": [1, 0, 1], "side": "below"}]}]
+]

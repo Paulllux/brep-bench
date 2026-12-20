@@ -1,0 +1,6 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.sphere", {"name": "Ball", "radius": 10, "position": [0, 0, 0]}],
+  ["feature.sphere", {"name": "Cutter", "radius": 0.8, "position": ["sqrt(10.4 * 10.4 - 5.501 * 5.501) * cos(120 deg)", "sqrt(10.4 * 10.4 - 5.501 * 5.501) * sin(120 deg)", 5.501]}],
+  ["feature.boolean", {"name": "Result", "op": "subtract", "target": "Ball", "tool": "Cutter"}]
+]

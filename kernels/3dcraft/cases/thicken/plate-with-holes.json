@@ -1,0 +1,9 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["sketch.create", {"name": "Sheet", "plane": "xy"}],
+  ["sketch.rect", {"sketch": "Sheet", "from": ["-10", "-10"], "to": ["10", "10"]}],
+  ["sketch.circle", {"sketch": "Sheet", "center": ["-5", "0"], "radius": "3"}],
+  ["sketch.circle", {"sketch": "Sheet", "center": ["5", "0"], "radius": "3"}],
+  ["feature.fill", {"name": "Fill", "sketch": "Sheet"}],
+  ["feature.plate", {"name": "Result", "faces": ["F2:startCap(e5,e6,e7,e8)"], "thickness": 2, "side": "mid"}]
+]

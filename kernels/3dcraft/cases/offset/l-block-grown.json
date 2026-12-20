@@ -1,0 +1,11 @@
+{
+  "comment": "Workaround: no offset of a solid: its faces moved by feature.offsetFace (and the edges it rounds rounded by feature.fillet)",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["sketch.create", {"name": "Outline", "plane": "xy"}],
+    ["sketch.polyline", {"sketch": "Outline", "closed": true, "points": [["0", "0"], ["20", "0"], ["20", "5"], ["5", "5"], ["5", "15"], ["0", "15"]]}],
+    ["feature.extrude", {"name": "Prism", "sketch": "Outline", "distance": 8}],
+    ["feature.offsetFace", {"name": "Moved", "faces": ["F2:side(e7)", "F2:side(e8)", "F2:side(e9)", "F2:side(e10)", "F2:side(e11)", "F2:side(e12)", "F2:startCap(e7,e8,e9,e10,e11,e12)", "F2:endCap(e7,e8,e9,e10,e11,e12)"], "distance": 1}],
+    ["feature.fillet", {"name": "Result", "edges": [["F2:side(e7)", "F2:side(e8)"], ["F2:side(e8)", "F2:side(e9)"], ["F2:side(e10)", "F2:side(e11)"], ["F2:side(e11)", "F2:side(e12)"], ["F2:side(e12)", "F2:side(e7)"], ["F2:startCap(e7,e8,e9,e10,e11,e12)", "F2:side(e7)"], ["F2:startCap(e7,e8,e9,e10,e11,e12)", "F2:side(e8)"], ["F2:startCap(e7,e8,e9,e10,e11,e12)", "F2:side(e9)"], ["F2:startCap(e7,e8,e9,e10,e11,e12)", "F2:side(e10)"], ["F2:startCap(e7,e8,e9,e10,e11,e12)", "F2:side(e11)"], ["F2:startCap(e7,e8,e9,e10,e11,e12)", "F2:side(e12)"], ["F2:endCap(e7,e8,e9,e10,e11,e12)", "F2:side(e7)"], ["F2:endCap(e7,e8,e9,e10,e11,e12)", "F2:side(e8)"], ["F2:endCap(e7,e8,e9,e10,e11,e12)", "F2:side(e9)"], ["F2:endCap(e7,e8,e9,e10,e11,e12)", "F2:side(e10)"], ["F2:endCap(e7,e8,e9,e10,e11,e12)", "F2:side(e11)"], ["F2:endCap(e7,e8,e9,e10,e11,e12)", "F2:side(e12)"]], "radius": 1}]
+  ]
+}

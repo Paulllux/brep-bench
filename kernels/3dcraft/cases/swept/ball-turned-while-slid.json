@@ -1,0 +1,16 @@
+{
+  "comment": "Workaround: no sweep of a solid: the ball's sweep is the tube about its centre's path and a ball at each end",
+  "steps": [
+    ["file.new", {"units": "mm"}],
+    ["sketch.create", {"name": "Path", "plane": "xy"}],
+    ["sketch.curve", {"sketch": "Path", "x": "5 * cos(pi * t) + 25 * t", "y": "5 * sin(pi * t)", "t": ["0", "1"]}],
+    ["datum.plane", {"name": "Square", "through": [[5, 0, 0], [5, 0, 1], ["5 - 5 * pi", 25, 0]]}],
+    ["sketch.create", {"name": "Section", "plane": "Square"}],
+    ["sketch.circle", {"sketch": "Section", "center": ["0", "0"], "radius": "1"}],
+    ["feature.sweep", {"name": "Tube", "sketch": "Section", "path": "Path"}],
+    ["feature.sphere", {"name": "Start", "radius": 1, "position": [5, 0, 0]}],
+    ["feature.sphere", {"name": "End", "radius": 1, "position": [20, 0, 0]}],
+    ["feature.boolean", {"name": "T1", "op": "union", "target": "Tube", "tool": "Start"}],
+    ["feature.boolean", {"name": "Result", "op": "union", "target": "T1", "tool": "End"}]
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  ["file.new", {"units": "mm"}],
+  ["feature.cylinder", {"name": "Cyl", "radius": 5, "height": 11, "position": [0, 0, -1], "axis": [0, 0, 1]}],
+  ["feature.planeCut", {"name": "Result", "target": "Cyl", "planes": [{"plane": "xy", "side": "above"}, {"point": [0, 0, 0], "normal": ["-tan(30 deg)", 0, 1], "side": "below"}]}]
+]

@@ -1,0 +1,4 @@
+{
+  "refuse": "no command: a shell whose wall is rounded about its concave edges",
+  "comment": "No shell whose wall is every point within the thickness of the faces: feature.shell extends the moved faces to a sharp edge at a concave edge, where this wall is rounded about the edge (and the neck's crossing walls are left solid)"
+}
