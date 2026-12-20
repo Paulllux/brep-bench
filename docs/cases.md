@@ -31,6 +31,15 @@ sphere; rounds on freeform faces, a NURBS cylinder's rim and an edge of a Bézie
 junction of a tee of two cylinders, whose round is no torus; and splines. Two NURBS balls meet in
 their common lens, every point of the intersection on two freeform faces.
 
+Rounds and chamfers at the corners where they are hardest to place and the answer is still one
+solid. A block with a corner cut off aslant has every edge rounded, its corners closed by balls
+touching three faces that meet at no right angle: at a radius that leaves the slanted triangle a
+smaller one, at the radius that shrinks it to a single point of tangency, and past it, where the
+rounds swallow the face whole and the block is rounded as if it had never been cut. A round and a
+chamfer are run over the end of a larger round, along the tangent chain of an end face's rim, a
+quarter torus or a quarter cone about the first round's axis. And a D-shaft's end is chamfered
+round its arc and its flat, a cone and a plane meeting in a mitre at the edges left sharp.
+
 Rounds meet at the hardest corners: four at each corner of an octahedron, closed by the one ball
 that touches all four faces; four at the apex of a pyramid on a rectangle, where no ball touches
 all four, so the apex splits into two patches of sphere and a round along a ridge the pyramid
@@ -157,6 +166,16 @@ flat at its bottom. Its public instance is
 which stays a case of its own; the parameterized case is also run at probes on the edges of its
 space and about the three boundaries between those shapes, and at a secret set.
 
+Shrunk and grown through features a machined or molded part has, where no face is square to an
+axis: a drafted block shrunk by an electrode's spark gap, and a tapered one shrunk until its top
+vanishes and its sides meet in a hip-roof ridge; a block with a corner cut off aslant, shrunk so the
+cut is the same triangle at half its size, and shrunk until it closes to the point where four moved
+planes meet; a block drilled through at 30°, its hole grown into the solid as the solid shrinks;
+and a plate with a countersunk hole, grown (its bore, cone and three rims moved into the hole, the
+rims turned to tori) and shrunk (the bore and cone moved apart to a sharp edge). Each is a polytope
+of moved half spaces, a slanted cylinder between parallel planes, or a solid turned about an axis
+whose offset Pappus's theorems give.
+
 A dumbbell shrunk beyond half its neck width splits into two separate bodies, each keeping the
 curved bulge at the lost neck's mouth. Both bodies must survive; unlike the dumbbell shell, it is
 the material itself that separates. Its volume and area have closed forms.
@@ -188,6 +207,10 @@ that falls into two disks, and a ball cut by a plane whose cavity reaches it asl
 pinhole, or not at all.
 A half ball shelled outward and open at its dome has only its flat face to move: it runs on
 until it meets the sphere, leaving a slice of the ball 0.5, 1 or 2 thick under the opening.
+
+A molded tub, its sides drafted 5° and its corners rounded so that each corner is a cone, is
+shelled open at its top: every wall moves in along its slanted normal and every cone about its
+axis.
 
 ## Geometry (`geometry/`)
 

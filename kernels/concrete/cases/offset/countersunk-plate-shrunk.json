@@ -1,0 +1,64 @@
+[
+ {
+  "naam": "BB:offset/countersunk-plate-shrunk",
+  "groep": "brepbench offset",
+  "ops": [
+   [
+    "rond",
+    {
+     "lichaam": [
+      [
+       "basis",
+       [
+        "box",
+        [
+         -20,
+         -20,
+         0
+        ],
+        [
+         40,
+         40,
+         10
+        ]
+       ]
+      ],
+      [
+       "min",
+       [
+        "cyl",
+        [
+         0,
+         0,
+         -1
+        ],
+        4,
+        8,
+        "z"
+       ]
+      ],
+      [
+       "min",
+       [
+        "kegel",
+        [
+         0,
+         0,
+         6
+        ],
+        4,
+        9,
+        5,
+        "z"
+       ]
+      ]
+     ]
+    }
+   ],
+   [
+    "offset",
+    -1
+   ]
+  ]
+ }
+]
