@@ -40,6 +40,15 @@ chamfer are run over the end of a larger round, along the tangent chain of an en
 quarter torus or a quarter cone about the first round's axis. And a D-shaft's end is chamfered
 round its arc and its flat, a cone and a plane meeting in a mitre at the edges left sharp.
 
+The rounds a moulded part is made of, where draft makes every corner a cone. A boss with rounded
+corners and 5° of draft stands on a plate, and its root is rounded, its top rim rounded and its
+top rim chamfered: one tangent chain each time, of planes and cones, the round a torus about each
+corner's axis and the chamfer a cone, none of them square to the faces it meets. The mould's side,
+a drafted pocket, has its floor rounded the same way. A tapered block has every edge rounded at a
+radius no ball reaches its top with: the top face is rounded away, and the rounds of its long sides
+meet along a ridge it does not have. And an edge is rounded and chamfered into an end cut at a
+compound angle, the round running out on a plane oblique to its axis.
+
 Rounds meet at the hardest corners: four at each corner of an octahedron, closed by the one ball
 that touches all four faces; four at the apex of a pyramid on a rectangle, where no ball touches
 all four, so the apex splits into two patches of sphere and a round along a ridge the pyramid
