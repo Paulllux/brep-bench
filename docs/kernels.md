@@ -33,3 +33,25 @@ The **software built on** a kernel (its `software` in `kernels.json`) is linked 
 board and on its page: the CAD applications that model with it, and the libraries others model
 through. A kernel with none known lists none; a pull request adding one is welcome, from the
 kernel's authors above all.
+
+## Applications
+
+The board's applications page lists the solid modellers people design in, whatever their kernel,
+each with its kernel and its constraint solver, from `applications.json`. An entry is:
+
+| field | meaning |
+|---|---|
+| `name` | the application's name; shown once |
+| `url` | its home page, which its name links to; left out where none answers |
+| `license` | its license, for an open-source application |
+| `maker` | who makes it, for a commercial one (an entry has one of `license` and `maker`) |
+| `kernel`, `kernel_note` | the B-rep kernel that builds its solids, and a line under it (whose it is) |
+| `board` | the kernel's `name` in `kernels.json`, where it is on the board: a chevron links to its page |
+| `solver`, `solver_note` | the constraint solver that settles its sketches (`none: …` where it has none), and a line under it; left out where not yet known |
+| `unconfirmed` | the fields among `license`, `maker`, `kernel` and `solver` not yet confirmed from a public source (a maker's documentation, a licensing announcement, a credits page), marked `?` on the page |
+
+An open-source application whose own license is not yet known gives its kernel's, unconfirmed.
+`harness/site.py` stops on an entry that names a kernel not in `kernels.json`, is listed twice,
+or has neither or both of `license` and `maker`. Mesh modellers are left out: what they make is
+not a B-rep. A pull request that adds an application, or confirms a field, is welcome, with the
+public source it rests on.
