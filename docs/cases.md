@@ -503,3 +503,20 @@ constructions are chosen by a case's shape meets shapes that were not published.
   ([`swept/drum-with-rounded-ends-pushed-through-plate`](../cases/swept/drum-with-rounded-ends-pushed-through-plate.md)):
   a plain drum, or one or both of its ends rounded, from a small round to a hemisphere, pushed
   through the plate straight or aslant.
+
+Three more pair a published operation with a body it was not published on, so that a kernel whose
+constructions recognise a published recipe meets the same operation on a neighbouring body:
+
+- **A block with every edge rounded, shrunk**
+  ([`offset/rounded-block-shrunk`](../cases/offset/rounded-block-shrunk.md)): the round up to half
+  the least side and the shrink short of it, on it, where the rounds pinch to sharp edges, and
+  past it, where the offset is a sharp block, by Steiner's formula.
+- **A block with a blind bore, shrunk**
+  ([`offset/blind-bored-block-shrunk`](../cases/offset/blind-bored-block-shrunk.md)): the grown
+  case's body shrunk instead, its bore widened by the shrink and its floor lowered by it, rounded
+  where wall meets floor; the shrink short of the bore's depth, and past it, where the bore's
+  straight wall is gone and the shrunk top cuts its rounded rim, by Pappus's theorems.
+- **A tray rounded at its floor and its corners, shelled**
+  ([`shell/tray-with-a-rounded-floor`](../cases/shell/tray-with-a-rounded-floor.md)): the four
+  upright edges and the four floor edges rounded, the rim left sharp, shelled open at the top
+  thinner than the round, where the inside keeps a smaller round, and thicker, where it is sharp.
