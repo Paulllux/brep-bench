@@ -15,236 +15,243 @@
   },
   "ops": [
    [
-    "basis",
-    [
-     "box",
-     [
-      "=-length/2",
-      "=-width/2",
-      0
-     ],
-     [
-      "=length",
-      "=width",
-      "=thickness"
-     ]
-    ]
-   ],
-   [
-    "als",
-    "=bores >= 1",
-    [
-     "min",
-     [
-      "cyl",
+    "rond",
+    {
+     "lichaam": [
       [
-       "=(0 - (bores + posts - 1)/2)*pitch",
-       0,
-       -1
+       "basis",
+       [
+        "box",
+        [
+         "=-length/2",
+         "=-width/2",
+         0
+        ],
+        [
+         "=length",
+         "=width",
+         "=thickness"
+        ]
+       ]
       ],
-      "=radius",
-      "=thickness + 2",
-      "z"
-     ]
-    ]
-   ],
-   [
-    "als",
-    "=bores < 1 and bores + posts >= 1",
-    [
-     "plus",
-     [
-      "cyl",
       [
-       "=(0 - (bores + posts - 1)/2)*pitch",
-       0,
-       "=thickness"
+       "als",
+       "=bores >= 1",
+       [
+        "min",
+        [
+         "cyl",
+         [
+          "=(0 - (bores + posts - 1)/2)*pitch",
+          0,
+          -1
+         ],
+         "=radius",
+         "=thickness + 2",
+         "z"
+        ]
+       ]
       ],
-      "=radius",
-      "=rise",
-      "z"
-     ]
-    ]
-   ],
-   [
-    "als",
-    "=bores >= 2",
-    [
-     "min",
-     [
-      "cyl",
       [
-       "=(1 - (bores + posts - 1)/2)*pitch",
-       0,
-       -1
+       "als",
+       "=bores < 1 and bores + posts >= 1",
+       [
+        "plus",
+        [
+         "cyl",
+         [
+          "=(0 - (bores + posts - 1)/2)*pitch",
+          0,
+          "=thickness"
+         ],
+         "=radius",
+         "=rise",
+         "z"
+        ]
+       ]
       ],
-      "=radius",
-      "=thickness + 2",
-      "z"
-     ]
-    ]
-   ],
-   [
-    "als",
-    "=bores < 2 and bores + posts >= 2",
-    [
-     "plus",
-     [
-      "cyl",
       [
-       "=(1 - (bores + posts - 1)/2)*pitch",
-       0,
-       "=thickness"
+       "als",
+       "=bores >= 2",
+       [
+        "min",
+        [
+         "cyl",
+         [
+          "=(1 - (bores + posts - 1)/2)*pitch",
+          0,
+          -1
+         ],
+         "=radius",
+         "=thickness + 2",
+         "z"
+        ]
+       ]
       ],
-      "=radius",
-      "=rise",
-      "z"
-     ]
-    ]
-   ],
-   [
-    "als",
-    "=bores >= 3",
-    [
-     "min",
-     [
-      "cyl",
       [
-       "=(2 - (bores + posts - 1)/2)*pitch",
-       0,
-       -1
+       "als",
+       "=bores < 2 and bores + posts >= 2",
+       [
+        "plus",
+        [
+         "cyl",
+         [
+          "=(1 - (bores + posts - 1)/2)*pitch",
+          0,
+          "=thickness"
+         ],
+         "=radius",
+         "=rise",
+         "z"
+        ]
+       ]
       ],
-      "=radius",
-      "=thickness + 2",
-      "z"
-     ]
-    ]
-   ],
-   [
-    "als",
-    "=bores < 3 and bores + posts >= 3",
-    [
-     "plus",
-     [
-      "cyl",
       [
-       "=(2 - (bores + posts - 1)/2)*pitch",
-       0,
-       "=thickness"
+       "als",
+       "=bores >= 3",
+       [
+        "min",
+        [
+         "cyl",
+         [
+          "=(2 - (bores + posts - 1)/2)*pitch",
+          0,
+          -1
+         ],
+         "=radius",
+         "=thickness + 2",
+         "z"
+        ]
+       ]
       ],
-      "=radius",
-      "=rise",
-      "z"
-     ]
-    ]
-   ],
-   [
-    "als",
-    "=bores >= 4",
-    [
-     "min",
-     [
-      "cyl",
       [
-       "=(3 - (bores + posts - 1)/2)*pitch",
-       0,
-       -1
+       "als",
+       "=bores < 3 and bores + posts >= 3",
+       [
+        "plus",
+        [
+         "cyl",
+         [
+          "=(2 - (bores + posts - 1)/2)*pitch",
+          0,
+          "=thickness"
+         ],
+         "=radius",
+         "=rise",
+         "z"
+        ]
+       ]
       ],
-      "=radius",
-      "=thickness + 2",
-      "z"
-     ]
-    ]
-   ],
-   [
-    "als",
-    "=bores < 4 and bores + posts >= 4",
-    [
-     "plus",
-     [
-      "cyl",
       [
-       "=(3 - (bores + posts - 1)/2)*pitch",
-       0,
-       "=thickness"
+       "als",
+       "=bores >= 4",
+       [
+        "min",
+        [
+         "cyl",
+         [
+          "=(3 - (bores + posts - 1)/2)*pitch",
+          0,
+          -1
+         ],
+         "=radius",
+         "=thickness + 2",
+         "z"
+        ]
+       ]
       ],
-      "=radius",
-      "=rise",
-      "z"
-     ]
-    ]
-   ],
-   [
-    "als",
-    "=bores >= 5",
-    [
-     "min",
-     [
-      "cyl",
       [
-       "=(4 - (bores + posts - 1)/2)*pitch",
-       0,
-       -1
+       "als",
+       "=bores < 4 and bores + posts >= 4",
+       [
+        "plus",
+        [
+         "cyl",
+         [
+          "=(3 - (bores + posts - 1)/2)*pitch",
+          0,
+          "=thickness"
+         ],
+         "=radius",
+         "=rise",
+         "z"
+        ]
+       ]
       ],
-      "=radius",
-      "=thickness + 2",
-      "z"
-     ]
-    ]
-   ],
-   [
-    "als",
-    "=bores < 5 and bores + posts >= 5",
-    [
-     "plus",
-     [
-      "cyl",
       [
-       "=(4 - (bores + posts - 1)/2)*pitch",
-       0,
-       "=thickness"
+       "als",
+       "=bores >= 5",
+       [
+        "min",
+        [
+         "cyl",
+         [
+          "=(4 - (bores + posts - 1)/2)*pitch",
+          0,
+          -1
+         ],
+         "=radius",
+         "=thickness + 2",
+         "z"
+        ]
+       ]
       ],
-      "=radius",
-      "=rise",
-      "z"
-     ]
-    ]
-   ],
-   [
-    "als",
-    "=bores >= 6",
-    [
-     "min",
-     [
-      "cyl",
       [
-       "=(5 - (bores + posts - 1)/2)*pitch",
-       0,
-       -1
+       "als",
+       "=bores < 5 and bores + posts >= 5",
+       [
+        "plus",
+        [
+         "cyl",
+         [
+          "=(4 - (bores + posts - 1)/2)*pitch",
+          0,
+          "=thickness"
+         ],
+         "=radius",
+         "=rise",
+         "z"
+        ]
+       ]
       ],
-      "=radius",
-      "=thickness + 2",
-      "z"
-     ]
-    ]
-   ],
-   [
-    "als",
-    "=bores < 6 and bores + posts >= 6",
-    [
-     "plus",
-     [
-      "cyl",
       [
-       "=(5 - (bores + posts - 1)/2)*pitch",
-       0,
-       "=thickness"
+       "als",
+       "=bores >= 6",
+       [
+        "min",
+        [
+         "cyl",
+         [
+          "=(5 - (bores + posts - 1)/2)*pitch",
+          0,
+          -1
+         ],
+         "=radius",
+         "=thickness + 2",
+         "z"
+        ]
+       ]
       ],
-      "=radius",
-      "=rise",
-      "z"
+      [
+       "als",
+       "=bores < 6 and bores + posts >= 6",
+       [
+        "plus",
+        [
+         "cyl",
+         [
+          "=(5 - (bores + posts - 1)/2)*pitch",
+          0,
+          "=thickness"
+         ],
+         "=radius",
+         "=rise",
+         "z"
+        ]
+       ]
+      ]
      ]
-    ]
+    }
    ],
    [
     "offset",
