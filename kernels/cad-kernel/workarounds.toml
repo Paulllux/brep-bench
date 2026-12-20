@@ -77,7 +77,6 @@
 "geometry/paraboloid" = "no parabola in a profile"
 "geometry/periodic-bspline-prism" = "no periodic B-spline"
 "geometry/periodic-bspline-ring" = "no periodic B-spline"
-"integration/benchy" = "no round whose ball rolls on against a sharp edge (the hawse mouths' lips rounded 0.003 for it)"
 "integration/nist-ctc-01" = "no round of concave edges mitred round a sharp corner"
 "integration/nist-ctc-02" = "no round of a pocket's rim through corners tighter than its ball (each corner's round turned by hand), no round onto an exactly drafted ellipse"
 "integration/nist-ctc-04" = "no round of a pocket floor's rim as tight as its obtuse corners"

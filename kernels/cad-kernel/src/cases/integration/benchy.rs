@@ -30,8 +30,7 @@
 //! the lettering (`letters`) is the reference's own outlines, cut in the keel and the wheelhouse's
 //! back wall and through a plaque on the transom; the hawse pipes' mouths' lips are sharp, the
 //! well's floor's round rolling on against them (the pipes cut before the rounds, as the
-//! reference's are) — save with the released kernel, which rolls no ball against an edge and has
-//! each lip rounded to 0.003 for the ball to roll on (`next` builds them sharp). Not built: the
+//! reference's are). Not built: the
 //! inner rim's corner patches over the transom's sides' rounds and the bow's (the rim rolls on
 //! over them as one canal, within 0.05 of the reference's patches).
 use crate::sketch::{block, named, rolled};
@@ -814,17 +813,9 @@ fn rounded_well(t: Brep, sides: [Brep; 2], aft: &Brep) -> Result<Brep, String> {
     let tol = tolerance(60.);
     // the hawse pipes' bores cut before the rounds, as the reference cuts them: beneath each pipe's
     // mouth the wall is narrower than the floor's round's ball can touch, and the ball rolls on
-    // against the mouth's lip, the edge itself, as the reference's does (the released kernel rolls
-    // no ball against an edge: there each lip is rounded to 0.003 for the ball to roll on)
+    // against the mouth's lip, the edge itself, as the reference's does
     let bored = |x: Brep| -> Result<Brep, String> {
-        let x = op(x, &hawse_bores()?, Op::Union).map_err(|e| format!("the hawse pipes' bores in the well: {e}"))?;
-        #[cfg(feature = "next")]
-        return Ok(x);
-        #[cfg(not(feature = "next"))]
-        {
-            let lips = [[24.1034, 4.4168, 18.8761], [24.1034, -4.4168, 18.8761]];
-            rolled(&x, &lips, 0.003).map_err(|e| format!("the hawse pipes' mouths' lips: {e}"))
-        }
+        op(x, &hawse_bores()?, Op::Union).map_err(|e| format!("the hawse pipes' bores in the well: {e}"))
     };
     let t = bored(t)?;
     let t = named(t);
