@@ -200,12 +200,27 @@ canvas.spark { display: block; width: 280px; height: var(--spark-h); cursor: poi
 /* its totals beside it, time level with the upper half and memory with the lower */
 td.sums span { display: block; line-height: calc(var(--spark-h) / 2); }
 
-/* the overview's table of categories by kernels */
-table.grid-cats td.c { min-width: 96px; }
-table.grid-cats td.c a { display: block; text-decoration: none; }
-table.grid-cats td.c .bar { width: 100%; margin: 0 0 3px; }
-table.grid-cats td.c span.n { font-size: 0.8em; color: var(--muted); }
-table.grid-cats th.k, table.entries th.k { font-size: 0.9em; }
+table.entries th.k { font-size: 0.9em; }
+
+/* the overview's table of kernels, kept compact: a kernel's name and languages on a line, and
+   under it its version and run, then its license and where it is used, each cut to the cell's
+   width (whole in its title); the counts beside the outcomes stacked two to a cell, level with
+   the halves of the outcomes graph */
+table.kernels th, table.kernels td { padding: 4px 8px; }
+table.kernels td.kernel { width: 34ch; max-width: 34ch; }
+table.kernels td.kernel .kname { white-space: nowrap; line-height: 1.6; }
+table.kernels td.kernel small { display: block; max-width: none; white-space: nowrap;
+                                overflow: hidden; text-overflow: ellipsis; font-size: 0.8em;
+                                line-height: 1.45; }
+table.kernels .langs { margin-left: 4px; }
+table.kernels .langs .muted { margin: 0 2px; }
+table.kernels .lang { font-size: 0.72em; padding: 0 7px; line-height: 1.55; vertical-align: 1px; }
+table.kernels td.stack { --spark-h: 64px; font-size: 0.92em; }
+table.kernels td.stack > span { display: block; line-height: calc(var(--spark-h) / 2); }
+table.kernels td.stack a { text-decoration: none; }
+table.kernels td.stack a:hover { text-decoration: underline; }
+table.kernels .sets { gap: 2px; height: 40px; }
+table.kernels .set { width: 5px; }
 
 /* the strip of every case */
 .strip { position: relative; }
