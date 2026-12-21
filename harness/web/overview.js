@@ -1,5 +1,5 @@
-// The overview: the kernels, the categories by kernels, and a strip of every case.
-import { load, tally, words, bar, legend, esc, casePage, kernelPage, groupOf, markColours,
+// The overview: the kernels, and a strip of every case.
+import { load, tally, words, legend, esc, casePage, kernelPage, groupOf, markColours,
          failed, placeTip, solved, secondsText, megabytesText, STEP_VERDICTS, stepStanding,
          stepTally, GROUPS, FINE_TIME_FLOOR, softwareLinks, holdoutSets, setBar }
   from './board.js';
@@ -42,25 +42,22 @@ function draw(b) {
       it. Beside it, its <em>total</em>: its own time over every case it ran, and those runs' peak
       memory summed. Missing means no implementation yet, and says nothing about the kernel.
       Implementations for the kernels awaiting one are welcome from anyone, the kernel's authors
-      first. <em>Workarounds</em> counts results reached by working around a feature the kernel
-      lacks. <em>Faceted</em> counts those whose solid is a mesh stored as B-rep faces: at least
+      first. <em>Caveats</em> counts the results reached by working around a feature the kernel
+      lacks (<em>workarounds</em>), and those whose solid is a mesh stored as B-rep faces
+      (<em>faceted</em>): at least
       ten times as many faces as the other kernels' solids of the case have (their median), by
       each runner's own count. <em>STEP</em> is how many of the solids it built its own STEP
-      writer wrote as a closed B-rep of faces on surfaces (the rest faceted, open, refused or
+      writer wrote as a closed B-rep, of how many it built of faces on surfaces (the rest faceted, open, refused or
       failed), or that it <em>cannot</em> write STEP, or that its runner is <em>not set up</em> to
       yet. <em>Holdout sets</em> is the over-fitting meter: a bar for each parameterized case, its
       instances at numbers drawn from a seed the board does not show, stacked from the bottom,
       what the kernel passed first and what it did not above it; a kernel that passes the public
-      cases and not these was fitted to the public ones. <em>Mean time</em> is the geometric mean (the mean on a logarithmic scale) of the
-      kernel's own time over the cases it passes or builds, what starting its runner costs left
-      out; <em>mean LOC</em> is the geometric mean of the lines of code (comments and blank lines
+      cases and not these was fitted to the public ones. <em>Mean</em> gives, over the cases it passes or builds, the geometric mean (the mean on a
+      logarithmic scale) of the kernel's own time, what starting its runner costs left out, and
+      under it the geometric mean of the lines of code (comments and blank lines
       left out) of its implementations of those same cases; <em>binary</em>
       is the size on disk of what it runs. <a href='performance.html'>Performance</a> has
       both in full.</p>
-    <h2>By category</h2>
-    <p class=muted>How many of each category's cases each kernel passes (or, unsettled, builds
-      soundly). Open a category to read its cases.</p>
-    ${categories(b)}
     <h2>Every case</h2>
     <p class=muted>All ${n} cases, a column each, grouped by category; a row a kernel. Point at
       one for its outcomes, or open it. <a href='explore.html'>The explorer</a> lists them.</p>
@@ -72,43 +69,66 @@ function draw(b) {
   strip(b, main.querySelector('.strip canvas'), main.querySelector('.tip'));
 }
 
+/** A kernel's version as its cell shows it: its runner's version, said in its title, left out. */
+const shortVersion = (v) => (v || '').replace(/\s*\((brep-bench )?runner [^)]*\)/, '');
+
+/** Kernel `k`'s cell: its name and its languages on a line, then its version and last run, then
+ * its license and the software it is used in, each line cut to the cell's width (whole in its
+ * title). */
+function kernelCell(k) {
+  let head = `<a href='${kernelPage(k.name)}'>${esc(k.name)}</a>`;
+  if (k.measured === 'mesh') {
+    head += ` <span class=muted title='no exact measures of its own: graded on its triangles, to 1e-3, where it writes no STEP'>(mesh)</span>`;
+  }
+  head += ` ${languages(k)}`;
+  const lines = [];
+  if (k.outcomes) {
+    lines.push(`<small class=muted title='${esc(`${k.version} · run ${k.run.slice(0, 10)}`)}'>${
+      esc(shortVersion(k.version))} · ${esc(k.run.slice(0, 10))}</small>`);
+  }
+  if (k.note) lines.push(`<small class=muted title='${esc(k.note)}'>${esc(k.note)}</small>`);
+  const used = (k.software || []).map((x) => x.name).join(', ');
+  const about = [k.license, used && `used in ${used}`].filter(Boolean).join(' · ');
+  lines.push(`<small class=muted title='${esc(about)}'>${esc(k.license || '')}${
+    used ? ` · used in ${softwareLinks(k)}` : ''}</small>`);
+  return `<td class=kernel data-v='${esc(k.name)}'><div class=kname>${head}</div>${lines.join('')}</td>`;
+}
+
 function kernels(b) {
   const total = b.cases.length;
   const rows = b.kernels.map((k) => {
-    let name = `<a href='${kernelPage(k.name)}'>${esc(k.name)}</a>`;
-    if (k.measured === 'mesh') {
-      name += ` <span class=muted title='no exact measures of its own: graded on its triangles, to 1e-3, where it writes no STEP'>(mesh)</span>`;
-    }
-    if (k.outcomes) name += `<small class=muted>${esc(k.version)} · run ${esc(k.run.slice(0, 10))}</small>`;
-    if (k.note) name += `<small class=muted>${esc(k.note)}</small>`;
-    if (k.software) name += `<small class=muted>used in ${softwareLinks(k)}</small>`;
-    const about = `<td class=kernel data-v='${esc(k.name)}'>${name}</td>${languagesCell(k)}
-      <td class=wrap>${esc(k.license || '')}</td>`;
+    const about = kernelCell(k);
     if (!k.outcomes) {
-      return `<tr>${about}<td class=muted colspan=10>awaiting an implementation</td></tr>`;
+      return `<tr>${about}<td class=muted colspan=8>awaiting an implementation</td></tr>`;
     }
     const t = tally(k);
-    const worked = k.workaround.filter((w, i) => w && solved(k.outcomes[i])).length;
-    const faceted = k.faceted.filter((f, i) => f != null && solved(k.outcomes[i])).length;
     return `<tr>${about}${missingCell(k, t.missing, total)}
       <td class=spark data-v=${t.pass + t.built}><canvas class=spark data-k='${esc(k.name)}'
-        role=img aria-label='${esc(`${words(t)}; a bar a case, its time above and its memory below`)}'></canvas></td>${sumCell(k)}${holdoutCell(b, k)}
-      <td class='num muted' data-v=${worked}>${worked || ''}</td>
-      <td class='num muted' data-v=${faceted}>${faceted ? `<a href='${kernelPage(k.name)}#faceted'>${faceted}</a>` : ''}</td>${stepCell(k)}${timeCell(k)}${locCell(k)}${sizeCell(k)}</tr>`;
+        role=img aria-label='${esc(`${words(t)}; a bar a case, its time above and its memory below`)}'></canvas></td>${sumCell(k)}${holdoutCell(b, k)}${caveatCell(k)}${stepCell(k)}${meanCell(k)}${sizeCell(k)}</tr>`;
   });
-  return `<div class=scroll><table><tr><th>kernel</th>
-    <th title='the language the kernel is written in, and after a slash the language its implementations of the cases are written in where that is another'>languages</th>
-    <th>license</th><th class=num title='cases it has no implementation of yet: open them in the explorer'>missing</th>
+  return `<div class=scroll><table class=kernels><tr><th title='the kernel, the language it is written in and after a slash the language its implementations of the cases are written in where that is another; its version and last run; its license and the software it is used in'>kernel</th>
+    <th class=num title='cases it has no implementation of yet: open them in the explorer'>missing</th>
     <th title='a bar a case in its outcome&#39;s colour: its time above the middle, its memory below'>outcomes</th>
     <th class=num title='its own time over every case it ran (the bars above the middle, summed), and the peak memory of those runs summed (the bars below)'>total</th>
     <th title='the over-fitting meter: a bar a parameterized case, its holdout set, the case at numbers drawn from a seed only the scheduled run holds, which no implementation was written against. Each bar stacks that set&#39;s instances from the bottom: what the kernel passed, then what it did not (refused; wrong, crashed or timed out; missing, where it has no implementation of the case). An empty frame is a set its last run did not draw. ⚠ counts the probes and holdout instances it got wrong of a case whose public outcome is not wrong'>holdout sets</th>
-    <th class=num title='passed or built by working around a feature the kernel lacks'>workarounds</th>
-    <th class=num title='passed or built as a faceted solid: a mesh stored as B-rep faces, at least ten times as many as the median of the other kernels&#39; solids of the case'>faceted</th>
-    <th title='what its STEP files are: of the solids it built, how many its STEP judged a closed B-rep; or that it cannot write STEP, or has not been set up to'>STEP</th>
-    <th class=num title='the geometric mean of its own time (start-up left out) over the cases it passes or builds'>mean time</th>
-    <th class=num title='the geometric mean of the lines of code (comments and blank lines left out) of its implementations of the cases it passes or builds'>mean LOC</th>
+    <th class=num title='passed or built by working around a feature the kernel lacks (above), and passed or built as a faceted solid: a mesh stored as B-rep faces, at least ten times as many as the median of the other kernels&#39; solids of the case (below)'>caveats</th>
+    <th class=num title='what its STEP files are: of the solids it built, how many its STEP judged a closed B-rep; or that it cannot write STEP, or has not been set up to'>STEP</th>
+    <th class=num title='the geometric mean of its own time (start-up left out) over the cases it passes or builds (above), and of the lines of code (comments and blank lines left out) of its implementations of them (below)'>mean</th>
     <th class=num title='the size on disk of its binary, as built for its last run'>binary</th></tr>
     ${rows.join('')}</table></div>`;
+}
+
+/** Kernel `k`'s caveats: how many of its results it reached by a workaround, over how many are
+ * faceted, the latter linked to its page's list. */
+function caveatCell(k) {
+  const worked = k.workaround.filter((w, i) => w && solved(k.outcomes[i])).length;
+  const faceted = k.faceted.filter((f, i) => f != null && solved(k.outcomes[i])).length;
+  const w = worked ? `${worked} <span class=muted>workaround${worked === 1 ? '' : 's'}</span>` : '';
+  const f = faceted
+    ? `<a href='${kernelPage(k.name)}#faceted'>${faceted} <span class=muted>faceted</span></a>` : '';
+  // an empty line holds its place, so a count stays level with its half of the outcomes graph
+  return `<td class='num stack' data-v=${worked}><span>${w || '&nbsp;'}</span><span>${
+    f || '&nbsp;'}</span></td>`;
 }
 
 const dash = '<td class=num><span class=muted>–</span></td>';
@@ -138,14 +158,14 @@ function pill(name) {
 
 /** Kernel `k`'s languages: the one it is written in, and after a slash the one its
  * implementations of the cases are written in where that is another. */
-function languagesCell(k) {
+function languages(k) {
   const back = language(k.backend);
   const front = language(k.frontend);
   const names = [back, front].filter((n, i, all) => n && all.indexOf(n) === i);
   const tip = [k.backend && `the kernel written in ${k.backend}`,
                k.frontend && `its cases in ${k.frontend}`].filter(Boolean).join('; ');
-  return `<td class=langs data-v='${esc(names.join('/'))}' title='${esc(tip)}'>${
-    names.map(pill).join('<span class=muted>/</span>')}</td>`;
+  return `<span class=langs title='${esc(tip)}'>${
+    names.map(pill).join('<span class=muted>/</span>')}</span>`;
 }
 
 /** How many cases kernel `k` has no implementation of, linked to the explorer showing those
@@ -219,10 +239,10 @@ function stepCell(k) {
   const { standing, why } = stepStanding(k);
   const link = (text) => `<a href='${kernelPage(k.name)}#step'>${text}</a>`;
   if (standing === 'cannot') {
-    return `<td class=muted data-v=-1 title='${esc(`cannot write STEP: ${why}`)}'>${link('cannot')}</td>`;
+    return `<td class='num muted' data-v=-1 title='${esc(`cannot write STEP: ${why}`)}'>${link('cannot')}</td>`;
   }
   if (standing === 'unset') {
-    return `<td class=muted data-v=-2 title='its runner has not been set up to write STEP'>${
+    return `<td class='num muted' data-v=-2 title='its runner has not been set up to write STEP'>${
       link('not set up')}</td>`;
   }
   const t = stepTally(k);
@@ -230,52 +250,32 @@ function stepCell(k) {
   if (!n) return dash;
   const brep = (t.find(([v]) => v === 'brep') || [, 0])[1];
   const title = t.map(([v, c]) => `${c} ${STEP_VERDICTS[v].word}`).join(', ');
-  return `<td data-v=${brep / n} title='${esc(title)}'>${link(`${brep} <span class=muted>of ${n} B-rep</span>`)}</td>`;
+  return `<td class=num data-v=${brep / n} title='${esc(`${brep} of ${n} a closed B-rep: ${title}`)}'>${
+    link(`${brep} <span class=muted>/ ${n}</span>`)}</td>`;
 }
 
-function timeCell(k) {
+/** Kernel `k`'s means over the cases it passes or builds: its own time, over the lines of code
+ * of its implementations of them. */
+function meanCell(k) {
   const m = meanTime(k);
-  if (!m) return dash;
+  const l = meanLoc(k);
+  if (!m && !l) return dash;
   // timed between its runner's pauses (its warm start) where it paused, else less the start-up
   const start = k.paused ? ', loading the runner left out'
     : k.start.measured ? `, start-up of ${secondsText(k.start.seconds)} left out`
     : ', its fastest run left out as start-up';
-  return `<td class=num data-v=${m.seconds} title='geometric mean over ${m.n} case${m.n === 1 ? '' : 's'}${
-    esc(start)}'>${secondsText(m.seconds)}</td>`;
-}
-
-function locCell(k) {
-  const m = meanLoc(k);
-  if (!m) return dash;
-  return `<td class=num data-v=${m.lines} title='geometric mean over ${m.n} case${m.n === 1 ? '' : 's'}'>${
-    Math.round(m.lines)}</td>`;
+  const over = (n) => `geometric mean over ${n} case${n === 1 ? '' : 's'}`;
+  const time = m ? `<span title='${esc(over(m.n) + start)}'>${secondsText(m.seconds)}</span>`
+    : '<span class=muted>–</span>';
+  const loc = l ? `<span title='${esc(over(l.n))}'>${Math.round(l.lines)} <span class=muted>LOC</span></span>`
+    : '<span class=muted>–</span>';
+  return `<td class='num stack' data-v=${m ? m.seconds : ''}>${time}${loc}</td>`;
 }
 
 function sizeCell(k) {
   if (!k.binary) return dash;
   const files = `${k.binary.files} file${k.binary.files === 1 ? '' : 's'}`;
   return `<td class=num data-v=${k.binary.bytes} title='${esc(files)}'>${megabytesText(k.binary.bytes / 1e6)}</td>`;
-}
-
-function categories(b) {
-  const head = b.ran.map((k) =>
-    `<th class=k><a href='${kernelPage(k.name)}'>${esc(k.name)}</a></th>`).join('');
-  const row = (label, href, indices, fixed) => {
-    const cells = b.ran.map((k) => {
-      const t = tally(k, indices);
-      const good = t.pass + t.built;
-      return `<td class=c data-v='${indices.length ? good / indices.length : ''}'
-        title='${esc(k.name)}: ${esc(words(t))}'><a href='${href}'>${bar(t)}
-        <span class=n>${good}/${indices.length}</span></a></td>`;
-    }).join('');
-    return `<tr${fixed ? ' data-fixed' : ''}><th><a href='${href}'>${esc(label)}</a></th>
-      <td class='num muted'>${indices.length}</td>${cells}</tr>`;
-  };
-  const all = b.cases.map((c) => c.i);
-  const rows = [row('every case', 'explore.html', all, true)].concat(b.categories.map((c) =>
-    row(c.name, `explore.html?cat=${encodeURIComponent(c.name)}`, c.cases)));
-  return `<div class=scroll><table class=grid-cats><tr><th>category</th>
-    <th class=num>cases</th>${head}</tr>${rows.join('')}</table></div>`;
 }
 
 // The outcomes cell's graph, a bar a case with no gap between them: grouped by outcome in the

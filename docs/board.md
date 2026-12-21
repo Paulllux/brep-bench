@@ -6,11 +6,13 @@ kernel above another and lists them in the order of `kernels.json`, though any o
 can be sorted: a click on a column's head (or its arrow) sorts the rows by it, ascending, then
 descending, then back to the order drawn, with blank cells last. It has:
 
-- **An overview:** each kernel's outcomes, drawn as a bar a case grouped by outcome (its time
-  above the middle and its peak memory below, its total time and memory summed beside them), how
-  many it passed or built by a workaround and as a faceted solid (below), how many of its solids
-  its STEP files hold as closed B-reps (or that it cannot write STEP, or is not set up to; below),
-  each category's outcomes by kernel, and a strip of every case's outcome for every kernel; and,
+- **An overview:** a compact table of the kernels, a row each: its name and languages, version,
+  last run, license and the software it is used in in one cell; its outcomes, drawn as a bar a
+  case grouped by outcome (its time above the middle and its peak memory below, its total time
+  and memory summed beside them); how many it passed or built by a workaround and as a faceted
+  solid (below), stacked in one cell; how many of its solids its STEP files hold as closed B-reps
+  (or that it cannot write STEP, or is not set up to; below); its mean time and lines of code,
+  stacked; and a strip of every case's outcome for every kernel; and,
   for the parameterized cases (see [SPEC.md](../SPEC.md#a-parameterized-case)), its *holdout
   sets*, the over-fitting meter: a bar a parameterized case, standing side by side in the same
   order for every kernel, each the case's secret set (its instances at numbers drawn from a seed
