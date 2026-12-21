@@ -11,20 +11,27 @@
   },
   "ops": [
    [
-    "basis",
-    [
-     "box",
-     [
-      0,
-      0,
-      0
-     ],
-     [
-      "=length",
-      "=width",
-      "=height"
+    "rond",
+    {
+     "lichaam": [
+      [
+       "basis",
+       [
+        "box",
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         "=length",
+         "=width",
+         "=height"
+        ]
+       ]
+      ]
      ]
-    ]
+    }
    ],
    [
     "als",
