@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 REPOSITORY = "https://github.com/Paulllux/concrete"
-TAG = "v10"
+TAG = "v11"
 
 HERE = Path(__file__).resolve().parent
 UPSTREAM = HERE / "upstream"

@@ -13,20 +13,27 @@
   },
   "ops": [
    [
-    "basis",
-    [
-     "box",
-     [
-      "=-length/2",
-      "=-width/2",
-      0
-     ],
-     [
-      "=length",
-      "=width",
-      "=height"
+    "rond",
+    {
+     "lichaam": [
+      [
+       "basis",
+       [
+        "box",
+        [
+         "=-length/2",
+         "=-width/2",
+         0
+        ],
+        [
+         "=length",
+         "=width",
+         "=height"
+        ]
+       ]
+      ]
      ]
-    ]
+    }
    ],
    [
     "als",
@@ -190,17 +197,24 @@
     "=depth > 0 and diameter > 0",
     [
      "min",
-     [
-      "cyl",
-      [
-       0,
-       0,
-       "=height-depth"
-      ],
-      "=diameter/2",
-      "=depth+1",
-      "z"
-     ]
+     {
+      "lichaam": [
+       [
+        "basis",
+        [
+         "cyl",
+         [
+          0,
+          0,
+          "=height-depth"
+         ],
+         "=diameter/2",
+         "=depth+1",
+         "z"
+        ]
+       ]
+      ]
+     }
     ]
    ],
    [
