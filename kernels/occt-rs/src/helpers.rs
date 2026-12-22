@@ -1,13 +1,13 @@
 //! Common idiomatic OCCT-Rust builders for brep-bench cases.
 
 use crate::Refusal;
-use occt_bop::{Common, Cut, Fuse};
+use occt_bop::{Common, Cut, Defeaturing, Fuse};
 use occt_brepbuilder::{MakeEdge, MakeFace, MakeWire};
 use occt_brepbuilder2::modifier::Transform;
 use occt_fillet::{MakeChamfer, MakeFillet};
-use occt_geom::{Circle, Curve, GeomCurve, Plane, Surface};
-use occt_gp::{Ax1, Ax2, Ax3, Dir, Pnt, Trsf, Vec3};
-use occt_offset::{JoinType, MakeOffsetShape, MakeThickSolid, OffsetMode};
+use occt_geom::{Circle, Curve, GeomCurve, GeomSurface, Plane, Surface};
+use occt_gp::{Ax1, Ax2, Ax3, Dir, Pln, Pnt, Pnt2d, Trsf, Vec3};
+use occt_offset::{DraftAngle, JoinType, MakeOffset, MakeOffsetShape, MakeThickSolid, OffsetMode};
 use occt_prim::api::{MakeBox, MakeOneAxis};
 use occt_prim::prism::MakePrism;
 use occt_prim::revol::MakeRevol;
@@ -291,4 +291,301 @@ pub fn face_through(solid: &Shape, pt: Pnt) -> Result<Face, Refusal> {
             found.len()
         )))
     }
+}
+
+/// Remove `faces` from `shape` using native `occt_bop::Defeaturing`.
+pub fn defeature(shape: &Shape, faces: &[Face]) -> Result<Shape, Refusal> {
+    let mut def = Defeaturing::new();
+    def.set_shape(shape.clone());
+    def.add_faces_to_remove(faces.iter().cloned());
+    def.set_run_parallel(false);
+    def.build();
+    if !def.is_done() {
+        return Err(Refusal("Defeaturing not done".into()));
+    }
+    Ok(def.shape().clone())
+}
+
+/// Move individual faces of `shape` by signed normal offsets using native `occt_offset::MakeOffset`
+/// with zero global offset and per-face `set_offset_on_face`.
+pub fn move_faces(shape: &Shape, moves: &[(Face, f64)]) -> Result<Shape, Refusal> {
+    let mut mk = MakeOffset::new();
+    mk.initialize(
+        shape,
+        0.0,
+        1e-7,
+        OffsetMode::Skin,
+        false,
+        false,
+        JoinType::Intersection,
+        false,
+        false,
+    );
+    for (face, delta) in moves {
+        mk.set_offset_on_face(face, *delta);
+    }
+    mk.make_offset_shape();
+    if !mk.is_done() {
+        return Err(Refusal(format!("MakeOffset failed: {:?}", mk.error())));
+    }
+    Ok(mk.shape().clone())
+}
+
+/// Draft `faces` of `shape` by `degrees` about the neutral plane through `neutral` perpendicular
+/// to `pull` using native `occt_offset::DraftAngle`.
+pub fn draft_faces(
+    shape: &Shape,
+    faces: &[Face],
+    degrees: f64,
+    neutral: Pnt,
+    pull: Dir,
+) -> Result<Shape, Refusal> {
+    if faces.is_empty() || degrees.abs() < 1e-12 {
+        return Ok(shape.clone());
+    }
+    let pln = Pln::from_pnt_dir(neutral, pull);
+    let mut da = DraftAngle::new(shape);
+    for (k, face) in faces.iter().enumerate() {
+        da.add(face, pull, degrees.to_radians(), pln, false);
+        if !da.add_done() {
+            return Err(Refusal(format!(
+                "DraftAngle declined face {} of {}: {:?}",
+                k + 1,
+                faces.len(),
+                da.status()
+            )));
+        }
+    }
+    da.build();
+    if !da.is_done() {
+        return Err(Refusal(format!(
+            "DraftAngle build failed: {:?}",
+            da.status()
+        )));
+    }
+    da.shape()
+        .map_err(|e| Refusal(format!("DraftAngle produced no shape: {e}")))
+}
+
+pub fn cyl_z(base: (f64, f64, f64), r: f64, h: f64) -> Result<Shape, Refusal> {
+    cylinder(
+        Ax2::from_pnt_dir(Pnt::new(base.0, base.1, base.2), Dir::DZ),
+        r,
+        h,
+    )
+}
+
+pub fn frustum_z(base: (f64, f64, f64), r1: f64, r2: f64, h: f64) -> Result<Shape, Refusal> {
+    cone(
+        Ax2::from_pnt_dir(Pnt::new(base.0, base.1, base.2), Dir::DZ),
+        r1,
+        r2,
+        h,
+    )
+}
+
+pub fn edges_where<F: Fn(Pnt) -> bool>(solid: &Shape, pred: F) -> Vec<Edge> {
+    all_edges(solid)
+        .into_iter()
+        .filter(|e| edge_midpoint(e).is_some_and(&pred))
+        .collect()
+}
+
+pub fn on_circle(center: (f64, f64, f64), radius: f64) -> impl Fn(Pnt) -> bool {
+    move |q: Pnt| {
+        let from_axis = (q.x() - center.0).hypot(q.y() - center.1);
+        (q.z() - center.2).abs() < 1e-5 && (from_axis - radius).abs() < 1e-5
+    }
+}
+
+pub fn middle_at(p: (f64, f64, f64)) -> impl Fn(Pnt) -> bool {
+    let target = Pnt::new(p.0, p.1, p.2);
+    move |m: Pnt| m.distance(&target) < 1e-5
+}
+
+/// The face of `solid` nearest to `pt`.
+pub fn nearest_face(solid: &Shape, pt: Pnt) -> Result<Face, Refusal> {
+    let mut best: Option<(f64, Face)> = None;
+    for f in all_faces(solid) {
+        let mut d = f64::INFINITY;
+        if let (Some(surf), loc) = bt::surface(&f) {
+            let pt_local = match loc.transformation().inverted() {
+                Ok(inv) => pt.transformed(&inv),
+                Err(_) => pt,
+            };
+            let (u1, u2, v1, v2) = occt_shapeanalysis::shape_analysis::get_face_uv_bounds(&f);
+            let mut sas = occt_shapeanalysis::shape_analysis::ShapeAnalysisSurface::new(surf.clone());
+            if u1.is_finite() && u2.is_finite() && v1.is_finite() && v2.is_finite() {
+                sas.set_domain(u1, u2, v1, v2);
+            }
+            let uv = sas.value_of_uv(pt_local, 1e-6);
+            let mut fc = occt_classify::brep_class::FaceClassifier::new();
+            if fc.perform(&f, &uv, 1e-4, false, 0.1).is_ok()
+                && matches!(fc.state(), occt_topo::State::In | occt_topo::State::On)
+            {
+                d = d.min(sas.value(uv.x(), uv.y()).distance(&pt_local));
+            }
+            if u1.is_finite() && u2.is_finite() && v1.is_finite() && v2.is_finite() {
+                let n = 12usize;
+                for i in 0..=n {
+                    let u = u1 + (u2 - u1) * (i as f64) / (n as f64);
+                    for j in 0..=n {
+                        let v = v1 + (v2 - v1) * (j as f64) / (n as f64);
+                        if let Ok(q) = surf.d0(u, v) {
+                            let dq = q.distance(&pt_local);
+                            if dq < d
+                                && fc.perform(&f, &Pnt2d::new(u, v), 1e-4, false, 1e-4).is_ok()
+                                && matches!(fc.state(), occt_topo::State::In | occt_topo::State::On)
+                            {
+                                d = dq;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        for e in all_edges(f.as_shape()) {
+            if let Ok((Some(c), t0, t1)) = bt::curve_transformed(&e) {
+                for k in 0..=4 {
+                    let t = t0 + (t1 - t0) * (k as f64) / 4.0;
+                    if let Ok(q) = c.value(t) {
+                        d = d.min(q.distance(&pt));
+                    }
+                }
+            }
+        }
+        if best.as_ref().is_none_or(|b| d < b.0) {
+            best = Some((d, f));
+        }
+    }
+    best.map(|(_, f)| f)
+        .ok_or_else(|| Refusal("solid has no faces".into()))
+}
+
+pub fn param_f64(key: &str, default: f64) -> f64 {
+    let Ok(raw) = std::env::var("BREP_BENCH_PARAMS") else {
+        return default;
+    };
+    let needle = format!("\"{key}\"");
+    let mut rest = raw.as_str();
+    while let Some(pos) = rest.find(&needle) {
+        let after = rest[pos + needle.len()..].trim_start();
+        if let Some(after_colon) = after.strip_prefix(':') {
+            let val_str = after_colon.trim_start();
+            let end = val_str
+                .find(|c: char| !(c.is_ascii_digit() || matches!(c, '.' | '-' | '+' | 'e' | 'E')))
+                .unwrap_or(val_str.len());
+            if let Ok(v) = val_str[..end].parse::<f64>() {
+                return v;
+            }
+        }
+        rest = &rest[pos + needle.len()..];
+    }
+    default
+}
+
+pub enum MeridianSeg {
+    Line((f64, f64), (f64, f64)),
+    Arc {
+        center: (f64, f64),
+        radius: f64,
+        start: (f64, f64),
+        end: (f64, f64),
+        ccw: bool,
+    },
+}
+
+pub fn revolve_meridian(segs: &[MeridianSeg], angle: f64) -> Result<Shape, Refusal> {
+    let mut edges: Vec<Edge> = Vec::with_capacity(segs.len());
+    let dir_neg_y = Dir::new(0.0, -1.0, 0.0)?;
+    let dir_pos_y = Dir::new(0.0, 1.0, 0.0)?;
+    for seg in segs {
+        match *seg {
+            MeridianSeg::Line((r0, z0), (r1, z1)) => {
+                let me = MakeEdge::from_points(&Pnt::new(r0, 0.0, z0), &Pnt::new(r1, 0.0, z1))?;
+                edges.push(me.edge()?.clone());
+            }
+            MeridianSeg::Arc {
+                center: (rc, zc),
+                radius,
+                start: (r0, z0),
+                end: (r1, z1),
+                ccw,
+            } => {
+                let (ax, t0, mut t1) = if ccw {
+                    let ax = Ax2::new(Pnt::new(rc, 0.0, zc), dir_neg_y, Dir::DX)?;
+                    let a0 = (z0 - zc).atan2(r0 - rc).rem_euclid(std::f64::consts::TAU);
+                    let a1 = (z1 - zc).atan2(r1 - rc).rem_euclid(std::f64::consts::TAU);
+                    (ax, a0, a1)
+                } else {
+                    let ax = Ax2::new(Pnt::new(rc, 0.0, zc), dir_pos_y, Dir::DX)?;
+                    let a0 = (-(z0 - zc)).atan2(r0 - rc).rem_euclid(std::f64::consts::TAU);
+                    let a1 = (-(z1 - zc)).atan2(r1 - rc).rem_euclid(std::f64::consts::TAU);
+                    (ax, a0, a1)
+                };
+                if t1 <= t0 + 1e-12 {
+                    t1 += std::f64::consts::TAU;
+                }
+                let circ = Arc::new(Curve::Circle(Circle::new(ax, radius)?));
+                let me = MakeEdge::curve_params(&circ, t0, t1)?;
+                edges.push(me.edge()?.clone());
+            }
+        }
+    }
+    let mw = MakeWire::from_edges(&edges)?;
+    let pl = Arc::new(Surface::Plane(Plane::new(Ax3::new(
+        Pnt::new(0.0, 0.0, 0.0),
+        dir_neg_y,
+        Dir::DX,
+    )?)));
+    let mf = MakeFace::surface_wire(&pl, mw.wire()?, true)?;
+    let s = revolve(
+        mf.face_result()?.as_shape(),
+        Ax1::new(Pnt::new(0.0, 0.0, 0.0), Dir::DZ),
+        angle,
+    )?;
+    if occt_gprop::volume_properties(&s, false, false)
+        .map(|vp| vp.mass() < 0.0)
+        .unwrap_or(false)
+    {
+        Ok(s.reversed())
+    } else {
+        Ok(s)
+    }
+}
+
+/// Box from `lo` to `hi` with its four vertical edges rounded to `radius`.
+pub fn rounded_box_z(lo: Pnt, hi: Pnt, radius: f64) -> Result<Shape, Refusal> {
+    let bx = box_corners(lo, hi)?;
+    let z_mid = 0.5 * (lo.z() + hi.z());
+    let vert = edges_where(&bx, |m| (m.z() - z_mid).abs() < 1e-5);
+    fillet_edges(&bx, &vert, radius)
+}
+
+/// The side faces of a box (or pocket) spanning `lo..hi`, plus its four vertical corner rounds if `radius > 0`.
+pub fn box_sides(
+    solid: &Shape,
+    lo: (f64, f64, f64),
+    hi: (f64, f64, f64),
+    radius: f64,
+) -> Result<Vec<Face>, Refusal> {
+    let (x0, y0, z0) = lo;
+    let (x1, y1, z1) = hi;
+    let xm = 0.5 * (x0 + x1);
+    let ym = 0.5 * (y0 + y1);
+    let zm = 0.5 * (z0 + z1);
+    let mut pts = vec![
+        Pnt::new(x0, ym, zm),
+        Pnt::new(x1, ym, zm),
+        Pnt::new(xm, y0, zm),
+        Pnt::new(xm, y1, zm),
+    ];
+    if radius > 0.0 {
+        let k = radius * (1.0 - 0.5_f64.sqrt());
+        pts.push(Pnt::new(x0 + k, y0 + k, zm));
+        pts.push(Pnt::new(x1 - k, y0 + k, zm));
+        pts.push(Pnt::new(x1 - k, y1 - k, zm));
+        pts.push(Pnt::new(x0 + k, y1 - k, zm));
+    }
+    pts.into_iter().map(|p| face_through(solid, p)).collect()
 }

@@ -1,33 +1,24 @@
 use crate::helpers::*;
 use crate::Refusal;
-use occt_gp::{Ax1, Dir, Pnt, D};
+use occt_gp::{Ax2, Dir, Pnt};
 use occt_topo::Shape;
-use std::f64::consts::PI;
 
 const RADIUS: f64 = 10.0;
 const HEIGHT: f64 = 20.0;
 const PARTING: f64 = 10.0;
-const DRAFT_DEG: f64 = 3.0;
+const DRAFT: f64 = 3.0;
 
 pub fn build() -> Result<Shape, Refusal> {
-    let t = DRAFT_DEG.to_radians().tan();
-    let r_bot = RADIUS - PARTING * t;
-    let r_top = RADIUS - (HEIGHT - PARTING) * t;
-
-    let section = polygon_face(&[
-        Pnt::new(0.0, 0.0, 0.0),
-        Pnt::new(r_bot, 0.0, 0.0),
-        Pnt::new(RADIUS, 0.0, PARTING),
-        Pnt::new(r_top, 0.0, HEIGHT),
-        Pnt::new(0.0, 0.0, HEIGHT),
-    ])?;
-    let mut solid = revolve(
-        section.as_shape(),
-        Ax1::new(Pnt::new(0.0, 0.0, 0.0), Dir::from_d(D::Z)),
-        2.0 * PI,
+    let lower = cylinder(Ax2::from_pnt_dir(Pnt::new(0.0, 0.0, 0.0), Dir::DZ), RADIUS, PARTING)?;
+    let upper = cylinder(
+        Ax2::from_pnt_dir(Pnt::new(0.0, 0.0, PARTING), Dir::DZ),
+        RADIUS,
+        HEIGHT - PARTING,
     )?;
-    if occt_gprop::volume_properties(&solid, false, false)?.mass() < 0.0 {
-        solid = solid.reversed();
-    }
-    Ok(solid)
+    let cyl = fuse(&lower, &upper)?;
+    let neutral = Pnt::new(0.0, 0.0, PARTING);
+    let up_face = face_through(&cyl, Pnt::new(RADIUS, 0.0, 0.5 * (PARTING + HEIGHT)))?;
+    let up = draft_faces(&cyl, &[up_face], DRAFT, neutral, Dir::DZ)?;
+    let lo_face = face_through(&up, Pnt::new(RADIUS, 0.0, 0.5 * PARTING))?;
+    draft_faces(&up, &[lo_face], DRAFT, neutral, Dir::DZ.reversed())
 }

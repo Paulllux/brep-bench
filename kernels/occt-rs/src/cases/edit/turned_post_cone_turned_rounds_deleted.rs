@@ -1,10 +1,32 @@
-//! Turned post cone turned rounds deleted. A direct edit that deletes faces, which the kernel cannot do.
+use crate::helpers::*;
 use crate::Refusal;
-use occt_topo::Shape;
+use occt_gp::{Ax1, Dir, Pnt};
+use occt_topo::{Face, Shape};
+use std::f64::consts::PI;
 
 pub fn build() -> Result<Shape, Refusal> {
-    Err(Refusal::from(
-        "occt-rs has no face deletion (no BRepAlgoAPI_Defeaturing): it cannot take faces out of a \
-         solid and close the gap with the faces round them, each run on along its own surface",
-    ))
+    let upper = rotate(
+        &frustum_z((0.0, 0.0, 6.0), 5.0, 2.0, 4.0)?,
+        Ax1::new(Pnt::new(0.0, 0.0, 0.0), Dir::DZ),
+        1.0,
+    )?;
+    let b = fuse(&cyl_z((0.0, 0.0, 0.0), 5.0, 6.0)?, &upper)?;
+    let edges = edges_where(&b, on_circle((0.0, 0.0, 6.0), 5.0));
+    let r = fillet_edges(&b, &edges, 1.0)?;
+    let mut faces: Vec<Face> = Vec::new();
+    for k in 0..8 {
+        let t = 0.1 + (k as f64) * PI / 4.0;
+        let f = nearest_face(
+            &r,
+            Pnt::new(
+                4.948683298050514 * t.cos(),
+                4.948683298050514 * t.sin(),
+                5.982894432683505,
+            ),
+        )?;
+        if !faces.iter().any(|g| g.as_shape().is_same(f.as_shape())) {
+            faces.push(f);
+        }
+    }
+    defeature(&r, &faces)
 }

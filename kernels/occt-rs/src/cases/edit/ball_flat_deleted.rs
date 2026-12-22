@@ -1,10 +1,12 @@
-//! Ball flat deleted. A direct edit that deletes faces, which the kernel cannot do.
+use crate::helpers::*;
 use crate::Refusal;
+use occt_gp::Pnt;
 use occt_topo::Shape;
 
 pub fn build() -> Result<Shape, Refusal> {
-    Err(Refusal::from(
-        "occt-rs has no face deletion (no BRepAlgoAPI_Defeaturing): it cannot take faces out of a \
-         solid and close the gap with the faces round them, each run on along its own surface",
-    ))
+    let ball = sphere(Pnt::new(0.0, 0.0, 0.0), 5.0)?;
+    let cutter = box_corners(Pnt::new(-6.0, -6.0, 3.0), Pnt::new(6.0, 6.0, 6.0))?;
+    let body = cut(&ball, &cutter)?;
+    let flat = nearest_face(&body, Pnt::new(1.0, 0.0, 3.0))?;
+    defeature(&body, &[flat])
 }

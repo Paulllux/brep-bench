@@ -1,10 +1,15 @@
-//! Blind bore floor bevel deleted. A direct edit that deletes faces, which the kernel cannot do.
+use crate::helpers::*;
 use crate::Refusal;
+use occt_gp::Pnt;
 use occt_topo::Shape;
 
 pub fn build() -> Result<Shape, Refusal> {
-    Err(Refusal::from(
-        "occt-rs has no face deletion (no BRepAlgoAPI_Defeaturing): it cannot take faces out of a \
-         solid and close the gap with the faces round them, each run on along its own surface",
-    ))
+    let cutter = fuse(
+        &cyl_z((0.0, 0.0, 5.0), 4.0, 6.0)?,
+        &frustum_z((0.0, 0.0, 4.0), 3.0, 4.0, 1.0)?,
+    )?;
+    let block = box_corners(Pnt::new(-10.0, -10.0, 0.0), Pnt::new(10.0, 10.0, 10.0))?;
+    let beveled = cut(&block, &cutter)?;
+    let face = nearest_face(&beveled, Pnt::new(0.0, -3.5, 4.5))?;
+    defeature(&beveled, &[face])
 }
