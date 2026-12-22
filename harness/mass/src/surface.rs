@@ -113,6 +113,10 @@ fn normal(su: V3, sv: V3) -> V3 {
 }
 
 impl BSplineSurface {
+    pub fn pole_epsilon(&self) -> f64 {
+        1e-9 * self.size
+    }
+
     #[allow(clippy::too_many_arguments)]
     fn new(
         pu: i64,
@@ -155,7 +159,6 @@ impl BSplineSurface {
         if size == 0.0 {
             size = 1.0;
         }
-        let eps = 1e-9 * size;
         // a polynomial along a parameter where the weights do not vary along it
         let flat = |axis: usize| -> bool {
             let Some(w) = &weights else { return true };
@@ -191,6 +194,7 @@ impl BSplineSurface {
             size,
             samples: OnceLock::new(),
         };
+        let eps = s.pole_epsilon();
         // closed where opposite boundaries meet; periodic for the unwrapping of loops
         let at = |s: &BSplineSurface, axis: usize, a: f64, b: f64| -> R<V3> {
             Ok(if axis == 0 {
@@ -416,6 +420,26 @@ impl BSplineSurface {
                 qs.push(qq);
                 rs.push(rr);
             }
+            // A rational section may be tiny beside its distance from the
+            // origin. Apply the quotient rule near the section: otherwise
+            // S_v subtracts two model-sized terms to get a section-sized one.
+            let mut origin = [0.; 3];
+            if self.w.is_some() && qs[0][3] > 0.0 {
+                let a = qs[0];
+                let anchor = [a[0] / a[3], a[1] / a[3], a[2] / a[3]];
+                if qs.iter().all(|q| {
+                    let p = [q[0], q[1], q[2]];
+                    let local = sub(p, mul(anchor, q[3]));
+                    dot(local, local) < dot(p, p)
+                }) {
+                    origin = anchor;
+                    for q in qs.iter_mut().chain(rs.iter_mut()) {
+                        for c in 0..3 {
+                            q[c] -= origin[c] * q[3];
+                        }
+                    }
+                }
+            }
             for (k, &j) in js.iter().enumerate() {
                 let at = k * (q + 1);
                 let (mut s, mut t, mut u) = ([0.0f64; 4], [0.0f64; 4], [0.0f64; 4]);
@@ -450,6 +474,7 @@ impl BSplineSurface {
                     (u[1] - u[3] * y) / sw,
                     (u[2] - u[3] * z) / sw,
                 );
+                let (x, y, z) = (x + origin[0], y + origin[1], z + origin[2]);
                 if axis == 0 {
                     // S_u = a, S_v = b
                     out.push([

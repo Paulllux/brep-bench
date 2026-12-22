@@ -1292,6 +1292,102 @@ mod tests {
         );
     }
 
+    /// A thin cylinder whose side is a rational spline. Its ends are
+    /// smaller than 1e-12 of the model's squared size, but contribute
+    /// a third of its volume. Its section is a circle, not a pole.
+    #[test]
+    fn a_long_thin_spline_tube_keeps_its_section_and_caps() {
+        let (r, h) = (1.25e-6, 50.);
+        let mut points = String::new();
+        let mut rows = Vec::new();
+        let mut weights = Vec::new();
+        let w = 0.5f64.sqrt();
+        for i in 0..=4 {
+            let mut row = Vec::new();
+            for (j, (x, y)) in [
+                (1., 0.),
+                (1., 1.),
+                (0., 1.),
+                (-1., 1.),
+                (-1., 0.),
+                (-1., -1.),
+                (0., -1.),
+                (1., -1.),
+                (1., 0.),
+            ]
+            .into_iter()
+            .enumerate()
+            {
+                let id = 100 + 10 * i + j;
+                points.push_str(&format!(
+                    "#{id}=CARTESIAN_POINT('',({:?},{:?},{:?}));\n",
+                    r * x,
+                    r * y,
+                    h * i as f64 / 4.
+                ));
+                row.push(format!("#{id}"));
+            }
+            rows.push(format!("({})", row.join(",")));
+            weights.push(format!("(1.,{w},1.,{w},1.,{w},1.,{w},1.)"));
+        }
+        let s = format!(
+            "ISO-10303-21;\nHEADER;\nENDSEC;\nDATA;\n{points}
+#1=(LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(.MILLI.,.METRE.));
+#2=CARTESIAN_POINT('',(0.,0.,0.));
+#3=DIRECTION('',(0.,0.,1.));
+#4=DIRECTION('',(1.,0.,0.));
+#5=AXIS2_PLACEMENT_3D('',#2,#3,#4);
+#6=(BOUNDED_SURFACE() B_SPLINE_SURFACE(1,2,({}),.UNSPECIFIED.,.F.,.T.,.F.)
+B_SPLINE_SURFACE_WITH_KNOTS((2,1,1,1,2),(3,2,2,2,3),(0.,1.,2.,3.,4.),(0.,1.,2.,3.,4.),.UNSPECIFIED.)
+GEOMETRIC_REPRESENTATION_ITEM() RATIONAL_B_SPLINE_SURFACE(({})) REPRESENTATION_ITEM('') SURFACE());
+#11=VERTEX_POINT('',#100);
+#12=CIRCLE('',#5,{r:?});
+#13=EDGE_CURVE('',#11,#11,#12,.T.);
+#20=CARTESIAN_POINT('',(0.,0.,{h:?}));
+#21=AXIS2_PLACEMENT_3D('',#20,#3,#4);
+#23=VERTEX_POINT('',#140);
+#24=CIRCLE('',#21,{r:?});
+#25=EDGE_CURVE('',#23,#23,#24,.T.);
+#26=VECTOR('',#3,1.);
+#27=LINE('',#100,#26);
+#28=EDGE_CURVE('',#11,#23,#27,.T.);
+#30=ORIENTED_EDGE('',*,*,#13,.T.);
+#31=ORIENTED_EDGE('',*,*,#28,.T.);
+#32=ORIENTED_EDGE('',*,*,#25,.F.);
+#33=ORIENTED_EDGE('',*,*,#28,.F.);
+#34=EDGE_LOOP('',(#30,#31,#32,#33));
+#35=FACE_BOUND('',#34,.T.);
+#36=ADVANCED_FACE('',(#35),#6,.F.);
+#40=PLANE('',#5);
+#41=ORIENTED_EDGE('',*,*,#13,.F.);
+#42=EDGE_LOOP('',(#41));
+#43=FACE_OUTER_BOUND('',#42,.T.);
+#44=ADVANCED_FACE('',(#43),#40,.F.);
+#50=PLANE('',#21);
+#51=ORIENTED_EDGE('',*,*,#25,.T.);
+#52=EDGE_LOOP('',(#51));
+#53=FACE_OUTER_BOUND('',#52,.T.);
+#54=ADVANCED_FACE('',(#53),#50,.T.);
+#60=CLOSED_SHELL('',(#36,#44,#54));
+#61=MANIFOLD_SOLID_BREP('',#60);
+ENDSEC;\nEND-ISO-10303-21;\n",
+            rows.join(","),
+            weights.join(",")
+        );
+        let (out, said) = answer(&s, 1);
+        assert!(said.is_empty(), "{said:?}");
+        let volume = PI * r * r * h;
+        let area = 2. * PI * r * (h + r);
+        assert!(
+            (number(&out, "\"volume\": ") / volume - 1.).abs() < 1e-8,
+            "{out}"
+        );
+        assert!(
+            (number(&out, "\"area\": ") / area - 1.).abs() < 1e-8,
+            "{out}"
+        );
+    }
+
     /// A frustum of a cone that is all but a cylinder (semi-angle 1e-8, its apex a thousand
     /// kilometres below a band ten millimetres tall): its band is measured from where it lies,
     /// not from the apex, whence it would be the difference of two columns that long (and off

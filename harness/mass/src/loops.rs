@@ -594,11 +594,14 @@ fn one_point(s: &Surface, axis: usize, fixed: f64, lo: f64, hi: f64, scale: f64)
     for q in &ps[1..] {
         far = pymax(far, norm(sub(*q, ps[0])));
     }
-    Ok(if far < 1e-7 * scale {
-        Some(ps[0])
-    } else {
-        None
-    })
+    // Use the same test as BSplineSurface::new at a domain boundary.
+    // A thin pipe's section can fit inside the edge inversion tolerance
+    // without being a pole. In particular a seam may be split mid-pipe.
+    let eps = match &s.kind {
+        Kind::BSpline(b) => b.pole_epsilon(),
+        _ => 1e-7 * scale,
+    };
+    Ok(if far < eps { Some(ps[0]) } else { None })
 }
 
 /// Record a pole the surface did not know of at the point `uv` of a loop: a line of the surface

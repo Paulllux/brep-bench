@@ -120,8 +120,23 @@ impl<'a> Face<'a> {
         let singular = face.s.singular();
         let mut total = [0.0; NM];
         for ps in &paths {
-            for p in ps {
-                let part = face.green(p)?;
+            let mut paired = if face.seam {
+                vec![false; ps.len()]
+            } else {
+                Vec::new()
+            };
+            for (i, p) in ps.iter().enumerate() {
+                if face.seam && paired[i] {
+                    continue;
+                }
+                let part = if face.seam
+                    && let Some((j, period)) = face.seam_pair(ps, i, &paired)
+                {
+                    paired[j] = true;
+                    face.seam_strip(p.start().0, p.end().0, period)?
+                } else {
+                    face.green(p)?
+                };
                 for i in 0..NM {
                     total[i] += part[i];
                 }
@@ -322,7 +337,12 @@ impl<'a> Face<'a> {
             }
         }
         let l = self.l;
-        if total[0].abs() <= 1e-12 * pymax(1.0, l * l) && total[1].abs() <= 1e-12 * l.powf(2.0) {
+        // A cap can be tiny beside the solid, but still plainly enclose
+        // its own parameter box and contribute materially to the volume.
+        if total[0].abs() <= 1e-12 * pymax(1.0, l * l)
+            && total[1].abs() <= 1e-12 * l.powf(2.0)
+            && total[0].abs() <= 1e-3 * self.span
+        {
             return Ok(Ok([0.0; NM])); // a face of no area (a loop out along an edge and back): nothing
         }
         if total[0] <= 0.0 {
@@ -458,6 +478,69 @@ impl<'a> Face<'a> {
             acc[10] / 2.0,
             acc[11] / 2.0,
         ])
+    }
+
+    /// Two uses of one edge on a singly periodic spline, one turn apart.
+    fn seam_pair(&self, ps: &[Path], i: usize, paired: &[bool]) -> Option<(usize, f64)> {
+        if !matches!(self.s0.kind, Kind::BSpline(_)) {
+            return None;
+        }
+        let [None, Some(period)] = self.s.periods() else {
+            return None;
+        };
+        let p = &ps[i];
+        let a = p.c.as_ref()?;
+        let (lo, hi) = self.s.domain()[0];
+        let same_u = |x: f64, y: f64| (x - y).abs() <= 1e-12 * (hi - lo);
+        for (j, q) in ps.iter().enumerate().skip(i + 1) {
+            if paired[j]
+                || !q.c.as_ref().is_some_and(|b| Arc::ptr_eq(a, b))
+                || (p.t0, p.t1) != (q.t1, q.t0)
+            {
+                continue;
+            }
+            let d = p.start().1 - q.end().1;
+            if same_u(p.start().0, q.end().0)
+                && same_u(p.end().0, q.start().0)
+                && (d.abs() - period).abs() < 1e-7 * period
+                && (p.end().1 - q.start().1 - d).abs() < 1e-7 * period
+            {
+                return Some((j, period.copysign(d)));
+            }
+        }
+        None
+    }
+
+    /// H(u,v+period) - H(u,v) integrates one full section, independent
+    /// of v. Integrate it once between the edge's u endpoints, splitting
+    /// at the surface knots. Otherwise the two inversions' roundoff in v
+    /// leaves a sliver whose volume can dwarf a thin section's.
+    fn seam_strip(&mut self, a: f64, b: f64, period: f64) -> R<Measures> {
+        let base = self.s.domain()[1].0;
+        let mut cuts = vec![a];
+        cuts.extend(
+            self.s
+                .breaks(0)
+                .iter()
+                .copied()
+                .filter(|&t| t > a.min(b) && t < a.max(b)),
+        );
+        if b < a {
+            cuts[1..].reverse();
+        }
+        cuts.push(b);
+        let mut sum = [0.; NM];
+        let old = self.vref;
+        self.vref = base;
+        for w in cuts.windows(2) {
+            let line = Path::straight((w[0], base + period.abs()), (w[1], base + period.abs()));
+            let part = self.green(&line)?;
+            for i in 0..NM {
+                sum[i] += period.signum() * part[i];
+            }
+        }
+        self.vref = old;
+        Ok(sum)
     }
 
     /// ∫ H(u, top) du over a whole turn of u: the whole surface, between v_ref and top.
