@@ -1,0 +1,19 @@
+//! A box with its four sides drafted about a level.
+use crate::params::param;
+use crate::shared::boolean::between;
+use crate::shared::draft::draft_up;
+use springrep::topo::Brep;
+
+pub fn build() -> Result<Brep, String> {
+    let length = param("length", 20.0);
+    let width = param("width", 12.0);
+    let height = param("height", 10.0);
+    let neutral = param("neutral", 0.0);
+    let slope = param("slope", 85.0);
+    let b = between([0.; 3], [length, width, height], "box")?;
+    if slope == 90. {
+        return Ok(b);
+    }
+    let sides = ["box.v_min", "box.u_max", "box.v_max", "box.u_min"];
+    draft_up(&b, &sides[..4], neutral, 90. - slope)
+}
