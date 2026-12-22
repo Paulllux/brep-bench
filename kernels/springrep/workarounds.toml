@@ -1,6 +1,8 @@
 "cnc/ball-end-surface-raster" = "no sweep of a solid along a chain of moves"
 "cnc/five-axis-dome" = "no sweep of a solid along a chain of moves, and its turn of the ball-end mill round the z axis fails whole from 76° and across the axis from 85°: each move is swept alone, the ball and shank apart, and from 85° only the tool's half nearer its lean"
 "cnc/pocket-with-an-island" = "no sweep of a solid along a chain of moves"
+"offset/box-grown-by-oblate-spheroid" = "no spheroidal offset: grow a stretched box by a ball and scale it back"
+"offset/rounded-boxes-in-translation" = "no Minkowski sum: cut the sum of the sharp boxes by supporting planes and grow it by the combined radius"
 "scale/spline-bar-screwed-through-rod-ten-times-larger" = "no sweep of the whole tool: the tool is cut to the rod's reach before the sweep"
 "swept/bar-turned-facing-the-axis" = "its sweep of a solid declines it"
 "swept/coil-spring-pushed-aslant-through-plate" = "no sweep of a whole spring: the spring is swept in six half-turn pieces"
