@@ -410,6 +410,20 @@
       "source": "kernels/3dcraft/cases/{category}/{name}.json",
       "step": true,
       "binary": ["kernels/3dcraft/target/release/brep-bench-3dcraft"]
+    },
+    {
+      "name": "occt-rs",
+      "kernel": "https://github.com/Thrivima-Labs/OCCT-Rust",
+      "license": "LGPL-2.1 with exception",
+      "software": [{"name": "Thrivima", "url": "https://thrivima.com/"}],
+      "backend": "Rust",
+      "frontend": "Rust",
+      "build": ["cargo", "build", "--release", "--manifest-path", "kernels/occt-rs/Cargo.toml"],
+      "command": ["kernels/occt-rs/target/release/brep-bench-occt-rs"],
+      "version": ["kernels/occt-rs/target/release/brep-bench-occt-rs", "--version"],
+      "source": "kernels/occt-rs/src/cases/{category}/{name_snake}.rs",
+      "step": true,
+      "binary": ["kernels/occt-rs/target/release/brep-bench-occt-rs"]
     }
   ]
 }
