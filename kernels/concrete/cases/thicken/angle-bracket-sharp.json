@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:thicken/angle-bracket-sharp",
-  "groep": "brepbench thicken",
+  "name": "BB:thicken/angle-bracket-sharp",
+  "group": "brepbench thicken",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,10 +20,10 @@
     ]
    ],
    [
-    "verdik",
+    "thicken",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        5.0,
        4.0,
@@ -38,8 +38,8 @@
     },
     1,
     {
-     "zijde": "buiten",
-     "verbinding": "snij"
+     "side": "outside",
+     "join": "intersection"
     }
    ]
   ]

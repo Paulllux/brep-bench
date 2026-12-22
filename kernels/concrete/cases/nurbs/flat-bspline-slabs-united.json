@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:nurbs/flat-bspline-slabs-united",
-  "groep": "brepbench nurbs",
+  "name": "BB:nurbs/flat-bspline-slabs-united",
+  "group": "brepbench nurbs",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "dak",
+    "roof",
     [
      3,
      3,
@@ -125,9 +125,9 @@
     0
    ],
    [
-    "plus",
+    "add",
     [
-     "vloer",
+     "floor",
      [
       2,
       2,

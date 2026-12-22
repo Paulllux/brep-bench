@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:edit/frustum-flat-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/frustum-flat-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -19,7 +19,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -35,10 +35,10 @@
     ]
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        0,
        -4,

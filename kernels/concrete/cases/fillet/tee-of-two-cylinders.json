@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:fillet/tee-of-two-cylinders",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/tee-of-two-cylinders",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,7 +18,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "cyl",
      [
@@ -32,10 +32,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -3.0,

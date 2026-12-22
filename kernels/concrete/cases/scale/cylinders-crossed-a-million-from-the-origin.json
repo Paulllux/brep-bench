@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:scale/cylinders-crossed-a-million-from-the-origin",
-  "groep": "brepbench scale",
+  "name": "BB:scale/cylinders-crossed-a-million-from-the-origin",
+  "group": "brepbench scale",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -22,7 +22,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "cyl",
      [

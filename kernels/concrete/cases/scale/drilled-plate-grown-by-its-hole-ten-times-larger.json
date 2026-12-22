@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:scale/drilled-plate-grown-by-its-hole-ten-times-larger",
-  "groep": "brepbench scale",
+  "name": "BB:scale/drilled-plate-grown-by-its-hole-ten-times-larger",
+  "group": "brepbench scale",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -23,9 +23,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "cilinder",
+     "cylinder",
      0,
      0,
      3,
@@ -38,7 +38,7 @@
     3
    ],
    [
-    "schaal",
+    "scale",
     10
    ]
   ]

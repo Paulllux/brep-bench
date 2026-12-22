@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:loft/square-spire-on-four-guides",
+  "name": "BB:loft/square-spire-on-four-guides",
   "ops": [
    [
     "spline11",
     "loft",
     {
-     "rechthoek_spiegel_bezier": [
+     "rectangle_mirror_bezier": [
       9,
       9,
       0,

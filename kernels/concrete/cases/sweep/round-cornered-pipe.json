@@ -1,16 +1,16 @@
 [
  {
-  "naam": "BB:sweep/round-cornered-pipe",
-  "groep": "brepbench sweep",
+  "name": "BB:sweep/round-cornered-pipe",
+  "group": "brepbench sweep",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "veeg",
+     "sweep",
      {
-      "profiel": [
+      "profile": [
        [
-        "cirkel",
+        "circle",
         [
          -30,
          0,
@@ -19,8 +19,8 @@
         3
        ]
       ],
-      "pad": [
-       "veelhoekpad",
+      "path": [
+       "polygon_path",
        [
         [
          -30,
@@ -38,7 +38,7 @@
          0
         ]
        ],
-       "rond"
+       "round"
       ]
      }
     ]

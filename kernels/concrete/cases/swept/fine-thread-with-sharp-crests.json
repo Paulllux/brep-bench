@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/fine-thread-with-sharp-crests",
-  "groep": "brepbench swept",
+  "name": "BB:swept/fine-thread-with-sharp-crests",
+  "group": "brepbench swept",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "doos",
+     "tool": [
+      "cuboid",
       [
        4.5,
        -8,
@@ -19,10 +19,10 @@
        0.45
       ]
      ],
-     "beweging": [
-      "schroef",
+     "motion": [
+      "screw",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -34,13 +34,13 @@
          1
         ]
        ],
-       "van": -180,
-       "tot": 7380,
-       "spoed": 1
+       "from": -180,
+       "to": 7380,
+       "pitch": 1
       }
      ],
-     "werkstuk": [
-      "cilinder",
+     "workpiece": [
+      "cylinder",
       [
        0,
        0,
@@ -53,7 +53,7 @@
       ],
       5
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

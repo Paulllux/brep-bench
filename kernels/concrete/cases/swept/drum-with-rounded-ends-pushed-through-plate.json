@@ -1,7 +1,7 @@
 [
  {
-  "naam": "BB:swept/drum-with-rounded-ends-pushed-through-plate",
-  "groep": "brepbench swept",
+  "name": "BB:swept/drum-with-rounded-ends-pushed-through-plate",
+  "group": "brepbench swept",
   "parameters": {
    "length": 20,
    "width": 10,
@@ -12,19 +12,19 @@
    "flat": 0,
    "span": 8
   },
-  "soorten": {
-   "tilt": "hoek",
-   "rounded": "aantal"
+  "kinds": {
+   "tilt": "angle",
+   "rounded": "count"
   },
   "ops": [
    [
-    "als",
+    "if",
     "=rounded == 0",
     [
-     "geveegd",
+     "swept",
      {
-      "gereedschap": [
-       "cilinder",
+      "tool": [
+       "cylinder",
        [
         "=(length/2) - span/2",
         "=(((-2.5*radius - thickness/2)/cosd(tilt))*sind(tilt))",
@@ -37,16 +37,16 @@
        ],
        "=radius"
       ],
-      "beweging": [
-       "schuif",
+      "motion": [
+       "translate",
        [
         0,
         "=((thickness + 6*radius)/cosd(tilt))*sind(tilt)",
         "=((thickness + 6*radius)/cosd(tilt))*cosd(tilt)"
        ]
       ],
-      "werkstuk": [
-       "doos",
+      "workpiece": [
+       "cuboid",
        [
         0,
         "=-width/2",
@@ -58,18 +58,18 @@
         "=thickness"
        ]
       ],
-      "bewerking": "verschil"
+      "operation": "difference"
      }
     ]
    ],
    [
-    "als",
+    "if",
     "=rounded == 1",
     [
-     "geveegd",
+     "swept",
      {
-      "gereedschap": [
-       "staand",
+      "tool": [
+       "revolved_profile",
        [
         "=(length/2) + span/2",
         "=(((-2.5*radius - thickness/2)/cosd(tilt))*sind(tilt))",
@@ -82,7 +82,7 @@
        ],
        [
         [
-         "boog",
+         "arc",
          [
           0,
           "=flat"
@@ -98,7 +98,7 @@
          "=(radius - flat)"
         ],
         [
-         "lijn",
+         "line",
          [
           "=(radius - flat)",
           "=radius"
@@ -110,16 +110,16 @@
         ]
        ]
       ],
-      "beweging": [
-       "schuif",
+      "motion": [
+       "translate",
        [
         0,
         "=((thickness + 6*radius)/cosd(tilt))*sind(tilt)",
         "=((thickness + 6*radius)/cosd(tilt))*cosd(tilt)"
        ]
       ],
-      "werkstuk": [
-       "doos",
+      "workpiece": [
+       "cuboid",
        [
         0,
         "=-width/2",
@@ -131,18 +131,18 @@
         "=thickness"
        ]
       ],
-      "bewerking": "verschil"
+      "operation": "difference"
      }
     ]
    ],
    [
-    "als",
+    "if",
     "=rounded == 2",
     [
-     "geveegd",
+     "swept",
      {
-      "gereedschap": [
-       "staand",
+      "tool": [
+       "revolved_profile",
        [
         "=(length/2) + span/2",
         "=(((-2.5*radius - thickness/2)/cosd(tilt))*sind(tilt))",
@@ -155,7 +155,7 @@
        ],
        [
         [
-         "boog",
+         "arc",
          [
           0,
           "=flat"
@@ -171,7 +171,7 @@
          "=(radius - flat)"
         ],
         [
-         "lijn",
+         "line",
          [
           "=(radius - flat)",
           "=radius"
@@ -182,7 +182,7 @@
          ]
         ],
         [
-         "boog",
+         "arc",
          [
           "=span - (radius - flat)",
           "=radius"
@@ -199,16 +199,16 @@
         ]
        ]
       ],
-      "beweging": [
-       "schuif",
+      "motion": [
+       "translate",
        [
         0,
         "=((thickness + 6*radius)/cosd(tilt))*sind(tilt)",
         "=((thickness + 6*radius)/cosd(tilt))*cosd(tilt)"
        ]
       ],
-      "werkstuk": [
-       "doos",
+      "workpiece": [
+       "cuboid",
        [
         0,
         "=-width/2",
@@ -220,7 +220,7 @@
         "=thickness"
        ]
       ],
-      "bewerking": "verschil"
+      "operation": "difference"
      }
     ]
    ]

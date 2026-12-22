@@ -1,7 +1,7 @@
 [
  {
-  "naam": "BB:fill/coons-patch-of-four-parabolas",
-  "groep": "brepbench fill",
+  "name": "BB:fill/coons-patch-of-four-parabolas",
+  "group": "brepbench fill",
   "ops": [
    [
     "nurbs"
@@ -80,7 +80,7 @@
     ]
    ],
    [
-    "sluit_tot",
+    "close_to",
     0
    ]
   ]

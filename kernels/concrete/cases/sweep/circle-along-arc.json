@@ -1,16 +1,16 @@
 [
  {
-  "naam": "BB:sweep/circle-along-arc",
-  "groep": "brepbench sweep",
+  "name": "BB:sweep/circle-along-arc",
+  "group": "brepbench sweep",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "veeg",
+     "sweep",
      {
-      "profiel": [
+      "profile": [
        [
-        "cirkel",
+        "circle",
         [
          10,
          0,
@@ -19,8 +19,8 @@
         2
        ]
       ],
-      "pad": [
-       "boog",
+      "path": [
+       "arc",
        [
         0,
         0,

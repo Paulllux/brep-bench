@@ -1,15 +1,15 @@
 [
  {
-  "naam": "BB:geometry/elliptic-cylinder",
-  "groep": "brepbench geometry",
+  "name": "BB:geometry/elliptic-cylinder",
+  "group": "brepbench geometry",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
-     "ellipsprisma",
+     "ellipse_prism",
      [
       0,
       0,

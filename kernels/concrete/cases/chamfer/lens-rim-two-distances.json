@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:chamfer/lens-rim-two-distances",
-  "groep": "brepbench chamfer",
+  "name": "BB:chamfer/lens-rim-two-distances",
+  "group": "brepbench chamfer",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,9 +16,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -28,10 +28,10 @@
     ]
    ],
    [
-    "afschuin",
+    "chamfer",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -4.0,
@@ -47,11 +47,11 @@
      ]
     },
     {
-     "afstanden": [
+     "distances": [
       2,
       1
      ],
-     "vlak": [
+     "face": [
       1.7320508075688774,
       0.9999999999999999,
       1.5825756949558398

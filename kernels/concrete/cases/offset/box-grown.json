@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:offset/box-grown",
-  "groep": "brepbench offset",
+  "name": "BB:offset/box-grown",
+  "group": "brepbench offset",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [

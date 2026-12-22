@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:swept/square-thread-with-a-run-out",
+  "name": "BB:swept/square-thread-with-a-run-out",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "doos",
+     "tool": [
+      "cuboid",
       [
        4,
        -8,
@@ -20,10 +20,10 @@
        1
       ]
      ],
-     "beweging": [
-      "schroef",
+     "motion": [
+      "screw",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -35,14 +35,14 @@
          1
         ]
        ],
-       "van": -90,
-       "tot": 900,
-       "spoed": 6,
-       "uitloop": 3
+       "from": -90,
+       "to": 900,
+       "pitch": 6,
+       "runout": 3
       }
      ],
-     "werkstuk": [
-      "cilinder",
+     "workpiece": [
+      "cylinder",
       [
        0,
        0,
@@ -55,7 +55,7 @@
       ],
       5
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

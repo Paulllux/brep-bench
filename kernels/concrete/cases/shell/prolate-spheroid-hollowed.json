@@ -1,15 +1,15 @@
 [
  {
-  "naam": "BB:shell/prolate-spheroid-hollowed",
-  "groep": "brepbench shell",
+  "name": "BB:shell/prolate-spheroid-hollowed",
+  "group": "brepbench shell",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
-     "ellipsoide",
+     "ellipsoid",
      [
       0,
       0,

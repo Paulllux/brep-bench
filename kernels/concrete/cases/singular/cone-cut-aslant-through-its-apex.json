@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:singular/cone-cut-aslant-through-its-apex",
-  "groep": "brepbench singular",
+  "name": "BB:singular/cone-cut-aslant-through-its-apex",
+  "group": "brepbench singular",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -19,9 +19,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "draai",
+     "rotate",
      [
       "box",
       [

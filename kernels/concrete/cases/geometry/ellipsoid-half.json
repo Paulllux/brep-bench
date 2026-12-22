@@ -1,15 +1,15 @@
 [
  {
-  "naam": "BB:geometry/ellipsoid-half",
-  "groep": "brepbench geometry",
+  "name": "BB:geometry/ellipsoid-half",
+  "group": "brepbench geometry",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
-     "ellipsoide",
+     "ellipsoid",
      [
       0,
       0,
@@ -23,9 +23,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "boven",
+     "top",
      0
     ]
    ]

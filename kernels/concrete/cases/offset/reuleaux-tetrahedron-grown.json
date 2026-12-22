@@ -1,16 +1,16 @@
 [
  {
-  "naam": "BB:offset/reuleaux-tetrahedron-grown",
-  "groep": "brepbench offset",
+  "name": "BB:offset/reuleaux-tetrahedron-grown",
+  "group": "brepbench offset",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
-        "bol",
+        "sphere",
         [
          0,
          0,
@@ -20,9 +20,9 @@
        ]
       ],
       [
-       "snij",
+       "intersect",
        [
-        "bol",
+        "sphere",
         [
          10,
          0,
@@ -32,9 +32,9 @@
        ]
       ],
       [
-       "snij",
+       "intersect",
        [
-        "bol",
+        "sphere",
         [
          5,
          8.660254037844386,
@@ -44,9 +44,9 @@
        ]
       ],
       [
-       "snij",
+       "intersect",
        [
-        "bol",
+        "sphere",
         [
          5,
          2.8867513459481287,

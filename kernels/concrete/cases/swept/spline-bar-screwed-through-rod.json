@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/spline-bar-screwed-through-rod",
-  "groep": "brepbench swept",
+  "name": "BB:swept/spline-bar-screwed-through-rod",
+  "group": "brepbench swept",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "spline_staaf",
+     "tool": [
+      "spline_bar",
       [
        0,
        0,
@@ -53,10 +53,10 @@
        ]
       ]
      ],
-     "beweging": [
-      "schroef",
+     "motion": [
+      "screw",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -68,13 +68,13 @@
          1
         ]
        ],
-       "van": -90,
-       "tot": 1350,
-       "spoed": 6
+       "from": -90,
+       "to": 1350,
+       "pitch": 6
       }
      ],
-     "werkstuk": [
-      "cilinder",
+     "workpiece": [
+      "cylinder",
       [
        0,
        0,
@@ -87,7 +87,7 @@
       ],
       5
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

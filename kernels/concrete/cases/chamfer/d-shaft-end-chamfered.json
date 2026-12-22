@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:chamfer/d-shaft-end-chamfered",
-  "groep": "brepbench chamfer",
+  "name": "BB:chamfer/d-shaft-end-chamfered",
+  "group": "brepbench chamfer",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "cyl",
         [
@@ -22,7 +22,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "box",
         [
@@ -41,10 +41,10 @@
     }
    ],
    [
-    "afschuin",
+    "chamfer",
     {
-     "soort": "punten",
-     "lijst": [
+     "kind": "points",
+     "list": [
       [
        0,
        -10,

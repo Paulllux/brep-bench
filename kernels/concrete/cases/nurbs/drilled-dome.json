@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:nurbs/drilled-dome",
-  "groep": "brepbench nurbs",
+  "name": "BB:nurbs/drilled-dome",
+  "group": "brepbench nurbs",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "dak",
+    "roof",
     [
      3,
      3,
@@ -125,9 +125,9 @@
     0
    ],
    [
-    "min",
+    "subtract",
     [
-     "cilinder",
+     "cylinder",
      12,
      8,
      3,

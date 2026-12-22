@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:edit/ball-flat-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/ball-flat-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,7 +16,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "cyl",
      [
@@ -30,10 +30,10 @@
     ]
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        2,
        0,

@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:offset/star-prism-grown",
-  "groep": "brepbench offset",
+  "name": "BB:offset/star-prism-grown",
+  "group": "brepbench offset",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "prism_y",
      [

@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:shell/hole-skin-merging-wall",
-  "groep": "brepbench shell",
+  "name": "BB:shell/hole-skin-merging-wall",
+  "group": "brepbench shell",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -34,10 +34,10 @@
     ]
    ],
    [
-    "schil",
+    "shell",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        2.0,
        2.0,

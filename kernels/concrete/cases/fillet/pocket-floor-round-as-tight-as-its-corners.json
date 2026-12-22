@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:fillet/pocket-floor-round-as-tight-as-its-corners",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/pocket-floor-round-as-tight-as-its-corners",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -36,7 +36,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "box",
      [
@@ -52,7 +52,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -66,7 +66,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "box",
      [
@@ -82,7 +82,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -96,7 +96,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "box",
      [
@@ -112,7 +112,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -126,7 +126,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "box",
      [
@@ -142,7 +142,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -156,10 +156,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -21.0,

@@ -1,15 +1,15 @@
 [
  {
-  "naam": "BB:boolean/boss-on-a-lobe-of-the-same-radius",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/boss-on-a-lobe-of-the-same-radius",
+  "group": "brepbench boolean",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "schets",
+    "sketch",
     [
-     "veelhoek",
+     "polygon",
      [
       [
        -30,
@@ -31,9 +31,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "schijf",
+     "disk",
      [
       -30,
       0
@@ -42,9 +42,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "schijf",
+     "disk",
      [
       30,
       0
@@ -53,19 +53,19 @@
     ]
    ],
    [
-    "afrond",
-    "hol",
+    "fillet",
+    "concave",
     6
    ],
    [
-    "extrusie_z",
+    "extrude_z",
     0,
     10
    ],
    [
-    "plus",
+    "add",
     [
-     "cilinder",
+     "cylinder",
      30,
      0,
      10,

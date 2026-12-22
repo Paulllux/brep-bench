@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:fillet/knife-edge",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/knife-edge",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "prism_y",
      [
@@ -26,10 +26,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         0.0,

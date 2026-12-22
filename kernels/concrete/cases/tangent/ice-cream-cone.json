@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:tangent/ice-cream-cone",
-  "groep": "brepbench tangent",
+  "name": "BB:tangent/ice-cream-cone",
+  "group": "brepbench tangent",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,9 +16,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,

@@ -1,15 +1,15 @@
 [
  {
-  "naam": "BB:boolean/elbow-tighter-than-its-tube",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/elbow-tighter-than-its-tube",
+  "group": "brepbench boolean",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
-     "draai_schijf",
+     "revolve_disk",
      [
       0,
       0,
@@ -30,9 +30,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "cilinder_tussen",
+     "cylinder_between",
      [
       -40,
       0,
@@ -47,9 +47,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "cilinder_tussen",
+     "cylinder_between",
      [
       18,
       0,

@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:swept/square-bar-screwed-partway-up-rod",
+  "name": "BB:swept/square-bar-screwed-partway-up-rod",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "doos",
+     "tool": [
+      "cuboid",
       [
        4,
        -8,
@@ -20,10 +20,10 @@
        1
       ]
      ],
-     "beweging": [
-      "schroef",
+     "motion": [
+      "screw",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -35,13 +35,13 @@
          1
         ]
        ],
-       "van": -120,
-       "tot": 600,
-       "spoed": 6
+       "from": -120,
+       "to": 600,
+       "pitch": 6
       }
      ],
-     "werkstuk": [
-      "cilinder",
+     "workpiece": [
+      "cylinder",
       [
        0,
        0,
@@ -54,7 +54,7 @@
       ],
       5
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

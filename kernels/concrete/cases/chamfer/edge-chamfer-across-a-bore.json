@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:chamfer/edge-chamfer-across-a-bore",
-  "groep": "brepbench chamfer",
+  "name": "BB:chamfer/edge-chamfer-across-a-bore",
+  "group": "brepbench chamfer",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -34,10 +34,10 @@
     ]
    ],
    [
-    "afschuin",
+    "chamfer",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         0.0,

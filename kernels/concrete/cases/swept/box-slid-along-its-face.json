@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/box-slid-along-its-face",
-  "groep": "brepbench swept",
+  "name": "BB:swept/box-slid-along-its-face",
+  "group": "brepbench swept",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "doos",
+     "tool": [
+      "cuboid",
       [
        0,
        0,
@@ -19,8 +19,8 @@
        4
       ]
      ],
-     "beweging": [
-      "schuif",
+     "motion": [
+      "translate",
       [
        8,
        5,

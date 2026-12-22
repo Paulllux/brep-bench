@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:nurbs/pinched-patch-sliced-beside-its-pinch",
-  "groep": "brepbench nurbs",
+  "name": "BB:nurbs/pinched-patch-sliced-beside-its-pinch",
+  "group": "brepbench nurbs",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "dak",
+    "roof",
     [
      3,
      3,
@@ -125,14 +125,14 @@
     0
    ],
    [
-    "trim_vanaf",
+    "trim_from",
     0.55,
     0.55
    ],
    [
-    "snij",
+    "intersect",
     [
-     "onder_vlak",
+     "below_plane",
      0.52,
      10,
      -10

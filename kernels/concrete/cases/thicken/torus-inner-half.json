@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:thicken/torus-inner-half",
-  "groep": "brepbench thicken",
+  "name": "BB:thicken/torus-inner-half",
+  "group": "brepbench thicken",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "torus",
      [
@@ -19,7 +19,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "cyl",
      [
@@ -33,10 +33,10 @@
     ]
    ],
    [
-    "verdik",
+    "thicken",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        3.464101615137755,
        1.9999999999999998,
@@ -46,7 +46,7 @@
     },
     1,
     {
-     "zijde": "buiten"
+     "side": "outside"
     }
    ]
   ]

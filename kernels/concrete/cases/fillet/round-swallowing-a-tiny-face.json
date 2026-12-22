@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:fillet/round-swallowing-a-tiny-face",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/round-swallowing-a-tiny-face",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "prism_y",
      [
@@ -34,10 +34,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         10.0,

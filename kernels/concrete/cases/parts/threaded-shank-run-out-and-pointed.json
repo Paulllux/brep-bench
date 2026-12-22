@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:parts/threaded-shank-run-out-and-pointed",
-  "groep": "brepbench parts",
+  "name": "BB:parts/threaded-shank-run-out-and-pointed",
+  "group": "brepbench parts",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "profiel",
+     "tool": [
+      "profile",
       [
        [
         2.458734122634726,
@@ -27,10 +27,10 @@
        ]
       ]
      ],
-     "beweging": [
-      "schroef",
+     "motion": [
+      "screw",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -42,11 +42,11 @@
          1
         ]
        ],
-       "spoed": 1
+       "pitch": 1
       }
      ],
-     "werkstuk": [
-      "draaiing",
+     "workpiece": [
+      "turned",
       [
        [
         0,
@@ -78,8 +78,8 @@
        ]
       ]
      ],
-     "venster": [
-      "draaiing",
+     "window": [
+      "turned",
       [
        [
         0,
@@ -99,7 +99,7 @@
        ]
       ]
      ],
-     "bewerking": "unie"
+     "operation": "union"
     }
    ]
   ]

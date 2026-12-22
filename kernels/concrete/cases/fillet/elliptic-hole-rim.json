@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:fillet/elliptic-hole-rim",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/elliptic-hole-rim",
+  "group": "brepbench fillet",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -23,9 +23,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "ellipsprisma",
+     "ellipse_prism",
      [
       0,
       0,
@@ -39,8 +39,8 @@
     ]
    ],
    [
-    "afrond",
-    "gat_boven",
+    "fillet",
+    "hole_top",
     1
    ]
   ]

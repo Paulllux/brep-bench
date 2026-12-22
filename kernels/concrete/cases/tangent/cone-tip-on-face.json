@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:tangent/cone-tip-on-face",
-  "groep": "brepbench tangent",
+  "name": "BB:tangent/cone-tip-on-face",
+  "group": "brepbench tangent",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,9 +20,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,

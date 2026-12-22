@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:shell/ball-tipped-cone-hollowed-past-its-tip",
-  "groep": "brepbench shell",
+  "name": "BB:shell/ball-tipped-cone-hollowed-past-its-tip",
+  "group": "brepbench shell",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -19,9 +19,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -31,10 +31,10 @@
     ]
    ],
    [
-    "schil",
+    "shell",
     {
-     "soort": "vlakken",
-     "punten": []
+     "kind": "faces",
+     "points": []
     },
     1.5
    ]

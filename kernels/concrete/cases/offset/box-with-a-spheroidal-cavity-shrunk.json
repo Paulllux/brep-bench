@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:offset/box-with-a-spheroidal-cavity-shrunk",
-  "groep": "brepbench offset",
+  "name": "BB:offset/box-with-a-spheroidal-cavity-shrunk",
+  "group": "brepbench offset",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -23,9 +23,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "ellipsoide",
+     "ellipsoid",
      [
       0,
       0,

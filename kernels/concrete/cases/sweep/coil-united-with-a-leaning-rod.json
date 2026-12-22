@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:sweep/coil-united-with-a-leaning-rod",
+  "name": "BB:sweep/coil-united-with-a-leaning-rod",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "schijf",
+     "tool": [
+      "disk",
       [
        7,
        0,
@@ -21,10 +21,10 @@
       ],
       0.5
      ],
-     "beweging": [
-      "schroef",
+     "motion": [
+      "screw",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -36,13 +36,13 @@
          1
         ]
        ],
-       "van": 0,
-       "tot": 720,
-       "spoed": 2.5
+       "from": 0,
+       "to": 720,
+       "pitch": 2.5
       }
      ],
-     "werkstuk": [
-      "cilinder_as",
+     "workpiece": [
+      "cylinder_axis",
       [
        2.5,
        -6.5,
@@ -56,7 +56,7 @@
       15,
       2
      ],
-     "bewerking": "unie"
+     "operation": "union"
     }
    ]
   ]

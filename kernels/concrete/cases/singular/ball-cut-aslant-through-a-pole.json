@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:singular/ball-cut-aslant-through-a-pole",
-  "groep": "brepbench singular",
+  "name": "BB:singular/ball-cut-aslant-through-a-pole",
+  "group": "brepbench singular",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,9 +16,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "draai",
+     "rotate",
      [
       "box",
       [

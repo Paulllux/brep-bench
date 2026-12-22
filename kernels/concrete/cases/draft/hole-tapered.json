@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:draft/hole-tapered",
-  "groep": "brepbench draft",
+  "name": "BB:draft/hole-tapered",
+  "group": "brepbench draft",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -34,10 +34,10 @@
     ]
    ],
    [
-    "lossing",
+    "draft",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        5.196152422706632,
        2.9999999999999996,

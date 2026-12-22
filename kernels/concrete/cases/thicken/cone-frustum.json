@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:thicken/cone-frustum",
-  "groep": "brepbench thicken",
+  "name": "BB:thicken/cone-frustum",
+  "group": "brepbench thicken",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -19,10 +19,10 @@
     ]
    ],
    [
-    "verdik",
+    "thicken",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        3.897114317029974,
        2.2499999999999996,
@@ -32,7 +32,7 @@
     },
     1,
     {
-     "zijde": "buiten"
+     "side": "outside"
     }
    ]
   ]

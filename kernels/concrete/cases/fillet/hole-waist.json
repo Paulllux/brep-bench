@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:fillet/hole-waist",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/hole-waist",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -34,10 +34,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -3.0,

@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:boolean/unequal-lens-aslant",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/unequal-lens-aslant",
+  "group": "brepbench boolean",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,9 +16,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "bol",
+     "sphere",
      [
       4.231,
       3.467,

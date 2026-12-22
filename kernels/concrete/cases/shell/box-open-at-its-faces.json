@@ -1,7 +1,7 @@
 [
  {
-  "naam": "BB:shell/box-open-at-its-faces",
-  "groep": "brepbench shell",
+  "name": "BB:shell/box-open-at-its-faces",
+  "group": "brepbench shell",
   "parameters": {
    "length": 10,
    "width": 8,
@@ -9,12 +9,12 @@
    "open": 1,
    "thickness": 1
   },
-  "soorten": {
-   "open": "aantal"
+  "kinds": {
+   "open": "count"
   },
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -30,13 +30,13 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=open == 1",
     [
-     "schil",
+     "shell",
      {
-      "soort": "vlakken",
-      "punten": [
+      "kind": "faces",
+      "points": [
        [
         "=length/2",
         "=width/2",
@@ -48,13 +48,13 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=open == 2",
     [
-     "schil",
+     "shell",
      {
-      "soort": "vlakken",
-      "punten": [
+      "kind": "faces",
+      "points": [
        [
         "=length/2",
         "=width/2",
@@ -71,13 +71,13 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=open == 3",
     [
-     "schil",
+     "shell",
      {
-      "soort": "vlakken",
-      "punten": [
+      "kind": "faces",
+      "points": [
        [
         "=length/2",
         "=width/2",
@@ -99,13 +99,13 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=open == 4",
     [
-     "schil",
+     "shell",
      {
-      "soort": "vlakken",
-      "punten": [
+      "kind": "faces",
+      "points": [
        [
         "=length/2",
         "=width/2",
@@ -132,13 +132,13 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=open == 5",
     [
-     "schil",
+     "shell",
      {
-      "soort": "vlakken",
-      "punten": [
+      "kind": "faces",
+      "points": [
        [
         "=length/2",
         "=width/2",

@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:offset/slant-cut-cylinder-grown",
-  "groep": "brepbench offset",
+  "name": "BB:offset/slant-cut-cylinder-grown",
+  "group": "brepbench offset",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,9 +18,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "draai",
+     "rotate",
      [
       "box",
       [

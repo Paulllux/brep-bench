@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:primitives/revolved-sector",
-  "groep": "brepbench primitives",
+  "name": "BB:primitives/revolved-sector",
+  "group": "brepbench primitives",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "omw",
+     "revolved",
      [
       [
        6,
@@ -33,7 +33,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "box",
      [

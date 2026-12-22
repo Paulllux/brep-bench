@@ -1,15 +1,15 @@
 [
  {
-  "naam": "BB:swept/drill-pushed-through-plate",
-  "groep": "brepbench swept",
+  "name": "BB:swept/drill-pushed-through-plate",
+  "group": "brepbench swept",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "unie",
+     "tool": [
+      "union",
       [
-       "kegel",
+       "cone",
        [
         10,
         0,
@@ -24,7 +24,7 @@
        2
       ],
       [
-       "cilinder",
+       "cylinder",
        [
         10,
         0,
@@ -38,16 +38,16 @@
        2
       ]
      ],
-     "beweging": [
-      "schuif",
+     "motion": [
+      "translate",
       [
        0,
        0,
        -20
       ]
      ],
-     "werkstuk": [
-      "doos",
+     "workpiece": [
+      "cuboid",
       [
        0,
        -5,
@@ -59,7 +59,7 @@
        4
       ]
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

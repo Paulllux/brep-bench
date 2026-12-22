@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:feature/hole-through-the-upper-arm",
-  "groep": "brepbench feature",
+  "name": "BB:feature/hole-through-the-upper-arm",
+  "group": "brepbench feature",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "prism_y",
      [
@@ -46,7 +46,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [

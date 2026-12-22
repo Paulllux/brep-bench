@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:fillet/rectangular-pyramid-all-edges",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/rectangular-pyramid-all-edges",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "prism_y",
      [
@@ -26,9 +26,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "draai",
+     "rotate",
      [
       "prism_y",
       [
@@ -67,10 +67,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -10.0,

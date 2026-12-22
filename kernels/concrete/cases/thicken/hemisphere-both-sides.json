@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:thicken/hemisphere-both-sides",
-  "groep": "brepbench thicken",
+  "name": "BB:thicken/hemisphere-both-sides",
+  "group": "brepbench thicken",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,7 +16,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "box",
      [
@@ -32,10 +32,10 @@
     ]
    ],
    [
-    "verdik",
+    "thicken",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        3.061862178478973,
        1.7677669529663687,
@@ -45,7 +45,7 @@
     },
     1,
     {
-     "zijde": "beide"
+     "side": "both"
     }
    ]
   ]

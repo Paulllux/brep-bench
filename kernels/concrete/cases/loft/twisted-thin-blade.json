@@ -1,18 +1,18 @@
 [
  {
-  "naam": "BB:loft/twisted-thin-blade",
+  "name": "BB:loft/twisted-thin-blade",
   "ops": [
    [
     "spline11",
     "loft",
     {
-     "rechthoek_lineair": [
+     "rectangle_linear": [
       40,
       0.4,
       40,
       0.4
      ],
-     "hoogte_draai": [
+     "height_twist": [
       60,
       360
      ]

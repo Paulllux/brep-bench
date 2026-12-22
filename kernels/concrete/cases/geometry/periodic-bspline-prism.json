@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:geometry/periodic-bspline-prism",
-  "groep": "brepbench geometry",
+  "name": "BB:geometry/periodic-bspline-prism",
+  "group": "brepbench geometry",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "periodiek",
+    "periodic",
     [
      2,
      [
@@ -46,7 +46,7 @@
     ]
    ],
    [
-    "extrusie_z",
+    "extrude_z",
     10
    ]
   ]

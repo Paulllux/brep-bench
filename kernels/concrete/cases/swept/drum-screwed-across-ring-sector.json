@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/drum-screwed-across-ring-sector",
-  "groep": "brepbench swept",
+  "name": "BB:swept/drum-screwed-across-ring-sector",
+  "group": "brepbench swept",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "cilinder",
+     "tool": [
+      "cylinder",
       [
        10,
        0,
@@ -20,10 +20,10 @@
       ],
       1
      ],
-     "beweging": [
-      "schroef",
+     "motion": [
+      "screw",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -35,13 +35,13 @@
          1
         ]
        ],
-       "van": -140,
-       "tot": 140,
-       "spoed": 0.5
+       "from": -140,
+       "to": 140,
+       "pitch": 0.5
       }
      ],
-     "werkstuk": [
-      "ringsector",
+     "workpiece": [
+      "ring_sector",
       [
        8,
        12
@@ -55,7 +55,7 @@
        60
       ]
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

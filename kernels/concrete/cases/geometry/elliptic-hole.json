@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:geometry/elliptic-hole",
-  "groep": "brepbench geometry",
+  "name": "BB:geometry/elliptic-hole",
+  "group": "brepbench geometry",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -23,9 +23,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "ellipsprisma",
+     "ellipse_prism",
      [
       0,
       0,

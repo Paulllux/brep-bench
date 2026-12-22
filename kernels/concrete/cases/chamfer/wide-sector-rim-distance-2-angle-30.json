@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:chamfer/wide-sector-rim-distance-2-angle-30",
-  "groep": "brepbench chamfer",
+  "name": "BB:chamfer/wide-sector-rim-distance-2-angle-30",
+  "group": "brepbench chamfer",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,9 +16,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -31,10 +31,10 @@
     ]
    ],
    [
-    "afschuin",
+    "chamfer",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -4.615384615384615,
@@ -50,9 +50,9 @@
      ]
     },
     {
-     "afstand": 2,
-     "hoek": 30,
-     "vlak": [
+     "distance": 2,
+     "angle": 30,
+     "face": [
       1.9985201625794737,
       1.1538461538461535,
       0.9615384615384616

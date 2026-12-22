@@ -1,7 +1,7 @@
 [
  {
-  "naam": "BB:boolean/block-drilled-through-aslant",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/block-drilled-through-aslant",
+  "group": "brepbench boolean",
   "parameters": {
    "length": 10,
    "width": 10,
@@ -12,13 +12,13 @@
    "x": 5,
    "y": 5
   },
-  "soorten": {
-   "tilt": "hoek",
-   "turn": "hoek"
+  "kinds": {
+   "tilt": "angle",
+   "turn": "angle"
   },
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -34,9 +34,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "draai",
+     "rotate",
      [
       "cyl",
       [

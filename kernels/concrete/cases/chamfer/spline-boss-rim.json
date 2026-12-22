@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:chamfer/spline-boss-rim",
+  "name": "BB:chamfer/spline-boss-rim",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "periodiek",
+    "periodic",
     [
      3,
      [
@@ -71,12 +71,12 @@
     ]
    ],
    [
-    "extrusie_z",
+    "extrude_z",
     6
    ],
    [
-    "afschuin",
-    "boven",
+    "chamfer",
+    "top",
     1
    ]
   ]

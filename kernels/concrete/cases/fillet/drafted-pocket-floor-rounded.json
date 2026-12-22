@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:fillet/drafted-pocket-floor-rounded",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/drafted-pocket-floor-rounded",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "box",
         [
@@ -24,7 +24,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "box",
         [
@@ -40,7 +40,7 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
         "box",
         [
@@ -56,7 +56,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -70,7 +70,7 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
         "box",
         [
@@ -86,7 +86,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -100,7 +100,7 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
         "box",
         [
@@ -116,7 +116,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -130,7 +130,7 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
         "box",
         [
@@ -146,7 +146,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -163,10 +163,10 @@
     }
    ],
    [
-    "lossing",
+    "draft",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        0,
        -10,
@@ -222,10 +222,10 @@
     5.0
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "punten",
-     "lijst": [
+     "kind": "points",
+     "list": [
       [
        0,
        -10,

@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:fillet/nurbs-cylinder-rim",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/nurbs-cylinder-rim",
+  "group": "brepbench fillet",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "sluit",
+    "close",
     [
      2,
      1,
@@ -162,8 +162,8 @@
     ]
    ],
    [
-    "afrond",
-    "boven",
+    "fillet",
+    "top",
     1
    ]
   ]

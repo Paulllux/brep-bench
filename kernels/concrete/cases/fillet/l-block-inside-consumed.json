@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:fillet/l-block-inside-consumed",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/l-block-inside-consumed",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "prism_y",
      [
@@ -38,10 +38,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         3.0,

@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:offset/ball-tipped-cone-shrunk-past-its-tip",
-  "groep": "brepbench offset",
+  "name": "BB:offset/ball-tipped-cone-shrunk-past-its-tip",
+  "group": "brepbench offset",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -19,9 +19,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,

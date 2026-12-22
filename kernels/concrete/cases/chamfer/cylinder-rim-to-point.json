@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:chamfer/cylinder-rim-to-point",
-  "groep": "brepbench chamfer",
+  "name": "BB:chamfer/cylinder-rim-to-point",
+  "group": "brepbench chamfer",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,10 +18,10 @@
     ]
    ],
    [
-    "afschuin",
+    "chamfer",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -5.0,

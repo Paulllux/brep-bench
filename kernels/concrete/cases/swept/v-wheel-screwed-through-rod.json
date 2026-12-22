@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/v-wheel-screwed-through-rod",
-  "groep": "brepbench swept",
+  "name": "BB:swept/v-wheel-screwed-through-rod",
+  "group": "brepbench swept",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "staand",
+     "tool": [
+      "revolved_profile",
       [
        14,
        0,
@@ -20,7 +20,7 @@
       ],
       [
        [
-        "lijn",
+        "line",
         [
          -1.4433756729740643,
          7.5
@@ -31,7 +31,7 @@
         ]
        ],
        [
-        "lijn",
+        "line",
         [
          0,
          10
@@ -44,10 +44,10 @@
       ],
       7.5
      ],
-     "beweging": [
-      "schroef",
+     "motion": [
+      "screw",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -59,13 +59,13 @@
          1
         ]
        ],
-       "van": -144,
-       "tot": 384,
-       "spoed": 30
+       "from": -144,
+       "to": 384,
+       "pitch": 30
       }
      ],
-     "werkstuk": [
-      "cilinder",
+     "workpiece": [
+      "cylinder",
       [
        0,
        0,
@@ -78,7 +78,7 @@
       ],
       5
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

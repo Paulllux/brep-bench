@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:feature/post-up-to-dome",
-  "groep": "brepbench feature",
+  "name": "BB:feature/post-up-to-dome",
+  "group": "brepbench feature",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,9 +16,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -28,7 +28,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "cyl",
      [
@@ -42,7 +42,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "cyl",
      [
@@ -56,7 +56,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "cyl",
      [

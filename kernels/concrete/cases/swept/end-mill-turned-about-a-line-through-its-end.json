@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:swept/end-mill-turned-about-a-line-through-its-end",
+  "name": "BB:swept/end-mill-turned-about-a-line-through-its-end",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "cilinder",
+     "tool": [
+      "cylinder",
       [
        1.5,
        0,
@@ -21,10 +21,10 @@
       ],
       3
      ],
-     "beweging": [
-      "draai",
+     "motion": [
+      "rotate",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -36,12 +36,12 @@
          1
         ]
        ],
-       "van": 0,
-       "tot": 120
+       "from": 0,
+       "to": 120
       }
      ],
-     "werkstuk": [
-      "doos",
+     "workpiece": [
+      "cuboid",
       [
        -10,
        -10,
@@ -53,7 +53,7 @@
        0
       ]
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

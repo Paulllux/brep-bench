@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:swept/box-screwed-inside-a-tilted-rod",
+  "name": "BB:swept/box-screwed-inside-a-tilted-rod",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "doos",
+     "tool": [
+      "cuboid",
       [
        0,
        0,
@@ -46,10 +46,10 @@
        ]
       ]
      ],
-     "beweging": [
-      "schroef",
+     "motion": [
+      "screw",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -61,13 +61,13 @@
          0.6666666666666666
         ]
        ],
-       "van": 0,
-       "tot": 720,
-       "spoed": 4
+       "from": 0,
+       "to": 720,
+       "pitch": 4
       }
      ],
-     "werkstuk": [
-      "cilinder",
+     "workpiece": [
+      "cylinder",
       [
        0,
        0,
@@ -80,7 +80,7 @@
       ],
       5
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

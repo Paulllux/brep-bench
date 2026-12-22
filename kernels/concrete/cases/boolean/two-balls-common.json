@@ -1,7 +1,7 @@
 [
  {
-  "naam": "BB:boolean/two-balls-common",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/two-balls-common",
+  "group": "brepbench boolean",
   "parameters": {
    "radius": 5.511,
    "other": 3.317,
@@ -11,9 +11,9 @@
   },
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -23,9 +23,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "bol",
+     "sphere",
      [
       "=x",
       "=y",

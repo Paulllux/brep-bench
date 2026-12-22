@@ -1,15 +1,15 @@
 [
  {
-  "naam": "BB:swept/rounded-block-slid-aslant",
-  "groep": "brepbench swept",
+  "name": "BB:swept/rounded-block-slid-aslant",
+  "group": "brepbench swept",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "rond",
+     "tool": [
+      "round",
       [
-       "doos",
+       "cuboid",
        [
         1,
         1,
@@ -23,8 +23,8 @@
       ],
       1
      ],
-     "beweging": [
-      "schuif",
+     "motion": [
+      "translate",
       [
        8,
        5,

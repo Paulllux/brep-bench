@@ -1,18 +1,18 @@
 [
  {
-  "naam": "BB:loft/twisted-tapering-square",
+  "name": "BB:loft/twisted-tapering-square",
   "ops": [
    [
     "spline11",
     "loft",
     {
-     "rechthoek_lineair": [
+     "rectangle_linear": [
       30,
       30,
       10,
       10
      ],
-     "hoogte_draai": [
+     "height_twist": [
       40,
       180
      ]

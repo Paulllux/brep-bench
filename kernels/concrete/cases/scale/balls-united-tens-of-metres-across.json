@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:scale/balls-united-tens-of-metres-across",
-  "groep": "brepbench scale",
+  "name": "BB:scale/balls-united-tens-of-metres-across",
+  "group": "brepbench scale",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,9 +16,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "bol",
+     "sphere",
      [
       20000,
       30000,

@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/tumbling-torus-near-orthogonal",
+  "name": "BB:swept/tumbling-torus-near-orthogonal",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
+     "tool": [
       "torus",
       [
        2.02,
@@ -22,8 +22,8 @@
       1,
       0.08
      ],
-     "beweging": [
-      "draaiingen",
+     "motion": [
+      "rotations",
       -180,
       180,
       [

@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:geometry/saddle-drum",
-  "groep": "brepbench geometry",
+  "name": "BB:geometry/saddle-drum",
+  "group": "brepbench geometry",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "dak",
+    "roof",
     [
      1,
      1,
@@ -53,9 +53,9 @@
     0
    ],
    [
-    "snij",
+    "intersect",
     [
-     "binnen_cirkel",
+     "inside_circle",
      0,
      0,
      8

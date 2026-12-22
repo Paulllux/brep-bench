@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:offset/filleted-cone-boss-grown-past-its-fillet",
-  "groep": "brepbench offset",
+  "name": "BB:offset/filleted-cone-boss-grown-past-its-fillet",
+  "group": "brepbench offset",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,9 +18,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -33,10 +33,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -4.0,

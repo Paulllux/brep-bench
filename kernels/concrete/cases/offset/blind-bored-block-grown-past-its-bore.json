@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:offset/blind-bored-block-grown-past-its-bore",
-  "groep": "brepbench offset",
+  "name": "BB:offset/blind-bored-block-grown-past-its-bore",
+  "group": "brepbench offset",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [

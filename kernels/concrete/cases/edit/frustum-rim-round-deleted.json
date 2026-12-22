@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:edit/frustum-rim-round-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/frustum-rim-round-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -19,10 +19,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -3,
@@ -40,10 +40,10 @@
     1
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        2.9076971233692386,
        0,

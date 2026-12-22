@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:fillet/lobed-plate-rims",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/lobed-plate-rims",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "extrusie": {
+     "extrusion": {
       "o": [
        0,
        0,
@@ -22,7 +22,7 @@
        1,
        0
       ],
-      "schets": [
+      "sketch": [
        [
         43.78571308616135,
         -7.047579473072065,
@@ -84,15 +84,15 @@
         -30
        ]
       ],
-      "diepte": 12
+      "depth": 12
      }
     }
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "punten",
-     "lijst": [
+     "kind": "points",
+     "list": [
       [
        48.0,
        0.0,

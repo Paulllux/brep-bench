@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/bar-plunged-aslant-into-plate",
-  "groep": "brepbench swept",
+  "name": "BB:swept/bar-plunged-aslant-into-plate",
+  "group": "brepbench swept",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "veelvlak",
+     "tool": [
+      "polyhedron",
       [
        [
         1,
@@ -47,16 +47,16 @@
        ]
       ]
      ],
-     "beweging": [
-      "schuif",
+     "motion": [
+      "translate",
       [
        2.4,
        0,
        7.631513611335565
       ]
      ],
-     "werkstuk": [
-      "doos",
+     "workpiece": [
+      "cuboid",
       [
        0,
        -5,
@@ -68,7 +68,7 @@
        4
       ]
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

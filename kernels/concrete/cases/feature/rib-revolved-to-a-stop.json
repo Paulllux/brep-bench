@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:feature/rib-revolved-to-a-stop",
-  "groep": "brepbench feature",
+  "name": "BB:feature/rib-revolved-to-a-stop",
+  "group": "brepbench feature",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,9 +18,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "doorsnede",
+     "intersection",
      [
       "cyl",
       [
@@ -33,9 +33,9 @@
       "z"
      ],
      [
-      "doorsnede",
+      "intersection",
       [
-       "draai",
+       "rotate",
        [
         "box",
         [
@@ -67,7 +67,7 @@
        ]
       ],
       [
-       "draai",
+       "rotate",
        [
         "box",
         [
@@ -102,9 +102,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "doorsnede",
+     "intersection",
      [
       "cyl",
       [
@@ -117,7 +117,7 @@
       "z"
      ],
      [
-      "doorsnede",
+      "intersection",
       [
        "box",
        [
@@ -132,7 +132,7 @@
        ]
       ],
       [
-       "draai",
+       "rotate",
        [
         "box",
         [

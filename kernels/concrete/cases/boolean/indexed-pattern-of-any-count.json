@@ -1,7 +1,7 @@
 [
  {
-  "naam": "BB:boolean/indexed-pattern-of-any-count",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/indexed-pattern-of-any-count",
+  "group": "brepbench boolean",
   "parameters": {
    "radius": 20,
    "thickness": 5,
@@ -9,12 +9,12 @@
    "circle": 12,
    "hole": 2
   },
-  "soorten": {
-   "count": "aantal"
+  "kinds": {
+   "count": "count"
   },
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -28,10 +28,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 1",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -46,10 +46,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 2",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -64,10 +64,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 3",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -82,10 +82,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 4",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -100,10 +100,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 5",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -118,10 +118,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 6",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -136,10 +136,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 7",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -154,10 +154,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 8",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -172,10 +172,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 9",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -190,10 +190,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 10",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -208,10 +208,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 11",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -226,10 +226,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 12",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -244,10 +244,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 13",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -262,10 +262,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 14",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -280,10 +280,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 15",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -298,10 +298,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 16",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -316,10 +316,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 17",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -334,10 +334,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 18",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -352,10 +352,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 19",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -370,10 +370,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 20",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -388,10 +388,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 21",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -406,10 +406,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 22",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -424,10 +424,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 23",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [
@@ -442,10 +442,10 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count >= 24",
     [
-     "min",
+     "subtract",
      [
       "cyl",
       [

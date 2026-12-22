@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:fillet/rounded-block-top-rim",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/rounded-block-top-rim",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,10 +20,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         10.0,
@@ -77,10 +77,10 @@
     3
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -7.0,

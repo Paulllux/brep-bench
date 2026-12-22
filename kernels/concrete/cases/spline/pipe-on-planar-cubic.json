@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:spline/pipe-on-planar-cubic",
+  "name": "BB:spline/pipe-on-planar-cubic",
   "ops": [
    [
     "spline11",
-    "normaal",
+    "normal",
     {
-     "straal": [
+     "radius": [
       20
      ],
      "bezier_xyz": [

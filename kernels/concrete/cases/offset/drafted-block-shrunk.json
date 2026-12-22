@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:offset/drafted-block-shrunk",
-  "groep": "brepbench offset",
+  "name": "BB:offset/drafted-block-shrunk",
+  "group": "brepbench offset",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "box",
         [
@@ -27,10 +27,10 @@
     }
    ],
    [
-    "lossing",
+    "draft",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        0,
        -15,

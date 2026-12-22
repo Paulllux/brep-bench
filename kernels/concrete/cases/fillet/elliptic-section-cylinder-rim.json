@@ -1,15 +1,15 @@
 [
  {
-  "naam": "BB:fillet/elliptic-section-cylinder-rim",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/elliptic-section-cylinder-rim",
+  "group": "brepbench fillet",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
-     "cilinder",
+     "cylinder",
      0,
      0,
      5,
@@ -18,8 +18,8 @@
     ]
    ],
    [
-    "afrond",
-    "boven",
+    "fillet",
+    "top",
     1,
     3
    ]

@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:loft/slab-pinched-on-four-guides",
+  "name": "BB:loft/slab-pinched-on-four-guides",
   "ops": [
    [
     "spline11",
     "loft",
     {
-     "rechthoek_spiegel_bezier": [
+     "rectangle_mirror_bezier": [
       12,
       3.2,
       0,

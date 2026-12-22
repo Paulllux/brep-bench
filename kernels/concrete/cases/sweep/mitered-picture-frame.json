@@ -1,16 +1,16 @@
 [
  {
-  "naam": "BB:sweep/mitered-picture-frame",
-  "groep": "brepbench sweep",
+  "name": "BB:sweep/mitered-picture-frame",
+  "group": "brepbench sweep",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "veeg",
+     "sweep",
      {
-      "profiel": [
+      "profile": [
        [
-        "veelhoek",
+        "polygon",
         [
          [
           -30,
@@ -45,8 +45,8 @@
         ]
        ]
       ],
-      "pad": [
-       "veelhoekpad",
+      "path": [
+       "polygon_path",
        [
         [
          -30,
@@ -74,7 +74,7 @@
          0
         ]
        ],
-       "verstek"
+       "miter"
       ]
      }
     ]

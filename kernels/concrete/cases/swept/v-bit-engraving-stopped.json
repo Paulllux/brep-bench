@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/v-bit-engraving-stopped",
-  "groep": "brepbench swept",
+  "name": "BB:swept/v-bit-engraving-stopped",
+  "group": "brepbench swept",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "kegel",
+     "tool": [
+      "cone",
       [
        5,
        0,
@@ -21,16 +21,16 @@
       0,
       5
      ],
-     "beweging": [
-      "schuif",
+     "motion": [
+      "translate",
       [
        15,
        0,
        0
       ]
      ],
-     "werkstuk": [
-      "doos",
+     "workpiece": [
+      "cuboid",
       [
        0,
        -10,
@@ -42,7 +42,7 @@
        0
       ]
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

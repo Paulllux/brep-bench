@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:scale/plate-drilled-with-ten-thousand-holes",
-  "groep": "brepbench scale",
+  "name": "BB:scale/plate-drilled-with-ten-thousand-holes",
+  "group": "brepbench scale",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,9 +20,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "patroon",
+     "pattern",
      [
       "cyl",
       [

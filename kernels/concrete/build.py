@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 REPOSITORY = "https://github.com/Paulllux/concrete"
-TAG = "v12"
+TAG = "v13"
 
 HERE = Path(__file__).resolve().parent
 UPSTREAM = HERE / "upstream"
@@ -38,7 +38,7 @@ def main():
             run("git", "-C", UPSTREAM, "checkout", "--quiet", TAG)
         source = UPSTREAM
     run("cmake", "-S", source / "kern", "-B", BUILD, "-DCMAKE_BUILD_TYPE=Release",
-        "-DKERN_NAAM=Concrete", "-DKERN_BINAIR=brep-bench-concrete",
+        "-DKERNEL_NAME=Concrete", "-DKERNEL_BINARY=brep-bench-concrete",
         f"-DCMAKE_RUNTIME_OUTPUT_DIRECTORY={BIN}")
     run("cmake", "--build", BUILD, "--config", "Release", "-j", str(os.cpu_count() or 2))
     exe = BIN / ("brep-bench-concrete" + (".exe" if os.name == "nt" else ""))

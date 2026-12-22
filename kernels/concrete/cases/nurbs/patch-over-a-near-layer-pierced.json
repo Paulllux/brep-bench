@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:nurbs/patch-over-a-near-layer-pierced",
-  "groep": "brepbench nurbs",
+  "name": "BB:nurbs/patch-over-a-near-layer-pierced",
+  "group": "brepbench nurbs",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "dak",
+    "roof",
     [
      4,
      1,
@@ -95,14 +95,14 @@
     0
    ],
    [
-    "trim_vanaf",
+    "trim_from",
     0.65,
     0
    ],
    [
-    "min",
+    "subtract",
     [
-     "blok",
+     "block",
      [
       0.4,
       0.3,

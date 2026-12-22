@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:swept/plus-cut-wheel",
+  "name": "BB:swept/plus-cut-wheel",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "prisma_z",
+     "tool": [
+      "extruded_z",
       -10,
       0,
       [
@@ -62,13 +62,13 @@
        ]
       ]
      ],
-     "beweging": [
-      "vlakpad",
+     "motion": [
+      "planar_path",
       [
        0,
        540,
        [
-        "draai",
+        "rotate",
         [
          0,
          0
@@ -76,7 +76,7 @@
         1
        ],
        [
-        "draai",
+        "rotate",
         [
          -50,
          0
@@ -85,8 +85,8 @@
        ]
       ]
      ],
-     "werkstuk": [
-      "cilinder",
+     "workpiece": [
+      "cylinder",
       [
        -50,
        0,
@@ -99,7 +99,7 @@
       ],
       40
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

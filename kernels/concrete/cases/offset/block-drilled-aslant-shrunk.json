@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:offset/block-drilled-aslant-shrunk",
-  "groep": "brepbench offset",
+  "name": "BB:offset/block-drilled-aslant-shrunk",
+  "group": "brepbench offset",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "box",
         [
@@ -24,9 +24,9 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
-        "draai",
+        "rotate",
         [
          "cyl",
          [

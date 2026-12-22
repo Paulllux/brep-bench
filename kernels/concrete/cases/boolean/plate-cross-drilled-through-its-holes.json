@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:boolean/plate-cross-drilled-through-its-holes",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/plate-cross-drilled-through-its-holes",
+  "group": "brepbench boolean",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -34,7 +34,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -48,7 +48,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [

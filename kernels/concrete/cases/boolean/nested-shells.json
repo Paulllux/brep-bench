@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:boolean/nested-shells",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/nested-shells",
+  "group": "brepbench boolean",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,9 +16,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "bol",
+     "sphere",
      [
       1,
       0,
@@ -28,9 +28,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "bol",
+     "sphere",
      [
       1,
       1,
@@ -40,9 +40,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "bol",
+     "sphere",
      [
       1,
       1,
@@ -52,9 +52,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "bol",
+     "sphere",
      [
       1,
       1.5,

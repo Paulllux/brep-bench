@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:fillet/frame-rim-lobe-into-reverse-arc",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/frame-rim-lobe-into-reverse-arc",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "extrusie": {
+     "extrusion": {
       "o": [
        0,
        0,
@@ -22,7 +22,7 @@
        1,
        0
       ],
-      "schets": [
+      "sketch": [
        [
         5,
         0
@@ -83,15 +83,15 @@
         5
        ]
       ],
-      "diepte": 10
+      "depth": 10
      }
     }
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "punten",
-     "lijst": [
+     "kind": "points",
+     "list": [
       [
        17.5,
        0.0,

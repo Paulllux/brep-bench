@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:fillet/vane-on-a-spherical-crown",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/vane-on-a-spherical-crown",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "cyl",
         [
@@ -22,9 +22,9 @@
        ]
       ],
       [
-       "snij",
+       "intersect",
        [
-        "bol",
+        "sphere",
         [
          0,
          0,
@@ -34,7 +34,7 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
         "box",
         [
@@ -50,7 +50,7 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
         "cyl",
         [
@@ -64,7 +64,7 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
         "cyl",
         [
@@ -81,10 +81,10 @@
     }
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         22.0,

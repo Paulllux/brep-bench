@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:primitives/cylinder",
-  "groep": "brepbench primitives",
+  "name": "BB:primitives/cylinder",
+  "group": "brepbench primitives",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [

@@ -1,32 +1,32 @@
 [
  {
-  "naam": "BB:chamfer/sector-rim-distance-angle",
-  "groep": "brepbench chamfer",
+  "name": "BB:chamfer/sector-rim-distance-angle",
+  "group": "brepbench chamfer",
   "parameters": {
    "radius": 5,
    "half_angle": 36.86989764584402,
    "distance": 2,
    "angle": 45
   },
-  "soorten": {
-   "half_angle": "hoek",
-   "angle": "hoek"
+  "kinds": {
+   "half_angle": "angle",
+   "angle": "angle"
   },
-  "eisen": [
+  "requirements": [
    [
     "=half_angle < 90",
-    "halve hoek van 90 graden"
+    "half angle of 90 degrees"
    ],
    [
     "=radius > 0 and distance > 0 and angle > 0 and half_angle > 0",
-    "nulmaat"
+    "zero_size"
    ]
   ],
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -36,9 +36,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -51,10 +51,10 @@
     ]
    ],
    [
-    "afschuin",
+    "chamfer",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         "=-radius*sind(half_angle)",
@@ -70,9 +70,9 @@
      ]
     },
     {
-     "afstand": "=distance",
-     "hoek": "=angle",
-     "vlak": [
+     "distance": "=distance",
+     "angle": "=angle",
+     "face": [
       "=radius*sind(half_angle)/2*cosd(30)",
       "=radius*sind(half_angle)/2*sind(30)",
       "=radius*cosd(half_angle)/2"

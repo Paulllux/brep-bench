@@ -1,7 +1,7 @@
 [
  {
-  "naam": "BB:fillet/block-upright-edges-rounded",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/block-upright-edges-rounded",
+  "group": "brepbench fillet",
   "parameters": {
    "length": 10,
    "width": 10,
@@ -9,12 +9,12 @@
    "count": 1,
    "round": 2
   },
-  "soorten": {
-   "count": "aantal"
+  "kinds": {
+   "count": "count"
   },
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -30,13 +30,13 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count == 1",
     [
-     "afrond",
+     "fillet",
      {
-      "soort": "randen",
-      "lijst": [
+      "kind": "edges",
+      "list": [
        [
         [
          "=length",
@@ -55,13 +55,13 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count == 2",
     [
-     "afrond",
+     "fillet",
      {
-      "soort": "randen",
-      "lijst": [
+      "kind": "edges",
+      "list": [
        [
         [
          "=length",
@@ -92,13 +92,13 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count == 3",
     [
-     "afrond",
+     "fillet",
      {
-      "soort": "randen",
-      "lijst": [
+      "kind": "edges",
+      "list": [
        [
         [
          "=length",
@@ -141,13 +141,13 @@
     ]
    ],
    [
-    "als",
+    "if",
     "=count == 4",
     [
-     "afrond",
+     "fillet",
      {
-      "soort": "randen",
-      "lijst": [
+      "kind": "edges",
+      "list": [
        [
         [
          "=length",

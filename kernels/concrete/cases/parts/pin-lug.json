@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:parts/pin-lug",
-  "groep": "brepbench parts",
+  "name": "BB:parts/pin-lug",
+  "group": "brepbench parts",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [

@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:tangent/cylinder-bored-to-a-thirty-thousandth-wall",
-  "groep": "brepbench tangent",
+  "name": "BB:tangent/cylinder-bored-to-a-thirty-thousandth-wall",
+  "group": "brepbench tangent",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,7 +18,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [

@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:shell/box-open-top-outward",
-  "groep": "brepbench shell",
+  "name": "BB:shell/box-open-top-outward",
+  "group": "brepbench shell",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,10 +20,10 @@
     ]
    ],
    [
-    "schil",
+    "shell",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        5.0,
        4.0,
@@ -33,7 +33,7 @@
     },
     1,
     {
-     "zijde": "buiten"
+     "side": "outside"
     }
    ]
   ]

@@ -1,7 +1,7 @@
 [
  {
-  "naam": "BB:offset/disphenoid-grown",
-  "groep": "brepbench offset",
+  "name": "BB:offset/disphenoid-grown",
+  "group": "brepbench offset",
   "parameters": {
    "half_length": 3,
    "half_width": 3,
@@ -10,11 +10,11 @@
   },
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "box",
         [
@@ -33,13 +33,13 @@
     }
    ],
    [
-    "snij",
+    "intersect",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
-        "draai",
+        "rotate",
         [
          "box",
          [
@@ -75,13 +75,13 @@
     }
    ],
    [
-    "snij",
+    "intersect",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
-        "draai",
+        "rotate",
         [
          "box",
          [
@@ -117,13 +117,13 @@
     }
    ],
    [
-    "snij",
+    "intersect",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
-        "draai",
+        "rotate",
         [
          "box",
          [
@@ -159,13 +159,13 @@
     }
    ],
    [
-    "snij",
+    "intersect",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
-        "draai",
+        "rotate",
         [
          "box",
          [

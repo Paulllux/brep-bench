@@ -1,7 +1,7 @@
 [
  {
-  "naam": "BB:fillet/block-edge-rounded",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/block-edge-rounded",
+  "group": "brepbench fillet",
   "parameters": {
    "length": 10,
    "width": 10,
@@ -10,7 +10,7 @@
   },
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -26,10 +26,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         "=length",

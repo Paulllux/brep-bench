@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/l-block-inside-round-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/l-block-inside-round-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "prism_z",
      [
@@ -38,10 +38,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         5,
@@ -59,10 +59,10 @@
     2
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        5.8,
        5.4,

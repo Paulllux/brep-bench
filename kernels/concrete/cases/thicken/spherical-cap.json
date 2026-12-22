@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:thicken/spherical-cap",
-  "groep": "brepbench thicken",
+  "name": "BB:thicken/spherical-cap",
+  "group": "brepbench thicken",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,7 +16,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "box",
      [
@@ -32,10 +32,10 @@
     ]
    ],
    [
-    "verdik",
+    "thicken",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        3.464101615137755,
        1.9999999999999998,
@@ -45,7 +45,7 @@
     },
     2,
     {
-     "zijde": "buiten"
+     "side": "outside"
     }
    ]
   ]

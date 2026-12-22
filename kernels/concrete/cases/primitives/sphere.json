@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:primitives/sphere",
-  "groep": "brepbench primitives",
+  "name": "BB:primitives/sphere",
+  "group": "brepbench primitives",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,

@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:shell/tall-frustum-sealed-below-its-opening",
-  "groep": "brepbench shell",
+  "name": "BB:shell/tall-frustum-sealed-below-its-opening",
+  "group": "brepbench shell",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -19,10 +19,10 @@
     ]
    ],
    [
-    "schil",
+    "shell",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        0.43301270189221935,
        0.24999999999999997,

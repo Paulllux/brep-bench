@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:tangent/half-balls-overlapping",
-  "groep": "brepbench tangent",
+  "name": "BB:tangent/half-balls-overlapping",
+  "group": "brepbench tangent",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "doorsnede",
+     "intersection",
      [
-      "bol",
+      "sphere",
       [
        0,
        0,
@@ -32,13 +32,13 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "doorsnede",
+     "intersection",
      [
-      "draai",
+      "rotate",
       [
-       "bol",
+       "sphere",
        [
         0,
         0,

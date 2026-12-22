@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:tangent/villarceau-half-torus",
-  "groep": "brepbench tangent",
+  "name": "BB:tangent/villarceau-half-torus",
+  "group": "brepbench tangent",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
      "torus",
      [
@@ -20,9 +20,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "halfruimte",
+     "half_space",
      [
       -3,
       0,

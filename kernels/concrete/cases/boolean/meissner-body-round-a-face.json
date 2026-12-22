@@ -1,16 +1,16 @@
 [
  {
-  "naam": "BB:boolean/meissner-body-round-a-face",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/meissner-body-round-a-face",
+  "group": "brepbench boolean",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
-        "bol",
+        "sphere",
         [
          0,
          0,
@@ -20,9 +20,9 @@
        ]
       ],
       [
-       "snij",
+       "intersect",
        [
-        "bol",
+        "sphere",
         [
          10,
          0,
@@ -32,9 +32,9 @@
        ]
       ],
       [
-       "snij",
+       "intersect",
        [
-        "bol",
+        "sphere",
         [
          5,
          8.660254037844386,
@@ -44,9 +44,9 @@
        ]
       ],
       [
-       "snij",
+       "intersect",
        [
-        "bol",
+        "sphere",
         [
          5,
          2.8867513459481287,
@@ -59,11 +59,11 @@
     }
    ],
    [
-    "min",
+    "subtract",
     {
-     "delen": [
+     "parts": [
       [
-       "extrusie",
+       "extrusion",
        {
         "o": [
          40.0,
@@ -80,7 +80,7 @@
          0.0,
          -1.0
         ],
-        "schets": [
+        "sketch": [
          [
           0,
           0
@@ -94,11 +94,11 @@
           37.712361663282536
          ]
         ],
-        "diepte": 70.0
+        "depth": 70.0
        }
       ],
       [
-       "extrusie",
+       "extrusion",
        {
         "o": [
          -10.0,
@@ -115,7 +115,7 @@
          0.0,
          -1.0
         ],
-        "schets": [
+        "sketch": [
          [
           0,
           0
@@ -129,11 +129,11 @@
           37.712361663282536
          ]
         ],
-        "diepte": 70.0
+        "depth": 70.0
        }
       ],
       [
-       "extrusie",
+       "extrusion",
        {
         "o": [
          -15.0,
@@ -150,7 +150,7 @@
          0.0,
          -1.0
         ],
-        "schets": [
+        "sketch": [
          [
           0,
           0
@@ -164,23 +164,23 @@
           37.712361663282536
          ]
         ],
-        "diepte": 70.0
+        "depth": 70.0
        }
       ]
      ]
     }
    ],
    [
-    "plak",
+    "glue",
     [
-     "omwenteling",
+     "revolution",
      {
       "o": [
        0,
        0,
        0
       ],
-      "as": [
+      "axis": [
        1.0,
        0.0,
        0.0
@@ -190,8 +190,8 @@
        -1.0,
        0.0
       ],
-      "hoek": 70.52877936550931,
-      "schets": [
+      "angle": 70.52877936550931,
+      "sketch": [
        [
         0,
         0
@@ -206,16 +206,16 @@
     ]
    ],
    [
-    "plak",
+    "glue",
     [
-     "omwenteling",
+     "revolution",
      {
       "o": [
        10,
        0,
        0
       ],
-      "as": [
+      "axis": [
        -0.5,
        0.8660254037844386,
        0.0
@@ -225,8 +225,8 @@
        0.4999999999999999,
        0.0
       ],
-      "hoek": 70.52877936550931,
-      "schets": [
+      "angle": 70.52877936550931,
+      "sketch": [
        [
         0,
         0
@@ -241,16 +241,16 @@
     ]
    ],
    [
-    "plak",
+    "glue",
     [
-     "omwenteling",
+     "revolution",
      {
       "o": [
        5,
        8.660254037844386,
        0
       ],
-      "as": [
+      "axis": [
        -0.5,
        -0.8660254037844386,
        0.0
@@ -260,8 +260,8 @@
        0.5,
        0.0
       ],
-      "hoek": 70.52877936550931,
-      "schets": [
+      "angle": 70.52877936550931,
+      "sketch": [
        [
         0,
         0

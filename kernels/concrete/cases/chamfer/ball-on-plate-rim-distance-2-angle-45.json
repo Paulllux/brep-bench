@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:chamfer/ball-on-plate-rim-distance-2-angle-45",
-  "groep": "brepbench chamfer",
+  "name": "BB:chamfer/ball-on-plate-rim-distance-2-angle-45",
+  "group": "brepbench chamfer",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,9 +18,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -30,10 +30,10 @@
     ]
    ],
    [
-    "afschuin",
+    "chamfer",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -5.0,
@@ -49,9 +49,9 @@
      ]
     },
     {
-     "afstand": 2,
-     "hoek": 45,
-     "vlak": [
+     "distance": 2,
+     "angle": 45,
+     "face": [
       5.629165124598852,
       3.2499999999999996,
       0

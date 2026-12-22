@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:primitives/cone-frustum",
-  "groep": "brepbench primitives",
+  "name": "BB:primitives/cone-frustum",
+  "group": "brepbench primitives",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,

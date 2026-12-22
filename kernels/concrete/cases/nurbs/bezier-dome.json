@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:nurbs/bezier-dome",
-  "groep": "brepbench nurbs",
+  "name": "BB:nurbs/bezier-dome",
+  "group": "brepbench nurbs",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "dak",
+    "roof",
     [
      3,
      3,

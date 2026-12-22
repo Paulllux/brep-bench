@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:swept/drum-leaning-to-a-screw",
-  "groep": "brepbench swept",
+  "name": "BB:swept/drum-leaning-to-a-screw",
+  "group": "brepbench swept",
   "parameters": {},
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "cilinder",
+     "tool": [
+      "cylinder",
       [
        10,
        -0.6339273926110491,
@@ -21,10 +21,10 @@
       ],
       0.8
      ],
-     "beweging": [
-      "schroef",
+     "motion": [
+      "screw",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -36,13 +36,13 @@
          1
         ]
        ],
-       "van": -140,
-       "tot": 140,
-       "spoed": 1
+       "from": -140,
+       "to": 140,
+       "pitch": 1
       }
      ],
-     "werkstuk": [
-      "ringsector",
+     "workpiece": [
+      "ring_sector",
       [
        8,
        12
@@ -56,7 +56,7 @@
        60
       ]
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

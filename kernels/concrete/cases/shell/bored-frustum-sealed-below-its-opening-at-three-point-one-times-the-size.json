@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:shell/bored-frustum-sealed-below-its-opening-at-three-point-one-times-the-size",
-  "groep": "brepbench shell",
+  "name": "BB:shell/bored-frustum-sealed-below-its-opening-at-three-point-one-times-the-size",
+  "group": "brepbench shell",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -19,7 +19,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -33,10 +33,10 @@
     ]
    ],
    [
-    "schil",
+    "shell",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        5.36935750346352,
        3.0999999999999996,

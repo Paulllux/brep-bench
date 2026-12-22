@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/cone-point-screwed-through-rod",
-  "groep": "brepbench swept",
+  "name": "BB:swept/cone-point-screwed-through-rod",
+  "group": "brepbench swept",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "kegel",
+     "tool": [
+      "cone",
       [
        4,
        0,
@@ -21,10 +21,10 @@
       0,
       4.618802153517006
      ],
-     "beweging": [
-      "schroef",
+     "motion": [
+      "screw",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -36,13 +36,13 @@
          1
         ]
        ],
-       "van": -90,
-       "tot": 1350,
-       "spoed": 6
+       "from": -90,
+       "to": 1350,
+       "pitch": 6
       }
      ],
-     "werkstuk": [
-      "cilinder",
+     "workpiece": [
+      "cylinder",
       [
        0,
        0,
@@ -55,7 +55,7 @@
       ],
       5
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

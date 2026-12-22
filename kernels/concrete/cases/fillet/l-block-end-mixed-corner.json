@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:fillet/l-block-end-mixed-corner",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/l-block-end-mixed-corner",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "box",
         [
@@ -24,7 +24,7 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
         "box",
         [
@@ -43,10 +43,10 @@
     }
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         6.0,
@@ -64,10 +64,10 @@
     2
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         6.0,

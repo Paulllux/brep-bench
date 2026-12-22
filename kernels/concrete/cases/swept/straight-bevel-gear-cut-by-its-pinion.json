@@ -1,16 +1,16 @@
 [
  {
-  "naam": "BB:swept/straight-bevel-gear-cut-by-its-pinion",
+  "name": "BB:swept/straight-bevel-gear-cut-by-its-pinion",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "draai",
+     "tool": [
+      "rotate",
       [
-       "piramidestomp",
+       "pyramid_frustum",
        [
         0,
         0,
@@ -27,7 +27,7 @@
         0.8944271909999159
        ],
        [
-        "trapezium",
+        "trapezoid",
         2.5,
         3.141592653589793,
         20
@@ -51,8 +51,8 @@
       ],
       0.0
      ],
-     "beweging": [
-      "draaiingen",
+     "motion": [
+      "rotations",
       -60,
       60,
       [
@@ -82,8 +82,8 @@
        0.5
       ]
      ],
-     "werkstuk": [
-      "omw",
+     "workpiece": [
+      "revolved",
       [
        0,
        0,
@@ -113,7 +113,7 @@
        ]
       ]
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

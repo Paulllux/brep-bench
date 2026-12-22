@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:swept/ball-turned-while-slid",
+  "name": "BB:swept/ball-turned-while-slid",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "bol",
+     "tool": [
+      "sphere",
       [
        5,
        0,
@@ -16,10 +16,10 @@
       ],
       1
      ],
-     "beweging": [
-      "gelijktijdig",
+     "motion": [
+      "simultaneous",
       [
-       "draai",
+       "rotate",
        [
         [
          0,
@@ -35,7 +35,7 @@
        180
       ],
       [
-       "schuif",
+       "translate",
        [
         25,
         0,

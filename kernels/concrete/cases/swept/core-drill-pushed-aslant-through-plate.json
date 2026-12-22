@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/core-drill-pushed-aslant-through-plate",
-  "groep": "brepbench swept",
+  "name": "BB:swept/core-drill-pushed-aslant-through-plate",
+  "group": "brepbench swept",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "buis",
+     "tool": [
+      "tube",
       [
        -8.999999999999998,
        0,
@@ -21,16 +21,16 @@
       1.5,
       2.5
      ],
-     "beweging": [
-      "schuif",
+     "motion": [
+      "translate",
       [
        11.999999999999998,
        0,
        20.784609690826528
       ]
      ],
-     "werkstuk": [
-      "doos",
+     "workpiece": [
+      "cuboid",
       [
        -10,
        -10,
@@ -42,7 +42,7 @@
        4
       ]
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

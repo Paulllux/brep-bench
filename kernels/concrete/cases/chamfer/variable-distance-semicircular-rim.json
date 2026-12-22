@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:chamfer/variable-distance-semicircular-rim",
-  "groep": "brepbench chamfer",
+  "name": "BB:chamfer/variable-distance-semicircular-rim",
+  "group": "brepbench chamfer",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,7 +18,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "box",
      [
@@ -34,10 +34,10 @@
     ]
    ],
    [
-    "afschuin",
+    "chamfer",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         0.0,
@@ -53,7 +53,7 @@
      ]
     },
     {
-     "verloop": [
+     "variation": [
       [
        [
         0,

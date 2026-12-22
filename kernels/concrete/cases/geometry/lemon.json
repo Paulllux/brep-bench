@@ -1,16 +1,16 @@
 [
  {
-  "naam": "BB:geometry/lemon",
-  "groep": "brepbench geometry",
+  "name": "BB:geometry/lemon",
+  "group": "brepbench geometry",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "veeg",
+     "sweep",
      {
-      "profiel": [
+      "profile": [
        [
-        "cirkel",
+        "circle",
         [
          -3,
          0,
@@ -19,8 +19,8 @@
         5
        ]
       ],
-      "pad": [
-       "boog",
+      "path": [
+       "arc",
        [
         0,
         0,

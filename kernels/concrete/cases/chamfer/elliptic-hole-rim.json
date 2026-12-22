@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:chamfer/elliptic-hole-rim",
-  "groep": "brepbench chamfer",
+  "name": "BB:chamfer/elliptic-hole-rim",
+  "group": "brepbench chamfer",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -23,9 +23,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "ellipsprisma",
+     "ellipse_prism",
      [
       0,
       0,
@@ -39,8 +39,8 @@
     ]
    ],
    [
-    "afschuin",
-    "gat_boven",
+    "chamfer",
+    "hole_top",
     1
    ]
   ]

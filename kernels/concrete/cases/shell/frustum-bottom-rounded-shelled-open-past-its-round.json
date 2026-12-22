@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:shell/frustum-bottom-rounded-shelled-open-past-its-round",
-  "groep": "brepbench shell",
+  "name": "BB:shell/frustum-bottom-rounded-shelled-open-past-its-round",
+  "group": "brepbench shell",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -19,10 +19,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -6.0,
@@ -40,10 +40,10 @@
     1.5
    ],
    [
-    "schil",
+    "shell",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        0.8660254037844387,
        0.49999999999999994,

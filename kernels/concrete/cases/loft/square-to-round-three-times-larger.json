@@ -1,15 +1,15 @@
 [
  {
-  "naam": "BB:loft/square-to-round-three-times-larger",
+  "name": "BB:loft/square-to-round-three-times-larger",
   "ops": [
    [
     "spline11",
     "loft",
     {
-     "omhulsel_vierkant": [
+     "hull_square": [
       120
      ],
-     "cirkel": [
+     "circle": [
       45,
       90
      ]

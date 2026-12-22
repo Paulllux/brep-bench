@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:swept/flat-ring-swung-partway-into-ring-sector",
-  "groep": "brepbench swept",
+  "name": "BB:swept/flat-ring-swung-partway-into-ring-sector",
+  "group": "brepbench swept",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
+     "tool": [
       "torus",
       [
        10,
@@ -21,10 +21,10 @@
       1,
       0.4
      ],
-     "beweging": [
-      "draai",
+     "motion": [
+      "rotate",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -36,12 +36,12 @@
          1
         ]
        ],
-       "van": -140,
-       "tot": 30
+       "from": -140,
+       "to": 30
       }
      ],
-     "werkstuk": [
-      "ringsector",
+     "workpiece": [
+      "ring_sector",
       [
        8,
        12
@@ -55,7 +55,7 @@
        60
       ]
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

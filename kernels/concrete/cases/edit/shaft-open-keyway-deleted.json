@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/shaft-open-keyway-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/shaft-open-keyway-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,7 +18,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -34,10 +34,10 @@
     ]
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        0,
        -3,

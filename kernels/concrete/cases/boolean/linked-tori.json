@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:boolean/linked-tori",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/linked-tori",
+  "group": "brepbench boolean",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "torus",
      [
@@ -19,9 +19,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "draai",
+     "rotate",
      [
       "torus",
       [

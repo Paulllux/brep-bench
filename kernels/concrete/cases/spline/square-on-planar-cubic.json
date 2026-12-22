@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:spline/square-on-planar-cubic",
+  "name": "BB:spline/square-on-planar-cubic",
   "ops": [
    [
     "spline11",
-    "normaal",
+    "normal",
     {
-     "vierkant": [
+     "square": [
       20
      ],
      "bezier_xyz": [

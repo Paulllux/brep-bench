@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:edit/frustum-ring-groove-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/frustum-ring-groove-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -19,9 +19,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "omw",
+     "revolved",
      [
       [
        4,
@@ -48,10 +48,10 @@
     ]
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        4,
        0,

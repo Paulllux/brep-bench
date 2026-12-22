@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:offset/l-block-rounded-inside-grown-past-its-round",
-  "groep": "brepbench offset",
+  "name": "BB:offset/l-block-rounded-inside-grown-past-its-round",
+  "group": "brepbench offset",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "box",
         [
@@ -24,7 +24,7 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
         "box",
         [
@@ -43,10 +43,10 @@
     }
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         5.0,

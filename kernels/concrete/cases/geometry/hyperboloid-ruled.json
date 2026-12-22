@@ -1,15 +1,15 @@
 [
  {
-  "naam": "BB:geometry/hyperboloid-ruled",
-  "groep": "brepbench geometry",
+  "name": "BB:geometry/hyperboloid-ruled",
+  "group": "brepbench geometry",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
-     "regelvlak",
+     "ruled_surface",
      5,
      -5,
      5,

@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:boolean/hemisphere",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/hemisphere",
+  "group": "brepbench boolean",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,7 +16,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "box",
      [

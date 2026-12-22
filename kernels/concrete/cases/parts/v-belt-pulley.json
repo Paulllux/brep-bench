@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:parts/v-belt-pulley",
-  "groep": "brepbench parts",
+  "name": "BB:parts/v-belt-pulley",
+  "group": "brepbench parts",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,7 +18,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "cyl",
      [
@@ -32,7 +32,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -46,9 +46,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "omw",
+     "revolved",
      [
       [
        22,

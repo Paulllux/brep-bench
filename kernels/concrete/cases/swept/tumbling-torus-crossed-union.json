@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/tumbling-torus-crossed-union",
+  "name": "BB:swept/tumbling-torus-crossed-union",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
+     "tool": [
       "torus",
       [
        3,
@@ -22,8 +22,8 @@
       1,
       0.22
      ],
-     "beweging": [
-      "draaiingen",
+     "motion": [
+      "rotations",
       -100,
       100,
       [
@@ -53,8 +53,8 @@
        1
       ]
      ],
-     "werkstuk": [
-      "veeg",
+     "workpiece": [
+      "sweep",
       [
        "torus",
        [
@@ -71,7 +71,7 @@
        0.22
       ],
       [
-       "draaiingen",
+       "rotations",
        -100,
        100,
        [
@@ -102,7 +102,7 @@
        ]
       ]
      ],
-     "bewerking": "unie"
+     "operation": "union"
     }
    ]
   ]

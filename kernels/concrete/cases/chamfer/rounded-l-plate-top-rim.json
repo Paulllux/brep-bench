@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:chamfer/rounded-l-plate-top-rim",
-  "groep": "brepbench chamfer",
+  "name": "BB:chamfer/rounded-l-plate-top-rim",
+  "group": "brepbench chamfer",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "box",
      [
@@ -36,10 +36,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         0.0,
@@ -117,10 +117,10 @@
     5
    ],
    [
-    "afschuin",
+    "chamfer",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         5.0,

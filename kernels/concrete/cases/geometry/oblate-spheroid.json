@@ -1,15 +1,15 @@
 [
  {
-  "naam": "BB:geometry/oblate-spheroid",
-  "groep": "brepbench geometry",
+  "name": "BB:geometry/oblate-spheroid",
+  "group": "brepbench geometry",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
-     "kwadriek",
+     "quadric",
      [
       1,
       4,

@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:offset/grooved-drum-grown",
-  "groep": "brepbench offset",
+  "name": "BB:offset/grooved-drum-grown",
+  "group": "brepbench offset",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,9 +18,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "omw",
+     "revolved",
      [
       [
        7,

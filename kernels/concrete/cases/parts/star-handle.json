@@ -1,15 +1,15 @@
 [
  {
-  "naam": "BB:parts/star-handle",
-  "groep": "brepbench parts",
+  "name": "BB:parts/star-handle",
+  "group": "brepbench parts",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "boogprisma",
+     "arc_prism",
      [
       [
-       "cirkel",
+       "circle",
        [
         33.1,
         0.0
@@ -18,10 +18,10 @@
        1
       ],
       [
-       "raaklijn"
+       "tangent"
       ],
       [
-       "cirkel",
+       "circle",
        [
         11.242997820866107,
         11.242997820866107
@@ -30,10 +30,10 @@
        -1
       ],
       [
-       "raaklijn"
+       "tangent"
       ],
       [
-       "cirkel",
+       "circle",
        [
         2.0267904525888698e-15,
         33.1
@@ -42,10 +42,10 @@
        1
       ],
       [
-       "raaklijn"
+       "tangent"
       ],
       [
-       "cirkel",
+       "circle",
        [
         -11.242997820866105,
         11.242997820866107
@@ -54,10 +54,10 @@
        -1
       ],
       [
-       "raaklijn"
+       "tangent"
       ],
       [
-       "cirkel",
+       "circle",
        [
         -33.1,
         4.0535809051777396e-15
@@ -66,10 +66,10 @@
        1
       ],
       [
-       "raaklijn"
+       "tangent"
       ],
       [
-       "cirkel",
+       "circle",
        [
         -11.242997820866108,
         -11.242997820866105
@@ -78,10 +78,10 @@
        -1
       ],
       [
-       "raaklijn"
+       "tangent"
       ],
       [
-       "cirkel",
+       "circle",
        [
         -6.080371357766608e-15,
         -33.1
@@ -90,10 +90,10 @@
        1
       ],
       [
-       "raaklijn"
+       "tangent"
       ],
       [
-       "cirkel",
+       "circle",
        [
         11.242997820866103,
         -11.242997820866108
@@ -102,14 +102,14 @@
        -1
       ],
       [
-       "raaklijn"
+       "tangent"
       ]
      ],
      0,
      12,
      {
-      "lossing": 2,
-      "as": "y"
+      "draft": 2,
+      "axis": "y"
      }
     ]
    ]

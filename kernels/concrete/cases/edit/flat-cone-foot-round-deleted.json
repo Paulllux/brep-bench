@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:edit/flat-cone-foot-round-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/flat-cone-foot-round-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -19,10 +19,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -6.5,
@@ -40,10 +40,10 @@
     0.15
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        6.050488121775857,
        0,

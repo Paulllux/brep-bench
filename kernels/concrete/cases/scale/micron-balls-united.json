@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:scale/micron-balls-united",
-  "groep": "brepbench scale",
+  "name": "BB:scale/micron-balls-united",
+  "group": "brepbench scale",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,9 +16,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "bol",
+     "sphere",
      [
       0.002,
       0.003,

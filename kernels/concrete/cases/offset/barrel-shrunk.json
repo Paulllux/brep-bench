@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:offset/barrel-shrunk",
-  "groep": "brepbench offset",
+  "name": "BB:offset/barrel-shrunk",
+  "group": "brepbench offset",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,7 +16,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "box",
      [

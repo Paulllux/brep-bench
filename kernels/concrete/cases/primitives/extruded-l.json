@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:primitives/extruded-l",
-  "groep": "brepbench primitives",
+  "name": "BB:primitives/extruded-l",
+  "group": "brepbench primitives",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "box",
      [

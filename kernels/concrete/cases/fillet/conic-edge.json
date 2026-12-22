@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:fillet/conic-edge",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/conic-edge",
+  "group": "brepbench fillet",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -23,9 +23,9 @@
     ]
    ],
    [
-    "conisch",
+    "conic",
     [
-     "blokrand",
+     "block_edge",
      "y",
      1,
      1

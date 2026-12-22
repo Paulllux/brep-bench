@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:chamfer/half-round-groove-knife-edges",
-  "groep": "brepbench chamfer",
+  "name": "BB:chamfer/half-round-groove-knife-edges",
+  "group": "brepbench chamfer",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -34,10 +34,10 @@
     ]
    ],
    [
-    "afschuin",
+    "chamfer",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         0.0,

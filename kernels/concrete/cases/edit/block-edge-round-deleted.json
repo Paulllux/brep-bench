@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/block-edge-round-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/block-edge-round-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,10 +20,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         20,
@@ -41,10 +41,10 @@
     2
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        19.2,
        5,

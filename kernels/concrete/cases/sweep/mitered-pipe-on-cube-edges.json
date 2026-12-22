@@ -1,16 +1,16 @@
 [
  {
-  "naam": "BB:sweep/mitered-pipe-on-cube-edges",
-  "groep": "brepbench sweep",
+  "name": "BB:sweep/mitered-pipe-on-cube-edges",
+  "group": "brepbench sweep",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "veeg",
+     "sweep",
      {
-      "profiel": [
+      "profile": [
        [
-        "cirkel",
+        "circle",
         [
          0,
          0,
@@ -19,8 +19,8 @@
         2
        ]
       ],
-      "pad": [
-       "veelhoekpad",
+      "path": [
+       "polygon_path",
        [
         [
          0,
@@ -43,7 +43,7 @@
          30
         ]
        ],
-       "verstek"
+       "miter"
       ]
      }
     ]

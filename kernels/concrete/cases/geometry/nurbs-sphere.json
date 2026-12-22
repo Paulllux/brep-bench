@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:geometry/nurbs-sphere",
-  "groep": "brepbench geometry",
+  "name": "BB:geometry/nurbs-sphere",
+  "group": "brepbench geometry",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "sluit",
+    "close",
     [
      2,
      2,

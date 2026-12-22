@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:fillet/spline-boss-rim",
+  "name": "BB:fillet/spline-boss-rim",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "periodiek",
+    "periodic",
     [
      3,
      [
@@ -71,12 +71,12 @@
     ]
    ],
    [
-    "extrusie_z",
+    "extrude_z",
     6
    ],
    [
-    "afrond",
-    "boven",
+    "fillet",
+    "top",
     1
    ]
   ]
