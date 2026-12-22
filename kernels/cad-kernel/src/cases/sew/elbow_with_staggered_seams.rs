@@ -5,7 +5,6 @@
 use crate::params::param;
 use cad_kernel::build::{face, revolve, Profile, ProfileEdge};
 use cad_kernel::geom::{tolerance, Frame, Rigid, Surface, V};
-use cad_kernel::offset::sheet_of;
 use cad_kernel::sew::sewn;
 use cad_kernel::topo::Brep;
 use std::f64::consts::{FRAC_PI_2, FRAC_PI_4, FRAC_PI_8, TAU};
@@ -30,9 +29,7 @@ fn patch(q: f64, u: f64, turn: f64, v: f64) -> Result<Brep, String> {
         ProfileEdge::Line { a: frame.at([0., q, 0.]), b: CENTRE },
     ]] };
     let wedge = revolve(&quarter.moved(&Rigid::turn([0.; 3], UP, u)), [0.; 3], UP, turn)?;
-    let round = wedge.faces().iter().position(|f| matches!(f.surface, Surface::Torus(..)))
-        .ok_or("a quarter disk turned with no round face")?;
-    Ok(sheet_of(&wedge, &[round])?)
+    Ok(wedge.filter_faces(|_, f| matches!(f.surface, Surface::Torus(..))))
 }
 
 pub fn build() -> Result<Brep, String> {
@@ -46,8 +43,8 @@ pub fn build() -> Result<Brep, String> {
         }
     }
     let frame = section(FRAC_PI_8);
-    let ring = Profile { origin: CENTRE, normal: frame.z, names: vec![],
-        loops: RADII.map(|r| vec![ProfileEdge::Arc { frame, r, span: None }]).into_iter().rev().collect() };
+    let loops = RADII.iter().rev().map(|&r| vec![ProfileEdge::Arc { frame, r, span: None }]).collect();
+    let ring = Profile { origin: CENTRE, normal: frame.z, names: vec![], loops };
     for u in [0., end] {
         pieces.push(face(&ring.moved(&Rigid::turn([0.; 3], UP, u)))?);
     }

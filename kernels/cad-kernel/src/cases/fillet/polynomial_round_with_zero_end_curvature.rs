@@ -15,22 +15,15 @@ use std::sync::Arc;
 
 const SIZE: [f64; 3] = [10., 8., 6.];
 const SCALE: f64 = 3.;
-/// X and Y by their coefficients of 1, t, t², … t⁷.
-const X: [f64; 8] = [0., 1., 0., 0., 0., -9. / 5., 2., -4. / 7.];
-const Y: [f64; 8] = [0., 0., 0., 2., -1., 0., 0., 0.];
-
-/// The Bézier ordinates of the polynomial of degree 7 with the coefficients `a`: the `i`th is
-/// Σ C(i, j) / C(7, j) aⱼ over j ≤ i.
-fn bezier(a: [f64; 8]) -> [f64; 8] {
-    let choose = |n: usize, k: usize| (0..k).fold(1., |c, m| c * (n - m) as f64 / (m + 1) as f64);
-    std::array::from_fn(|i| (0..=i).map(|j| choose(i, j) / choose(7, j) * a[j]).sum())
-}
+/// X and Y by 35 times their Bézier ordinates of degree 7: the three in line at each end are the
+/// curve's want of curvature there.
+const X: [f64; 8] = [0., 5., 10., 15., 20., 22., 22., 22.];
+const Y: [f64; 8] = [0., 0., 0., 2., 7., 15., 25., 35.];
 
 pub fn build() -> Result<Brep, String> {
-    let (x, y) = (bezier(X), bezier(Y));
     // the curve placed: it ends on the side x = 10
     let poles: Vec<[f64; 3]> =
-        (0..8).map(|i| [SIZE[0] - SCALE * (x[7] - x[i]), SCALE * y[i], 0.]).collect();
+        (0..8).map(|i| [SIZE[0] - SCALE * (X[7] - X[i]) / 35., SCALE * Y[i] / 35., 0.]).collect();
     let (from, to) = (poles[0], poles[7]);
     let curve = BSpline::new(7, [[0.; 8], [1.; 8]].concat(), poles)?;
     // the section: along y = 0 to where the blend starts, round it, and back by the other sides

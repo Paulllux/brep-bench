@@ -20,12 +20,12 @@ fn die(sign: f64) -> Result<Brep, String> {
     let top = BSpline::new(5, [[0.; 6], [1.; 6]].concat(), poles)?;
     // the two tops leave their crossing so nearly together that it is not to be found by meeting
     // them: each meridian is drawn in two, from t = −1 to 0 and on to 1, the crossing an edge of both
-    let [below, above] = [[0., 0.5], [0.5, 1.]].map(|part| Arc::new(top.segment(part)));
+    let [inner_half, outer_half] = [[0., 0.5], [0.5, 1.]].map(|part| Arc::new(top.segment(part)));
     let section = Profile { origin: a, normal: [0., -1., 0.], names: vec![], loops: vec![vec![
         ProfileEdge::Line { a, b },
         ProfileEdge::Line { a: b, b: outer },
-        ProfileEdge::Spline(below),
-        ProfileEdge::Spline(above),
+        ProfileEdge::Spline(inner_half),
+        ProfileEdge::Spline(outer_half),
         ProfileEdge::Line { a: inner, b: a },
     ]] };
     Ok(revolve(&section, [0.; 3], [0., 0., 1.], TAU)?)

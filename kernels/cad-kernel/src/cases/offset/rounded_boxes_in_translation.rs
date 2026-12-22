@@ -5,7 +5,7 @@ use cad_kernel::build::hull;
 use cad_kernel::geom::V;
 use cad_kernel::offset::{grown, Join};
 use cad_kernel::topo::Brep;
-use cad_kernel::util::space::{add, scale};
+use cad_kernel::util::space::{add, sub};
 
 /// The first box's half edges and the second's: half its sides along (1, 8, −4)/9, (8, 1, 4)/9 and
 /// (4, −4, −7)/9.
@@ -14,17 +14,10 @@ const SECOND: [V; 3] = [[2.5 / 9., 20. / 9., -10. / 9.], [12. / 9., 1.5 / 9., 6.
                         [4. / 9., -4. / 9., -7. / 9.]];
 const GROWTH: f64 = 1. + 0.5;
 
-/// The corners of the box about the origin with these half edges.
-fn corners(half: [V; 3]) -> Vec<V> {
-    half.iter().fold(vec![[0.; 3]], |at, &h| {
-        at.iter().flat_map(|&p| [add(p, h), add(p, scale(h, -1.))]).collect()
-    })
-}
-
 pub fn build() -> Result<Brep, String> {
-    // two convex solids' sum is the hull of their corners' sums
-    let second = corners(SECOND);
-    let sums: Vec<V> =
-        corners(FIRST).iter().flat_map(|&p| second.iter().map(move |&q| add(p, q))).collect();
+    // two convex solids' sum is the hull of their corners' sums: every ± of the six half edges
+    let sums = FIRST.iter().chain(&SECOND).fold(vec![[0.; 3]], |at, &h| {
+        at.iter().flat_map(|&p| [add(p, h), sub(p, h)]).collect()
+    });
     Ok(grown(&hull(&sums)?, GROWTH, Join::Round)?)
 }

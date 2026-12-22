@@ -1,18 +1,16 @@
 //! The catenoid turned about z from the meridian ρ = 4 cosh u, z = 4u, −1 ≤ u ≤ 1, thickened by 1/2
 //! to each side along its normals, its rims the straight normal segments' cones.
 use cad_kernel::build::grid_sheet;
-use cad_kernel::nurbs::{interpolate, Net};
+use cad_kernel::geom::{tolerance, Frame, Rigid, Surface, V};
+use cad_kernel::nurbs::{arc, interpolate, Net};
 use cad_kernel::offset::{thickened, Join};
+use cad_kernel::sew::sewn;
 use cad_kernel::topo::Brep;
-use std::f64::consts::FRAC_1_SQRT_2;
+use std::f64::consts::{PI, TAU};
 
 const SCALE: f64 = 4.;
 /// How many spans the catenary, no spline itself, is interpolated over in degree 7.
 const SPANS: usize = 8;
-/// The unit circle as a rational quadratic of four quarters: its control polygon, the square round
-/// it from +x, the square's corners weighted 1/√2.
-const SQUARE: [[f64; 2]; 9] = [[1., 0.], [1., 1.], [0., 1.], [-1., 1.], [-1., 0.], [-1., -1.],
-                               [0., -1.], [1., -1.], [1., 0.]];
 
 pub fn build() -> Result<Brep, String> {
     let us: Vec<f64> = (0..=SPANS).map(|i| 2. * i as f64 / SPANS as f64 - 1.).collect();
@@ -20,13 +18,18 @@ pub fn build() -> Result<Brep, String> {
     let catenary = interpolate(&points, &us, 7).ok_or("the catenary not interpolated")?;
     // the meridian turned about z as one B-spline sheet, whose offsets the kernel reads (a
     // `revolve`d spline's it does not): each of its poles carried round the circle's
-    let poles = SQUARE.iter()
-        .map(|[x, y]| catenary.poles.iter().map(|p| [p[0] * x, p[0] * y, p[2]]).collect()).collect();
-    let weights = (0..SQUARE.len())
-        .map(|i| vec![if i % 2 == 1 { FRAC_1_SQRT_2 } else { 1. }; catenary.poles.len()]).collect();
-    let round = vec![0., 0., 0., 1., 1., 2., 2., 3., 3., 4., 4., 4.];
-    let net = Net::of(2, 7, round, catenary.knots.clone(), poles, Some(weights));
-    let names = ["catenoid", "catenoid"].map(String::from);
-    let sheet = grid_sheet(&net, &[0., 2., 4.], &[-1., 1.], &names, [true, false])?;
-    Ok(thickened(&sheet, [-0.5, 0.5], Join::Round)?)
+    let circle = arc(&Frame::WORLD, 1., [0., TAU]);
+    let turned = |c: &V| catenary.poles.iter().map(|p| [p[0] * c[0], p[0] * c[1], p[2]]).collect();
+    let poles = circle.poles.iter().map(turned).collect();
+    let weights = circle.weights.as_ref()
+        .map(|w| w.iter().map(|&w| vec![w; catenary.poles.len()]).collect());
+    let net = Net::of(2, 7, circle.knots.clone(), catenary.knots.clone(), poles, weights);
+    // half of it thickened, a flat at each cut; the other half is that one turned half round z, and
+    // the two are sewn along the cuts, the flats left off. (Thickened whole, the sheet's two halves
+    // are united by the Boolean where they lie flush, which takes nearly all the time.)
+    let half = grid_sheet(&net, &[0., PI], &[-1., 1.], &["catenoid".into()], [false, false])?;
+    let open = thickened(&half, [-0.5, 0.5], Join::Round)?
+        .filter_faces(|_, f| !matches!(f.surface, Surface::Plane(..)));
+    let across = open.moved(&Rigid::turn([0.; 3], [0., 0., 1.], PI));
+    Ok(sewn(&[open, across], tolerance(20.))?)
 }

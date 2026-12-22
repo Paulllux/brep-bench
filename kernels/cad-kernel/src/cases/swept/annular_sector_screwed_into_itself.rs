@@ -5,7 +5,8 @@
 //! very cylinders its upright edges sweep ("a blend and a cylinder coincide"). The sector is what a
 //! box standing on its two flat sides has between the radii 2 and 5, and the screw keeps every
 //! point at its distance from z: so what the sector fills is what the box fills between those
-//! radii. The box is swept by the kernel, the whole motion at once, and cut down to the ring.
+//! radii. The box is swept by the kernel, the whole motion at once, and what of it lies
+//! in the ring is kept.
 use crate::sketch::block;
 use cad_kernel::{combined, Op};
 use cad_kernel::build::{disc, prism};
@@ -28,8 +29,11 @@ pub fn build() -> Result<Brep, String> {
     let path = Trajectory::Twist(Screw { origin: [0.; 3], axis: UP, ratio: 1., advance: TAU });
     let swept = sweep(&bar, &path, [0., ROLL], tolerance(bar.size()))
         .map_err(|why| format!("the box's sweep not built: {why:?}"))?;
-    // the ring, running past the sweep above and below
-    let rod = |r: f64| prism(&disc([0.; 3], UP, r), -1., HEIGHT + ROLL + 1.);
-    let within = combined(&swept, &rod(OUTER)?, Op::Common, 0.)?;
-    Ok(combined(&within, &rod(INNER)?, Op::Cut, 0.)?)
+    // the ring, as tall as the sweep. A sweep cut from a blank is far cheaper than the sweep built
+    // whole: what it leaves of the ring is cut from the ring in its turn
+    let mut section = disc([0.; 3], UP, OUTER);
+    section.loops.extend(disc([0.; 3], UP, INNER).loops);
+    let ring = prism(&section, 0., HEIGHT + ROLL)?;
+    let left = combined(&ring, &swept, Op::Cut, 0.)?;
+    Ok(combined(&ring, &left, Op::Cut, 0.)?)
 }
