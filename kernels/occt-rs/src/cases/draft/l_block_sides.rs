@@ -1,38 +1,31 @@
 use crate::helpers::*;
 use crate::Refusal;
-use occt_brepfill::api::ThruSections;
-use occt_gp::Pnt;
+use occt_gp::{Dir, Pnt, Vec3};
 use occt_topo::Shape;
 
+const OUTLINE: [(f64, f64); 6] = [
+    (0.0, 0.0),
+    (30.0, 0.0),
+    (30.0, 10.0),
+    (10.0, 10.0),
+    (10.0, 25.0),
+    (0.0, 25.0),
+];
 const HEIGHT: f64 = 12.0;
-const DRAFT_DEG: f64 = 6.0;
+const DRAFT: f64 = 6.0;
 
 pub fn build() -> Result<Shape, Refusal> {
-    let d = HEIGHT * DRAFT_DEG.to_radians().tan();
-    let w_bot = polygon_wire(&[
-        Pnt::new(0.0, 0.0, 0.0),
-        Pnt::new(30.0, 0.0, 0.0),
-        Pnt::new(30.0, 10.0, 0.0),
-        Pnt::new(10.0, 10.0, 0.0),
-        Pnt::new(10.0, 25.0, 0.0),
-        Pnt::new(0.0, 25.0, 0.0),
-    ])?;
-    let w_top = polygon_wire(&[
-        Pnt::new(d, d, HEIGHT),
-        Pnt::new(30.0 - d, d, HEIGHT),
-        Pnt::new(30.0 - d, 10.0 - d, HEIGHT),
-        Pnt::new(10.0 - d, 10.0 - d, HEIGHT),
-        Pnt::new(10.0 - d, 25.0 - d, HEIGHT),
-        Pnt::new(d, 25.0 - d, HEIGHT),
-    ])?;
-
-    let mut loft = ThruSections::new(true, true, 1e-6);
-    loft.check_compatibility(false);
-    loft.add_wire(&w_bot);
-    loft.add_wire(&w_top);
-    loft.build()?;
-    if !loft.is_done() {
-        return Err("ThruSections could not build the drafted L-block".into());
+    let pts: Vec<Pnt> = OUTLINE.iter().map(|&(x, y)| Pnt::new(x, y, 0.0)).collect();
+    let floor = polygon_face(&pts)?;
+    let block = extrude(floor.as_shape(), Vec3::new(0.0, 0.0, HEIGHT))?;
+    let mut sides = Vec::with_capacity(OUTLINE.len());
+    for i in 0..OUTLINE.len() {
+        let a = OUTLINE[i];
+        let b = OUTLINE[(i + 1) % OUTLINE.len()];
+        sides.push(face_through(
+            &block,
+            Pnt::new(0.5 * (a.0 + b.0), 0.5 * (a.1 + b.1), 0.5 * HEIGHT),
+        )?);
     }
-    Ok(loft.shape().clone())
+    draft_faces(&block, &sides, DRAFT, Pnt::new(0.0, 0.0, 0.0), Dir::DZ)
 }

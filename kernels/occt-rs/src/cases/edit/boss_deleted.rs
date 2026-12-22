@@ -1,10 +1,13 @@
-//! Boss deleted. A direct edit that deletes faces, which the kernel cannot do.
+use crate::helpers::*;
 use crate::Refusal;
+use occt_gp::Pnt;
 use occt_topo::Shape;
 
 pub fn build() -> Result<Shape, Refusal> {
-    Err(Refusal::from(
-        "occt-rs has no face deletion (no BRepAlgoAPI_Defeaturing): it cannot take faces out of a \
-         solid and close the gap with the faces round them, each run on along its own surface",
-    ))
+    let plate = cyl_z((0.0, 0.0, -4.0), 8.0, 4.0)?;
+    let boss = cyl_z((0.0, 0.0, 0.0), 3.0, 8.0)?;
+    let solid = fuse(&plate, &boss)?;
+    let side = nearest_face(&solid, Pnt::new(0.0, -3.0, 4.0))?;
+    let top = nearest_face(&solid, Pnt::new(0.0, 0.0, 8.0))?;
+    defeature(&solid, &[side, top])
 }

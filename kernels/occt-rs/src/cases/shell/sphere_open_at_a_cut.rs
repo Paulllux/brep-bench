@@ -1,12 +1,9 @@
 use crate::helpers::*;
 use crate::Refusal;
-use occt_classify::brep_class::FaceClassifier;
-use occt_gp::Pnt;
 use occt_offset::{JoinType, MakeThickSolid, OffsetMode};
 use occt_prim::api::MakeOneAxis;
-use occt_shapeanalysis::shape_analysis::ShapeAnalysisSurface;
 use occt_topo::brep::tool as bt;
-use occt_topo::{Face, Shape, State};
+use occt_topo::Shape;
 use std::f64::consts::FRAC_PI_2;
 
 fn param_f64(key: &str, default: f64) -> f64 {
@@ -31,37 +28,6 @@ fn param_f64(key: &str, default: f64) -> f64 {
     default
 }
 
-fn face_through(solid: &Shape, pt: Pnt) -> Result<Face, Refusal> {
-    let mut found = Vec::new();
-    for f in all_faces(solid) {
-        let (Some(surf), loc) = bt::surface(&f) else {
-            continue;
-        };
-        let pt_local = match loc.transformation().inverted() {
-            Ok(inv) => pt.transformed(&inv),
-            Err(_) => pt,
-        };
-        let mut sas = ShapeAnalysisSurface::new(surf);
-        let uv = sas.value_of_uv(pt_local, 1e-6);
-        if sas.value(uv.x(), uv.y()).distance(&pt_local) < 1e-5 {
-            let mut fc = FaceClassifier::new();
-            if fc.perform(&f, &uv, 1e-5, false, 0.1).is_ok()
-                && matches!(fc.state(), State::In | State::On)
-            {
-                found.push(f);
-            }
-        }
-    }
-    if found.len() == 1 {
-        Ok(found.into_iter().next().unwrap())
-    } else {
-        Err(Refusal(format!(
-            "expected 1 face through point, found {}",
-            found.len()
-        )))
-    }
-}
-
 pub fn build() -> Result<Shape, Refusal> {
     let radius = param_f64("radius", 5.0);
     let height = param_f64("height", 8.0);
@@ -71,7 +37,15 @@ pub fn build() -> Result<Shape, Refusal> {
     let solid = MakeOneAxis::sphere_lat(radius, -FRAC_PI_2, vmax)?
         .solid()?
         .into_shape();
-    let flat = face_through(&solid, Pnt::new(0.0, 0.0, cut_z))?;
+    let flat = all_faces(&solid)
+        .into_iter()
+        .find(|f| {
+            matches!(
+                bt::surface(f).0.as_deref(),
+                Some(occt_geom::Surface::Plane(_))
+            )
+        })
+        .ok_or_else(|| Refusal("sphere cut flat face not found".into()))?;
     let mut maker = MakeThickSolid::new();
     maker.make_thick_solid_by_join(
         &solid,

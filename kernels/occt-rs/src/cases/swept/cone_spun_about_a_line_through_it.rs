@@ -1,7 +1,7 @@
 //! A cone spun about a line that crosses it aslant.
 
 use crate::helpers::cone;
-use crate::sweep::{plane, spherize_revolved, turn, turned, united, SplitCut, SPAN};
+use crate::sweep::{plane, turn, turned, united, SplitCut, SPAN};
 use crate::Refusal;
 use occt_gp::{Ax1, Ax2, Dir, Pnt, D};
 use occt_topo::Shape;
@@ -34,6 +34,5 @@ pub fn build() -> Result<Shape, Refusal> {
         SplitCut::from(plane((circle * w.0, circle * w.1, circle * w.2), w)?),
         SplitCut::from(plane((0.0, 0.0, 0.0), (1.0, 0.0, 0.0))?),
     ];
-    let res = united(&turned(&cone_shape, Ax1::from_d(D::Z), TURN, &cuts, SPAN)?)?;
-    spherize_revolved(&res)
+    united(&turned(&cone_shape, Ax1::from_d(D::Z), TURN, &cuts, SPAN)?)
 }
