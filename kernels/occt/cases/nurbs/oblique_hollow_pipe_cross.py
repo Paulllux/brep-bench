@@ -1,5 +1,5 @@
 """Two crossing pipes. The vertical outside has four rational quadratic spans."""
-from math import cos, radians, sin, sqrt
+from math import cos, pi, radians, sin, sqrt
 
 from OCP.BRepBuilderAPI import (BRepBuilderAPI_MakeEdge, BRepBuilderAPI_MakeFace,
                                 BRepBuilderAPI_MakeWire)
@@ -27,11 +27,18 @@ def outside(angle):
                               array(Array1_double, [1, sqrt(.5)] * 4 + [1]),
                               array(Array1_double, [0, 1, 2, 3, 4]),
                               array(Array1_int, [3, 2, 2, 2, 3]), 2)
-    # Give each quarter its own edge on the same rational curve. With a single
-    # closed edge the union loses a pipe end for some seam rotations.
+    # The equal outsides cross at y = 6 and y = -6. An edge of the wall ending just beside either
+    # point, as a span does for a seam a few thousandths of a degree from 0 or 90, makes the
+    # union lose or double part of a pipe. So the edges end midway between, at 45 degrees and
+    # every quarter turn on, wherever the spans join: the curve is made periodic, the same four
+    # spans with no end of its own, for an edge to run across its seam.
+    # (BRepGProp's own measures are then up to 0.2% off, since it does not divide a face where
+    # two spans join. The solid is not: its STEP file measures right.)
+    curve.SetPeriodic()
+    ends = [gp_Pnt(6 * cos(a), 6 * sin(a), -30) for a in (pi/4, 3*pi/4, 5*pi/4, 7*pi/4)]
     wire = BRepBuilderAPI_MakeWire()
-    for i in range(4):
-        wire.Add(BRepBuilderAPI_MakeEdge(curve, i, i+1).Edge())
+    for start, stop in zip(ends, ends[1:] + ends[:1]):
+        wire.Add(BRepBuilderAPI_MakeEdge(curve, start, stop).Edge())
     base = BRepBuilderAPI_MakeFace(wire.Wire(), True).Face()
     return BRepPrimAPI_MakePrism(base, gp_Vec(0, 0, 60)).Shape()
 
