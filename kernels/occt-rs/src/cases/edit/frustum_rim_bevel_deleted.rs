@@ -1,10 +1,10 @@
-include!("_common/direct_edit.rs");
+//! Frustum rim bevel deleted. A direct edit that deletes faces, which the kernel cannot do.
+use crate::Refusal;
+use occt_topo::Shape;
 
 pub fn build() -> Result<Shape, Refusal> {
-    let beveled = fuse(
-        &frustum_z((0.0, 0.0, 0.0), 6.0, 3.5, 5.0)?,
-        &frustum_z((0.0, 0.0, 5.0), 3.5, 2.0, 1.0)?,
-    )?;
-    let bevel = nearest_face(&beveled, Pnt::new(0.0, -2.75, 5.5))?;
-    delete_faces(&beveled, &[bevel])
+    Err(Refusal::from(
+        "occt-rs has no face deletion (no BRepAlgoAPI_Defeaturing): it cannot take faces out of a \
+         solid and close the gap with the faces round them, each run on along its own surface",
+    ))
 }

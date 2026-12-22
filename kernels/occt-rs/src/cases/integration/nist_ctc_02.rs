@@ -275,9 +275,7 @@ fn lugged(mut body: Shape, lug: &Lug) -> Result<Shape, Refusal> {
         })
         .collect();
     if !wall_edges.is_empty() {
-        if let Ok(filleted) = fillet_edges(&body, &wall_edges, LUG_ROUND) {
-            body = filleted;
-        }
+        body = fillet_edges(&body, &wall_edges, LUG_ROUND)?;
     }
 
     // Fillet step-back edge at x = ±lug.step, z = 0 (R6)
@@ -293,9 +291,7 @@ fn lugged(mut body: Shape, lug: &Lug) -> Result<Shape, Refusal> {
         })
         .collect();
     if !step_edges.is_empty() {
-        if let Ok(filleted) = fillet_edges(&body, &step_edges, STEP_ROUND) {
-            body = filleted;
-        }
+        body = fillet_edges(&body, &step_edges, STEP_ROUND)?;
     }
     Ok(body)
 }
@@ -400,9 +396,7 @@ fn side_padded(mut body: Shape) -> Result<Shape, Refusal> {
         })
         .collect();
     if !edges.is_empty() {
-        if let Ok(filleted) = fillet_edges(&body, &edges, LUG_ROUND) {
-            body = filleted;
-        }
+        body = fillet_edges(&body, &edges, LUG_ROUND)?;
     }
     Ok(body)
 }
@@ -453,9 +447,7 @@ fn end_padded(mut body: Shape) -> Result<Shape, Refusal> {
             })
             .collect();
         if !edges.is_empty() {
-            if let Ok(filleted) = fillet_edges(&body, &edges, LUG_ROUND) {
-                body = filleted;
-            }
+            body = fillet_edges(&body, &edges, LUG_ROUND)?;
         }
     }
     Ok(body)
@@ -476,9 +468,7 @@ fn footed(mut body: Shape) -> Result<Shape, Refusal> {
         })
         .collect();
     if !edges.is_empty() {
-        if let Ok(filleted) = fillet_edges(&body, &edges, LUG_ROUND) {
-            body = filleted;
-        }
+        body = fillet_edges(&body, &edges, LUG_ROUND)?;
     }
     Ok(body)
 }

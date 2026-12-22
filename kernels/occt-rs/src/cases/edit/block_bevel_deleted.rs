@@ -1,14 +1,10 @@
-include!("_common/direct_edit.rs");
+//! Block bevel deleted. A direct edit that deletes faces, which the kernel cannot do.
+use crate::Refusal;
+use occt_topo::Shape;
 
 pub fn build() -> Result<Shape, Refusal> {
-    let face = polygon_face(&[
-        Pnt::new(0.0, 0.0, 0.0),
-        Pnt::new(20.0, 0.0, 0.0),
-        Pnt::new(20.0, 0.0, 7.0),
-        Pnt::new(17.0, 0.0, 10.0),
-        Pnt::new(0.0, 0.0, 10.0),
-    ])?;
-    let beveled = extrude(face.as_shape(), Vec3::new(0.0, 10.0, 0.0))?;
-    let bevel = nearest_face(&beveled, Pnt::new(18.5, 5.0, 8.5))?;
-    delete_faces(&beveled, &[bevel])
+    Err(Refusal::from(
+        "occt-rs has no face deletion (no BRepAlgoAPI_Defeaturing): it cannot take faces out of a \
+         solid and close the gap with the faces round them, each run on along its own surface",
+    ))
 }

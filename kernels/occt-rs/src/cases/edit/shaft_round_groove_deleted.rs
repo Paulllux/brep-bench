@@ -1,8 +1,10 @@
-include!("_common/direct_edit.rs");
+//! Shaft round groove deleted. A direct edit that deletes faces, which the kernel cannot do.
+use crate::Refusal;
+use occt_topo::Shape;
 
 pub fn build() -> Result<Shape, Refusal> {
-    let ring = torus(Ax2::from_pnt_dir(Pnt::new(0.0, 0.0, 10.0), Dir::DZ), 5.0, 1.5)?;
-    let grooved = cut(&cyl_z((0.0, 0.0, 0.0), 5.0, 20.0)?, &ring)?;
-    let groove = nearest_face(&grooved, Pnt::new(0.0, -3.5, 10.0))?;
-    delete_faces(&grooved, &[groove])
+    Err(Refusal::from(
+        "occt-rs has no face deletion (no BRepAlgoAPI_Defeaturing): it cannot take faces out of a \
+         solid and close the gap with the faces round them, each run on along its own surface",
+    ))
 }

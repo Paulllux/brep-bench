@@ -254,3 +254,41 @@ pub fn unify(shape: &Shape) -> Result<Shape, Refusal> {
     u.build();
     Ok(u.shape().clone())
 }
+
+/// `solid` drilled along z, from `z0` to `z1`, by a hole of radius `r` about the line through (x, y).
+pub fn drilled(solid: &Shape, x: f64, y: f64, r: f64, z0: f64, z1: f64) -> Result<Shape, Refusal> {
+    let axes = Ax2::from_pnt_dir(Pnt::new(x, y, z0), Dir::DZ);
+    cut(solid, &cylinder(axes, r, z1 - z0)?)
+}
+
+/// The one face of `solid` through `pt`.
+pub fn face_through(solid: &Shape, pt: Pnt) -> Result<Face, Refusal> {
+    let mut found = Vec::new();
+    for f in all_faces(solid) {
+        let (Some(surf), loc) = bt::surface(&f) else {
+            continue;
+        };
+        let pt_local = match loc.transformation().inverted() {
+            Ok(inv) => pt.transformed(&inv),
+            Err(_) => pt,
+        };
+        let mut sas = occt_shapeanalysis::shape_analysis::ShapeAnalysisSurface::new(surf);
+        let uv = sas.value_of_uv(pt_local, 1e-6);
+        if sas.value(uv.x(), uv.y()).distance(&pt_local) < 1e-5 {
+            let mut fc = occt_classify::brep_class::FaceClassifier::new();
+            if fc.perform(&f, &uv, 1e-5, false, 0.1).is_ok()
+                && matches!(fc.state(), occt_topo::State::In | occt_topo::State::On)
+            {
+                found.push(f);
+            }
+        }
+    }
+    if found.len() == 1 {
+        Ok(found.into_iter().next().unwrap())
+    } else {
+        Err(Refusal(format!(
+            "expected 1 face through point, found {}",
+            found.len()
+        )))
+    }
+}

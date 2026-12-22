@@ -1,7 +1,7 @@
 //! A slot swung by a pin lying along a radius.
 
 use crate::helpers::cylinder;
-use crate::sweep::{cut_all, plane, ring_sector, spherize_revolved, turn, turned, SplitCut};
+use crate::sweep::{cut_all, plane, ring_sector, turn, turned, SplitCut};
 use crate::Refusal;
 use occt_gp::{gp, Ax2, Pnt, D};
 use occt_topo::Shape;
@@ -28,5 +28,5 @@ pub fn build() -> Result<Shape, Refusal> {
         STOP - START,
     )?;
     let cut = cut_all(&ring_sector(8.0, 12.0, -1.0, 1.0, 0.0, 60.0)?, &swept)?;
-    spherize_revolved(&cut)
+    Ok(cut)
 }

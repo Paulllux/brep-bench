@@ -1,11 +1,10 @@
-include!("_common/direct_edit.rs");
+//! Block two rounds deleted. A direct edit that deletes faces, which the kernel cannot do.
+use crate::Refusal;
+use occt_topo::Shape;
 
 pub fn build() -> Result<Shape, Refusal> {
-    let block = box_corners(Pnt::new(0.0, 0.0, 0.0), Pnt::new(20.0, 10.0, 10.0))?;
-    let mut edges = edges_where(&block, middle_at((10.0, 0.0, 10.0)));
-    edges.extend(edges_where(&block, middle_at((10.0, 10.0, 10.0))));
-    let block = fillet_edges(&block, &edges, 2.0)?;
-    let f1 = nearest_face(&block, Pnt::new(10.0, 2.0 - SQRT_2, 8.0 + SQRT_2))?;
-    let f2 = nearest_face(&block, Pnt::new(10.0, 8.0 + SQRT_2, 8.0 + SQRT_2))?;
-    delete_faces(&block, &[f1, f2])
+    Err(Refusal::from(
+        "occt-rs has no face deletion (no BRepAlgoAPI_Defeaturing): it cannot take faces out of a \
+         solid and close the gap with the faces round them, each run on along its own surface",
+    ))
 }
