@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:shell/rounded-puck-hollowed-past-its-rounds",
-  "groep": "brepbench shell",
+  "name": "BB:shell/rounded-puck-hollowed-past-its-rounds",
+  "group": "brepbench shell",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,10 +18,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -6.0,
@@ -51,10 +51,10 @@
     2
    ],
    [
-    "schil",
+    "shell",
     {
-     "soort": "vlakken",
-     "punten": []
+     "kind": "faces",
+     "points": []
     },
     3
    ]

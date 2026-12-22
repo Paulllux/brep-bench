@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:boolean/boxes-sharing-part-of-a-face",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/boxes-sharing-part-of-a-face",
+  "group": "brepbench boolean",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "box",
      [

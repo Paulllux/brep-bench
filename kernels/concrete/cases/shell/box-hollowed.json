@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:shell/box-hollowed",
-  "groep": "brepbench shell",
+  "name": "BB:shell/box-hollowed",
+  "group": "brepbench shell",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,10 +20,10 @@
     ]
    ],
    [
-    "schil",
+    "shell",
     {
-     "soort": "vlakken",
-     "punten": []
+     "kind": "faces",
+     "points": []
     },
     1
    ]

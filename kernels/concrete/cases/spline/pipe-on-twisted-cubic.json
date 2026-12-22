@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:spline/pipe-on-twisted-cubic",
+  "name": "BB:spline/pipe-on-twisted-cubic",
   "ops": [
    [
     "spline11",
-    "normaal",
+    "normal",
     {
-     "straal": [
+     "radius": [
       8
      ],
      "bezier_xyz": [

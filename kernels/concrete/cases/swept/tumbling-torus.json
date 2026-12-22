@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/tumbling-torus",
+  "name": "BB:swept/tumbling-torus",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
+     "tool": [
       "torus",
       [
        3,
@@ -22,8 +22,8 @@
       1,
       0.5
      ],
-     "beweging": [
-      "draaiingen",
+     "motion": [
+      "rotations",
       -75,
       75,
       [

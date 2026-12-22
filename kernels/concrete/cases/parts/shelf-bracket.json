@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:parts/shelf-bracket",
-  "groep": "brepbench parts",
+  "name": "BB:parts/shelf-bracket",
+  "group": "brepbench parts",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "box",
      [
@@ -36,7 +36,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "box",
      [
@@ -52,7 +52,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [

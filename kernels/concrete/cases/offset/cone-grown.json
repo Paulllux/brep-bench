@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:offset/cone-grown",
-  "groep": "brepbench offset",
+  "name": "BB:offset/cone-grown",
+  "group": "brepbench offset",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,

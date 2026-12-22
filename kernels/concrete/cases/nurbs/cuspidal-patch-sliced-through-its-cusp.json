@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:nurbs/cuspidal-patch-sliced-through-its-cusp",
-  "groep": "brepbench nurbs",
+  "name": "BB:nurbs/cuspidal-patch-sliced-through-its-cusp",
+  "group": "brepbench nurbs",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "dak",
+    "roof",
     [
      3,
      1,
@@ -81,14 +81,14 @@
     0
    ],
    [
-    "trim_vanaf",
+    "trim_from",
     0.55,
     0
    ],
    [
-    "snij",
+    "intersect",
     [
-     "onder_vlak",
+     "below_plane",
      0,
      0,
      1.1

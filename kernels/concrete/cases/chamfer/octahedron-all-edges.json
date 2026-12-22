@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:chamfer/octahedron-all-edges",
-  "groep": "brepbench chamfer",
+  "name": "BB:chamfer/octahedron-all-edges",
+  "group": "brepbench chamfer",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,9 +20,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "draai",
+     "rotate",
      [
       "box",
       [
@@ -55,9 +55,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "draai",
+     "rotate",
      [
       "box",
       [
@@ -90,9 +90,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "draai",
+     "rotate",
      [
       "box",
       [
@@ -125,9 +125,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "draai",
+     "rotate",
      [
       "box",
       [
@@ -160,9 +160,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "draai",
+     "rotate",
      [
       "box",
       [
@@ -195,9 +195,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "draai",
+     "rotate",
      [
       "box",
       [
@@ -230,9 +230,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "draai",
+     "rotate",
      [
       "box",
       [
@@ -265,9 +265,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "draai",
+     "rotate",
      [
       "box",
       [
@@ -300,10 +300,10 @@
     ]
    ],
    [
-    "afschuin",
+    "chamfer",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         10.0,

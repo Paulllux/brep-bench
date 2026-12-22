@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:fillet/notched-cube-inside-corner",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/notched-cube-inside-corner",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "box",
         [
@@ -24,7 +24,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "box",
         [
@@ -43,10 +43,10 @@
     }
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         10.0,

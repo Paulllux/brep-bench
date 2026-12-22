@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/drum-plunged-aslant-into-plate",
-  "groep": "brepbench swept",
+  "name": "BB:swept/drum-plunged-aslant-into-plate",
+  "group": "brepbench swept",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "cilinder",
+     "tool": [
+      "cylinder",
       [
        6,
        0,
@@ -20,16 +20,16 @@
       ],
       2
      ],
-     "beweging": [
-      "schuif",
+     "motion": [
+      "translate",
       [
        2.4,
        0,
        7.631513611335565
       ]
      ],
-     "werkstuk": [
-      "doos",
+     "workpiece": [
+      "cuboid",
       [
        0,
        -5,
@@ -41,7 +41,7 @@
        4
       ]
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

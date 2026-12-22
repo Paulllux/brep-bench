@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:edit/domed-post-cap-turned-rounds-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/domed-post-cap-turned-rounds-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,7 +16,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "cyl",
      [
@@ -30,7 +30,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "cyl",
      [
@@ -44,10 +44,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -4,
@@ -65,10 +65,10 @@
     1
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        3.9426028923173684,
        0,

@@ -1,16 +1,16 @@
 [
  {
-  "naam": "BB:sweep/square-along-a-nearly-full-arc",
-  "groep": "brepbench sweep",
+  "name": "BB:sweep/square-along-a-nearly-full-arc",
+  "group": "brepbench sweep",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "veeg",
+     "sweep",
      {
-      "profiel": [
+      "profile": [
        [
-        "veelhoek",
+        "polygon",
         [
          [
           9,
@@ -35,8 +35,8 @@
         ]
        ]
       ],
-      "pad": [
-       "boog",
+      "path": [
+       "arc",
        [
         0,
         0,

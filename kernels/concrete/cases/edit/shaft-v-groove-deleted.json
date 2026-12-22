@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/shaft-v-groove-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/shaft-v-groove-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,9 +18,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "omw",
+     "revolved",
      [
       [
        6,
@@ -43,10 +43,10 @@
     ]
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        4,
        0,

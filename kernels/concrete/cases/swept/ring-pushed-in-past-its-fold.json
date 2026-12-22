@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/ring-pushed-in-past-its-fold",
-  "groep": "brepbench swept",
+  "name": "BB:swept/ring-pushed-in-past-its-fold",
+  "group": "brepbench swept",
   "parameters": {},
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
+     "tool": [
       "torus",
       [
        0,
@@ -22,16 +22,16 @@
       3,
       1
      ],
-     "beweging": [
-      "schuif",
+     "motion": [
+      "translate",
       [
        0,
        0,
        -8
       ]
      ],
-     "werkstuk": [
-      "doos",
+     "workpiece": [
+      "cuboid",
       [
        -8,
        -8,
@@ -43,7 +43,7 @@
        0
       ]
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

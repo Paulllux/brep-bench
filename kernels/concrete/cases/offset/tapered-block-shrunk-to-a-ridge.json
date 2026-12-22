@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:offset/tapered-block-shrunk-to-a-ridge",
-  "groep": "brepbench offset",
+  "name": "BB:offset/tapered-block-shrunk-to-a-ridge",
+  "group": "brepbench offset",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "box",
         [
@@ -27,10 +27,10 @@
     }
    ],
    [
-    "lossing",
+    "draft",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        0,
        -8,

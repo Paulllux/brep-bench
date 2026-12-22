@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:singular/napkin-ring-poles-near-its-rims",
-  "groep": "brepbench singular",
+  "name": "BB:singular/napkin-ring-poles-near-its-rims",
+  "group": "brepbench singular",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "draai",
+     "rotate",
      [
-      "bol",
+      "sphere",
       [
        0,
        0,
@@ -35,7 +35,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [

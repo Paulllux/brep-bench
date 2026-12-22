@@ -1,18 +1,18 @@
 [
  {
-  "naam": "BB:boolean/crossed-cylinders-common",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/crossed-cylinders-common",
+  "group": "brepbench boolean",
   "parameters": {
    "radius": 5,
    "angle": 90,
    "length": 30
   },
-  "soorten": {
-   "angle": "hoek"
+  "kinds": {
+   "angle": "angle"
   },
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -26,9 +26,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "draai",
+     "rotate",
      [
       "cyl",
       [

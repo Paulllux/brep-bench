@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/half-torus-flat-moved-down",
-  "groep": "brepbench edit",
+  "name": "BB:edit/half-torus-flat-moved-down",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "torus",
      [
@@ -19,7 +19,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "cyl",
      [
@@ -33,10 +33,10 @@
     ]
    ],
    [
-    "verplaats",
+    "move_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        10,
        0,

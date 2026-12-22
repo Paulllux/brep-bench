@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:scale/box-screwed-inside-a-rod-a-hundred-times-larger",
+  "name": "BB:scale/box-screwed-inside-a-rod-a-hundred-times-larger",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "doos",
+     "tool": [
+      "cuboid",
       [
        250,
        -50,
@@ -20,10 +20,10 @@
        300
       ]
      ],
-     "beweging": [
-      "schroef",
+     "motion": [
+      "screw",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -35,13 +35,13 @@
          1
         ]
        ],
-       "van": 0,
-       "tot": 720,
-       "spoed": 400
+       "from": 0,
+       "to": 720,
+       "pitch": 400
       }
      ],
-     "werkstuk": [
-      "cilinder",
+     "workpiece": [
+      "cylinder",
       [
        0,
        0,
@@ -54,7 +54,7 @@
       ],
       500
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

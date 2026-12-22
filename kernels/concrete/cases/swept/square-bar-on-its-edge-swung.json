@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:swept/square-bar-on-its-edge-swung",
+  "name": "BB:swept/square-bar-on-its-edge-swung",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "doos",
+     "tool": [
+      "cuboid",
       [
        4,
        0,
@@ -46,10 +46,10 @@
        ]
       ]
      ],
-     "beweging": [
-      "draai",
+     "motion": [
+      "rotate",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -61,8 +61,8 @@
          1
         ]
        ],
-       "van": 0,
-       "tot": 90
+       "from": 0,
+       "to": 90
       }
      ]
     }

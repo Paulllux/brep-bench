@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:chamfer/chamfer-run-over-a-rounds-end",
-  "groep": "brepbench chamfer",
+  "name": "BB:chamfer/chamfer-run-over-a-rounds-end",
+  "group": "brepbench chamfer",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "box",
         [
@@ -27,10 +27,10 @@
     }
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         0,
@@ -48,10 +48,10 @@
     4
    ],
    [
-    "afschuin",
+    "chamfer",
     {
-     "soort": "punten",
-     "lijst": [
+     "kind": "points",
+     "list": [
       [
        30,
        12,

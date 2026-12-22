@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:shell/bored-frustum-sealed-below-its-opening",
-  "groep": "brepbench shell",
+  "name": "BB:shell/bored-frustum-sealed-below-its-opening",
+  "group": "brepbench shell",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -19,7 +19,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -33,10 +33,10 @@
     ]
    ],
    [
-    "schil",
+    "shell",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        1.7320508075688774,
        0.9999999999999999,

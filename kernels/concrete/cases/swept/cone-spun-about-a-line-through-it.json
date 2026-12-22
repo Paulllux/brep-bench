@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:swept/cone-spun-about-a-line-through-it",
+  "name": "BB:swept/cone-spun-about-a-line-through-it",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "kegel",
+     "tool": [
+      "cone",
       [
        -1.7320508075688774,
        0,
@@ -22,10 +22,10 @@
       0,
       3.26415360708499
      ],
-     "beweging": [
-      "draai",
+     "motion": [
+      "rotate",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -37,8 +37,8 @@
          1
         ]
        ],
-       "van": 0,
-       "tot": 150
+       "from": 0,
+       "to": 150
       }
      ]
     }

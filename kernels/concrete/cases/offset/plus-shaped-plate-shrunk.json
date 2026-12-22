@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:offset/plus-shaped-plate-shrunk",
-  "groep": "brepbench offset",
+  "name": "BB:offset/plus-shaped-plate-shrunk",
+  "group": "brepbench offset",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "box",
      [

@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:singular/saddle-drum-cut-level-through-its-saddle",
-  "groep": "brepbench singular",
+  "name": "BB:singular/saddle-drum-cut-level-through-its-saddle",
+  "group": "brepbench singular",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "dak",
+    "roof",
     [
      1,
      1,
@@ -53,18 +53,18 @@
     0
    ],
    [
-    "snij",
+    "intersect",
     [
-     "binnen_cirkel",
+     "inside_circle",
      0,
      0,
      8
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "onder_vlak",
+     "below_plane",
      10,
      0,
      0

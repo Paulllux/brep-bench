@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:chamfer/spherical-sector-rim-distance-1-angle-45",
-  "groep": "brepbench chamfer",
+  "name": "BB:chamfer/spherical-sector-rim-distance-1-angle-45",
+  "group": "brepbench chamfer",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,9 +16,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -31,10 +31,10 @@
     ]
    ],
    [
-    "afschuin",
+    "chamfer",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -4.0,
@@ -50,9 +50,9 @@
      ]
     },
     {
-     "afstand": 1,
-     "hoek": 45,
-     "vlak": [
+     "distance": 1,
+     "angle": 45,
+     "face": [
       1.7320508075688774,
       0.9999999999999999,
       1.5

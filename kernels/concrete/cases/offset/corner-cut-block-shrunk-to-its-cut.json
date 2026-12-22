@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:offset/corner-cut-block-shrunk-to-its-cut",
-  "groep": "brepbench offset",
+  "name": "BB:offset/corner-cut-block-shrunk-to-its-cut",
+  "group": "brepbench offset",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "box",
         [
@@ -27,9 +27,9 @@
     }
    ],
    [
-    "min",
+    "subtract",
     [
-     "extrusie",
+     "extrusion",
      {
       "o": [
        12,
@@ -46,7 +46,7 @@
        -0.7131859665752945,
        0.5150787536377127
       ],
-      "schets": [
+      "sketch": [
        [
         -100,
         -100
@@ -64,7 +64,7 @@
         100
        ]
       ],
-      "diepte": 100.0
+      "depth": 100.0
      }
     ]
    ],

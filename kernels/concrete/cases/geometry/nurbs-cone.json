@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:geometry/nurbs-cone",
-  "groep": "brepbench geometry",
+  "name": "BB:geometry/nurbs-cone",
+  "group": "brepbench geometry",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "sluit",
+    "close",
     [
      2,
      1,

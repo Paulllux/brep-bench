@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/end-mill-slid-across-block",
-  "groep": "brepbench swept",
+  "name": "BB:swept/end-mill-slid-across-block",
+  "group": "brepbench swept",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "cilinder",
+     "tool": [
+      "cylinder",
       [
        -5,
        0,
@@ -20,16 +20,16 @@
       ],
       2
      ],
-     "beweging": [
-      "schuif",
+     "motion": [
+      "translate",
       [
        30,
        0,
        0
       ]
      ],
-     "werkstuk": [
-      "doos",
+     "workpiece": [
+      "cuboid",
       [
        0,
        -5,
@@ -41,7 +41,7 @@
        10
       ]
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

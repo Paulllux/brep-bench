@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:integration/nist-ctc-01",
-  "groep": "brepbench integration",
+  "name": "BB:integration/nist-ctc-01",
+  "group": "brepbench integration",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "box",
         [
@@ -24,7 +24,7 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
         "box",
         [
@@ -40,7 +40,7 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
         "box",
         [
@@ -56,7 +56,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "box",
         [
@@ -72,7 +72,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "box",
         [
@@ -88,9 +88,9 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
-        "draai",
+        "rotate",
         [
          "box",
          [
@@ -123,7 +123,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "box",
         [
@@ -139,7 +139,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "box",
         [
@@ -155,7 +155,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -169,7 +169,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -183,7 +183,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "box",
         [
@@ -199,7 +199,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "box",
         [
@@ -215,7 +215,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -229,7 +229,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -243,7 +243,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -257,11 +257,11 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
-        "doorsnede",
+        "intersection",
         [
-         "draai",
+         "rotate",
          [
           "box",
           [
@@ -308,11 +308,11 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
-        "doorsnede",
+        "intersection",
         [
-         "draai",
+         "rotate",
          [
           "box",
           [
@@ -359,7 +359,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -373,11 +373,11 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
-        "doorsnede",
+        "intersection",
         [
-         "draai",
+         "rotate",
          [
           "box",
           [
@@ -424,11 +424,11 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
-        "doorsnede",
+        "intersection",
         [
-         "draai",
+         "rotate",
          [
           "box",
           [
@@ -475,7 +475,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -489,7 +489,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -503,7 +503,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -517,7 +517,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -531,7 +531,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -545,7 +545,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -559,7 +559,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -573,7 +573,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -587,7 +587,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "box",
         [
@@ -603,7 +603,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -617,7 +617,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -631,7 +631,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "box",
         [
@@ -647,7 +647,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "box",
         [
@@ -663,7 +663,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -677,7 +677,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -691,7 +691,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -705,7 +705,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -719,7 +719,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -733,9 +733,9 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
-        "kegel",
+        "cone",
         [
          -30,
          -80,
@@ -748,7 +748,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -762,9 +762,9 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
-        "kegel",
+        "cone",
         [
          30,
          -80,
@@ -777,9 +777,9 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
-        "doorsnede",
+        "intersection",
         [
          "box",
          [
@@ -794,9 +794,9 @@
          ]
         ],
         [
-         "doorsnede",
+         "intersection",
          [
-          "draai",
+          "rotate",
           [
            "box",
            [
@@ -828,7 +828,7 @@
           ]
          ],
          [
-          "draai",
+          "rotate",
           [
            "box",
            [
@@ -863,11 +863,11 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
-        "draai",
+        "rotate",
         [
-         "draai",
+         "rotate",
          [
           "box",
           [
@@ -917,11 +917,11 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
-        "draai",
+        "rotate",
         [
-         "draai",
+         "rotate",
          [
           "box",
           [
@@ -971,11 +971,11 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
-        "draai",
+        "rotate",
         [
-         "draai",
+         "rotate",
          [
           "box",
           [
@@ -1025,11 +1025,11 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
-        "draai",
+        "rotate",
         [
-         "draai",
+         "rotate",
          [
           "box",
           [
@@ -1079,11 +1079,11 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
-        "draai",
+        "rotate",
         [
-         "draai",
+         "rotate",
          [
           "box",
           [
@@ -1133,11 +1133,11 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
-        "draai",
+        "rotate",
         [
-         "draai",
+         "rotate",
          [
           "box",
           [
@@ -1190,10 +1190,10 @@
     }
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "punten",
-     "lijst": [
+     "kind": "points",
+     "list": [
       [
        -250,
        -125,
@@ -1219,10 +1219,10 @@
     25
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "punten",
-     "lijst": [
+     "kind": "points",
+     "list": [
       [
        -325.0,
        -125,
@@ -1268,10 +1268,10 @@
     10
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "punten",
-     "lijst": [
+     "kind": "points",
+     "list": [
       [
        -250,
        -225,
@@ -1312,10 +1312,10 @@
     50
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "punten",
-     "lijst": [
+     "kind": "points",
+     "list": [
       [
        50.0,
        -2.69e-05,

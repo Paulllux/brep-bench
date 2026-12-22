@@ -1,16 +1,16 @@
 [
  {
-  "naam": "BB:tangent/viviani-cut",
-  "groep": "brepbench tangent",
+  "name": "BB:tangent/viviani-cut",
+  "group": "brepbench tangent",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "draai",
+     "rotate",
      [
-      "draai",
+      "rotate",
       [
-       "bol",
+       "sphere",
        [
         0,
         0,
@@ -54,9 +54,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "draai",
+     "rotate",
      [
       "cyl",
       [

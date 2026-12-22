@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:scale/villarceau-half-torus-ten-thousand-times-larger",
-  "groep": "brepbench scale",
+  "name": "BB:scale/villarceau-half-torus-ten-thousand-times-larger",
+  "group": "brepbench scale",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
      "torus",
      [
@@ -20,9 +20,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "halfruimte",
+     "half_space",
      [
       -3,
       0,
@@ -32,7 +32,7 @@
     ]
    ],
    [
-    "schaal",
+    "scale",
     10000
    ]
   ]

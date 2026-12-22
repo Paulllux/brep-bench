@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:nurbs/sliced-dome",
-  "groep": "brepbench nurbs",
+  "name": "BB:nurbs/sliced-dome",
+  "group": "brepbench nurbs",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "dak",
+    "roof",
     [
      3,
      3,
@@ -125,14 +125,14 @@
     0
    ],
    [
-    "trim_vanaf",
+    "trim_from",
     0,
     0
    ],
    [
-    "snij",
+    "intersect",
     [
-     "onder_vlak",
+     "below_plane",
      4,
      0.5,
      0

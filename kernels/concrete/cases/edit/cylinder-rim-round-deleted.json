@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/cylinder-rim-round-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/cylinder-rim-round-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,10 +18,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -6,
@@ -39,10 +39,10 @@
     2
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        5.414213562373095,
        0,

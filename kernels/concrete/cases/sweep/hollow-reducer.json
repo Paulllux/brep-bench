@@ -1,16 +1,16 @@
 [
  {
-  "naam": "BB:sweep/hollow-reducer",
-  "groep": "brepbench sweep",
+  "name": "BB:sweep/hollow-reducer",
+  "group": "brepbench sweep",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "veeg",
+     "sweep",
      {
-      "profiel": [
+      "profile": [
        [
-        "veelhoek",
+        "polygon",
         [
          [
           -12,
@@ -35,7 +35,7 @@
         ]
        ],
        [
-        "veelhoek",
+        "polygon",
         [
          [
           -10,
@@ -60,8 +60,8 @@
         ]
        ]
       ],
-      "pad": [
-       "lijn",
+      "path": [
+       "line",
        [
         0,
         0,
@@ -72,11 +72,11 @@
         40,
         0
        ],
-       "lineair"
+       "linear"
       ],
-      "eindprofiel": [
+      "end_profile": [
        [
-        "veelhoek",
+        "polygon",
         [
          [
           -6,
@@ -101,7 +101,7 @@
         ]
        ],
        [
-        "veelhoek",
+        "polygon",
         [
          [
           -4,

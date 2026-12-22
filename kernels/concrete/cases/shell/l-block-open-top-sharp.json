@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:shell/l-block-open-top-sharp",
-  "groep": "brepbench shell",
+  "name": "BB:shell/l-block-open-top-sharp",
+  "group": "brepbench shell",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "box",
      [
@@ -36,10 +36,10 @@
     ]
    ],
    [
-    "schil",
+    "shell",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        10.0,
        2.5,
@@ -54,7 +54,7 @@
     },
     1,
     {
-     "verbinding": "snij"
+     "join": "intersection"
     }
    ]
   ]

@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/ring-carried-along-a-spline",
+  "name": "BB:swept/ring-carried-along-a-spline",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
+     "tool": [
       "torus",
       [
        0,
@@ -22,8 +22,8 @@
       1.5,
       0.5
      ],
-     "beweging": [
-      "bezier_raaklijn",
+     "motion": [
+      "bezier_tangent",
       [
        [
         0,
@@ -47,8 +47,8 @@
        ]
       ]
      ],
-     "werkstuk": [
-      "doos",
+     "workpiece": [
+      "cuboid",
       [
        -6,
        -6,
@@ -60,7 +60,7 @@
        0
       ]
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

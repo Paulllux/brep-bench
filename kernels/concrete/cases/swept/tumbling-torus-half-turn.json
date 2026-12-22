@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/tumbling-torus-half-turn",
+  "name": "BB:swept/tumbling-torus-half-turn",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
+     "tool": [
       "torus",
       [
        3,
@@ -22,8 +22,8 @@
       1,
       0.16
      ],
-     "beweging": [
-      "draaiingen",
+     "motion": [
+      "rotations",
       -90,
       90,
       [

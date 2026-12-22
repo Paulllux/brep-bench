@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/countersink-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/countersink-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -34,10 +34,10 @@
     ]
    ],
    [
-    "afschuin",
+    "chamfer",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         8,
@@ -55,10 +55,10 @@
     2
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        13,
        5,

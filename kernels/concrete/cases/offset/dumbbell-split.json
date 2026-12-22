@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:offset/dumbbell-split",
-  "groep": "brepbench offset",
+  "name": "BB:offset/dumbbell-split",
+  "group": "brepbench offset",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "box",
         [
@@ -24,7 +24,7 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
         "box",
         [
@@ -40,7 +40,7 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
         "box",
         [

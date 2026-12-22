@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:singular/cylinder-hoof",
-  "groep": "brepbench singular",
+  "name": "BB:singular/cylinder-hoof",
+  "group": "brepbench singular",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,7 +18,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "box",
      [
@@ -34,9 +34,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "draai",
+     "rotate",
      [
       "box",
       [

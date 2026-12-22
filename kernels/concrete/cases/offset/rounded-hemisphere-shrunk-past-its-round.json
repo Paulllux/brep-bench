@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:offset/rounded-hemisphere-shrunk-past-its-round",
-  "groep": "brepbench offset",
+  "name": "BB:offset/rounded-hemisphere-shrunk-past-its-round",
+  "group": "brepbench offset",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,7 +16,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "box",
      [
@@ -32,10 +32,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -5.0,

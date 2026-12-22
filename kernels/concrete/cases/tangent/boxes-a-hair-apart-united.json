@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:tangent/boxes-a-hair-apart-united",
-  "groep": "brepbench tangent",
+  "name": "BB:tangent/boxes-a-hair-apart-united",
+  "group": "brepbench tangent",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "box",
      [

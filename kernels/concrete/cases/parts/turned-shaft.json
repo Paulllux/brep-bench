@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:parts/turned-shaft",
-  "groep": "brepbench parts",
+  "name": "BB:parts/turned-shaft",
+  "group": "brepbench parts",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,7 +18,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "cyl",
      [
@@ -32,9 +32,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "omw",
+     "revolved",
      [
       [
        12,
@@ -61,7 +61,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "torus",
      [

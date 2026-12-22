@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:edit/double-frustum-ridge-round-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/double-frustum-ridge-round-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -19,9 +19,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -34,10 +34,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -5,
@@ -55,10 +55,10 @@
     1
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        4.825138920703175,
        0,

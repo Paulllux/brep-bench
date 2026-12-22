@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:offset/rounded-frustum-shrunk-past-its-rounds",
-  "groep": "brepbench offset",
+  "name": "BB:offset/rounded-frustum-shrunk-past-its-rounds",
+  "group": "brepbench offset",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -19,10 +19,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -6.0,

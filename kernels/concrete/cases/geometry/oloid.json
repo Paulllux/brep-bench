@@ -1,37 +1,37 @@
 [
  {
-  "naam": "BB:geometry/oloid",
-  "groep": "brepbench geometry",
+  "name": "BB:geometry/oloid",
+  "group": "brepbench geometry",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "omhulsel": [
+     "convex_hull": [
       {
-       "middelpunt": [
+       "center": [
         0,
         0,
         0
        ],
-       "normaal": [
+       "normal": [
         0,
         0,
         1
        ],
-       "straal": 10
+       "radius": 10
       },
       {
-       "middelpunt": [
+       "center": [
         10,
         0,
         0
        ],
-       "normaal": [
+       "normal": [
         0,
         1,
         0
        ],
-       "straal": 10
+       "radius": 10
       }
      ]
     }

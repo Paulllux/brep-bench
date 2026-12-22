@@ -1,7 +1,7 @@
 [
  {
-  "naam": "BB:shell/sphere-open-at-a-cut",
-  "groep": "brepbench shell",
+  "name": "BB:shell/sphere-open-at-a-cut",
+  "group": "brepbench shell",
   "parameters": {
    "radius": 5,
    "height": 8,
@@ -9,9 +9,9 @@
   },
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -21,7 +21,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "box",
      [
@@ -37,10 +37,10 @@
     ]
    ],
    [
-    "schil",
+    "shell",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        "=0.25*sqrt(height*(2*radius - height))*cosd(30)",
        "=0.25*sqrt(height*(2*radius - height))*sind(30)",

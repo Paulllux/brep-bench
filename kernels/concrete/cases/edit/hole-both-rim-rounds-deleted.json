@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/hole-both-rim-rounds-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/hole-both-rim-rounds-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -34,10 +34,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         8,
@@ -67,10 +67,10 @@
     1
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        12.4,
        5,

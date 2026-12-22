@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:swept/key-carried-along-a-spline",
+  "name": "BB:swept/key-carried-along-a-spline",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "doos",
+     "tool": [
+      "cuboid",
       [
        -1.5,
        -0.8,
@@ -20,10 +20,10 @@
        2.5
       ]
      ],
-     "beweging": [
-      "vlakpad",
+     "motion": [
+      "planar_path",
       [
-       "bezier_raaklijn",
+       "bezier_tangent",
        [
         [
          0,
@@ -44,8 +44,8 @@
        ]
       ]
      ],
-     "werkstuk": [
-      "doos",
+     "workpiece": [
+      "cuboid",
       [
        -6,
        -6,
@@ -57,7 +57,7 @@
        0
       ]
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

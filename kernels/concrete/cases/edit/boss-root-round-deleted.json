@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/boss-root-round-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/boss-root-round-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,7 +18,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "cyl",
      [
@@ -32,10 +32,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -3,
@@ -53,10 +53,10 @@
     1
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        3.2928932188134525,
        0,

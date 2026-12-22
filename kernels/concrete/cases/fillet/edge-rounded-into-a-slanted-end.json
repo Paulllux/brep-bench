@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:fillet/edge-rounded-into-a-slanted-end",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/edge-rounded-into-a-slanted-end",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "box",
         [
@@ -27,9 +27,9 @@
     }
    ],
    [
-    "min",
+    "subtract",
     [
-     "extrusie",
+     "extrusion",
      {
       "o": [
        40,
@@ -46,7 +46,7 @@
        -0.733838124940391,
        -0.5402401472454856
       ],
-      "schets": [
+      "sketch": [
        [
         -100,
         -100
@@ -64,15 +64,15 @@
         100
        ]
       ],
-      "diepte": 100.0
+      "depth": 100.0
      }
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "punten",
-     "lijst": [
+     "kind": "points",
+     "list": [
       [
        15,
        0,

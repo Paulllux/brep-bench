@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:offset/windowed-plate-grown-past-its-corners",
-  "groep": "brepbench offset",
+  "name": "BB:offset/windowed-plate-grown-past-its-corners",
+  "group": "brepbench offset",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "box",
         [
@@ -24,7 +24,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "box",
         [
@@ -40,7 +40,7 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
         "box",
         [
@@ -56,7 +56,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -70,7 +70,7 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
         "box",
         [
@@ -86,7 +86,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -100,7 +100,7 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
         "box",
         [
@@ -116,7 +116,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -130,7 +130,7 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
         "box",
         [
@@ -146,7 +146,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [

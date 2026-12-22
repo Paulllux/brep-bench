@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/block-end-moved-into-its-hole",
-  "groep": "brepbench edit",
+  "name": "BB:edit/block-end-moved-into-its-hole",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -34,10 +34,10 @@
     ]
    ],
    [
-    "verplaats",
+    "move_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        40,
        15,

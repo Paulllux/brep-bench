@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:spline/revolved-cubic-dome",
+  "name": "BB:spline/revolved-cubic-dome",
   "ops": [
    [
     "spline11",
-    "draai_z",
+    "revolve_z",
     {
      "bezier_xz": [
       9,

@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:geometry/torus-nearly-horn",
-  "groep": "brepbench geometry",
+  "name": "BB:geometry/torus-nearly-horn",
+  "group": "brepbench geometry",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "torus",
      [

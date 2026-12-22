@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:offset/rounded-puck-shrunk-by-its-rounds",
-  "groep": "brepbench offset",
+  "name": "BB:offset/rounded-puck-shrunk-by-its-rounds",
+  "group": "brepbench offset",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,10 +18,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -6.0,

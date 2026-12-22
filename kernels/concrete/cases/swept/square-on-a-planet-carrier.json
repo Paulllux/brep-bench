@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:swept/square-on-a-planet-carrier",
+  "name": "BB:swept/square-on-a-planet-carrier",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "doos",
+     "tool": [
+      "cuboid",
       [
        4,
        -1,
@@ -20,13 +20,13 @@
        2
       ]
      ],
-     "beweging": [
-      "vlakpad",
+     "motion": [
+      "planar_path",
       [
        0,
        360,
        [
-        "draai",
+        "rotate",
         [
          5,
          0
@@ -34,7 +34,7 @@
         -3
        ],
        [
-        "draai",
+        "rotate",
         [
          0,
          0

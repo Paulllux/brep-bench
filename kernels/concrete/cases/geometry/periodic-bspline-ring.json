@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:geometry/periodic-bspline-ring",
-  "groep": "brepbench geometry",
+  "name": "BB:geometry/periodic-bspline-ring",
+  "group": "brepbench geometry",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "periodiek",
+    "periodic",
     [
      2,
      [
@@ -46,7 +46,7 @@
     ]
    ],
    [
-    "draai_z",
+    "revolve_z",
     360
    ]
   ]

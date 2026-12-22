@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:chamfer/hole-through-post-at-plate-edge",
-  "groep": "brepbench chamfer",
+  "name": "BB:chamfer/hole-through-post-at-plate-edge",
+  "group": "brepbench chamfer",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "box",
         [
@@ -24,7 +24,7 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
         "cyl",
         [
@@ -38,7 +38,7 @@
        ]
       ],
       [
-       "min",
+       "subtract",
        [
         "cyl",
         [
@@ -55,10 +55,10 @@
     }
    ],
    [
-    "afschuin",
+    "chamfer",
     {
-     "soort": "punten",
-     "lijst": [
+     "kind": "points",
+     "list": [
       [
        39.0,
        0.0,

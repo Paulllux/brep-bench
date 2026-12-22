@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/turned-post-round-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/turned-post-round-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,9 +18,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -33,10 +33,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -5,
@@ -54,10 +54,10 @@
     1
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        4.948683298050514,
        0,

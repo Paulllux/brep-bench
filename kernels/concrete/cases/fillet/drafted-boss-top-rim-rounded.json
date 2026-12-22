@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:fillet/drafted-boss-top-rim-rounded",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/drafted-boss-top-rim-rounded",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "box",
         [
@@ -24,10 +24,10 @@
        ]
       ],
       [
-       "afrond",
+       "fillet",
        {
-        "soort": "randen",
-        "lijst": [
+        "kind": "edges",
+        "list": [
          [
           [
            -15,
@@ -84,10 +84,10 @@
     }
    ],
    [
-    "lossing",
+    "draft",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        0,
        -10,
@@ -143,11 +143,11 @@
     5
    ],
    [
-    "plus",
+    "add",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "box",
         [
@@ -166,10 +166,10 @@
     }
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "punten",
-     "lijst": [
+     "kind": "points",
+     "list": [
       [
        0,
        -8.950136037688912,

@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:offset/square-pocketed-block-grown",
-  "groep": "brepbench offset",
+  "name": "BB:offset/square-pocketed-block-grown",
+  "group": "brepbench offset",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [

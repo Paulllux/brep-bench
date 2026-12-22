@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:fillet/cylinder-rim-to-dome",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/cylinder-rim-to-dome",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,10 +18,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -5.0,

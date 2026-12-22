@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:parts/threaded-nut-countersunk",
-  "groep": "brepbench parts",
+  "name": "BB:parts/threaded-nut-countersunk",
+  "group": "brepbench parts",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "profiel",
+     "tool": [
+      "profile",
       [
        [
         2.458734122634726,
@@ -27,10 +27,10 @@
        ]
       ]
      ],
-     "beweging": [
-      "schroef",
+     "motion": [
+      "screw",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -42,13 +42,13 @@
          1
         ]
        ],
-       "spoed": 1
+       "pitch": 1
       }
      ],
-     "werkstuk": [
-      "verschil",
+     "workpiece": [
+      "difference",
       [
-       "prisma",
+       "prism",
        [
         [
          5.773502691896258,
@@ -79,7 +79,7 @@
        5.2
       ],
       [
-       "draaiing",
+       "turned",
        [
         [
          0,
@@ -100,8 +100,8 @@
        ]
       ]
      ],
-     "venster": [
-      "draaiing",
+     "window": [
+      "turned",
       [
        [
         0,
@@ -121,12 +121,12 @@
        ]
       ]
      ],
-     "bewerking": "unie",
-     "daarna": [
+     "operation": "union",
+     "then": [
       [
-       "verschil",
+       "difference",
        [
-        "draaiing",
+        "turned",
         [
          [
           0,
@@ -144,9 +144,9 @@
        ]
       ],
       [
-       "verschil",
+       "difference",
        [
-        "draaiing",
+        "turned",
         [
          [
           0,

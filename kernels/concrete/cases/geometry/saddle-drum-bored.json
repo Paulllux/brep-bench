@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:geometry/saddle-drum-bored",
-  "groep": "brepbench geometry",
+  "name": "BB:geometry/saddle-drum-bored",
+  "group": "brepbench geometry",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "dak",
+    "roof",
     [
      1,
      1,
@@ -53,18 +53,18 @@
     0
    ],
    [
-    "snij",
+    "intersect",
     [
-     "binnen_cirkel",
+     "inside_circle",
      0,
      0,
      8
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "binnen_cirkel",
+     "inside_circle",
      0,
      0,
      3

@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:thicken/sphere-skin",
-  "groep": "brepbench thicken",
+  "name": "BB:thicken/sphere-skin",
+  "group": "brepbench thicken",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,10 +16,10 @@
     ]
    ],
    [
-    "verdik",
+    "thicken",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        3.061862178478973,
        1.7677669529663687,
@@ -29,7 +29,7 @@
     },
     1,
     {
-     "zijde": "buiten"
+     "side": "outside"
     }
    ]
   ]

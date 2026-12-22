@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:offset/filleted-ball-on-plate-grown-twice-its-fillet",
-  "groep": "brepbench offset",
+  "name": "BB:offset/filleted-ball-on-plate-grown-twice-its-fillet",
+  "group": "brepbench offset",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,9 +18,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -30,10 +30,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -2.8284271247461903,

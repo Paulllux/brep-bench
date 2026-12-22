@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:swept/ring-slid-flat-past-its-hole",
-  "groep": "brepbench swept",
+  "name": "BB:swept/ring-slid-flat-past-its-hole",
+  "group": "brepbench swept",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
+     "tool": [
       "torus",
       [
        0,
@@ -21,8 +21,8 @@
       6,
       2
      ],
-     "beweging": [
-      "schuif",
+     "motion": [
+      "translate",
       [
        15,
        0,

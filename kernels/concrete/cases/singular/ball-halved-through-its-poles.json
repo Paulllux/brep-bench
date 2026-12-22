@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:singular/ball-halved-through-its-poles",
-  "groep": "brepbench singular",
+  "name": "BB:singular/ball-halved-through-its-poles",
+  "group": "brepbench singular",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,7 +16,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "box",
      [

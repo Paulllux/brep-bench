@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:tangent/small-cube-raised-a-hundredth-cut",
-  "groep": "brepbench tangent",
+  "name": "BB:tangent/small-cube-raised-a-hundredth-cut",
+  "group": "brepbench tangent",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [

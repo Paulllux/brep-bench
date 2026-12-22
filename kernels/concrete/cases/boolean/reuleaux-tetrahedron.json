@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:boolean/reuleaux-tetrahedron",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/reuleaux-tetrahedron",
+  "group": "brepbench boolean",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,9 +16,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "bol",
+     "sphere",
      [
       10,
       0,
@@ -28,9 +28,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "bol",
+     "sphere",
      [
       5,
       8.660254037844386,
@@ -40,9 +40,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "bol",
+     "sphere",
      [
       5,
       2.8867513459481287,

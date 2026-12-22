@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:fillet/eye-across-a-bar",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/eye-across-a-bar",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "cyl",
      [
@@ -34,10 +34,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         13.076696830622021,

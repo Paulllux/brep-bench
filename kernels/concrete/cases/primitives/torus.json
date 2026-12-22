@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:primitives/torus",
-  "groep": "brepbench primitives",
+  "name": "BB:primitives/torus",
+  "group": "brepbench primitives",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "torus",
      [

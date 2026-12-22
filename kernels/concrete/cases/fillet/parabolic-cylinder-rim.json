@@ -1,15 +1,15 @@
 [
  {
-  "naam": "BB:fillet/parabolic-cylinder-rim",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/parabolic-cylinder-rim",
+  "group": "brepbench fillet",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
-     "cilinder",
+     "cylinder",
      0,
      0,
      5,
@@ -18,8 +18,8 @@
     ]
    ],
    [
-    "conisch",
-    "boven",
+    "conic",
+    "top",
     2,
     0.5
    ]

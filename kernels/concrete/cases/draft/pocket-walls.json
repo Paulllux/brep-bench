@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:draft/pocket-walls",
-  "groep": "brepbench draft",
+  "name": "BB:draft/pocket-walls",
+  "group": "brepbench draft",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -36,10 +36,10 @@
     ]
    ],
    [
-    "lossing",
+    "draft",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        20.0,
        8.0,

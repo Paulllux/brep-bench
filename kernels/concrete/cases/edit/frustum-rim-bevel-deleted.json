@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:edit/frustum-rim-bevel-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/frustum-rim-bevel-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -19,9 +19,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -34,10 +34,10 @@
     ]
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        2.75,
        0,

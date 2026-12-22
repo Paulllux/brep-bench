@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:boolean/boxes-cut",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/boxes-cut",
+  "group": "brepbench boolean",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [

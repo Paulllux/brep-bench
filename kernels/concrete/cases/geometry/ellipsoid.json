@@ -1,15 +1,15 @@
 [
  {
-  "naam": "BB:geometry/ellipsoid",
-  "groep": "brepbench geometry",
+  "name": "BB:geometry/ellipsoid",
+  "group": "brepbench geometry",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
-     "ellipsoide",
+     "ellipsoid",
      [
       0,
       0,

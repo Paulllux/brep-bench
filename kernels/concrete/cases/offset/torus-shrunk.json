@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:offset/torus-shrunk",
-  "groep": "brepbench offset",
+  "name": "BB:offset/torus-shrunk",
+  "group": "brepbench offset",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "torus",
      [

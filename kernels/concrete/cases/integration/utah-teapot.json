@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:integration/utah-teapot",
-  "groep": "brepbench integration",
+  "name": "BB:integration/utah-teapot",
+  "group": "brepbench integration",
   "ops": [
    [
-    "lappen",
+    "patches",
     {
-     "lappen": [
+     "patches": [
       [
        [
         [
@@ -1451,11 +1451,11 @@
     }
    ],
    [
-    "plus",
+    "add",
     [
-     "lappen",
+     "patches",
      {
-      "lappen": [
+      "patches": [
        [
         [
          [
@@ -2181,11 +2181,11 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "lappen",
+     "patches",
      {
-      "lappen": [
+      "patches": [
        [
         [
          [
@@ -2551,11 +2551,11 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "lappen",
+     "patches",
      {
-      "lappen": [
+      "patches": [
        [
         [
          [

@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/tube-bore-ring-groove-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/tube-bore-ring-groove-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,7 +18,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -32,7 +32,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -46,10 +46,10 @@
     ]
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        6,
        0,

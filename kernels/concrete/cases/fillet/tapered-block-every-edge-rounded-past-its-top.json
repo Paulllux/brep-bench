@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:fillet/tapered-block-every-edge-rounded-past-its-top",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/tapered-block-every-edge-rounded-past-its-top",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "box",
         [
@@ -27,10 +27,10 @@
     }
    ],
    [
-    "lossing",
+    "draft",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        0,
        -8,
@@ -66,10 +66,10 @@
     15
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "punten",
-     "lijst": [
+     "kind": "points",
+     "list": [
       [
        0,
        -8,

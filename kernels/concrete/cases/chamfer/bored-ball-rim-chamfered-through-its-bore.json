@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:chamfer/bored-ball-rim-chamfered-through-its-bore",
-  "groep": "brepbench chamfer",
+  "name": "BB:chamfer/bored-ball-rim-chamfered-through-its-bore",
+  "group": "brepbench chamfer",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,7 +16,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -30,10 +30,10 @@
     ]
    ],
    [
-    "afschuin",
+    "chamfer",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -2.0,
@@ -49,11 +49,11 @@
      ]
     },
     {
-     "afstanden": [
+     "distances": [
       9.16515138991168,
       1
      ],
-     "vlak": [
+     "face": [
       1.7320508075688774,
       0.9999999999999999,
       0

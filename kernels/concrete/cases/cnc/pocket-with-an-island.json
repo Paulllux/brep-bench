@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:cnc/pocket-with-an-island",
-  "groep": "brepbench cnc",
+  "name": "BB:cnc/pocket-with-an-island",
+  "group": "brepbench cnc",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -36,7 +36,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -52,7 +52,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -66,7 +66,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -80,7 +80,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -94,7 +94,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -108,7 +108,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "cyl",
      [
@@ -122,7 +122,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -136,7 +136,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -150,9 +150,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "kegel",
+     "cone",
      [
       8,
       8,
@@ -165,7 +165,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -179,9 +179,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "kegel",
+     "cone",
      [
       152,
       8,
@@ -194,7 +194,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -208,9 +208,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "kegel",
+     "cone",
      [
       152,
       102,
@@ -223,7 +223,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -237,9 +237,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "kegel",
+     "cone",
      [
       8,
       102,

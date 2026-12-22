@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:offset/napkin-ring-grown",
-  "groep": "brepbench offset",
+  "name": "BB:offset/napkin-ring-grown",
+  "group": "brepbench offset",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,7 +16,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [

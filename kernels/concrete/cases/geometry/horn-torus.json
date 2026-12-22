@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:geometry/horn-torus",
-  "groep": "brepbench geometry",
+  "name": "BB:geometry/horn-torus",
+  "group": "brepbench geometry",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
      "torus",
      [

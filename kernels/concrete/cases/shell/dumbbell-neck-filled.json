@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:shell/dumbbell-neck-filled",
-  "groep": "brepbench shell",
+  "name": "BB:shell/dumbbell-neck-filled",
+  "group": "brepbench shell",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "box",
         [
@@ -24,7 +24,7 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
         "box",
         [
@@ -40,7 +40,7 @@
        ]
       ],
       [
-       "plus",
+       "add",
        [
         "box",
         [
@@ -59,10 +59,10 @@
     }
    ],
    [
-    "schil",
+    "shell",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        5.0,
        5.0,

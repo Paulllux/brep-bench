@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:primitives/box",
-  "groep": "brepbench primitives",
+  "name": "BB:primitives/box",
+  "group": "brepbench primitives",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [

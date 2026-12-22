@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:draft/t-block-sides-drafted-until-its-bar-and-stem-close",
-  "groep": "brepbench draft",
+  "name": "BB:draft/t-block-sides-drafted-until-its-bar-and-stem-close",
+  "group": "brepbench draft",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "box",
      [
@@ -36,10 +36,10 @@
     ]
    ],
    [
-    "lossing",
+    "draft",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        10.0,
        0.0,

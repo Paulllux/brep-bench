@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/l-block-riser-moved",
-  "groep": "brepbench edit",
+  "name": "BB:edit/l-block-riser-moved",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "prism_y",
      [
@@ -38,10 +38,10 @@
     ]
    ],
    [
-    "verplaats",
+    "move_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        15,
        10,

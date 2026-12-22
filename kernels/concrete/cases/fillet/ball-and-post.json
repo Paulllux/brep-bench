@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:fillet/ball-and-post",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/ball-and-post",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,7 +16,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "cyl",
      [
@@ -30,10 +30,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -4.0,

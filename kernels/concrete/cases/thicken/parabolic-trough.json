@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:thicken/parabolic-trough",
+  "name": "BB:thicken/parabolic-trough",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "plaat",
+    "plate",
     [
      2,
      1,
@@ -65,7 +65,7 @@
     ]
    ],
    [
-    "verdik",
+    "thicken",
     1
    ]
   ]

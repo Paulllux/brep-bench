@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:shell/hopper-open-at-both-ends",
-  "groep": "brepbench shell",
+  "name": "BB:shell/hopper-open-at-both-ends",
+  "group": "brepbench shell",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "prism_y",
      [
@@ -30,9 +30,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "draai",
+     "rotate",
      [
       "prism_y",
       [
@@ -75,10 +75,10 @@
     ]
    ],
    [
-    "schil",
+    "shell",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        0.0,
        0.0,

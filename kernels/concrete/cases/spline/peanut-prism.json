@@ -1,15 +1,15 @@
 [
  {
-  "naam": "BB:spline/peanut-prism",
+  "name": "BB:spline/peanut-prism",
   "ops": [
    [
     "spline11",
-    "prisma",
+    "prism",
     {
-     "hoogte": [
+     "height": [
       10
      ],
-     "periodiek3": [
+     "periodic3": [
       14,
       0,
       12,

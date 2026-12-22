@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:boolean/tori-common",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/tori-common",
+  "group": "brepbench boolean",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "torus",
      [
@@ -19,7 +19,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "torus",
      [

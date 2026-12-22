@@ -1,16 +1,16 @@
 [
  {
-  "naam": "BB:sweep/duct-elbow",
-  "groep": "brepbench sweep",
+  "name": "BB:sweep/duct-elbow",
+  "group": "brepbench sweep",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "veeg",
+     "sweep",
      {
-      "profiel": [
+      "profile": [
        [
-        "veelhoek",
+        "polygon",
         [
          [
           21,
@@ -35,7 +35,7 @@
         ]
        ],
        [
-        "veelhoek",
+        "polygon",
         [
          [
           23,
@@ -60,8 +60,8 @@
         ]
        ]
       ],
-      "pad": [
-       "boog",
+      "path": [
+       "arc",
        [
         0,
         0,

@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:shell/torus-hollowed",
-  "groep": "brepbench shell",
+  "name": "BB:shell/torus-hollowed",
+  "group": "brepbench shell",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "torus",
      [
@@ -19,10 +19,10 @@
     ]
    ],
    [
-    "schil",
+    "shell",
     {
-     "soort": "vlakken",
-     "punten": []
+     "kind": "faces",
+     "points": []
     },
     0.5
    ]

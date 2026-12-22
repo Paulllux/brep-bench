@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:nurbs/groin-vault",
-  "groep": "brepbench nurbs",
+  "name": "BB:nurbs/groin-vault",
+  "group": "brepbench nurbs",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "dak",
+    "roof",
     [
      1,
      2,
@@ -71,9 +71,9 @@
     0
    ],
    [
-    "snij",
+    "intersect",
     [
-     "kopie_draai_z",
+     "copy_rotate_z",
      90
     ]
    ]

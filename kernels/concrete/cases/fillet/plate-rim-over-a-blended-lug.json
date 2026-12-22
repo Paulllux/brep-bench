@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:fillet/plate-rim-over-a-blended-lug",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/plate-rim-over-a-blended-lug",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "rond",
+    "round",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "box",
         [
@@ -27,10 +27,10 @@
     }
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         40.0,
@@ -84,11 +84,11 @@
     10
    ],
    [
-    "plus",
+    "add",
     {
-     "lichaam": [
+     "solid": [
       [
-       "basis",
+       "base",
        [
         "cyl",
         [
@@ -105,10 +105,10 @@
     }
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "punten",
-     "lijst": [
+     "kind": "points",
+     "list": [
       [
        9.0,
        25.0,
@@ -124,10 +124,10 @@
     8
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "punten",
-     "lijst": [
+     "kind": "points",
+     "list": [
       [
        0.0,
        -25.0,

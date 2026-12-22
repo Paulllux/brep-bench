@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:boolean/half-cylinder-boss-tangent",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/half-cylinder-boss-tangent",
+  "group": "brepbench boolean",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "cyl",
      [

@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/v-wheel-turned-once-round-rod",
-  "groep": "brepbench swept",
+  "name": "BB:swept/v-wheel-turned-once-round-rod",
+  "group": "brepbench swept",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "staand",
+     "tool": [
+      "revolved_profile",
       [
        14,
        0,
@@ -20,7 +20,7 @@
       ],
       [
        [
-        "lijn",
+        "line",
         [
          -1.4433756729740643,
          7.5
@@ -31,7 +31,7 @@
         ]
        ],
        [
-        "lijn",
+        "line",
         [
          0,
          10
@@ -44,10 +44,10 @@
       ],
       7.5
      ],
-     "beweging": [
-      "draai",
+     "motion": [
+      "rotate",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -59,12 +59,12 @@
          1
         ]
        ],
-       "van": 0,
-       "tot": 360
+       "from": 0,
+       "to": 360
       }
      ],
-     "werkstuk": [
-      "cilinder",
+     "workpiece": [
+      "cylinder",
       [
        0,
        0,
@@ -77,7 +77,7 @@
       ],
       5
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

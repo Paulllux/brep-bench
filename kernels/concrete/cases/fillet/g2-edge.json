@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:fillet/g2-edge",
+  "name": "BB:fillet/g2-edge",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -24,7 +24,7 @@
    [
     "g2",
     [
-     "blokrand",
+     "block_edge",
      "y",
      1,
      1

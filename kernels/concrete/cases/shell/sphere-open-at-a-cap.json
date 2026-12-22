@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:shell/sphere-open-at-a-cap",
-  "groep": "brepbench shell",
+  "name": "BB:shell/sphere-open-at-a-cap",
+  "group": "brepbench shell",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,7 +16,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "box",
      [
@@ -32,10 +32,10 @@
     ]
    ],
    [
-    "schil",
+    "shell",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        0.8660254037844387,
        0.49999999999999994,

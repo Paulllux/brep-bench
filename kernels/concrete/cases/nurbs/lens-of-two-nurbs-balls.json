@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:nurbs/lens-of-two-nurbs-balls",
-  "groep": "brepbench nurbs",
+  "name": "BB:nurbs/lens-of-two-nurbs-balls",
+  "group": "brepbench nurbs",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "sluit",
+    "close",
     [
      2,
      2,
@@ -328,9 +328,9 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
-     "kopie_verplaats",
+     "copy_translate",
      6,
      0,
      0

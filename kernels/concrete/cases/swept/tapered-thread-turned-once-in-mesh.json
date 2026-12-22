@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/tapered-thread-turned-once-in-mesh",
+  "name": "BB:swept/tapered-thread-turned-once-in-mesh",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
+     "tool": [
       "worm",
       [
        [
@@ -30,8 +30,8 @@
       2.5,
       20
      ],
-     "beweging": [
-      "draaiingen",
+     "motion": [
+      "rotations",
       0,
       360,
       [

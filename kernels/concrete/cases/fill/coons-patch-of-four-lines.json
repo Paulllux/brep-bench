@@ -1,7 +1,7 @@
 [
  {
-  "naam": "BB:fill/coons-patch-of-four-lines",
-  "groep": "brepbench fill",
+  "name": "BB:fill/coons-patch-of-four-lines",
+  "group": "brepbench fill",
   "ops": [
    [
     "nurbs"
@@ -60,7 +60,7 @@
     ]
    ],
    [
-    "sluit_tot",
+    "close_to",
     0
    ]
   ]

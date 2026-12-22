@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:draft/cylinder-parted-both-ways",
-  "groep": "brepbench draft",
+  "name": "BB:draft/cylinder-parted-both-ways",
+  "group": "brepbench draft",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,10 +18,10 @@
     ]
    ],
    [
-    "lossing",
+    "draft",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        8.660254037844387,
        4.999999999999999,
@@ -41,14 +41,14 @@
     ],
     3,
     {
-     "scheiding": true
+     "parting": true
     }
    ],
    [
-    "lossing",
+    "draft",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        8.660254037844387,
        4.999999999999999,
@@ -68,7 +68,7 @@
     ],
     3,
     {
-     "scheiding": true
+     "parting": true
     }
    ]
   ]

@@ -1,16 +1,16 @@
 [
  {
-  "naam": "BB:swept/coil-spring-pushed-aslant-through-plate",
+  "name": "BB:swept/coil-spring-pushed-aslant-through-plate",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "veeg",
+     "tool": [
+      "sweep",
       [
-       "bol",
+       "sphere",
        [
         2,
         0,
@@ -19,9 +19,9 @@
        0.4
       ],
       [
-       "schroef",
+       "screw",
        {
-        "as": [
+        "axis": [
          [
           0,
           0,
@@ -33,22 +33,22 @@
           1
          ]
         ],
-        "van": 0,
-        "tot": 1080,
-        "spoed": 1.5
+        "from": 0,
+        "to": 1080,
+        "pitch": 1.5
        }
       ]
      ],
-     "beweging": [
-      "schuif",
+     "motion": [
+      "translate",
       [
        3,
        1,
        18
       ]
      ],
-     "werkstuk": [
-      "doos",
+     "workpiece": [
+      "cuboid",
       [
        -15,
        -15,
@@ -60,7 +60,7 @@
        4
       ]
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

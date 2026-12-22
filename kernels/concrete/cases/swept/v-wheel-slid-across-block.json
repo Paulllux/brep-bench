@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/v-wheel-slid-across-block",
-  "groep": "brepbench swept",
+  "name": "BB:swept/v-wheel-slid-across-block",
+  "group": "brepbench swept",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "omw",
+     "tool": [
+      "revolved",
       [
        -8,
        0,
@@ -33,16 +33,16 @@
        ]
       ]
      ],
-     "beweging": [
-      "schuif",
+     "motion": [
+      "translate",
       [
        36,
        0,
        0
       ]
      ],
-     "werkstuk": [
-      "doos",
+     "workpiece": [
+      "cuboid",
       [
        0,
        -5,
@@ -54,7 +54,7 @@
        10
       ]
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

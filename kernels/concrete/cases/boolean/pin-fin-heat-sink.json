@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:boolean/pin-fin-heat-sink",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/pin-fin-heat-sink",
+  "group": "brepbench boolean",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -36,7 +36,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -52,7 +52,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -68,7 +68,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -84,7 +84,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -100,7 +100,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -116,7 +116,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -132,7 +132,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -148,7 +148,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -164,7 +164,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -180,7 +180,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -196,7 +196,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -212,7 +212,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -228,7 +228,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -244,7 +244,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -260,7 +260,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -276,7 +276,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -292,7 +292,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -308,7 +308,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -324,7 +324,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -340,7 +340,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -356,7 +356,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -372,7 +372,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -388,7 +388,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -404,7 +404,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -420,7 +420,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -436,7 +436,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [

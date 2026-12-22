@@ -1,15 +1,15 @@
 [
  {
-  "naam": "BB:offset/elliptic-cylinder-shrunk",
-  "groep": "brepbench offset",
+  "name": "BB:offset/elliptic-cylinder-shrunk",
+  "group": "brepbench offset",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
-     "ellipsprisma",
+     "ellipse_prism",
      [
       0,
       0,

@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:boolean/chain-of-three-balls-halved",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/chain-of-three-balls-halved",
+  "group": "brepbench boolean",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,9 +16,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "bol",
+     "sphere",
      [
       7,
       0,
@@ -28,9 +28,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "bol",
+     "sphere",
      [
       10,
       4,
@@ -40,7 +40,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "box",
      [

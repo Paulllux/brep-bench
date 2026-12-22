@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/l-block-step-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/l-block-step-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "prism_z",
      [
@@ -38,10 +38,10 @@
     ]
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        5,
        10,

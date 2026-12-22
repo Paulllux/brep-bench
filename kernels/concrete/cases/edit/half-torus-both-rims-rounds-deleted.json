@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/half-torus-both-rims-rounds-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/half-torus-both-rims-rounds-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "torus",
      [
@@ -19,7 +19,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "cyl",
      [
@@ -33,10 +33,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -4,
@@ -66,10 +66,10 @@
     0.5
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        4.205484441298235,
        0,

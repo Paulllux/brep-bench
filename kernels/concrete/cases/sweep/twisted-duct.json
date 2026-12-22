@@ -1,16 +1,16 @@
 [
  {
-  "naam": "BB:sweep/twisted-duct",
-  "groep": "brepbench sweep",
+  "name": "BB:sweep/twisted-duct",
+  "group": "brepbench sweep",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "veeg",
+     "sweep",
      {
-      "profiel": [
+      "profile": [
        [
-        "veelhoek",
+        "polygon",
         [
          [
           10,
@@ -35,8 +35,8 @@
         ]
        ]
       ],
-      "pad": [
-       "lijn",
+      "path": [
+       "line",
        [
         0,
         0,
@@ -47,11 +47,11 @@
         40,
         0
        ],
-       "lineair"
+       "linear"
       ],
-      "eindprofiel": [
+      "end_profile": [
        [
-        "veelhoek",
+        "polygon",
         [
          [
           0,

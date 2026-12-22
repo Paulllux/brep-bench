@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:fillet/edge-round-across-a-square-hole",
-  "groep": "brepbench fillet",
+  "name": "BB:fillet/edge-round-across-a-square-hole",
+  "group": "brepbench fillet",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "box",
      [
@@ -36,10 +36,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         0.0,

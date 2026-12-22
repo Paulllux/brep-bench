@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:tangent/torus-through-a-square-slab",
-  "groep": "brepbench tangent",
+  "name": "BB:tangent/torus-through-a-square-slab",
+  "group": "brepbench tangent",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "torus",
      [
@@ -19,7 +19,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "box",
      [

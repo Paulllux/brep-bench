@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:chamfer/ball-segment-rim-chamfered-to-its-center",
-  "groep": "brepbench chamfer",
+  "name": "BB:chamfer/ball-segment-rim-chamfered-to-its-center",
+  "group": "brepbench chamfer",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,7 +16,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "box",
      [
@@ -32,10 +32,10 @@
     ]
    ],
    [
-    "afschuin",
+    "chamfer",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -4.0,
@@ -51,11 +51,11 @@
      ]
     },
     {
-     "afstanden": [
+     "distances": [
       4,
       1
      ],
-     "vlak": [
+     "face": [
       0.8660254037844387,
       0.49999999999999994,
       3

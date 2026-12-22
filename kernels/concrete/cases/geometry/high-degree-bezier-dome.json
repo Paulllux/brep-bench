@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:geometry/high-degree-bezier-dome",
-  "groep": "brepbench geometry",
+  "name": "BB:geometry/high-degree-bezier-dome",
+  "group": "brepbench geometry",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "dak",
+    "roof",
     [
      15,
      15,

@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:boolean/steinmetz-union",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/steinmetz-union",
+  "group": "brepbench boolean",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,7 +18,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "cyl",
      [

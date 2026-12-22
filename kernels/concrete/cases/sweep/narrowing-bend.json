@@ -1,16 +1,16 @@
 [
  {
-  "naam": "BB:sweep/narrowing-bend",
-  "groep": "brepbench sweep",
+  "name": "BB:sweep/narrowing-bend",
+  "group": "brepbench sweep",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "veeg",
+     "sweep",
      {
-      "profiel": [
+      "profile": [
        [
-        "veelhoek",
+        "polygon",
         [
          [
           21,
@@ -35,7 +35,7 @@
         ]
        ],
        [
-        "veelhoek",
+        "polygon",
         [
          [
           23,
@@ -60,8 +60,8 @@
         ]
        ]
       ],
-      "pad": [
-       "boog",
+      "path": [
+       "arc",
        [
         0,
         0,
@@ -73,11 +73,11 @@
         1
        ],
        90,
-       "lineair"
+       "linear"
       ],
-      "eindprofiel": [
+      "end_profile": [
        [
-        "veelhoek",
+        "polygon",
         [
          [
           0,
@@ -102,7 +102,7 @@
         ]
        ],
        [
-        "veelhoek",
+        "polygon",
         [
          [
           0,

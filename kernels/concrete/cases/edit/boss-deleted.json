@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/boss-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/boss-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,7 +18,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "cyl",
      [
@@ -32,10 +32,10 @@
     ]
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        3,
        0,

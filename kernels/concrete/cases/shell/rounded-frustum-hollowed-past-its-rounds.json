@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:shell/rounded-frustum-hollowed-past-its-rounds",
-  "groep": "brepbench shell",
+  "name": "BB:shell/rounded-frustum-hollowed-past-its-rounds",
+  "group": "brepbench shell",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -19,10 +19,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -6.0,
@@ -52,10 +52,10 @@
     1.5
    ],
    [
-    "schil",
+    "shell",
     {
-     "soort": "vlakken",
-     "punten": []
+     "kind": "faces",
+     "points": []
     },
     2
    ]

@@ -1,16 +1,16 @@
 [
  {
-  "naam": "BB:scale/viviani-cut-a-thousand-times-larger",
-  "groep": "brepbench scale",
+  "name": "BB:scale/viviani-cut-a-thousand-times-larger",
+  "group": "brepbench scale",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "draai",
+     "rotate",
      [
-      "draai",
+      "rotate",
       [
-       "bol",
+       "sphere",
        [
         0,
         0,
@@ -54,9 +54,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "draai",
+     "rotate",
      [
       "cyl",
       [

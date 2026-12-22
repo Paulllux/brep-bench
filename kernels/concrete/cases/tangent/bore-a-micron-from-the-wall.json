@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:tangent/bore-a-micron-from-the-wall",
-  "groep": "brepbench tangent",
+  "name": "BB:tangent/bore-a-micron-from-the-wall",
+  "group": "brepbench tangent",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,7 +18,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [

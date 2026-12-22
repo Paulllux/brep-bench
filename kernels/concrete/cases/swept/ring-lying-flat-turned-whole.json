@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:swept/ring-lying-flat-turned-whole",
-  "groep": "brepbench swept",
+  "name": "BB:swept/ring-lying-flat-turned-whole",
+  "group": "brepbench swept",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
+     "tool": [
       "torus",
       [
        8,
@@ -21,10 +21,10 @@
       3,
       1
      ],
-     "beweging": [
-      "draai",
+     "motion": [
+      "rotate",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -36,8 +36,8 @@
          1
         ]
        ],
-       "van": 0,
-       "tot": 360
+       "from": 0,
+       "to": 360
       }
      ]
     }

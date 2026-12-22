@@ -1,15 +1,15 @@
 [
  {
-  "naam": "BB:scale/micro-cylinder-rim-rounded-unequally",
-  "groep": "brepbench scale",
+  "name": "BB:scale/micro-cylinder-rim-rounded-unequally",
+  "group": "brepbench scale",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "basis",
+    "base",
     [
-     "cilinder",
+     "cylinder",
      0,
      0,
      5,
@@ -18,13 +18,13 @@
     ]
    ],
    [
-    "afrond",
-    "boven",
+    "fillet",
+    "top",
     1,
     3
    ],
    [
-    "schaal",
+    "scale",
     0.01
    ]
   ]

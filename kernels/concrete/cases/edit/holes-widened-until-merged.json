@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/holes-widened-until-merged",
-  "groep": "brepbench edit",
+  "name": "BB:edit/holes-widened-until-merged",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -34,7 +34,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -48,10 +48,10 @@
     ]
    ],
    [
-    "verschuif",
+    "offset_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        15,
        18,

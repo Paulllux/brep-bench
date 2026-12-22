@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/hole-widened",
-  "groep": "brepbench edit",
+  "name": "BB:edit/hole-widened",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -34,10 +34,10 @@
     ]
    ],
    [
-    "verschuif",
+    "offset_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        25,
        15,

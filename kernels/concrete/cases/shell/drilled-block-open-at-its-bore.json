@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:shell/drilled-block-open-at-its-bore",
-  "groep": "brepbench shell",
+  "name": "BB:shell/drilled-block-open-at-its-bore",
+  "group": "brepbench shell",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -34,10 +34,10 @@
     ]
    ],
    [
-    "schil",
+    "shell",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        12.598076211353316,
        11.5,

@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:shell/l-tray-with-a-rounded-floor",
-  "groep": "brepbench shell",
+  "name": "BB:shell/l-tray-with-a-rounded-floor",
+  "group": "brepbench shell",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
      "box",
      [
@@ -36,10 +36,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         0.0,
@@ -117,10 +117,10 @@
     5
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         5.0,
@@ -270,10 +270,10 @@
     4
    ],
    [
-    "schil",
+    "shell",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        40.0,
        10.0,

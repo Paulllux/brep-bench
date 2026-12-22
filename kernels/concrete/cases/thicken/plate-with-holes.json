@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:thicken/plate-with-holes",
-  "groep": "brepbench thicken",
+  "name": "BB:thicken/plate-with-holes",
+  "group": "brepbench thicken",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -34,7 +34,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
@@ -48,10 +48,10 @@
     ]
    ],
    [
-    "verdik",
+    "thicken",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        0.0,
        0.0,
@@ -61,7 +61,7 @@
     },
     1,
     {
-     "zijde": "beide"
+     "side": "both"
     }
    ]
   ]

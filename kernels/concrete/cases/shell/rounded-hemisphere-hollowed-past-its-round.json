@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:shell/rounded-hemisphere-hollowed-past-its-round",
-  "groep": "brepbench shell",
+  "name": "BB:shell/rounded-hemisphere-hollowed-past-its-round",
+  "group": "brepbench shell",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,7 +16,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "box",
      [
@@ -32,10 +32,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -5.0,
@@ -53,10 +53,10 @@
     1
    ],
    [
-    "schil",
+    "shell",
     {
-     "soort": "vlakken",
-     "punten": []
+     "kind": "faces",
+     "points": []
     },
     2
    ]

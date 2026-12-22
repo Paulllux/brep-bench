@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:nurbs/vault-tangent-plane",
-  "groep": "brepbench nurbs",
+  "name": "BB:nurbs/vault-tangent-plane",
+  "group": "brepbench nurbs",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "dak",
+    "roof",
     [
      1,
      2,
@@ -71,9 +71,9 @@
     0
    ],
    [
-    "snij",
+    "intersect",
     [
-     "onder_vlak",
+     "below_plane",
      16,
      0,
      0

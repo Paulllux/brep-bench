@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:offset/nurbs-ball-grown",
-  "groep": "brepbench offset",
+  "name": "BB:offset/nurbs-ball-grown",
+  "group": "brepbench offset",
   "ops": [
    [
     "nurbs"
    ],
    [
-    "sluit",
+    "close",
     [
      2,
      2,

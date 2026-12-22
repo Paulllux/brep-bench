@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:spline/rational-cap",
+  "name": "BB:spline/rational-cap",
   "ops": [
    [
     "spline11",
-    "draai_z",
+    "revolve_z",
     {
      "bezier_xz": [
       8.660254037844386,
@@ -14,7 +14,7 @@
       0,
       10
      ],
-     "gewichten": [
+     "weights": [
       1,
       0.5,
       1

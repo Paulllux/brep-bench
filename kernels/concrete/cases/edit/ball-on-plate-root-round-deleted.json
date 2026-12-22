@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/ball-on-plate-root-round-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/ball-on-plate-root-round-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,9 +18,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -30,10 +30,10 @@
     ]
    ],
    [
-    "afrond",
+    "fillet",
     {
-     "soort": "randen",
-     "lijst": [
+     "kind": "edges",
+     "list": [
       [
        [
         -2.8284271247461903,
@@ -51,10 +51,10 @@
     1
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        3.2393960073426595,
        0,

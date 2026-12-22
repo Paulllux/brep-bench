@@ -1,12 +1,12 @@
 [
  {
-  "naam": "BB:shell/hemisphere-shelled-outward-open-at-its-dome-by-two",
-  "groep": "brepbench shell",
+  "name": "BB:shell/hemisphere-shelled-outward-open-at-its-dome-by-two",
+  "group": "brepbench shell",
   "ops": [
    [
-    "basis",
+    "base",
     [
-     "bol",
+     "sphere",
      [
       0,
       0,
@@ -16,7 +16,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "box",
      [
@@ -32,10 +32,10 @@
     ]
    ],
    [
-    "schil",
+    "shell",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        3.061862178478973,
        1.7677669529663687,
@@ -45,7 +45,7 @@
     },
     2,
     {
-     "zijde": "buiten"
+     "side": "outside"
     }
    ]
   ]

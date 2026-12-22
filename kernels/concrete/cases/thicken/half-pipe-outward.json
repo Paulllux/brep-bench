@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:thicken/half-pipe-outward",
-  "groep": "brepbench thicken",
+  "name": "BB:thicken/half-pipe-outward",
+  "group": "brepbench thicken",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,7 +18,7 @@
     ]
    ],
    [
-    "snij",
+    "intersect",
     [
      "box",
      [
@@ -34,10 +34,10 @@
     ]
    ],
    [
-    "verdik",
+    "thicken",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        0.0,
        5.0,
@@ -47,7 +47,7 @@
     },
     1,
     {
-     "zijde": "buiten"
+     "side": "outside"
     }
    ]
   ]

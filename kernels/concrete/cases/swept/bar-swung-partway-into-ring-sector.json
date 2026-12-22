@@ -1,13 +1,13 @@
 [
  {
-  "naam": "BB:swept/bar-swung-partway-into-ring-sector",
-  "groep": "brepbench swept",
+  "name": "BB:swept/bar-swung-partway-into-ring-sector",
+  "group": "brepbench swept",
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "doos",
+     "tool": [
+      "cuboid",
       [
        10,
        -0.5,
@@ -19,10 +19,10 @@
        0.6
       ]
      ],
-     "beweging": [
-      "draai",
+     "motion": [
+      "rotate",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -34,12 +34,12 @@
          1
         ]
        ],
-       "van": -140,
-       "tot": 30
+       "from": -140,
+       "to": 30
       }
      ],
-     "werkstuk": [
-      "ringsector",
+     "workpiece": [
+      "ring_sector",
       [
        8,
        12
@@ -53,7 +53,7 @@
        60
       ]
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

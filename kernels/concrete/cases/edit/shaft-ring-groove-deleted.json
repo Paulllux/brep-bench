@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/shaft-ring-groove-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/shaft-ring-groove-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,9 +18,9 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
-     "omw",
+     "revolved",
      [
       [
        4,
@@ -47,10 +47,10 @@
     ]
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        4,
        0,

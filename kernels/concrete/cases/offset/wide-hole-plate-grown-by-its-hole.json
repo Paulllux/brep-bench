@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:offset/wide-hole-plate-grown-by-its-hole",
-  "groep": "brepbench offset",
+  "name": "BB:offset/wide-hole-plate-grown-by-its-hole",
+  "group": "brepbench offset",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "box",
      [
@@ -20,7 +20,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [

@@ -1,16 +1,16 @@
 [
  {
-  "naam": "BB:swept/ball-on-a-leaning-stem-swung-partway",
-  "groep": "brepbench swept",
+  "name": "BB:swept/ball-on-a-leaning-stem-swung-partway",
+  "group": "brepbench swept",
   "parameters": {},
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "unie",
+     "tool": [
+      "union",
       [
-       "bol",
+       "sphere",
        [
         10,
         0,
@@ -19,7 +19,7 @@
        0.8
       ],
       [
-       "cilinder",
+       "cylinder",
        [
         10,
         0,
@@ -33,10 +33,10 @@
        0.4
       ]
      ],
-     "beweging": [
-      "draai",
+     "motion": [
+      "rotate",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -48,12 +48,12 @@
          1
         ]
        ],
-       "van": -140,
-       "tot": 30
+       "from": -140,
+       "to": 30
       }
      ],
-     "werkstuk": [
-      "ringsector",
+     "workpiece": [
+      "ring_sector",
       [
        8,
        12
@@ -67,7 +67,7 @@
        60
       ]
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

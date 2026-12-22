@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:swept/bull-nose-along-line-arc-line",
+  "name": "BB:swept/bull-nose-along-line-arc-line",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "cilinder_met_voetronding",
+     "tool": [
+      "cylinder_with_root_fillet",
       [
        0,
        0,
@@ -22,15 +22,15 @@
       2,
       0.5
      ],
-     "beweging": [
-      "pad",
+     "motion": [
+      "path",
       [
        0,
        0,
        0
       ],
       [
-       "schuif",
+       "translate",
        [
         20,
         0,
@@ -38,7 +38,7 @@
        ]
       ],
       [
-       "draai",
+       "rotate",
        [
         [
          20,
@@ -54,7 +54,7 @@
        90
       ],
       [
-       "schuif",
+       "translate",
        [
         0,
         20,
@@ -62,8 +62,8 @@
        ]
       ]
      ],
-     "werkstuk": [
-      "doos",
+     "workpiece": [
+      "cuboid",
       [
        -10,
        -10,
@@ -75,7 +75,7 @@
        0
       ]
      ],
-     "bewerking": "verschil"
+     "operation": "difference"
     }
    ]
   ]

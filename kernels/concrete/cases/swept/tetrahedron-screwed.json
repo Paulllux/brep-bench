@@ -1,14 +1,14 @@
 [
  {
-  "naam": "BB:swept/tetrahedron-screwed",
+  "name": "BB:swept/tetrahedron-screwed",
   "parameters": {},
-  "eisen": [],
+  "requirements": [],
   "ops": [
    [
-    "geveegd",
+    "swept",
     {
-     "gereedschap": [
-      "romp",
+     "tool": [
+      "hull",
       [
        [
         5,
@@ -32,10 +32,10 @@
        ]
       ]
      ],
-     "beweging": [
-      "schroef",
+     "motion": [
+      "screw",
       {
-       "as": [
+       "axis": [
         [
          0,
          0,
@@ -47,9 +47,9 @@
          1
         ]
        ],
-       "van": 0,
-       "tot": 540,
-       "spoed": 5
+       "from": 0,
+       "to": 540,
+       "pitch": 5
       }
      ]
     }

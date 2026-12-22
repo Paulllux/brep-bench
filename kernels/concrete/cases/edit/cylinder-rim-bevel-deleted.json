@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:edit/cylinder-rim-bevel-deleted",
-  "groep": "brepbench edit",
+  "name": "BB:edit/cylinder-rim-bevel-deleted",
+  "group": "brepbench edit",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,9 +18,9 @@
     ]
    ],
    [
-    "plus",
+    "add",
     [
-     "kegel",
+     "cone",
      [
       0,
       0,
@@ -33,10 +33,10 @@
     ]
    ],
    [
-    "verwijder",
+    "delete_faces",
     {
-     "soort": "vlakken",
-     "punten": [
+     "kind": "faces",
+     "points": [
       [
        5,
        0,

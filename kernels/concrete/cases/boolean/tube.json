@@ -1,10 +1,10 @@
 [
  {
-  "naam": "BB:boolean/tube",
-  "groep": "brepbench boolean",
+  "name": "BB:boolean/tube",
+  "group": "brepbench boolean",
   "ops": [
    [
-    "basis",
+    "base",
     [
      "cyl",
      [
@@ -18,7 +18,7 @@
     ]
    ],
    [
-    "min",
+    "subtract",
     [
      "cyl",
      [
