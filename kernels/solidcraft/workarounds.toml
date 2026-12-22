@@ -79,3 +79,5 @@
 "scale/box-screwed-inside-a-rod-a-hundred-times-larger" = "no sweep of a solid"
 "scale/cone-spun-about-a-line-through-it-ten-times-larger" = "no sweep of a solid"
 "scale/micro-cylinder-rim-rounded-unequally" = "no round with an elliptic section"
+"feature/vent-aslant-into-a-void" = "no hole to the next face from a slanted start"
+"shell/d-shaped-cup-with-a-thicker-back" = "no shell with a thickness for each wall"
