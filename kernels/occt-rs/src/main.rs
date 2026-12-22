@@ -288,7 +288,7 @@ fn with_seconds(reply: String, clock: &Clock) -> String {
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.first().map(String::as_str) == Some("--version") {
-        println!("occt-rs 0.1.0 (58f7be5)");
+        println!("occt-rs 0.1.0 (0225436)");
         return ExitCode::SUCCESS;
     }
     let (case, out_stl, out_step) = match &args[..] {
