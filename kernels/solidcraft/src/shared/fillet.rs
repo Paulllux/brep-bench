@@ -17,7 +17,7 @@ pub fn vertex_at(body: &Body, order: &Order, point: [f64; 3]) -> Result<usize, R
     }
 }
 
-/// `body` with its straight edge through `at` rounded, the radius going linearly along it from
+/// `body` with its edge through `at` rounded, the radius going linearly along it from
 /// `r0` at the end nearest `start` to `r1` at the other, the round's sections square to the edge
 /// circles of that radius. solidcraft-kernel's `fillet_variable` rolls a ball of the radius along
 /// the edge instead, whose touching circles lean where the radius changes.

@@ -221,21 +221,15 @@ fn body() -> Result<Body, crate::Refusal> {
     let (r, t, h, c) = (FLANGE_RADIUS, FLANGE_TOP, HUB_RADIUS, HUB_CHAMFER);
     let flange = turned(&[[0., 0.], [r, 0.], [r, t], [h, t], [h, HUB_TOP - c], [h - c, HUB_TOP],
                           [0., HUB_TOP]])?;
-    // the bar's section in (y, z): its walls up to the crown, the crown's arcs to the flat
+    // the bar: a block as high as its flat, in the crown's cylinder. (Drawn as one section and
+    // extruded, it is the same solid, but the kernel, at v0.69.2, refuses the rounds below on it.)
     let w = BAR_HALF;
     let crown = |y: f64| CROWN_AXIS + (CROWN_RADIUS * CROWN_RADIUS - y * y).sqrt();
     let f = (CROWN_RADIUS * CROWN_RADIUS - (BAR_FLAT - CROWN_AXIS).powi(2)).sqrt();
-    let angle = |y: f64| (crown(y) - CROWN_AXIS).atan2(y);
-    let (a0, a1) = (angle(w), angle(f));
-    let section = region(vec![
-        line([-w, 0.5], [w, 0.5]),
-        line([w, 0.5], [w, crown(w)]),
-        arc([0., CROWN_AXIS], CROWN_RADIUS, a0, a1 - a0),
-        line([f, BAR_FLAT], [-f, BAR_FLAT]),
-        arc([0., CROWN_AXIS], CROWN_RADIUS, PI - a1, a1 - a0),
-        line([-w, crown(w)], [-w, 0.5]),
-    ]);
-    let bar = extrude(&plane(v3(-BAR_REACH, 0., 0.), Vec3::Y, Vec3::Z), section, 0., 2. * BAR_REACH * IN)?;
+    let reach = BAR_REACH * IN;
+    let milled = block((-reach, -w * IN, 0.5 * IN), (reach, w * IN, BAR_FLAT * IN))?;
+    let round = k::cylinder(p(-11., 0., CROWN_AXIS), Vec3::X, CROWN_RADIUS * IN, 22. * IN)?;
+    let bar = common(&milled, &round)?;
     let mut part = union(&flange, &bar)?;
     for x0 in [FLAT_X, -12.] {
         let flat = block((x0 * IN, -12. * IN, -IN), ((x0 + 12. - FLAT_X) * IN, 12. * IN, 3. * IN));
