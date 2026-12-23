@@ -26,14 +26,9 @@ upright union body
 // 1. the concave edge
 cove := body.foot.ft round(r: 2mm) body.upright.ue
 
-// 2. the end face's chain, over the body as the cove leaves it: the foot's and the upright's ends
-// against their own faces, and the cove's end (its face square to y that meets the foot's end)
-// against the cove's round
+// 2. the end face's chain, over the body as the cove leaves it: the end against the foot's top, the
+// upright's face and the cove between them
 part := solid(body)
 part.body.foot.near round(r: 2mm) part.body.foot.ft
 part.body.upright.near round(r: 2mm) part.body.upright.ue
-repeat c in part.body.cove {
-  when c perpendicular std.y and c meets part.body.foot.near {
-    c round(r: 2mm) part.body.cove
-  }
-}
+part.body.foot.near round(r: 2mm) part.body.cove
