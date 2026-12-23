@@ -1,8 +1,9 @@
-//! No layer has a conic blend (the kernel's and ops's blends have a circular, curvature-continuous,
-//! chord-sized or flat section; none takes a rho), so the block is cut by the corner outside the
-//! parabola instead: the parabola, the quadratic Bézier through (17, 10), (20, 10) and (20, 7) in
-//! x and z (a conic of weight 1), closed round the corner outside the block and extruded along y
-//! past both ends.
+//! No layer has a conic blend of a given rho (the kernel's and ops's blends have a circular,
+//! curvature-continuous, chord-sized or flat section, or the conic of a two-distance round, whose
+//! rho the angle between the faces sets, 0.414 at a right angle; none takes a rho), so the block is
+//! cut by the corner outside the parabola instead: the parabola, the quadratic Bézier through (17,
+//! 10), (20, 10) and (20, 7) in x and z (a conic of weight 1), closed round the corner outside the
+//! block and extruded along y past both ends.
 use crate::solids::*;
 use solidcore_record::Seg2;
 

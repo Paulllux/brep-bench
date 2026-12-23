@@ -2,15 +2,15 @@
 //! and D = (3, −1, 1) fills as the screw about the z axis that rises 5 a turn carries it from a
 //! turn of 0° to one of 540°.
 //!
-//! solidcraft-kernel has no sweep of a solid, so the sweep is built by elementary geometry from
-//! the kernel's helical sweep of planar regions (`sweep_helix`). A point the tetrahedron passes
-//! over that is outside it where it starts is reached first through a face moving outward there.
-//! A point p moves with (−p.y, p.x, 5/2π) per radian of the screw, so a face's outward normal n
-//! meets that motion in a dot product linear across the face, and the face leads wherever it does
-//! at all three corners. ACD (n along (−1, 1, 1)) and ABC (n along (1, 1, −1)) lead at all of
-//! theirs; BCD and ABD trail at all of theirs. So the sweep is the tetrahedron where it starts,
-//! with the screw sweeps of ACD and ABC, each crossing the motion, never moving along itself; the
-//! tetrahedron where it ends is their far end.
+//! The kernel's sweep of a solid (`swept_volume`) does not take a face leaning as these do along a
+//! screw, so the sweep is built by elementary geometry from the kernel's helical sweep of planar
+//! regions (`sweep_helix`). A point the tetrahedron passes over that is outside it where it starts
+//! is reached first through a face moving outward there. A point p moves with (−p.y, p.x, 5/2π) per
+//! radian of the screw, so a face's outward normal n meets that motion in a dot product linear
+//! across the face, and the face leads wherever it does at all three corners. ACD (n along (−1, 1,
+//! 1)) and ABC (n along (1, 1, −1)) lead at all of theirs; BCD and ABD trail at all of theirs. So
+//! the sweep is the tetrahedron where it starts, with the screw sweeps of ACD and ABC, each
+//! crossing the motion, never moving along itself; the tetrahedron where it ends is their far end.
 use super::square_bar_screwed_through_rod::screw;
 use crate::solids::*;
 use solidcraft_kernel::loft_to_point;

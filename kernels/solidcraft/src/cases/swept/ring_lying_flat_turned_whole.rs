@@ -2,11 +2,12 @@
 //! vertical line through (8, 0) whose tube, of radius 1, is centred on the circle of radius 3 in
 //! the plane z = 0.
 //!
-//! solidcraft-kernel has no sweep of a solid, so the turn is built by elementary geometry: turned
-//! a whole turn about an axis, a solid sweeps its shadow, the circles about the axis it meets,
-//! revolved. At height z the ring is the annulus about (8, 0) between 3 ∓ √(1 − z²), which meets
-//! the circles about the z axis from 5 − √(1 − z²) out to 11 + √(1 − z²): the shadow is the
-//! stadium of the band |z| ≤ 1 from 5 to 11 ended by half discs of radius 1.
+//! The kernel's sweep of a solid (`swept_volume`) does not take a whole turn, and fails on either
+//! half of this one (a classification finds no nearest point on a face), so the turn is built by
+//! elementary geometry: turned a whole turn about an axis, a solid sweeps its shadow, the circles
+//! about the axis it meets, revolved. At height z the ring is the annulus about (8, 0) between 3 ∓
+//! √(1 − z²), which meets the circles about the z axis from 5 − √(1 − z²) out to 11 + √(1 − z²):
+//! the shadow is the stadium of the band |z| ≤ 1 from 5 to 11 ended by half discs of radius 1.
 use crate::solids::*;
 use solidcore_record::Seg2;
 use std::f64::consts::{FRAC_PI_2, PI};

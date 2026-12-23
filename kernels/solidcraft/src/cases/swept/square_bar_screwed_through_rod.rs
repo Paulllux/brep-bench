@@ -33,20 +33,6 @@ pub fn screw(plane: &Plane, region: &Region2, lead: f64, start: f64, stop: f64) 
     sweep_helix(&at, region, Vec3::ZERO, Vec3::Z, lead, (stop - start) / 360.0)
 }
 
-/// The rod cut by the screw sweeps of the section by y = 0 and the faces z = `z0`, `z1` of the bar
-/// from (`x0`, `y0`, `z0`) to (`x1`, `y1`, `z1`), which points at the z axis across y = 0, carried
-/// by the screw rising `lead` a turn from its turn of `start` degrees to that of `stop`.
-pub fn bar_cut(rod: Body, a: (f64, f64, f64), b: (f64, f64, f64), lead: f64, start: f64, stop: f64) -> R<Body> {
-    let ((x0, y0, z0), (x1, y1, z1)) = (a, b);
-    let section = screw(&xz(), &rect(x0, z0, x1, z1), lead, start, stop)?;
-    let level = |z| Plane { origin: v3(0.0, 0.0, z), x: Vec3::X, y: Vec3::Y };
-    let mut cut_rod = cut(&rod, &section)?;
-    for z in [z1, z0] {
-        cut_rod = cut(&cut_rod, &screw(&level(z), &rect(x0, y0, x1, y1), lead, start, stop)?)?;
-    }
-    Ok(cut_rod)
-}
-
 /// What the closed `profile` passes through as the screw about the z axis that rises `lead` a
 /// turn carries it from its turn of `start` degrees to that of `stop`, on solidcore-ops, whose
 /// screw sweep holds its walls to the runner's `SCREW_TOLERANCE`: swept from where it is drawn,

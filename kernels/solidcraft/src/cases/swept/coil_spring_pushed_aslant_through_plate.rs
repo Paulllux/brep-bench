@@ -1,16 +1,23 @@
-//! Refused. The spring is itself a swept solid, a ball's sweep along a helix, and pushed aslant it
-//! cuts from each level of the plate its shadow along the push: a region bounded by the
-//! silhouettes of its coils, the curves where the tube's normal is square to the push, whose
-//! loops overlap. solidcraft-kernel has no sweep of a solid and no envelope; the spring's sweep is
-//! everything within 0.4 of the helix slid along the push, a ruled sheet grown by a ball, which
-//! none of its sweeps of a profile makes, and those silhouettes computed here would be geometry
-//! made outside the kernel.
+//! A plate, the box from (−15, −15, 0) to (15, 15, 4), with a hole punched through it by a coil
+//! spring slid without turning along (3, 1, 18). The spring is everything a ball of radius 0.4
+//! passes through as its centre runs along the helix of radius 2 about the z axis from (2, 0, −12),
+//! right-handed and rising 1.5 a turn, for three turns.
+//!
+//! Asked of the kernel's sweep of a solid (`swept_volume`), which refuses it: it cannot take in the
+//! spring, built as the helical pipe its ball fills with a ball at each end, whose tube is a
+//! sweep's surface. Nor does it slide such a face: of curved ones it takes a cylinder, cone, sphere
+//! or torus. The hole is bounded by the silhouettes of the spring's coils, and those computed here
+//! would be geometry made outside the kernel.
+use crate::bench::{cut, fuse_all};
+use crate::shared::sweep::pipe_along_helix;
 use crate::Refusal;
-use crate::solids::Body;
+use solidcore_ops::swept_volume::{swept_volume, Motion};
+use solidcore_ops::{make_box, make_sphere, Body};
 
 pub fn build() -> Result<Body, Refusal> {
-    Err("no layer (solidcraft-kernel, solidcore-ops, solidcore) has a sweep of a solid or an envelope: the hole is the spring's shadow \
-         along the push, bounded by the silhouettes of its helical coils, which no sweep of a \
-         profile makes"
-        .into())
+    let plate = make_box([-15.0, -15.0, 0.0], [30.0, 30.0, 4.0])?;
+    // the helix ends three turns up, 4.5 above its start
+    let ends = [make_sphere([2.0, 0.0, -12.0], 0.4)?, make_sphere([2.0, 0.0, -7.5], 0.4)?];
+    let spring = fuse_all([pipe_along_helix(0.4, 2.0, -12.0, 1.5, 3.0)?].into_iter().chain(ends))?;
+    cut(plate, swept_volume(&spring, &Motion::Slide { by: [3.0, 1.0, 18.0] })?)
 }

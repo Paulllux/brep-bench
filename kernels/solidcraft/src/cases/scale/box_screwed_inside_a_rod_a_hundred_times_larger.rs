@@ -2,8 +2,9 @@
 //! rod of radius 500 from z = 0 to z = 2000, less what the box 250 ≤ x ≤ 350, −50 ≤ y ≤ 50,
 //! 200 ≤ z ≤ 300 passes through as the screw rising 400 a turn carries it through 720°.
 use crate::cases::swept::box_screwed_inside_a_rod::rod;
-use crate::solids::*;
+use crate::Refusal;
+use solidcore_ops::Body;
 
-pub fn build() -> R<Body> {
+pub fn build() -> Result<Body, Refusal> {
     rod(100.0)
 }

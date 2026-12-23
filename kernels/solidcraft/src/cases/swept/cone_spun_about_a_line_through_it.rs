@@ -1,19 +1,20 @@
 //! The solid a cone fills as it is spun 150° about the z axis, right-handed. Its axis is the line
-//! through the origin along w = (cos 30°, 0, sin 30°); its point is at −2w and it opens at 25°
-//! from its axis to a flat base at 5w, of radius 7 tan 25°.
+//! through the origin along w = (cos 30°, 0, sin 30°); its point is at −2w and it opens at 25° from
+//! its axis to a flat base at 5w, of radius 7 tan 25°.
 //!
-//! solidcraft-kernel has no sweep of a solid, so the turn is built by elementary geometry. The
-//! cone's axis meets the z axis at the origin, so every point of its base's rim is one distance
-//! from it, R = √(5² + (7 tan 25°)²). Fill the cone out to the ball of radius R about the origin:
-//! K′, the cone with its base replaced by that sphere's cap. A circle about the z axis stays on a
-//! sphere about the origin; beyond the base it meets the cone in two arcs mirrored in the xz
-//! plane, and the cap fills the gap between them, which is narrower than the turn, so K′ sweeps
-//! what the cone does. K′ is symmetric in the xz plane and meets every circle about the z axis in
-//! arcs about its point at 0° and/or at 180°, or holds it whole; turned by 150°, an arc about 0° is
-//! passed over where K′ starts, the 150° on from 0° and where it stops, and one about 180°
-//! likewise from 180°. So the sweep is K′ where it starts and where it stops, with K′'s section by
-//! the xz plane on the side x ≥ 0 revolved from 0° to 150° and on the side x ≤ 0 from 180° to
-//! 330°: cones, spheres and planes.
+//! The kernel's sweep of a solid (`swept_volume`) fails on this cone turned about a line that
+//! crosses its side (a classification finds no nearest point on a face), so the turn is built by
+//! elementary geometry. The cone's axis meets the z axis at the origin, so every point of its
+//! base's rim is one distance from it, R = √(5² + (7 tan 25°)²). Fill the cone out to the ball of
+//! radius R about the origin: K′, the cone with its base replaced by that sphere's cap. A circle
+//! about the z axis stays on a sphere about the origin; beyond the base it meets the cone in two
+//! arcs mirrored in the xz plane, and the cap fills the gap between them, which is narrower than
+//! the turn, so K′ sweeps what the cone does. K′ is symmetric in the xz plane and meets every
+//! circle about the z axis in arcs about its point at 0° and/or at 180°, or holds it whole; turned
+//! by 150°, an arc about 0° is passed over where K′ starts, the 150° on from 0° and where it stops,
+//! and one about 180° likewise from 180°. So the sweep is K′ where it starts and where it stops,
+//! with K′'s section by the xz plane on the side x ≥ 0 revolved from 0° to 150° and on the side x ≤
+//! 0 from 180° to 330°: cones, spheres and planes.
 use super::drum_swung_partway_into_ring_sector::turned;
 use crate::solids::*;
 use solidcore_record::Seg2;

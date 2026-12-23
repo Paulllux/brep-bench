@@ -3,19 +3,24 @@
 //! Bézier curve in the top face through (0, 0, 0), (30, 20, 0), (−10, 20, 0) and (20, 0, 0), which
 //! crosses itself and turns tighter than the mill.
 //!
-//! Refused. The mill's sweep is every point within R(z) of the curve at each height z, which is
-//! the mill's section through its axis, square to the curve, swept along it, with a half mill at
-//! each end. But where the curve turns tighter than R(z) that swept section folds through itself,
-//! and where the curve crosses itself it passes through its own earlier part: the swept section
-//! is not a solid. Trimming the fold away is finding where the mill cuts its own sweep, an
-//! envelope.
+//! Asked of solidcore-ops' sweep of a solid along a curve (`swept_volume_along_curve`), which
+//! refuses it by name: it carries an upright mill along a level curve by sweeping its section
+//! through its axis, square to the curve, and only where the curve neither turns tighter than the
+//! mill nor comes back within its width, as this one does. Trimming the fold away is finding where
+//! the mill cuts its own sweep, an envelope no layer has.
+use super::bull_nose_along_line_arc_line::mill;
+use crate::bench::cut;
 use crate::Refusal;
-use crate::solids::Body;
+use solidcore_ops::sweep::Curve;
+use solidcore_ops::swept_volume::swept_volume_along_curve;
+use solidcore_ops::{make_box, Body};
 
 pub fn build() -> Result<Body, Refusal> {
-    Err("no layer (solidcraft-kernel, solidcore-ops, solidcore) has a sweep of a solid or an \
-         envelope: along this curve, which turns tighter than the mill and crosses itself, the \
-         mill's section swept along it folds through itself, and the groove's walls are where \
-         the mill cuts its own sweep"
-        .into())
+    let block = make_box([-10.0, -10.0, -8.0], [40.0, 35.0, 8.0])?;
+    let curve = Curve::Nurbs {
+        degree: 3,
+        points: vec![[0.0, 0.0, 0.0, 1.0], [30.0, 20.0, 0.0, 1.0], [-10.0, 20.0, 0.0, 1.0], [20.0, 0.0, 0.0, 1.0]],
+        knots: vec![0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0],
+    };
+    cut(block, swept_volume_along_curve(&mill()?, &[curve])?)
 }

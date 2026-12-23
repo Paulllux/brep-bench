@@ -1,32 +1,34 @@
 //! A dome machined by a five-axis program of four cutters. The blank is the cylinder of radius 50
-//! about the z axis from z = 0 to 45; the dome aimed at, the ball of radius 40 about the origin.
-//! A bull-nose mill (radius 8, corner 2, 40 long) roughs it upright in eighteen level circles; a
+//! about the z axis from z = 0 to 45; the dome aimed at, the ball of radius 40 about the origin. A
+//! bull-nose mill (radius 8, corner 2, 40 long) roughs it upright in eighteen level circles; a
 //! ball-end mill of radius 4, 40 long, held square to the dome, finishes it along 180 meridians
 //! (latitude 3° to 75°, 2° apart), round 15 circles near the pole and with a touch at the pole; a
 //! flat end mill of radius 5 faces twelve seats at latitude 40°, and a drill of radius 2.5 with a
 //! 90° point drills each, both square to the dome.
 //!
-//! solidcraft-kernel has no sweep of a solid, so each move's sweep is built by elementary
-//! geometry. Every cutter is a solid of revolution, and every turn here is about a line that
-//! meets the cutter's axis or runs beside it (the z axis, or a level line through the origin):
-//! the plane through both lines is one the cutter is symmetric about, and each point's path is
-//! square to it, so what the turn sweeps is the cutter's section in that plane revolved about
-//! the line, with the cutter where it starts and where it ends; a whole turn is the section
-//! revolved alone. A cutter slid along its own axis fills itself where its tip is deepest, its
-//! side carried out to where it ends. The moves made at 90 or 70 from the origin, or at z = 50
-//! with the axis upright, stand clear of the blank and cut nothing, and the slides in and out
-//! of a whole turn lie within what it sweeps, or beyond the blank.
+//! The kernel's sweep of a solid (`swept_volume`) does not take a whole turn, as the roughing and
+//! the pole's passes are, and this program's sweeps by the hundred run past the time limit
+//! (`cnc/ball-end-surface-raster`), so each move's sweep is built by elementary geometry. Every
+//! cutter is a solid of revolution, and every turn here is about a line that meets the cutter's
+//! axis or runs beside it (the z axis, or a level line through the origin): the plane through both
+//! lines is one the cutter is symmetric about, and each point's path is square to it, so what the
+//! turn sweeps is the cutter's section in that plane revolved about the line, with the cutter where
+//! it starts and where it ends; a whole turn is the section revolved alone. A cutter slid along its
+//! own axis fills itself where its tip is deepest, its side carried out to where it ends. The moves
+//! made at 90 or 70 from the origin, or at z = 50 with the axis upright, stand clear of the blank
+//! and cut nothing, and the slides in and out of a whole turn lie within what it sweeps, or beyond
+//! the blank.
 //!
 //! The program repeats itself round the z axis, and the dome is built as it does: one sector
 //! machined, and patterned round. The roughing, the circles round the pole and the touch at the
 //! pole are whole turns about the z axis, the same at every longitude. Each meridian pass is the
-//! last turned 2° on, and is its own mirror image in its meridian plane; on any circle about the
-//! z axis within the blank what it covers is an arc with its middle on its meridian (the mill
-//! reaches out from the z axis along its meridian, no wider than 8). So within 1° of a pass's
-//! meridian the passes together cover what that pass covers alone. The 1° from the first pass's
-//! meridian is machined by the whole turns and that pass, mirrored to make the pass's 2°; fifteen
-//! of those make the 30° from −1° to 29°, which holds one seat and hole, at 15°; and twelve of
-//! those make the dome.
+//! last turned 2° on, and is its own mirror image in its meridian plane; on any circle about the z
+//! axis within the blank what it covers is an arc with its middle on its meridian (the mill reaches
+//! out from the z axis along its meridian, no wider than 8). So within 1° of a pass's meridian the
+//! passes together cover what that pass covers alone. The 1° from the first pass's meridian is
+//! machined by the whole turns and that pass, mirrored to make the pass's 2°; fifteen of those make
+//! the 30° from −1° to 29°, which holds one seat and hole, at 15°; and twelve of those make the
+//! dome.
 use crate::solids::*;
 use solidcore_record::Seg2;
 use solidcraft_kernel::planar_regions_boolean;

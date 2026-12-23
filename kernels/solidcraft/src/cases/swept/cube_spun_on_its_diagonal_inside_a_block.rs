@@ -1,17 +1,18 @@
 //! A block, the box from (−3, −3, −3) to (3, 3, 3), less everything the cube from (−1, −1, −1) to
-//! (1, 1, 1) passes through as it turns a whole turn about its long diagonal, the line through
-//! (−1, −1, −1) and (1, 1, 1): a sealed void.
+//! (1, 1, 1) passes through as it turns a whole turn about its long diagonal, the line through (−1,
+//! −1, −1) and (1, 1, 1): a sealed void.
 //!
-//! solidcraft-kernel has no sweep of a solid, so the turn is built by elementary geometry: turned
-//! a whole turn about an axis, a solid sweeps its shadow, the circles about the axis it meets,
-//! revolved. The cube holds the diagonal, so the shadow at h along it (from the centre) reaches
-//! out from the axis to the cube's farthest point in the plane square to it there, a corner of
-//! the section on one of the cube's edges. Within 1/√3 of the ends (|h| ≥ 1/√3) those are the
-//! three edges through the end, whose points are √2 (√3 − |h|) from the axis: two cones. Between,
-//! they are the six edges skew to the diagonal, such as (−1, t, 1), at distance √(2 + 2h²): a
-//! hyperbola, r² − 2h² = 2, which meets the cones' lines at r = √(8/3). The hyperbola's arc is
-//! the conic through those two points with its vertex at (√2, 0): its tangents there meet at
-//! (2/√(8/3), 0), and the conic's middle weight puts its midpoint at the vertex.
+//! The kernel's sweep of a solid (`swept_volume`) does not take a whole turn, nor a corner on the
+//! turn's axis, so the turn is built by elementary geometry: turned a whole turn about an axis, a
+//! solid sweeps its shadow, the circles about the axis it meets, revolved. The cube holds the
+//! diagonal, so the shadow at h along it (from the centre) reaches out from the axis to the cube's
+//! farthest point in the plane square to it there, a corner of the section on one of the cube's
+//! edges. Within 1/√3 of the ends (|h| ≥ 1/√3) those are the three edges through the end, whose
+//! points are √2 (√3 − |h|) from the axis: two cones. Between, they are the six edges skew to the
+//! diagonal, such as (−1, t, 1), at distance √(2 + 2h²): a hyperbola, r² − 2h² = 2, which meets the
+//! cones' lines at r = √(8/3). The hyperbola's arc is the conic through those two points with its
+//! vertex at (√2, 0): its tangents there meet at (2/√(8/3), 0), and the conic's middle weight puts
+//! its midpoint at the vertex.
 use crate::solids::*;
 use solidcore_record::Seg2;
 
