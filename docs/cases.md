@@ -14,9 +14,11 @@ words stay the definition. A description may also end with
 
 ## Textbook solids (`primitives/`, `boolean/`, `sweep/`, `fillet/`)
 
-- **Primitives:** box, cylinder, cone, sphere, torus, extrusion, revolution.
+- **Primitives:** box, cylinder, cone, sphere, torus, extrusion, revolution, and an extrusion
+  aslant, whose height is not its length.
 - **Booleans:** coincident and partly coincident faces, tangencies, Steinmetz solids, spheres, tori,
-  and a run of nine cuts.
+  a run of nine cuts, and a ring of six overlapping holes, the last of which cuts the core loose, so
+  that both pieces must be kept.
 - **Sweeps:** a circle along helices and arcs.
 - **Fillets:** one edge, every edge of a box (three meeting at each corner), and a cylinder's rim.
 
@@ -151,6 +153,12 @@ tapering through a half turn and a blade 40 × 0.4 twisted through a whole one. 
 square-to-round have closed forms; its cones' area is an elliptic integral, which OCCT and
 cad-kernel agree on.
 
+A loft may also go wrong in which section or which corner it joins to which. Three rectangles, the
+middle one a waist, each with a round hole, are joined by a ruled loft, creased at the waist: one
+that drops the middle section, or runs smoothly through all three, is another solid. And a square is
+lofted to the same square with each corner joined to the next one round, by straight lines: its four
+walls are hyperbolic paraboloids, and it holds two thirds of the cube that the plain pairing makes.
+
 ## Offsets (`offset/`)
 
 Solids grown or shrunk by a distance, to every point within that distance of the solid or at least
@@ -203,23 +211,24 @@ a bend past its own radius, so that the moved bend turns inside out and is no pa
 
 ## Shells (`shell/`)
 
-Solids hollowed to a wall of constant thickness, open at some of their faces or closed around a
-void. They run from a box open at its top, at two faces opposite or sharing an edge, or at every
-face but one, through walls grown outward rounded or sharp and an L's inside corner rounded or kept
-sharp, to the thickness at its limits: walls that meet at half the width and hollow nothing, a slot
-0.02 wide, a wall 0.001 thick, rounds shrunk to an edge or consumed, a neck whose walls cross and
-fill it, and a bore's tube running into a wall. Curved walls bring a cup, a bowl through its pole, a
-cone's apex moved in, a cone frustum whose cavity closes to a point below its opening, seals into a
-ring against a bore, or is never made at all, a capsule open at a dome tangent to its side, a torus
-hollowed and one halved into a pipe, a bore opened into a hollow block, a cylinder open at its side
-that falls into two disks, and a ball cut by a plane whose cavity reaches it aslant, through a
-pinhole, or not at all.
-A half ball shelled outward and open at its dome has only its flat face to move: it runs on
-until it meets the sphere, leaving a slice of the ball 0.5, 1 or 2 thick under the opening.
+Solids hollowed to a wall of constant thickness (one has three), open at some of their faces or
+closed around a void. They run from a box open at its top, at two faces opposite or sharing an edge,
+or at every face but one, through walls grown outward rounded or sharp and an L's inside corner
+rounded or kept sharp, to the thickness at its limits: walls that meet at half the width and hollow
+nothing, a slot 0.02 wide, a wall 0.001 thick, rounds shrunk to an edge or consumed, a neck whose
+walls cross and fill it, and a bore's tube running into a wall. Curved walls bring a cup, a bowl
+through its pole, a cone's apex moved in, a cone frustum whose cavity closes to a point below its
+opening, seals into a ring against a bore, or is never made at all, a capsule open at a dome tangent
+to its side, a torus hollowed and one halved into a pipe, a bore opened into a hollow block, a
+cylinder open at its side that falls into two disks, and a ball cut by a plane whose cavity reaches
+it aslant, through a pinhole, or not at all. A half ball shelled outward and open at its dome has
+only its flat face to move: it runs on until it meets the sphere, leaving a slice of the ball 0.5, 1
+or 2 thick under the opening.
 
-A molded tub, its sides drafted 5° and its corners rounded so that each corner is a cone, is
-shelled open at its top: every wall moves in along its slanted normal and every cone about its
-axis.
+A molded tub, its sides drafted 5° and its corners rounded so that each corner is a cone, is shelled
+open at its top: every wall moves in along its slanted normal and every cone about its axis. A cup
+with a flat back has a thickness for each kind of wall: its round side 3, its back 4 and its floor
+5.
 
 ## Geometry (`geometry/`)
 
@@ -253,7 +262,10 @@ which leaves a hip roof. Every one has a closed form.
 Features that end on a face rather than at a length: a square pad extruded down until it meets a
 cylinder, a post extruded up inside a hollow dome until it meets the dome's inside, a rib turned
 about a hub until it meets a stop, and a hole drilled through the first wall it meets and no
-further.
+further. A post extruded up to a gabled ceiling ends on two slopes at once, across the ridge between
+them; a vent is drilled at 30° into a sealed round void until it comes out into it, so that the
+void's boundary and the block's become one. One hole goes right through: drilled at 30° across a
+step, it has its mouth on three faces, both treads and the riser between them.
 
 ## Sweeps along paths with sharp corners (`sweep/`)
 
@@ -341,6 +353,10 @@ straight edges, whose patch is a hyperbolic paraboloid with a closed form, and f
 make a saddle with none. Kernels' fills differ: one that minimizes an energy, or a Coons patch
 blended by cubic rather than linear functions, makes another surface, of the same volume over the
 straight edges but not the same area.
+
+The patch also halves a regular tetrahedron, filling the skew loop of four of its edges: the half
+below it has three faces, and thins to nothing at two corners where the patch is tangent to a flat
+one.
 
 ## Real parts (`parts/`, and some in `sweep/`, `swept/` and `boolean/`)
 
@@ -434,11 +450,12 @@ metric part of its own: 2 mm stock and round metric dimensions where NIST's is i
 ## Machining (`cnc/`)
 
 Parts made the way a CNC machine makes them: a blank less everything its cutters pass through as a
-program moves them, five cases of growing difficulty. Each move of a program is one rigid motion at
-a steady rate, a slide or a turn, so the solid is a stock cut by the union of hundreds of swept
-solids, overlapping their neighbours along and across the passes, their walls and floors lying on
-one another where passes repeat at new depths. They are stress tests: few kernels sweep a solid at
-all, and none that does was built for a program of hundreds of moves.
+program moves them, five programs of growing difficulty and a slot of two moves. Each move of a
+program is one rigid motion at a steady rate, a slide or a turn, so the solid is a stock cut by the
+union of the solids it sweeps: hundreds of them in the five, overlapping their neighbours along and
+across the passes, their walls and floors lying on one another where passes repeat at new depths.
+Those five are stress tests: few kernels sweep a solid at all, and none that does was built for a
+program of hundreds of moves.
 
 - **A flat end mill profiling a cross** at three step-downs: 79 moves of lines and arcs, planes and
   cylinders only, the laps' walls coincident. Exact by Pappus.
@@ -452,6 +469,9 @@ all, and none that does was built for a program of hundreds of moves.
 - **A dome machined in five axes** by four cutters in 238 passes: roughed by a bull-nose mill in
   level rings, finished by a ball-end mill held square to the dome along 180 meridians and round 15
   circles near its pole, then spot-faced and drilled square to it. Unsettled.
+- **A T-slot milled round a square corner**: two moves only, but the cutter is wider at its end than
+  above it, so the slot is undercut, with a ceiling, and turns sharp on the inside of the corner and
+  round on the outside. Exact.
 
 ## Holdout sets (the cases tagged `parameterized`)
 
