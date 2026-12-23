@@ -17,8 +17,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 UPSTREAM = os.path.join(HERE, "upstream")
 REPOSITORY = "https://github.com/bmander/geomsolver"
-TAG = "v0.1.28"
-COMMIT = "09ae9af9b49b7e41563de9cded064c747aa3180f"
+TAG = "v0.1.63"
+COMMIT = "5c07e5d3ae5c13040feac6ba566ad5f3281869d6"
 # where the runner finds the compiler, and the tag it names in --version
 BINARY = os.path.join(HERE, "bin", "solventc")
 
@@ -37,8 +37,12 @@ def main():
         git("fetch", "-q", "--depth", "1", REPOSITORY, COMMIT)
         git("checkout", "-q", "--detach", "FETCH_HEAD")
     manifest = os.path.join(UPSTREAM, "rust", "Cargo.toml")
+    # optimised whole, in one unit: minutes more to build, a tenth less time in every case
+    # (geomsolver's own release profile is set for building it over and over)
+    env = {**os.environ, "CARGO_PROFILE_RELEASE_LTO": "fat",
+           "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "1", "CARGO_PROFILE_RELEASE_INCREMENTAL": "false"}
     build = subprocess.run(["cargo", "build", "--release", "--manifest-path", manifest,
-                            "-p", "gcs-cli"])
+                            "-p", "gcs-cli"], env=env)
     if build.returncode:
         sys.exit(build.returncode)
     os.makedirs(os.path.dirname(BINARY), exist_ok=True)

@@ -21,8 +21,7 @@ A parameterized case's numbers (SPEC.md, "A parameterized case") come in BREP_BE
 flat JSON object of numbers by name: the runner writes each for the document's top-level
 `NAME := …` of that name, in the unit that value is written in (`radius := 5mm` read at 7.5 is
 `radius := 7.5mm`), into a copy of the document in a temporary directory, and compiles that. It is
-the edit `solventc --set NAME=VALUE` makes, which the release the runner builds predates. A number
-the document names no value of is a fault.
+the edit `solventc --set NAME=VALUE` makes. A number the document names no value of is a fault.
 
 A document that does not parse, elaborate or solve is a fault of the implementation, not a
 refusal: the runner prints the compiler's report and exits non-zero, so the harness records a
