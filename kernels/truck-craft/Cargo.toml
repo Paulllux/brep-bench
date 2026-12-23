@@ -1,0 +1,15 @@
+[package]
+name = "brep-bench-truck-craft"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "The brep-bench runner for truck-craft: one truck-craft program per case."
+publish = false
+
+[dependencies]
+# a release, exactly: the scoreboard says which, and moving to another is a change made here
+truck-craft = { version = "=0.1.1", features = ["full"] }
+serde_json = "1"
+
+[profile.release]
+debug = 0
