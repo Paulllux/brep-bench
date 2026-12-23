@@ -1,14 +1,15 @@
-//! A plate, the box from (0, 0, −20) to (100, 80, 0), its top finished by a ball-end mill of
-//! radius 3, 30 long, upright, in 41 zigzag raster passes: its tip run straight between the
-//! points (x, 2j, f(x, 2j)) of f(x, y) = −5 + 4 sin(πx/50) sin(πy/40), x = −5, 0, …, 105, along
-//! y = 2j for j = 0 to 40, the even passes along +x and the odd ones back.
+//! A plate, the box from (0, 0, −20) to (100, 80, 0), its top finished by a ball-end mill of radius
+//! 3, 30 long, upright, in 41 zigzag raster passes: its tip run straight between the points (x, 2j,
+//! f(x, 2j)) of f(x, y) = −5 + 4 sin(πx/50) sin(πy/40), x = −5, 0, …, 105, along y = 2j for j = 0
+//! to 40, the even passes along +x and the odd ones back.
 //!
-//! solidcraft-kernel has no sweep of a solid, so each pass's sweep is built by elementary
-//! geometry. The mill is the ball about its centre, 3 above its tip, with the shank above it;
-//! a pass runs the centre along a polyline in the upright plane y = 2j, straight from corner to
-//! corner, the mill never turning. Below its top, which stays above z = 21 and so above the plate,
-//! what the mill passes through is every point within 3 of that polyline (the ball's sweep) and
-//! every point straight above one of those (the shank's):
+//! solidcore-ops' sweep of a solid along a tool path (`swept_volume_along`) runs past the time
+//! limit on these passes, so each pass's sweep is built by elementary geometry. The mill is the
+//! ball about its centre, 3 above its tip, with the shank above it; a pass runs the centre along a
+//! polyline in the upright plane y = 2j, straight from corner to corner, the mill never turning.
+//! Below its top, which stays above z = 21 and so above the plate, what the mill passes through is
+//! every point within 3 of that polyline (the ball's sweep) and every point straight above one of
+//! those (the shank's):
 //!
 //! - above the polyline, the mill's section square to the pass (from the centre up 27, 6 wide)
 //!   moved along it without turning, a slanted slab over each move;
@@ -19,9 +20,9 @@
 //!   plane square to the move arriving. Where it bends down that wedge lies above the polyline,
 //!   in the slab, and where it runs straight on there is none.
 //!
-//! The ball's ends past the plate, at x = −5 and 105, the moves between passes there and the
-//! plunge and rise at (−5, 0) and (−5, 80) cut nothing. The pieces are joined in one union and
-//! cut from the plate.
+//! The ball's ends past the plate, at x = −5 and 105, the moves between passes there and the plunge
+//! and rise at (−5, 0) and (−5, 80) cut nothing. The pieces are joined in one union and cut from
+//! the plate.
 use crate::solids::*;
 use solidcore_record::Seg2;
 use solidcraft_kernel::{PathSeg, SweepOptions, SweepOrientation, sweep_with};

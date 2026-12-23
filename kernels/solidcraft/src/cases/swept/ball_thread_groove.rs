@@ -2,13 +2,14 @@
 //! radius 1 whose centre runs along the helix of radius 5 about the z axis from (5, 0, −2),
 //! right-handed and rising 4 a turn, for six turns.
 //!
-//! solidcraft-kernel has no sweep of a solid, so the ball's sweep is built by elementary geometry:
-//! every point within 1 of the helix, which is the ball's great disc square to the helix carried
-//! along it (the helix turns no tighter than radius 5.08, so the tube does not fold), with the
-//! ball at each end. The screw that carries the helix along itself keeps the disc square to it,
-//! so the tube is the kernel's helical sweep of the disc (`sweep_helix`), whose turns, 4 apart,
-//! clear each other. The end balls, and the tube's end discs, lie wholly below z = −1 and above
-//! z = 21, clear of the rod, so the tube is what the sweep takes from the rod.
+//! The kernel's sweep of a solid (`swept_volume`) does not take a ball along a screw, so the ball's
+//! sweep is built by elementary geometry: every point within 1 of the helix, which is the ball's
+//! great disc square to the helix carried along it (the helix turns no tighter than radius 5.08, so
+//! the tube does not fold), with the ball at each end. The screw that carries the helix along
+//! itself keeps the disc square to it, so the tube is the kernel's helical sweep of the disc
+//! (`sweep_helix`), whose turns, 4 apart, clear each other. The end balls, and the tube's end
+//! discs, lie wholly below z = −1 and above z = 21, clear of the rod, so the tube is what the sweep
+//! takes from the rod.
 use crate::solids::*;
 
 pub fn build() -> R<Body> {

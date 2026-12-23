@@ -1,8 +1,9 @@
-//! No layer has a conic blend (the kernel's and ops's blends have a circular, curvature-continuous,
-//! chord-sized or flat section; none takes a rho), so, as in `fillet/conic-edge`, the cylinder is
-//! cut by the corner outside the parabola instead: the quadratic Bézier from (3, 10) to (5, 8)
-//! about the corner (5, 10) in ρ and z (a conic of weight 1), closed round the corner outside the
-//! cylinder and turned round the z axis.
+//! No layer has a conic blend of a given rho (the kernel's and ops's blends have a circular,
+//! curvature-continuous, chord-sized or flat section, or the conic of a two-distance round, whose
+//! rho the angle between the faces sets, 0.414 at a right angle; none takes a rho), so, as in
+//! `fillet/conic-edge`, the cylinder is cut by the corner outside the parabola instead: the
+//! quadratic Bézier from (3, 10) to (5, 8) about the corner (5, 10) in ρ and z (a conic of weight
+//! 1), closed round the corner outside the cylinder and turned round the z axis.
 use crate::solids::*;
 use solidcore_record::Seg2;
 

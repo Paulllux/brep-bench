@@ -1,15 +1,18 @@
-//! Refused. The groove's walls are what the cone's side sweeps where it meets the screw's motion
-//! square-on. On a cone pointing across the screw's axis that contact is a curve on the side, a
-//! point on each of its lines found from the screw's lead, which is neither a line of the cone nor
-//! in any plane, so no section of the cone screwed by the kernel's helical sweep (`sweep_helix`)
-//! carries it. solidcraft-kernel has no sweep of a solid and no envelope, and that curve computed
-//! here would be geometry made outside the kernel.
-use crate::Refusal;
-use crate::solids::Body;
+//! A rod, the cylinder of radius 5 about the z axis from z = 0 to z = 20, threaded by a cone about
+//! the x axis, its point at (4, 0, 0), opening at 30° from its axis to a flat base at x = 12,
+//! carried along the screw about the z axis that rises 6 a turn, from a turn of −90° to one of
+//! 1350°.
+//!
+//! Asked of the kernel's sweep of a solid (`swept_volume`), which refuses it by name: it takes a
+//! cylinder, cone or torus along a screw only about its own axis (a cylinder also about one
+//! parallel to it), where the contact is lines or circles; across the screw's axis, the cone's side
+//! meets the screw square-on along a space curve, no line of it and in no plane. What it lacks
+//! computed here would be geometry made outside the kernel.
+use crate::solids::*;
 
-pub fn build() -> Result<Body, Refusal> {
-    Err("no layer (solidcraft-kernel, solidcore-ops, solidcore) has a sweep of a solid or an envelope: the cone's side meets the \
-         screw square-on along a space curve, no line of it and in no plane, so no planar \
-         section screwed by either layer's screw sweep (`sweep_helix`, `screw_sweep`) makes the groove's walls"
-        .into())
+pub fn build() -> R<Body> {
+    let rod = zcyl(0.0, 0.0, 5.0, 0.0, 20.0)?;
+    let half = polygon(&[(4.0, 0.0), (12.0, 0.0), (12.0, 8.0 * 30f64.to_radians().tan())]);
+    let cone = one(solidcraft_kernel::revolve(&xz(), &[half], Vec2::ZERO, Vec2::X, std::f64::consts::TAU)?)?;
+    cut(&rod, &screwed_z(&cone, 6.0, -90.0, 1350.0)?)
 }

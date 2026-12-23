@@ -6,6 +6,7 @@ pub use solidcore_record::{Loop2, Plane, Region2, Vec2, Vec3};
 // the geometry of the record's plain types (`Vec3::cross`, `Plane::from_normal`, `Seg2::end`):
 // traits of SolidCraft's geometry crate
 pub use solidcraft_geom::prelude::*;
+pub use solidcraft_kernel::api::sweep::SolidMotion;
 pub use solidcraft_kernel::{Body, BoolOp, KernelError};
 use solidcraft_kernel as k;
 
@@ -92,4 +93,43 @@ pub fn zcyl(x: f64, y: f64, r: f64, z0: f64, z1: f64) -> R<Body> {
 /// The box from `a` to `b`.
 pub fn block(a: (f64, f64, f64), b: (f64, f64, f64)) -> R<Body> {
     solidcraft_kernel::box_solid(v3(a.0, a.1, a.2), v3(b.0, b.1, b.2))
+}
+
+/// The solid of revolution about the vertical line through (`x`, 0) of `half`, its half section
+/// in x and z (`xz`), drawn from that line out.
+pub fn revolve_upright(x: f64, half: Region2) -> R<Body> {
+    one(solidcraft_kernel::revolve(&xz(), &[half], v2(x, 0.0), Vec2::Y, std::f64::consts::TAU)?)
+}
+
+/// Everything `body` passes through as it slides by `by` without turning: the kernel's sweep of a
+/// solid (`swept_volume`).
+pub fn slid(body: &Body, by: Vec3) -> R<Body> {
+    solidcraft_kernel::swept_volume(body, &SolidMotion::Slide { by })
+}
+
+/// `body`, drawn at a turn of 0°, carried to its turn of `degrees` along the screw about the z
+/// axis, right-handed, that rises `per_turn` a turn (0: a plain turn).
+pub fn at_turn(body: &Body, per_turn: f64, degrees: f64) -> R<Body> {
+    let rise = v3(0.0, 0.0, per_turn * degrees / 360.0);
+    solidcraft_kernel::transform(body, rise, Vec3::ZERO, Vec3::Z, degrees.to_radians())
+}
+
+/// Everything `body`, drawn at a turn of 0°, passes through as it turns about the z axis,
+/// right-handed, from its turn of `from` degrees to that of `to`: the kernel's sweep of a solid.
+pub fn swung(body: &Body, from: f64, to: f64) -> R<Body> {
+    let turn = SolidMotion::Turn { point: Vec3::ZERO, axis: Vec3::Z, angle: (to - from).to_radians() };
+    solidcraft_kernel::swept_volume(&at_turn(body, 0.0, from)?, &turn)
+}
+
+/// Everything `body`, drawn at a turn of 0°, passes through along the screw about the z axis,
+/// right-handed, that rises `per_turn` a turn, from its turn of `from` degrees to that of `to`:
+/// the kernel's sweep of a solid.
+pub fn screwed_z(body: &Body, per_turn: f64, from: f64, to: f64) -> R<Body> {
+    let screw = SolidMotion::Screw {
+        point: Vec3::ZERO,
+        axis: Vec3::Z,
+        angle: (to - from).to_radians(),
+        rise: per_turn * (to - from) / 360.0,
+    };
+    solidcraft_kernel::swept_volume(&at_turn(body, per_turn, from)?, &screw)
 }

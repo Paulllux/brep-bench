@@ -1,15 +1,19 @@
-//! Refused. The tool is a ball on a stem, a cylinder whose axis leans 20° across the turn: a line
-//! skew to the z axis. Turned about the z axis, a cylinder about a skew line touches its sweep
-//! along curves that are none of its lines or circles (where its normal is square to the turn's
-//! velocity), so the notch's walls are the revolves of an envelope. solidcraft-kernel has no
-//! sweep of a solid and no envelope, and that contact computed here would be geometry made
-//! outside the kernel.
-use crate::Refusal;
-use crate::solids::Body;
+//! A ring sector, everything between 8 and 12 from the z axis with |z| ≤ 1 and polar angle from 0°
+//! to 60°, notched by a ball on a stem swung about the z axis from −140° to +30°: the ball of
+//! radius 0.8 about (10, 0, 0) united with the cylinder of radius 0.4 running 3 from there along
+//! (0, sin 20°, cos 20°).
+//!
+//! Asked of the kernel's sweep of a solid (`swept_volume`), which refuses it by name: the stem's
+//! axis is skew to the turn's, and a cylinder so turned touches its sweep along curves that are
+//! none of its lines or circles. What it lacks computed here would be geometry made outside the
+//! kernel.
+use super::drum_swung_partway_into_ring_sector::{START, STOP, ring_sector};
+use crate::solids::*;
 
-pub fn build() -> Result<Body, Refusal> {
-    Err("no layer (solidcraft-kernel, solidcore-ops, solidcore) has a sweep of a solid or an envelope: the stem, a cylinder about a \
-         line skew to the turn's axis, touches its sweep along curves that are none of its lines \
-         or circles, so what it cuts is bounded by an envelope"
-        .into())
+pub fn build() -> R<Body> {
+    let (s20, c20) = 20f64.to_radians().sin_cos();
+    let centre = v3(10.0, 0.0, 0.0);
+    let ball = solidcraft_kernel::sphere(centre, 0.8)?;
+    let stem = solidcraft_kernel::cylinder(centre, v3(0.0, s20, c20), 0.4, 3.0)?;
+    cut(&ring_sector()?, &swung(&union(&ball, &stem)?, START, STOP)?)
 }

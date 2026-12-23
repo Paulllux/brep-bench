@@ -1,16 +1,17 @@
 //! The solid a rod fills as it is spun 120° about the z axis, right-handed: the solid cylinder of
 //! radius 0.5 about the x axis from x = −3 to 5, which the z axis crosses.
 //!
-//! solidcraft-kernel has no sweep of a solid, so the turn is built by elementary geometry. At
-//! height z the rod is the rectangle −3 ≤ x ≤ 5, |y| ≤ w, w = √(0.5² − z²). It holds each circle
-//! about the z axis out to w whole, and meets each farther one in an arc about its point at 0°,
-//! out to the arm's end at 5, or about its point at 180°, out to 3; and beyond the ends, out to
-//! the far corners, √(5² + w²) and √(3² + w²), in two arcs beside the corners, a few degrees
-//! apart. That gap is far narrower than the turn, so the rod passes over all the rod filled out
-//! to the spheres about the origin through its end rims does: K′, the rod with its ends
-//! capped by the spheres of radii √(5² + 0.5²) and √(3² + 0.5²) instead of flat, which meets every
-//! circle in an arc about its point at 0°, one about 180°, or both, or holds it whole. Turned by
-//! 120°, an arc about 0° is passed over where K′ starts, the 120° on from 0°, and where it stops; one about
+//! The kernel's sweep of a solid (`swept_volume`) does not take a contact with a corner on the
+//! turn's axis, as the rod's side has where the axis leaves it, so the turn is built by elementary
+//! geometry. At height z the rod is the rectangle −3 ≤ x ≤ 5, |y| ≤ w, w = √(0.5² − z²). It holds
+//! each circle about the z axis out to w whole, and meets each farther one in an arc about its
+//! point at 0°, out to the arm's end at 5, or about its point at 180°, out to 3; and beyond the
+//! ends, out to the far corners, √(5² + w²) and √(3² + w²), in two arcs beside the corners, a few
+//! degrees apart. That gap is far narrower than the turn, so the rod passes over all the rod filled
+//! out to the spheres about the origin through its end rims does: K′, the rod with its ends capped
+//! by the spheres of radii √(5² + 0.5²) and √(3² + 0.5²) instead of flat, which meets every circle
+//! in an arc about its point at 0°, one about 180°, or both, or holds it whole. Turned by 120°, an
+//! arc about 0° is passed over where K′ starts, the 120° on from 0°, and where it stops; one about
 //! 180°, likewise from 180°. So the sweep is K′'s section by the half-plane at 0° revolved from 0°
 //! to 120°, its section by the half-plane at 180° revolved from 180° to 300°, and K′ where it
 //! starts and where it stops, each by the quarters beyond those half-planes: behind them where it

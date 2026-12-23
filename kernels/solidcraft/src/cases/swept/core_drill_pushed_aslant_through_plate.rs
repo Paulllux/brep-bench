@@ -2,10 +2,9 @@
 //! between 1.5 and 2.5 from the line through (0, 0, 2) along u = (sin 30°, 0, cos 30°), running
 //! from 18 to 6 before (0, 0, 2), slid along u by 24.
 //!
-//! solidcraft-kernel has no sweep of a solid, so the tube's sweep is built by elementary geometry:
-//! a prism slid along its own axis sweeps the same prism lengthened by the slide, here the tube
-//! from 18 before (0, 0, 2) to 18 past it, its annulus extruded along u. The core it leaves is a
-//! separate solid of the result.
+//! Built with the kernel's sweep of a solid (`swept_volume`): the plate less everything the tube,
+//! its annulus extruded along u, passes through under the slide. The core it leaves is a separate
+//! solid of the result.
 use crate::solids::*;
 
 pub fn build() -> R<Body> {
@@ -18,5 +17,6 @@ pub fn build() -> R<Body> {
         outer: Loop2::circle(Vec2::ZERO, 2.5),
         holes: vec![Loop2::circle(Vec2::ZERO, 1.5)],
     };
-    cut(&plate, &extrude(&start, annulus, 0.0, 36.0)?)
+    let tube = extrude(&start, annulus, 0.0, 12.0)?;
+    cut(&plate, &slid(&tube, u * 24.0)?)
 }

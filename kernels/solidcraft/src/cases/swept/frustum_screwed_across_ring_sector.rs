@@ -1,23 +1,23 @@
-//! A sector of a ring about the z axis (radii 8 to 12, z from −1 to 1, polar angles 0° to 60°)
-//! with a helical groove milled by a frustum about the upright line through (10, 0), of radius 0.4
-//! at z = −0.6 and 1 at z = 1.4, carried along the screw about the z axis that rises 2 a turn,
-//! from a turn of −140° to one of +140°.
+//! A sector of a ring about the z axis (radii 8 to 12, z from −1 to 1, polar angles 0° to 60°) with
+//! a helical groove milled by a frustum about the upright line through (10, 0), of radius 0.4 at z
+//! = −0.6 and 1 at z = 1.4, carried along the screw about the z axis that rises 2 a turn, from a
+//! turn of −140° to one of +140°.
 //!
-//! No layer has a sweep of a solid, so the cutter's sweep is built by elementary geometry from
-//! the screw sweep of planar regions, on solidcore-ops (`screw_sweep`, held to the runner's
-//! `SCREW_TOLERANCE`), since solidcraft-kernel's `sweep_helix` holds its walls only to a
-//! ten-thousandth of the lead, twice as loose here. The cone widens at
-//! α, tan α = 0.3, from its apex A = (10, 0, −0.6 − 0.4/tan α). On its line at angle ψ about its
-//! axis (ψ = 0 along +x) the outward normal is (cos α cos ψ, cos α sin ψ, −sin α), and a point
-//! there moves with (−y, x, k), k = 2/2π, per radian of the screw: the two are square where
-//! 10 cos α sin ψ = k sin α, on two whole lines through A, at ψ and 180° − ψ, sin ψ = k tan α/10.
-//! They span the plane through A along x and along (0, sin α sin ψ, cos α), which cuts the cutter
-//! in a trapezoid. Split by that plane, the half towards +y moves away from a point only through
-//! its bottom and the cut, so a point it passes over and leaves before the end is left through
-//! one of those; the other half likewise first reaches a point through its top or the cut. So the
-//! cutter's sweep is the cutter where it starts and where it ends, clear of the block, with the
-//! screw sweeps of the trapezoid and the two ends, each of which crosses the motion, never moving
-//! along itself.
+//! The kernel's sweep of a solid (`swept_volume`) does not take a cone along a screw about an axis
+//! other than its own, so the cutter's sweep is built by elementary geometry from the screw sweep
+//! of planar regions, on solidcore-ops (`screw_sweep`, held to the runner's `SCREW_TOLERANCE`),
+//! since solidcraft-kernel's `sweep_helix` holds its walls only to a ten-thousandth of the lead,
+//! twice as loose here. The cone widens at α, tan α = 0.3, from its apex A = (10, 0, −0.6 − 0.4/tan
+//! α). On its line at angle ψ about its axis (ψ = 0 along +x) the outward normal is (cos α cos ψ,
+//! cos α sin ψ, −sin α), and a point there moves with (−y, x, k), k = 2/2π, per radian of the
+//! screw: the two are square where 10 cos α sin ψ = k sin α, on two whole lines through A, at ψ and
+//! 180° − ψ, sin ψ = k tan α/10. They span the plane through A along x and along (0, sin α sin ψ,
+//! cos α), which cuts the cutter in a trapezoid. Split by that plane, the half towards +y moves
+//! away from a point only through its bottom and the cut, so a point it passes over and leaves
+//! before the end is left through one of those; the other half likewise first reaches a point
+//! through its top or the cut. So the cutter's sweep is the cutter where it starts and where it
+//! ends, clear of the block, with the screw sweeps of the trapezoid and the two ends, each of which
+//! crosses the motion, never moving along itself.
 use super::square_bar_screwed_through_rod::screw_ops;
 use crate::bench as ops;
 use crate::solids::*;

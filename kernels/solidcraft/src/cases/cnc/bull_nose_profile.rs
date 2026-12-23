@@ -4,15 +4,17 @@
 //! 30 from (60, 60), valleys tangent to them about points 40 from it) at z = −4, −8 and −10, then
 //! risen.
 //!
-//! solidcraft-kernel has no sweep of a solid, so each lap's sweep is built by elementary
-//! geometry, as `flat_end_mill_profile` builds its laps: the mill's section through its axis
-//! (8 wide, its two bottom corners rounded to 1.5) carried round the closed path square to it.
-//! The flower turns no tighter than radius 8.53, more than the mill's 4. The plunges and the
-//! rise, at (102, 60), a point of the flower, lie within the laps' grooves.
-use crate::cases::cnc::flat_end_mill_profile::round_the_path;
+//! Neither of solidcore-ops' sweeps of a solid along a path carries the mill round these laps:
+//! `swept_volume_along` refuses them ("the frame's axes are not unit and square"), and
+//! `swept_volume_along_curve`, given a lap in halves, fails (a classification finds no nearest
+//! point on a face). So each lap's sweep is built by elementary geometry: an upright solid of
+//! revolution carried round a level path fills what its section through its axis (8 wide, its two
+//! bottom corners rounded to 1.5) fills carried round the path square to it. The flower turns no
+//! tighter than radius 8.53, more than the mill's 4. The plunges and the rise, at (102, 60), a
+//! point of the flower, lie within the laps' grooves.
 use crate::solids::*;
 use solidcore_record::Seg2;
-use solidcraft_kernel::PathSeg;
+use solidcraft_kernel::{PathSeg, sweep};
 use std::f64::consts::{FRAC_PI_2, TAU};
 
 /// The flower at height `z`, from (102, 60) anticlockwise and back: thirteen arcs, the lobe at
@@ -66,6 +68,17 @@ fn section() -> Region2 {
         Seg2::Arc { center: v2(-2.5, 1.5), radius: 1.5, start: std::f64::consts::PI, sweep: FRAC_PI_2 },
     ];
     Region2 { outer: Loop2 { segs }, holes: vec![] }
+}
+
+/// What an upright mill fills carried round the closed level `path`: its `section` through its
+/// axis (its sketch x across the path, to the left; its sketch y up from the path's height)
+/// drawn square to the path where it starts, and swept round it.
+fn round_the_path(section: Region2, path: &[PathSeg]) -> R<Body> {
+    let start = path[0].start();
+    let (ahead, _) = path[0].tangents().ok_or_else(|| KernelError::Invalid("a path's direction".into()))?;
+    // sketch x to the left of the path, sketch y up: the plane's normal is the path's direction
+    let left = Vec3::Z.cross(ahead);
+    sweep(&Plane { origin: start, x: left, y: Vec3::Z }, &section, path)
 }
 
 pub fn build() -> R<Body> {
